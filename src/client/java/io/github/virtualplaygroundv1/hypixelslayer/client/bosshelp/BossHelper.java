@@ -111,6 +111,8 @@ public final class BossHelper {
 		// Tarantula T5: sichtbare Spinnen, die zum Boss gehören (unten/oben, "Grumm"/"Dinnerbone")
 		final Set<Integer> companions = new HashSet<>();
 		boolean eggAlerted;
+		// Vampire: wann die Fähigkeit zuletzt im Namensschild stand (Meldung nur beim neuen Auftreten)
+		long twinSeen, ichorSeen, maniaSeen;
 		// Revenant
 		boolean boom;
 		boolean enraged;
@@ -276,7 +278,7 @@ public final class BossHelper {
 		pups = 0;
 		possessedTarget = -1;
 		ownT5Chiefs.clear();
-		boolean anyEman = false, anyTara = false;
+		boolean anyEman = false, anyTara = false, anyInferno = false;
 		for (Boss b : bosses.values()) {
 			if (!b.relevant) continue;
 			Entity mob = b.mobId >= 0 ? mc.level.getEntity(b.mobId) : null;
@@ -288,7 +290,10 @@ public final class BossHelper {
 					anyEman = true;
 					voidgloom(mc, b, mob, center, now);
 				}
-				case INFERNO -> inferno(mc, b, center);
+				case INFERNO -> {
+					anyInferno = true;
+					inferno(mc, b, center);
+				}
 				case REVENANT -> revenant(mc, b, center);
 				case SVEN -> sven(mc, b, center);
 				case TARANTULA -> {
@@ -315,7 +320,8 @@ public final class BossHelper {
 		});
 		if (beaconThrower.size() > 200) beaconThrower.clear();
 		if (!anyTara) eggBlocks.clear();
-		if (SlayerConfig.get(SlayerOptions.DEBUG)) logDagger(mc);
+		// Dagger-Zeilen nur beim Blaze – bei anderen Bossen war das nur Spam ("Waffe: kein Dagger")
+		if (anyInferno && SlayerConfig.get(SlayerOptions.DEBUG)) logDagger(mc);
 		recentAlerts.values().removeIf(t -> now - t > 60_000);
 	}
 
@@ -1123,13 +1129,25 @@ public final class BossHelper {
 	private static void vampire(Boss b) {
 		String up = b.stack.toUpperCase(Locale.ROOT);
 		long t = System.currentTimeMillis();
-		if (up.contains("TWINCLAWS") && on(SlayerOptions.VAMP_TWINCLAWS)) {
-			alert(SlayerOptions.VAMP_TWINCLAWS_POPUP, "twin" + b.plateId + "_" + (t / 6_000), "TWINCLAWS!", Lang.t("Holy Ice benutzen!", "Use Holy Ice!"), SlayerOptions.alertColor(SlayerOptions.VAMP_TWINCLAWS_COLOR, 0x5EEAD4), true);
+		// Jede Fähigkeit nur einmal pro Auftreten melden: neu ist sie, wenn sie mindestens 2 s nicht mehr im Schild stand
+		// (vorher feste 6/10-s-Fenster – Mania/Twinclaws kamen dadurch doppelt, Test 2026-12-16).
+		if (up.contains("TWINCLAWS")) {
+			if (t - b.twinSeen > 2_000 && on(SlayerOptions.VAMP_TWINCLAWS))
+				alert(SlayerOptions.VAMP_TWINCLAWS_POPUP, "twin" + b.plateId + "_" + t, "TWINCLAWS!", Lang.t("Holy Ice benutzen!", "Use Holy Ice!"), SlayerOptions.alertColor(SlayerOptions.VAMP_TWINCLAWS_COLOR, 0x5EEAD4), true);
+			b.twinSeen = t;
 		}
 		boolean stake = b.stack.contains("҉") || (b.maxHp > 0 && b.curHp > 0 && b.curHp <= b.maxHp * 0.2);
 		if (stake && on(SlayerOptions.VAMP_STAKE)) alert(SlayerOptions.VAMP_STAKE_POPUP, "stake" + b.plateId, "STAKE!", Lang.t("Mit dem Steak Stake erledigen", "Finish it with the Steak Stake"), SlayerOptions.alertColor(SlayerOptions.VAMP_STAKE_COLOR, 0xFF4D5E), true);
-		if (up.contains("ICHOR") && on(SlayerOptions.VAMP_ICHOR)) alert(SlayerOptions.VAMP_ICHOR_POPUP, "ichor" + b.plateId + "_" + (t / 10_000), "ICHOR!", Lang.t("Blutpfütze – ausweichen", "Blood pool – move"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFF4D5E), true);
-		if (up.contains("MANIA") && on(SlayerOptions.VAMP_ICHOR)) alert(SlayerOptions.VAMP_ICHOR_POPUP, "mania" + b.plateId + "_" + (t / 10_000), "MANIA!", Lang.t("Boss im Rausch – aufpassen", "Boss in mania – careful"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFFB547), true);
+		if (up.contains("ICHOR")) {
+			if (t - b.ichorSeen > 2_000 && on(SlayerOptions.VAMP_ICHOR))
+				alert(SlayerOptions.VAMP_ICHOR_POPUP, "ichor" + b.plateId + "_" + t, "ICHOR!", Lang.t("Blutpfütze – ausweichen", "Blood pool – move"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFF4D5E), true);
+			b.ichorSeen = t;
+		}
+		if (up.contains("MANIA")) {
+			if (t - b.maniaSeen > 2_000 && on(SlayerOptions.VAMP_ICHOR))
+				alert(SlayerOptions.VAMP_ICHOR_POPUP, "mania" + b.plateId + "_" + t, "MANIA!", Lang.t("Boss im Rausch – aufpassen", "Boss in mania – careful"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFFB547), true);
+			b.maniaSeen = t;
+		}
 	}
 
 	// ------------------------------------------------------------------ Chat
