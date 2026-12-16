@@ -498,6 +498,11 @@ public final class SlayerOptions {
 			.en("Font", "Mod font (Inter) or the font of your resource pack. Applies to the menu, alerts and the HUD.", "Mod font", "Resource pack");
 
 	// HUD – Slayer-HUD
+	public static final Option HUD_AREA_ONLY = new Option("hud_area_only", "HUD", "Allgemein", "Nur in Slayer-Gebieten",
+			"Slayer-HUD, Boss-Timer, RNG-Meter, Carrys, Boss-Hilfe und Session-Ziele nur in Slayer-Gebieten anzeigen "
+					+ "(z. B. Graveyard, Spider's Den, Howling Cave, End, Crimson Isle, Rift). Der Profit-Tracker hat seine eigene Einstellung.", true)
+			.en("Only in Slayer Areas", "Show slayer HUD, boss timer, RNG meter, carries, boss help and session goals only in slayer areas "
+					+ "(e.g. Graveyard, Spider's Den, Howling Cave, End, Crimson Isle, Rift). The profit tracker has its own setting.");
 	public static final Option HUD = new Option("hud_enabled", "HUD", "Slayer-HUD", "Slayer-HUD anzeigen",
 			"Zeigt deine aktuelle Slayer-Quest dauerhaft auf dem Bildschirm an.", true)
 			.en("Show Slayer HUD", "Permanently shows your current slayer quest on screen.");
@@ -699,6 +704,30 @@ public final class SlayerOptions {
 			.en("Display Time", "How long an alert stays in the middle of the screen. Shorter helps with fast boss phases. "
 					+ "Up to 3 alerts are shown at the same time, one below the other. Expensive drops and new personal bests stay a bit longer.")
 			.choicesEn("1 s", "1.5 s", "2 s", "2.5 s", "3 s", "4 s");
+
+	public static final Option ALERT_SIZE = Option.select("alert_size", "Meldungen", "Bildschirm", null, "Größe",
+					"Wie groß die Meldungen auf dem Bildschirm sind. Verschieben kannst du sie oben mit \"Meldungen verschieben\" "
+							+ "(dort ändert auch das Mausrad die Größe).",
+					3, "50 %", "60 %", "75 %", "100 %", "125 %", "150 %", "175 %", "200 %")
+			.en("Size", "How big the alerts are on screen. Move them with \"Move Alerts\" above "
+					+ "(the mouse wheel there also changes the size).")
+			.choicesEn("50 %", "60 %", "75 %", "100 %", "125 %", "150 %", "175 %", "200 %");
+	private static final double[] ALERT_SCALES = {0.5, 0.6, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0};
+
+	/** Größe der Bildschirm-Meldungen (1.0 = normal). */
+	public static double alertScale() {
+		return ALERT_SCALES[Math.max(0, Math.min(ALERT_SCALES.length - 1, SlayerConfig.choice(ALERT_SIZE)))];
+	}
+
+	/** Nächstliegende Stufe wählen (Mausrad im Overlay-Editor). */
+	public static void setAlertScale(double scale) {
+		int cur = SlayerConfig.choice(ALERT_SIZE);
+		int best = cur;
+		if (scale > ALERT_SCALES[cur] + 1e-6) best = Math.min(ALERT_SCALES.length - 1, cur + 1);
+		else if (scale < ALERT_SCALES[cur] - 1e-6) best = Math.max(0, cur - 1);
+		if (scale == 1.0) best = 3;
+		SlayerConfig.setInt(ALERT_SIZE, best);
+	}
 
 	public static double alertSeconds() {
 		int i = SlayerConfig.choice(ALERT_DURATION);
@@ -922,7 +951,8 @@ public final class SlayerOptions {
 			PROFIT_VAMP_UNIT, ALERT_DURATION,
 			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
 			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR,
-			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR);
+			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR,
+			ALERT_SIZE, HUD_AREA_ONLY);
 
 	public static final List<Option> ALL = build();
 
@@ -933,7 +963,7 @@ public final class SlayerOptions {
 				LANGUAGE,
 				RARE_DROP_EFFECTS, RARE_DROP_STYLE, RARE_DROP_CHAT, RARE_DROP_SOUND,
 				// HUD
-				HUD, HUD_TITLE, HUD_STATUS, HUD_PROGRESS, HUD_BAR, HUD_ETA, HUD_MAYOR, HUD_LAST_KILL, HUD_BEST_KILL, HUD_BACKGROUND,
+				HUD_AREA_ONLY, HUD, HUD_TITLE, HUD_STATUS, HUD_PROGRESS, HUD_BAR, HUD_ETA, HUD_MAYOR, HUD_LAST_KILL, HUD_BEST_KILL, HUD_BACKGROUND,
 				GOALS_HUD,
 				BOSS_TIMER, TIMER_QUEST_TIME,
 				RNG_HUD, RNG_VALUE, RNG_TOOLTIP, RNG_ALERT, RNG_ALERT_COLOR,
@@ -966,7 +996,7 @@ public final class SlayerOptions {
 				VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
 				// Meldungen
 				CHAT_QUEST_START, CHAT_SPAWN_SOON, CHAT_SPAWN, CHAT_KILL, CHAT_COCOON,
-				ALERT_DURATION, TITLE_SPAWN_SOON, TITLE_SPAWN_SOON_COLOR, TITLE_SPAWN, TITLE_SPAWN_COLOR, TITLE_KILL, TITLE_KILL_COLOR,
+				ALERT_DURATION, ALERT_SIZE, TITLE_SPAWN_SOON, TITLE_SPAWN_SOON_COLOR, TITLE_SPAWN, TITLE_SPAWN_COLOR, TITLE_KILL, TITLE_KILL_COLOR,
 				TITLE_COCOON, TITLE_COCOON_COLOR,
 				COCOON_BOSSES, COCOON_MINIBOSSES, COCOON_MOBS,
 				BUFF_ALERT, BUFF_GOD, BUFF_COOKIE, BUFF_WISP, BUFF_GUMMY, BUFF_WARN_MINUTES, BUFF_ONLY_SLAYER, BUFF_COLOR,

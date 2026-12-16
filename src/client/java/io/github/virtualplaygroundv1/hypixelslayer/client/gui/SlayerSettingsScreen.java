@@ -185,9 +185,19 @@ public class SlayerSettingsScreen extends Screen {
 		}
 		if (search.isBlank() && category.equals("HUD")) {
 			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Overlays verschieben", "Move Overlays"),
-					Lang.t("Position und Größe von HUD, Boss-Timer und Profit-Tracker ändern.",
-							"Change position and size of HUD, boss timer and profit tracker."), open, false,
+					Lang.t("Position und Größe von HUD, Boss-Timer, Profit-Tracker und Meldungen ändern.",
+							"Change position and size of HUD, boss timer, profit tracker and alerts."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
+			y += 6;
+		}
+		if (search.isBlank() && category.equals("Meldungen")) {
+			int rowY = y;
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Meldungen verschieben", "Move Alerts"),
+					Lang.t("Position und Größe der Bildschirm-Meldungen ändern (Mausrad = Größe).",
+							"Change position and size of the on-screen alerts (mouse wheel = size)."), open, false,
+					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
+			// VORÜBERGEHEND (Test): neue Funktion gelb umranden
+			testOutline(g, cx - 3, rowY - 4, cw + 6, 36, top, bottom);
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("Profit")) {

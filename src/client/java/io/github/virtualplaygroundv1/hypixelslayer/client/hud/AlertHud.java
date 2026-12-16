@@ -26,6 +26,12 @@ public final class AlertHud {
 	/** Höhe eines Platzes (Titel + Unterzeile). */
 	private static final int SLOT_HEIGHT = 40;
 	private static final int SUBTITLE_COLOR = 0xD6DEE8;
+	/** Kasten für Editor und Position (ungeskaliert): 3 Plätze, oben Platz für die nach oben ragende große Schrift. */
+	public static final int WIDTH = 300;
+	private static final int TOP_PAD = 14;
+	/** Abstand von der Titelzeile der untersten Meldung bis zur Unterkante des Kastens. */
+	public static final int BOTTOM_FROM_BASE = 32;
+	public static final int HEIGHT = TOP_PAD + (SLOTS - 1) * SLOT_HEIGHT + BOTTOM_FROM_BASE;
 
 	// Farben der Meldungen
 	public static final int COLOR_SPAWN_SOON = 0xFFB547; // Bernstein
@@ -126,15 +132,18 @@ public final class AlertHud {
 
 	public static void extract(GuiGraphicsExtractor g, DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
+		// Im Overlay-Editor zeigt der Editor die Vorschau an dieser Stelle
+		if (mc.gui.screen() instanceof io.github.virtualplaygroundv1.hypixelslayer.client.gui.SlayerHudEditorScreen) return;
+		boolean any = false;
+		for (Slot s : slots) any |= !s.free();
+		if (!any) return;
 		Font font = mc.font;
-		int cx = g.guiWidth() / 2;
-		// Die große TTF-Schrift ragt deutlich über ihre y-Position hinaus, daher etwas tiefer ansetzen.
-		int base = g.guiHeight() / 2 - 58;
-		// Auf kleinen Bildschirmen alles nach unten schieben, damit der oberste Platz sichtbar bleibt
-		int top = base - (SLOTS - 1) * SLOT_HEIGHT;
-		if (top < 12) base += 12 - top;
+		// Position und Größe wie bei den HUDs (Overlay-Editor bzw. Einstellung "Größe" unter Meldungen)
+		SlayerHud.Bounds b = SlayerHud.bounds(SlayerHud.Element.ALERTS, font, false, g.guiWidth(), g.guiHeight());
 		float partial = delta.getGameTimeDeltaPartialTick(false);
-
+		g.pose().pushMatrix();
+		g.pose().translate(b.x(), b.y());
+		g.pose().scale((float) b.scale(), (float) b.scale());
 		for (int i = 0; i < SLOTS; i++) {
 			Slot s = slots[i];
 			if (s.free()) continue;
@@ -144,13 +153,29 @@ public final class AlertHud {
 			else if (t < FADE_OUT) alpha = t / FADE_OUT;
 			else alpha = 1f;
 			int a = Math.max(8, Math.min(255, (int) (alpha * 255)));
-			int y = base - i * SLOT_HEIGHT;
-			// Ui.drawCentered wählt automatisch Mod- oder Texturepaket-Schrift
-			Ui.drawCentered(g, font, s.alert.title(), Ui.ALERT, cx, y, (a << 24) | s.alert.color(), true);
-			String subtitle = s.alert.subtitle();
-			if (subtitle != null && !subtitle.isEmpty()) {
-				Ui.drawCentered(g, font, subtitle, Ui.ALERT_SUB, cx, y + SUBTITLE_GAP, (a << 24) | SUBTITLE_COLOR, true);
-			}
+			drawAlert(g, font, i, s.alert.title(), s.alert.subtitle(), s.alert.color(), a);
 		}
+		g.pose().popMatrix();
+	}
+
+	/** Eine Meldung in Platz i (0 = unten) im ungeskalierten Kasten. */
+	private static void drawAlert(GuiGraphicsExtractor g, Font font, int slot, String title, String subtitle, int color, int alpha) {
+		int cx = WIDTH / 2;
+		int y = TOP_PAD + (SLOTS - 1 - slot) * SLOT_HEIGHT;
+		// Ui.drawCentered wählt automatisch Mod- oder Texturepaket-Schrift
+		Ui.drawCentered(g, font, title, Ui.ALERT, cx, y, (alpha << 24) | (color & 0xFFFFFF), true);
+		if (subtitle != null && !subtitle.isEmpty()) {
+			Ui.drawCentered(g, font, subtitle, Ui.ALERT_SUB, cx, y + SUBTITLE_GAP, (alpha << 24) | SUBTITLE_COLOR, true);
+		}
+	}
+
+	/** Beispiel-Meldungen für den Overlay-Editor (ungeskaliert, Ursprung = linke obere Ecke des Kastens). */
+	public static void drawPreview(GuiGraphicsExtractor g, Font font) {
+		drawAlert(g, font, 0, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Boss gespawnt!", "Boss spawned!"),
+				"Revenant Horror V", COLOR_SPAWN, 255);
+		drawAlert(g, font, 1, "TWINCLAWS!", io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Holy Ice benutzen!", "Use Holy Ice!"),
+				0x5EEAD4, 170);
+		drawAlert(g, font, 2, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Boss spawnt gleich!", "Boss spawning soon!"),
+				"", COLOR_SPAWN_SOON, 110);
 	}
 }
