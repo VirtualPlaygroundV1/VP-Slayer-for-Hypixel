@@ -826,13 +826,6 @@ public final class SlayerOptions {
 	public static final Option VAMP_STAKE_POPUP = popupToggle(VAMP_STAKE, "vamp_stake_popup");
 	public static final Option VAMP_ICHOR_POPUP = popupToggle(VAMP_ICHOR, "vamp_ichor_popup");
 
-	/** VORÜBERGEHEND (Test 2026-12-16): neue/geänderte Einstellungen bekommen in den Einstellungen einen gelben Rahmen. Nach dem Test leeren. */
-	public static final java.util.Set<Option> TEST_MARKED = java.util.Set.of(
-			EMAN_BEACON_POPUP, EMAN_LASER_POPUP, EMAN_WEAPON_POPUP, EMAN_HEADS_POPUP, BLAZE_DAGGER_POPUP, BLAZE_PILLAR_POPUP, BLAZE_DEMONS_POPUP,
-			REV_THERMO_POPUP, REV_TNT_POPUP, REV_ENRAGE_POPUP, REV_ENRAGE_WARN_POPUP, SVEN_PUPS_POPUP, SVEN_POSSESSED_POPUP, TARA_EGGS_POPUP,
-			VAMP_TWINCLAWS_POPUP, VAMP_STAKE_POPUP, VAMP_ICHOR_POPUP,
-			BLAZE_DAGGER, BH_PHASE_HUD);
-
 	// Schriftfarben aller übrigen Popup-Meldungen ("Standard" = bisherige Farbe der jeweiligen Meldung)
 	public static final Option RARE_DROP_COLOR = colorChoice(RARE_DROP_TITLE, "rare_drop_color");
 	public static final Option RNG_ALERT_COLOR = colorChoice(RNG_ALERT, "rng_alert_color");
