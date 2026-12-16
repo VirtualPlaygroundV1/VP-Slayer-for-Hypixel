@@ -901,6 +901,11 @@ public final class SlayerOptions {
 	public static final Option VAMP_ICHOR_COLOR = colorChoice(VAMP_ICHOR_POPUP, "vamp_ichor_color");
 	public static final Option VAMP_HEAL_COLOR = colorChoice(VAMP_HEAL, "vamp_heal_color");
 
+	/** VORÜBERGEHEND (Test Vampire-Fixes 2026-12-16): neue/geänderte Einstellungen bekommen einen gelben Rahmen. Nach dem Test entfernen. */
+	public static final java.util.Set<Option> TEST_MARKED = java.util.Set.of(
+			PROFIT_VAMP_UNIT, ALERT_DURATION,
+			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR);
+
 	public static final List<Option> ALL = build();
 
 	private static List<Option> build() {
