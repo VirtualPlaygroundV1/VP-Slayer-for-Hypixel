@@ -163,8 +163,8 @@ public class SlayerHistoryScreen extends Screen {
 		// Drops nach Wert sortiert
 		List<Map.Entry<String, TrackedItem>> items = new ArrayList<>(d.items.entrySet());
 		items.sort((a, b) -> Double.compare(
-				SlayerProfitTracker.itemValue(b.getKey(), b.getValue().totalAmount, src),
-				SlayerProfitTracker.itemValue(a.getKey(), a.getValue().totalAmount, src)));
+				SlayerProfitTracker.itemValue(b.getKey(), b.getValue().totalAmount, src, s.category),
+				SlayerProfitTracker.itemValue(a.getKey(), a.getValue().totalAmount, src, s.category)));
 
 		int h = 61;
 		if (open) h += 14 + (items.size() + d.usedItems.size() + 1) * 10;
@@ -186,12 +186,13 @@ public class SlayerHistoryScreen extends Screen {
 
 		// Zeile 2: Kennzahlen
 		String stats = Format.separators(d.slayerCompletedCount) + Lang.t(" Bosse · Uptime ", " bosses · uptime ") + Format.time(d.getTotalUptime())
-				+ Lang.t(" · Spawn-Kosten ", " · spawn costs ") + Format.fixedShort(d.slayerSpawnCost);
+				+ Lang.t(" · Spawn-Kosten ", " · spawn costs ") + Format.fixedShort(d.slayerSpawnCost)
+				+ (io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerOptions.isVampire(s.category) ? " Motes" : "");
 		Ui.drawClipped(g, font, stats, Ui.SMALL, x + 8, y + 21, Ui.TEXT_MUTED, w - 16);
 
 		// Zeile 3: Profit und Profit pro Stunde
-		double profit = SlayerProfitTracker.profit(d, src);
-		String profitText = (profit >= 0 ? "+" : "") + Format.separators(profit) + " Coins";
+		double profit = SlayerProfitTracker.profit(d, src, s.category);
+		String profitText = (profit >= 0 ? "+" : "") + Format.separators(profit) + " " + SlayerProfitTracker.unit(s.category);
 		Ui.draw(g, font, "Profit: ", Ui.REGULAR, x + 8, y + 32, Ui.TEXT_MUTED);
 		Ui.draw(g, font, profitText, Ui.SEMIBOLD, x + 8 + Ui.width(font, "Profit: ", Ui.REGULAR), y + 32, profit >= 0 ? GREEN : RED);
 		long uptime = d.getTotalUptime();
@@ -214,7 +215,7 @@ public class SlayerHistoryScreen extends Screen {
 			ly += 4;
 			for (Map.Entry<String, TrackedItem> e : items) {
 				row(g, x, w, ly, Format.separators(e.getValue().totalAmount) + "x", itemName(e.getKey()),
-						Format.fixedShort(SlayerProfitTracker.itemValue(e.getKey(), e.getValue().totalAmount, src)), GOLD);
+						Format.fixedShort(SlayerProfitTracker.itemValue(e.getKey(), e.getValue().totalAmount, src, s.category)), GOLD);
 				ly += 10;
 			}
 			row(g, x, w, ly, "", Lang.t("Spawn-Kosten", "Spawn costs"), Format.fixedShort(d.slayerSpawnCost), RED);

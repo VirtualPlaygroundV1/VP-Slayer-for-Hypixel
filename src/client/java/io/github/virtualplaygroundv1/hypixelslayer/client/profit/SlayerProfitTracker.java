@@ -281,9 +281,41 @@ public final class SlayerProfitTracker {
 		return profit;
 	}
 
+	/**
+	 * Profit in Coins, für Ziele und Export. Beim Vampire kosten die Quests Motes: die zählen hier nicht mit,
+	 * sonst würden Motes und Coins vermischt.
+	 */
+	public static double coinProfit(Data d, ItemPriceSource source, String category) {
+		double p = profit(d, source);
+		return SlayerOptions.isVampire(category) ? p - d.slayerSpawnCost : p;
+	}
+
+	/** Profit wie im Tracker angezeigt: beim Vampire je nach Einstellung in Motes oder Coins (siehe {@link #unit}). */
+	public static double profit(Data d, ItemPriceSource source, String category) {
+		if (!SlayerOptions.vampInMotes(category)) return coinProfit(d, source, category);
+		boolean excludeHidden = SlayerConfig.get(SlayerOptions.PROFIT_EXCLUDE_HIDDEN);
+		double profit = 0;
+		for (Map.Entry<String, TrackedItem> e : d.items.entrySet()) {
+			if (e.getValue().hidden && excludeHidden) continue;
+			profit += itemValue(e.getKey(), e.getValue().totalAmount, source, category);
+		}
+		return profit + d.slayerSpawnCost;
+	}
+
+	/** Einheit der Werte dieses Trackers: "Motes" (Vampire, Einstellung) oder "Coins". */
+	public static String unit(String category) {
+		return SlayerOptions.vampInMotes(category) ? "Motes" : "Coins";
+	}
+
 	public static double itemValue(String id, long amount, ItemPriceSource source) {
 		double pricePer = SkyblockItems.COIN.equals(id) ? 1.0 : SkyblockItems.getPrice(id, source);
 		return (long) (pricePer * amount);
+	}
+
+	/** Wert wie im Tracker: beim Vampire in Motes der Mote-Verkaufspreis (Coins zählen dort nicht). */
+	public static double itemValue(String id, long amount, ItemPriceSource source, String category) {
+		if (!SlayerOptions.vampInMotes(category)) return itemValue(id, amount, source);
+		return SkyblockItems.COIN.equals(id) ? 0 : (long) (SkyblockItems.motesPrice(id) * amount);
 	}
 
 	// ------------------------------------------------------------------ Uptime und AFK
@@ -360,7 +392,7 @@ public final class SlayerProfitTracker {
 			}
 			tryAddItem(SkyblockItems.COIN, (int) coins, false);
 		}
-		if (cause == PurseApi.Cause.LOSE_SLAYER_QUEST_STARTED) {
+		if (cause == PurseApi.Cause.LOSE_SLAYER_QUEST_STARTED && !SlayerOptions.isVampire(category)) {
 			if (coins < -350_000 || coins > 0) {
 				SlayerQuestApi.debug("Falsche Spawn-Kosten, ignoriert: " + coins);
 				return;
@@ -378,8 +410,22 @@ public final class SlayerProfitTracker {
 		}
 	}
 
+	/** Vampire-Slayer (Rift): Spawn-Kosten in Motes. Der Vampire-Tracker zählt seine Spawn-Kosten nur in Motes. */
+	public static void onMotesSpawnCost(double motes) {
+		if (!isEnabled() || !SlayerOptions.isVampire(category)) return;
+		if (motes <= 0 || motes > 100_000) {
+			SlayerQuestApi.debug("Falsche Spawn-Kosten (Motes), ignoriert: " + motes);
+			return;
+		}
+		long cost = Math.round(motes);
+		if (!category.isEmpty()) saved.exactCosts.put(category, cost);
+		SlayerQuestApi.debug("Spawn-Kosten (Motes): " + cost);
+		modify(d -> d.slayerSpawnCost -= cost);
+	}
+
 	private static void addSlayerCosts(double price) {
 		if (price >= 0) return; // Spawn-Kosten können nicht positiv sein
+		if (SlayerOptions.isVampire(category)) return; // Vampire kostet Motes, siehe onMotesSpawnCost
 		SlayerQuestApi.debug("Spawn-Kosten: " + price);
 		modify(d -> d.slayerSpawnCost += (long) price);
 	}

@@ -112,7 +112,11 @@ public final class BossHelper {
 		final Set<Integer> companions = new HashSet<>();
 		boolean eggAlerted;
 		// Vampire: wann die Fähigkeit zuletzt im Namensschild stand (Meldung nur beim neuen Auftreten)
-		long twinSeen, ichorSeen, maniaSeen;
+		long twinSeen, maniaSeen;
+		/** Vampire: Blood Ichor steht gerade (Rüstungsständer mit Ichor-Kopf). */
+		boolean ichorUp;
+		/** Vampire: "HEILEN!" wurde gemeldet; wieder scharf, sobald du über der Schwelle bist. */
+		boolean healAlerted;
 		// Revenant
 		boolean boom;
 		boolean enraged;
@@ -222,6 +226,7 @@ public final class BossHelper {
 	private static final int C_GOOD = 0xFF4ADE80;
 	private static final int C_BAD = 0xFFFF4D5E;
 	private static final int C_BEACON = 0xFFFF2E4D;
+	private static final int C_ICHOR = 0xFFFF4D5E;
 	private static final int C_EGG = 0xFFFF8A00;
 	private static final int C_HEAD = 0xFFC77DFF;
 	private static final int C_TNT = 0xFFFF4D5E;
@@ -277,6 +282,7 @@ public final class BossHelper {
 		pillars.clear();
 		pups = 0;
 		possessedTarget = -1;
+		ichors.clear();
 		ownT5Chiefs.clear();
 		boolean anyEman = false, anyTara = false, anyInferno = false;
 		for (Boss b : bosses.values()) {
@@ -300,7 +306,7 @@ public final class BossHelper {
 					anyTara = true;
 					tarantula(mc, b, mob, center);
 				}
-				case VAMPIRE -> vampire(b);
+				case VAMPIRE -> vampire(mc, b, center);
 			}
 			if (SlayerConfig.get(SlayerOptions.DEBUG) && now - b.lastDump > 2000) {
 				b.lastDump = now;
@@ -1126,9 +1132,93 @@ public final class BossHelper {
 
 	// ------------------------------------------------------------------ Riftstalker Bloodfiend
 
-	private static void vampire(Boss b) {
+	/** Kopf-Textur des Blood Ichor (Hash aus der textures.minecraft.net-URL, Quelle: SkyHanni-REPO Skulls.json). */
+	private static final String ICHOR_TEXTURE = "c0340923a6de4825a176813d133503eff186db0896e32b6704928c2a2bf68422";
+	private static final Pattern TEXTURE_HASH = Pattern.compile("texture/([0-9a-f]+)");
+	/** Rüstungsständer-ID → ist ein Blood Ichor (Kopf-Textur nur einmal auslesen). */
+	private static final Map<Integer, Boolean> ichorCache = new HashMap<>();
+	/** Blood Ichors der relevanten Bosse in diesem Tick (für Linie und Rahmen). */
+	private static final List<Integer> ichors = new ArrayList<>();
+	/** Leben aus der Aktionsleiste ("20/40❤"), -1 = unbekannt. */
+	private static int playerHearts = -1;
+	private static long playerHeartsAt = 0;
+	private static long lastActionBarLog = 0;
+	private static final Pattern ACTION_HEARTS = Pattern.compile("([\\d,]+)/([\\d,]+)❤");
+
+	/** Aktionsleiste (über der Hotbar): Leben des Spielers mitlesen, im Rift für die Heilen-Warnung. */
+	public static void onActionBar(net.minecraft.network.chat.Component message, boolean overlay) {
+		if (!overlay) return;
+		String clean = Sidebar.clean(message.getString());
+		Matcher m = ACTION_HEARTS.matcher(clean);
+		boolean vamp = false;
+		for (Boss b : bosses.values()) vamp |= b.relevant && b.type == Type.VAMPIRE;
+		if (m.find()) {
+			try {
+				playerHearts = Integer.parseInt(m.group(1).replace(",", ""));
+				playerHeartsAt = System.currentTimeMillis();
+			} catch (NumberFormatException ignored) {}
+		}
+		// Im Vampire-Kampf die Aktionsleiste alle 10 s ins Debug-Log (um das Format im Rift zu prüfen)
+		if (vamp && SlayerConfig.get(SlayerOptions.DEBUG) && System.currentTimeMillis() - lastActionBarLog > 10_000) {
+			lastActionBarLog = System.currentTimeMillis();
+			debug("Aktionsleiste: '" + clean + "' → Leben " + playerHearts);
+		}
+	}
+
+	/** Hash der Kopf-Textur eines Items (Spielerkopf), null wenn keine. */
+	private static String skullTexture(ItemStack stack) {
+		if (stack.isEmpty()) return null;
+		net.minecraft.world.item.component.ResolvableProfile profile = stack.get(net.minecraft.core.component.DataComponents.PROFILE);
+		if (profile == null) return null;
+		for (com.mojang.authlib.properties.Property p : profile.partialProfile().properties().get("textures")) {
+			try {
+				String json = new String(java.util.Base64.getDecoder().decode(p.value()), java.nio.charset.StandardCharsets.UTF_8);
+				Matcher m = TEXTURE_HASH.matcher(json);
+				if (m.find()) return m.group(1);
+			} catch (IllegalArgumentException ignored) {}
+		}
+		return null;
+	}
+
+	private static boolean isIchor(ArmorStand stand) {
+		Boolean cached = ichorCache.get(stand.getId());
+		if (cached != null) return cached;
+		ItemStack head = stand.getItemBySlot(EquipmentSlot.HEAD);
+		if (head.isEmpty()) return false; // Ausrüstung kommt manchmal erst nach dem Spawn: noch nicht merken
+		boolean ichor = ICHOR_TEXTURE.equals(skullTexture(head));
+		ichorCache.put(stand.getId(), ichor);
+		return ichor;
+	}
+
+	private static void vampire(Minecraft mc, Boss b, Entity center) {
 		String up = b.stack.toUpperCase(Locale.ROOT);
 		long t = System.currentTimeMillis();
+		// Blood Ichor: Rüstungsständer mit Ichor-Kopf bis 20 Blöcke um den Boss. Nur das echte Ichor meldet,
+		// nicht der Text "ICHOR 1.8s" im Namensschild (kam schon beim Spawn, ohne dass ein Ichor erschien, Test 2026-12-16).
+		if (ichorCache.size() > 500) ichorCache.clear();
+		boolean ichorNow = false;
+		for (ArmorStand stand : mc.level.getEntitiesOfClass(ArmorStand.class, center.getBoundingBox().inflate(20))) {
+			if (!isIchor(stand)) continue;
+			ichorNow = true;
+			ichors.add(stand.getId());
+		}
+		if (ichorNow && !b.ichorUp) {
+			debug("Blood Ichor erschienen (" + ichors.size() + "), Schild: " + b.stack);
+			if (on(SlayerOptions.VAMP_ICHOR)) alert(SlayerOptions.VAMP_ICHOR_POPUP, "ichor" + b.plateId + "_" + t, "ICHOR!",
+					Lang.t("Ichor ist da – Linie folgen", "Ichor spawned – follow the line"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFF4D5E), true);
+		}
+		b.ichorUp = ichorNow;
+		// Heilen-Warnung: nur im eigenen Kampf, Leben aus der Aktionsleiste (höchstens 3 s alt)
+		if (isOwn(b) && on(SlayerOptions.VAMP_HEAL) && playerHearts >= 0 && t - playerHeartsAt < 3_000) {
+			int limit = SlayerConfig.getInt(SlayerOptions.VAMP_HEAL_HEARTS);
+			if (playerHearts <= limit && !b.healAlerted) {
+				b.healAlerted = true;
+				alert(SlayerOptions.VAMP_HEAL, "heal" + b.plateId + "_" + t, Lang.t("HEILEN!", "HEAL!"),
+						Lang.t("Nur noch " + playerHearts + " ❤", "Only " + playerHearts + " ❤ left"), SlayerOptions.alertColor(SlayerOptions.VAMP_HEAL_COLOR, 0xFF4D5E), true);
+			} else if (playerHearts > limit) {
+				b.healAlerted = false;
+			}
+		}
 		// Jede Fähigkeit nur einmal pro Auftreten melden: neu ist sie, wenn sie mindestens 2 s nicht mehr im Schild stand
 		// (vorher feste 6/10-s-Fenster – Mania/Twinclaws kamen dadurch doppelt, Test 2026-12-16).
 		if (up.contains("TWINCLAWS")) {
@@ -1138,11 +1228,6 @@ public final class BossHelper {
 		}
 		boolean stake = b.stack.contains("҉") || (b.maxHp > 0 && b.curHp > 0 && b.curHp <= b.maxHp * 0.2);
 		if (stake && on(SlayerOptions.VAMP_STAKE)) alert(SlayerOptions.VAMP_STAKE_POPUP, "stake" + b.plateId, "STAKE!", Lang.t("Mit dem Steak Stake erledigen", "Finish it with the Steak Stake"), SlayerOptions.alertColor(SlayerOptions.VAMP_STAKE_COLOR, 0xFF4D5E), true);
-		if (up.contains("ICHOR")) {
-			if (t - b.ichorSeen > 2_000 && on(SlayerOptions.VAMP_ICHOR))
-				alert(SlayerOptions.VAMP_ICHOR_POPUP, "ichor" + b.plateId + "_" + t, "ICHOR!", Lang.t("Blutpfütze – ausweichen", "Blood pool – move"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFF4D5E), true);
-			b.ichorSeen = t;
-		}
 		if (up.contains("MANIA")) {
 			if (t - b.maniaSeen > 2_000 && on(SlayerOptions.VAMP_ICHOR))
 				alert(SlayerOptions.VAMP_ICHOR_POPUP, "mania" + b.plateId + "_" + t, "MANIA!", Lang.t("Boss im Rausch – aufpassen", "Boss in mania – careful"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFFB547), true);
@@ -1496,6 +1581,23 @@ public final class BossHelper {
 						Vec3 eye = mc.player.getEyePosition(partial);
 						Vec3 start = eye.add(mc.player.getViewVector(partial).scale(0.6));
 						Gizmos.line(start, box.getCenter(), C_GOOD, 3f).setAlwaysOnTop();
+					}
+				}
+			}
+			// Vampire: Rahmen um den Blood Ichor und Linie von dir dorthin (wie beim Sven T5)
+			if (on(SlayerOptions.VAMP_ICHOR)) {
+				for (int id : ichors) {
+					Entity t = mc.level.getEntity(id);
+					if (t == null) continue;
+					Vec3 pos = t.getPosition(partial);
+					AABB box = new AABB(pos.x - 0.4, pos.y + 1.3, pos.z - 0.4, pos.x + 0.4, pos.y + 2.1, pos.z + 0.4);
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_ICHOR, 3f, 0x44FF4D5E)).setAlwaysOnTop();
+					Gizmos.billboardText("ICHOR", box.getCenter().add(0, 0.9, 0),
+							TextGizmo.Style.forColorAndCentered(C_ICHOR).withScale(1.2f)).setAlwaysOnTop();
+					if (on(SlayerOptions.VAMP_ICHOR_LINE)) {
+						Vec3 eye = mc.player.getEyePosition(partial);
+						Vec3 start = eye.add(mc.player.getViewVector(partial).scale(0.6));
+						Gizmos.line(start, box.getCenter(), C_ICHOR, 3f).setAlwaysOnTop();
 					}
 				}
 			}

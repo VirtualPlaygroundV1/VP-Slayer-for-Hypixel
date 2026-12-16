@@ -55,6 +55,7 @@ public final class SkyblockItems {
 	private static volatile Map<String, BazaarData> bazaar = Map.of();
 	private static volatile Map<String, Long> lowestBins = Map.of();
 	private static volatile Map<String, Double> npcPrices = Map.of();
+	private static volatile Map<String, Double> motesPrices = Map.of();
 	private static volatile Map<String, String> apiNames = Map.of();
 	private static volatile Map<String, String> idsByName = Map.of();
 	private static volatile Map<String, String> bazaarOverrides = Map.of();
@@ -146,6 +147,11 @@ public final class SkyblockItems {
 	public static Long lowestBin(String id) {
 		Long bin = lowestBins.get(id);
 		return bin != null && bin > 0 ? bin : null;
+	}
+
+	/** Verkaufspreis in Motes (Rift-Händler), 0 wenn unbekannt oder nicht verkaufbar. */
+	public static double motesPrice(String id) {
+		return motesPrices.getOrDefault(id, 0.0);
 	}
 
 	/** NPC-Verkaufspreis, null wenn der Händler das Item nicht kauft. */
@@ -367,6 +373,7 @@ public final class SkyblockItems {
 		}
 		try {
 			Map<String, Double> npc = new HashMap<>();
+			Map<String, Double> motes = new HashMap<>();
 			Map<String, String> names = new HashMap<>();
 			Map<String, String> ids = new HashMap<>();
 			JsonArray items = get(ITEMS).getAsJsonObject().getAsJsonArray("items");
@@ -375,6 +382,7 @@ public final class SkyblockItems {
 				if (!item.has("id")) continue;
 				String id = item.get("id").getAsString().replace(":", "-");
 				if (item.has("npc_sell_price")) npc.put(id, item.get("npc_sell_price").getAsDouble());
+				if (item.has("motes_sell_price")) motes.put(id, item.get("motes_sell_price").getAsDouble());
 				if (item.has("name")) {
 					String name = Sidebar.clean(item.get("name").getAsString());
 					names.put(id, name);
@@ -382,6 +390,7 @@ public final class SkyblockItems {
 				}
 			}
 			npcPrices = npc;
+			motesPrices = motes;
 			apiNames = names;
 			idsByName = ids;
 		} catch (Exception e) {

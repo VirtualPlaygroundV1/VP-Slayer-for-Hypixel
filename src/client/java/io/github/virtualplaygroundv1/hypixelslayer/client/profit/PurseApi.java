@@ -30,6 +30,8 @@ public final class PurseApi {
 
 	private static final List<PendingGain> pendingAuctionHouseGains = new ArrayList<>();
 	private static double currentPurse = -1;
+	private static final Pattern MOTES = Pattern.compile("^Motes: (?<motes>[\\d,.]+)");
+	private static double currentMotes = -1;
 	private static long inventoryCloseTime = 0;
 	private static boolean screenWasOpen = false;
 
@@ -43,21 +45,43 @@ public final class PurseApi {
 		if (screenWasOpen && !screenOpen) inventoryCloseTime = System.currentTimeMillis();
 		screenWasOpen = screenOpen;
 
+		boolean purseDone = false, motesDone = false;
 		for (String line : Sidebar.lines()) {
+			if (!motesDone) {
+				Matcher mm = MOTES.matcher(line);
+				if (mm.find()) {
+					motesDone = true;
+					motes(parse(mm.group("motes")));
+					continue;
+				}
+			}
+			if (purseDone) continue;
 			Matcher m = COINS.matcher(line);
 			if (!m.find()) continue;
+			purseDone = true;
 			double newPurse = parse(m.group("coins"));
 			if (currentPurse < 0) {
 				// Erster Wert nach dem Start: nur merken
 				currentPurse = newPurse;
-				return;
+				continue;
 			}
 			double diff = newPurse - currentPurse;
-			if (diff == 0) return;
+			if (diff == 0) continue;
 			currentPurse = newPurse;
 			SlayerProfitTracker.onPurseChange(diff, getCause(diff, mc));
+		}
+	}
+
+	/** Rift: Motes statt Purse. Ein Abzug kurz nach dem Quest-Start sind die Spawn-Kosten des Vampire-Slayers. */
+	private static void motes(double newMotes) {
+		if (currentMotes < 0) {
+			currentMotes = newMotes;
 			return;
 		}
+		double diff = newMotes - currentMotes;
+		if (diff == 0) return;
+		currentMotes = newMotes;
+		if (diff < 0 && System.currentTimeMillis() - SlayerQuestApi.questStartTime < 1500) SlayerProfitTracker.onMotesSpawnCost(-diff);
 	}
 
 	private static Cause getCause(double diff, Minecraft mc) {
