@@ -119,6 +119,8 @@ public final class BossHelper {
 		boolean springUp;
 		/** Vampire Stonewrath: Clotgoyles stehen; Stonewrath zuletzt im Schild; Boss fliegt seit; Lock gemeldet. */
 		boolean clotUp, lockAlerted;
+		/** Wann das Schild zuletzt "ICHOR", "KILLER SPRING" bzw. "CLOTTING"/"STONEWRATH" zeigte (Fehlalarme ohne Ansage vermeiden). */
+		long ichorWordAt, springWordAt, clotWordAt;
 		long stoneSeen, flyStart;
 		double stoneGroundY = Double.NaN;
 		/** Stonewrath: Countdown im Schild ist vorbei (seit), letzte Debug-Höhe. */
@@ -1195,7 +1197,21 @@ public final class BossHelper {
 	private static long playerHeartsAt = 0;
 	private static long lastActionBarLog = 0;
 	private static long lastHealthLog = 0;
+	private static long lastHealAlert = 0;
 	private static final Pattern ACTION_HEARTS = Pattern.compile("([\\d,]+)/([\\d,]+)❤");
+
+	/**
+	 * Großer Bildschirm-Titel/Untertitel. Debug: während eines eigenen Boss-Kampfs ins Log, um z. B. die Anweisung der
+	 * Vampire-Fähigkeit Impel zu messen (fehlgeschlagen = "You failed to complete an impel!", 5 ❤ Schaden).
+	 */
+	public static void onTitle(net.minecraft.network.chat.Component text, boolean subtitle) {
+		if (text == null || !SlayerConfig.get(SlayerOptions.DEBUG)) return;
+		boolean relevant = false;
+		for (Boss b : bosses.values()) relevant |= b.relevant;
+		if (!relevant) return;
+		String clean = Sidebar.clean(text.getString()).trim();
+		if (!clean.isEmpty()) debug((subtitle ? "Untertitel: '" : "Titel: '") + clean + "'");
+	}
 
 	/** Aktionsleiste (über der Hotbar): Leben des Spielers mitlesen, im Rift für die Heilen-Warnung. */
 	public static void onActionBar(net.minecraft.network.chat.Component message, boolean overlay) {
@@ -1251,12 +1267,23 @@ public final class BossHelper {
 		// nicht der Text "ICHOR 1.8s" im Namensschild (kam schon beim Spawn, ohne dass ein Ichor erschien, Test 2026-12-16).
 		// Killer Spring: ebenso über die Kopf-Textur ("KILLER SPRING 14.6s" im Schild ist nur der Countdown)
 		if (textureCache.size() > 500) textureCache.clear();
+		// Test 2026-12-16 (17:28): Ichor, Clotgoyles und 6 Springs gleichzeitig gemeldet, ohne dass das eigene Schild sie ansagte
+		// (vermutlich die eines fremden Bosses). Echte kamen immer mit Ansage: "CLOTTING 1.0s" vor den Clotgoyles,
+		// "KILLER SPRING 14.6s" mit dem Spring. Darum nur melden, wenn das Schild es in den letzten 10 s zeigte.
+		if (up.contains("ICHOR")) b.ichorWordAt = t;
+		if (up.contains("KILLER SPRING")) b.springWordAt = t;
+		if (up.contains("CLOTTING") || up.contains("STONEWRATH")) b.clotWordAt = t;
+		// Schon erkannte bleiben erkannt, auch wenn die Ansage verschwindet
+		boolean ichorAnnounced = b.ichorUp || t - b.ichorWordAt < 10_000, springAnnounced = b.springUp || t - b.springWordAt < 10_000;
+		boolean clotAnnounced = b.clotUp || t - b.clotWordAt < 10_000;
 		boolean ichorNow = false, springNow = false;
 		b.deathSpots.removeIf(s -> t - s.time() > 40_000);
 		Set<Integer> aliveNow = new HashSet<>();
 		List<ArmorStand> heads = new ArrayList<>();
 		for (ArmorStand stand : mc.level.getEntitiesOfClass(ArmorStand.class, center.getBoundingBox().inflate(20))) {
 			String tex = standTexture(stand);
+			// Ohne Ansage: weder melden noch als Kadaver-Kopf zählen
+			if ((ICHOR_TEXTURE.equals(tex) && !ichorAnnounced) || (SPRING_TEXTURE.equals(tex) && !springAnnounced)) continue;
 			if (ICHOR_TEXTURE.equals(tex)) {
 				// Mehrere Bloodfiends nebeneinander: Ichor/Spring gehört dem nächsten Boss (Test 3: Ichor eines fremden Bosses gemeldet)
 				if (nearestVampire(mc, stand) != b) continue;
@@ -1271,7 +1298,7 @@ public final class BossHelper {
 			} else if (stand.hasCustomName() && stand.getCustomName() != null) {
 				// Stonewrath #1: "Clotgoyle 70/70❤" über einem Spieler-NPC
 				Matcher cm = CLOTGOYLE.matcher(Sidebar.clean(stand.getCustomName().getString()));
-				if (cm.find() && nearestVampire(mc, stand) == b) {
+				if (cm.find() && nearestVampire(mc, stand) == b && clotAnnounced) {
 					int hp = Integer.parseInt(cm.group(1).replace(",", ""));
 					int body = clotBody(mc, stand, b.mobId);
 					Entity be = mc.level.getEntity(body >= 0 ? body : -body - 1);
@@ -1329,11 +1356,14 @@ public final class BossHelper {
 		}
 		if (isOwn(b) && on(SlayerOptions.VAMP_HEAL) && hearts > 0) {
 			int limit = SlayerConfig.getInt(SlayerOptions.VAMP_HEAL_HEARTS);
-			if (hearts <= limit && !b.healAlerted) {
+			// Erst nach etwas Heilen (2 ❤ über der Grenze) und frühestens nach 5 s wieder melden: das Leben springt im Kampf
+			// ständig um die Grenze (Test 2026-12-16: 3 Meldungen in 3 s)
+			if (hearts <= limit && !b.healAlerted && t - lastHealAlert > 5_000) {
+				lastHealAlert = t;
 				b.healAlerted = true;
 				alert(SlayerOptions.VAMP_HEAL, "heal" + b.plateId + "_" + t, Lang.t("HEILEN!", "HEAL!"),
 						Lang.t("Nur noch " + hearts + " ❤", "Only " + hearts + " ❤ left"), SlayerOptions.alertColor(SlayerOptions.VAMP_HEAL_COLOR, 0xFF4D5E), true);
-			} else if (hearts > limit) {
+			} else if (hearts >= limit + 2) {
 				b.healAlerted = false;
 			}
 		}
