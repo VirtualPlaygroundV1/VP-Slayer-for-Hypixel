@@ -457,8 +457,10 @@ public final class SlayerOptions {
 
 	private static Option area(String key, String slayer, String area, boolean def) {
 		Option o = new Option(key, "Profit", AREAS + ": " + slayer, area,
-				"Der " + slayer + "-Tracker zählt im Gebiet \"" + area + "\".", def)
-				.en(area, "The " + slayer + " tracker counts inside \"" + area + "\".");
+				"Der " + slayer + "-Tracker zählt im Gebiet \"" + area + "\". Aus: Profit-Tracker zählt dort nicht, "
+						+ "HUDs sind dort ausgeblendet (bei HUD → \"Nur in Slayer-Gebieten\").", def)
+				.en(area, "The " + slayer + " tracker counts inside \"" + area + "\". Off: the profit tracker doesn't count there, "
+						+ "HUDs are hidden there (with HUD → \"Only in Slayer Areas\").");
 		AREA_OPTIONS.put(area, o);
 		AREA_LIST.add(o);
 		return o;
@@ -500,9 +502,9 @@ public final class SlayerOptions {
 	// HUD – Slayer-HUD
 	public static final Option HUD_AREA_ONLY = new Option("hud_area_only", "HUD", "Allgemein", "Nur in Slayer-Gebieten",
 			"Slayer-HUD, Boss-Timer, RNG-Meter, Carrys, Boss-Hilfe und Session-Ziele nur in Slayer-Gebieten anzeigen "
-					+ "(z. B. Graveyard, Spider's Den, Howling Cave, End, Crimson Isle, Rift). Der Profit-Tracker hat seine eigene Einstellung.", true)
+					+ "(z. B. Graveyard, Spider's Den, Howling Cave, End, Crimson Isle, Rift). Welche Gebiete zählen, stellst du unter Profit → Gebiete ein. Der Profit-Tracker hat seine eigene Einstellung.", true)
 			.en("Only in Slayer Areas", "Show slayer HUD, boss timer, RNG meter, carries, boss help and session goals only in slayer areas "
-					+ "(e.g. Graveyard, Spider's Den, Howling Cave, End, Crimson Isle, Rift). The profit tracker has its own setting.");
+					+ "(e.g. Graveyard, Spider's Den, Howling Cave, End, Crimson Isle, Rift). Which areas count is set under Profit → Areas. The profit tracker has its own setting.");
 	public static final Option HUD = new Option("hud_enabled", "HUD", "Slayer-HUD", "Slayer-HUD anzeigen",
 			"Zeigt deine aktuelle Slayer-Quest dauerhaft auf dem Bildschirm an.", true)
 			.en("Show Slayer HUD", "Permanently shows your current slayer quest on screen.");
