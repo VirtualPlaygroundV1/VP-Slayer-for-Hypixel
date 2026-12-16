@@ -52,6 +52,9 @@ public class SlayerSettingsScreen extends Screen {
 	/** Zahl, die gerade eingetippt wird (null = keine). */
 	private Option editing = null;
 	private String editText = "";
+	/** Offener Farbwähler (null = keiner). */
+	private ColorPicker picker = null;
+	private static final int SWATCH_W = 44;
 
 	private record NumberArea(int x, int y, int w, int h, Option option) {}
 
@@ -129,7 +132,7 @@ public class SlayerSettingsScreen extends Screen {
 			}
 			Ui.draw(g, font, SlayerOptions.label(cat), Ui.REGULAR, px + 12, cy + 5, selected || hover ? Ui.TEXT : Ui.TEXT_MUTED);
 			// VORÜBERGEHEND (Test): gelber Punkt bei Kategorien mit neuen Einstellungen
-			if (SlayerOptions.TEST_MARKED.stream().anyMatch(o -> o.category().equals(cat))) Ui.fillRounded(g, px + SIDEBAR - 14, cy + 7, 4, 4, 2, TEST_MARK);
+			if (SlayerOptions.ALL.stream().anyMatch(o -> SlayerOptions.testMarked(o) && o.category().equals(cat))) Ui.fillRounded(g, px + SIDEBAR - 14, cy + 7, 4, 4, 2, TEST_MARK);
 			final String c = cat;
 			addHotspot(g, px + 5, cy, SIDEBAR - 10, 18, mx, my, () -> {
 				category = c;
@@ -302,7 +305,7 @@ public class SlayerSettingsScreen extends Screen {
 				// Unter-Einstellungen eingerückt; ausgegraut und gesperrt, solange die Haupteinstellung aus ist
 				int indent = o.parent() != null ? 12 : 0;
 				boolean enabled = o.parentEnabled();
-				int controlW = o.isNumber() ? STEPPER_W : o.isSelect() ? selectWidth(o)
+				int controlW = o.isNumber() ? STEPPER_W : SlayerOptions.isColor(o) ? SWATCH_W : o.isSelect() ? selectWidth(o)
 						: o.isChoice() ? Ui.segmentWidth(font, o.displayOff(), o.displayOn()) : 22;
 				boolean preview = io.github.virtualplaygroundv1.hypixelslayer.client.config.SoundPreview.has(o);
 				if (preview) controlW += PREVIEW_W + 6;
@@ -312,7 +315,7 @@ public class SlayerSettingsScreen extends Screen {
 				boolean hover = enabled && rowVisible && Ui.inside(mx, my, cx, Math.max(y - 3, top), cw, rowH) && my < bottom && my >= top;
 
 				if (hover && !o.isNumber()) Ui.fillRounded(g, cx - 2, y - 3, cw + 4, rowH, 3, 0xFF11151B);
-				if (rowVisible && SlayerOptions.TEST_MARKED.contains(o)) testOutline(g, cx - 2 + indent, y - 3, cw + 4 - indent, rowH, top, bottom);
+				if (rowVisible && SlayerOptions.testMarked(o)) testOutline(g, cx - 2 + indent, y - 3, cw + 4 - indent, rowH, top, bottom);
 				if (indent > 0) g.fill(cx + 4, y - 1, cx + 5, y + rowH - 5, enabled ? Ui.PANEL_BORDER : 0xFF1A1F27);
 				Ui.draw(g, font, o.displayName(), Ui.REGULAR, cx + 2 + indent, y, enabled ? Ui.TEXT : Ui.TEXT_DIM);
 				int ly = y + 12;
@@ -323,6 +326,15 @@ public class SlayerSettingsScreen extends Screen {
 
 				if (o.isNumber()) {
 					stepper(g, o, cx + cw - 4 - STEPPER_W, y + (rowH - 6 - 16) / 2, enabled && rowVisible, mx, my, top, bottom);
+				} else if (SlayerOptions.isColor(o)) {
+					int sx = cx + cw - 4 - controlW, sy = y + (rowH - 6 - 14) / 2;
+					swatch(g, o, sx, sy, controlW, enabled, hover || picker != null && picker.option() == o);
+					if (hover) {
+						int ax = sx + controlW - 156, ay = sy + 18;
+						hotspots.add(new Ui.Hotspot(cx, Math.max(y - 3, top), cw, rowH,
+								() -> picker = new ColorPicker(o, ax, ay, width, height)));
+						g.requestCursor(CursorTypes.POINTING_HAND);
+					}
 				} else if (o.isSelect()) {
 					int sx = cx + cw - 4 - controlW, sy = y + (rowH - 6 - 14) / 2;
 					select(g, o, sx, sy, controlW, enabled, hover);
@@ -366,6 +378,8 @@ public class SlayerSettingsScreen extends Screen {
 		g.disableScissor();
 		// Vorschau der Drop-Animation über dem Menü
 		io.github.virtualplaygroundv1.hypixelslayer.client.hud.DropAnimation.render(g);
+		// Farbwähler über allem
+		if (picker != null) picker.render(g, font, mx, my);
 
 		int contentHeight = (y + (int) scroll) - top;
 		maxScroll = Math.max(0, contentHeight - (bottom - top));
@@ -377,6 +391,26 @@ public class SlayerSettingsScreen extends Screen {
 			int barH = Math.max(20, trackH * (bottom - top) / contentHeight);
 			int barY = top + 4 + (int) ((trackH - barH) * (scroll / maxScroll));
 			Ui.fillRounded(g, px + pw - 6, barY, 3, barH, 1, 0xFF3A4250);
+		}
+	}
+
+	/** Farbfeld einer Farb-Einstellung: gewählte Farbe, bei "Standard" mit kleinem "Std". */
+	private void swatch(GuiGraphicsExtractor g, Option o, int x, int y, int w, boolean enabled, boolean hover) {
+		Integer c = SlayerOptions.displayColor(o);
+		boolean custom = SlayerOptions.hasCustomColor(o);
+		int border = !enabled ? 0xFF2A313D : hover ? Ui.BLUE_BORDER : 0xFF3A4250;
+		if (c == null) {
+			Ui.box(g, x, y, w, 14, 3, 0xFF11151B, border);
+			Ui.drawCentered(g, font, Lang.t("Standard", "Default"), Ui.SMALL, x + w / 2, y + 3, enabled ? Ui.TEXT_MUTED : Ui.TEXT_DIM, false);
+			return;
+		}
+		int fill = 0xFF000000 | c;
+		if (!enabled) fill = 0xFF000000 | ((c >> 2) & 0x3F3F3F);
+		Ui.box(g, x, y, w, 14, 3, fill, border);
+		if (!custom) {
+			// Standardfarbe der Meldung: dezent markieren
+			boolean light = ((c >> 16 & 0xFF) * 299 + (c >> 8 & 0xFF) * 587 + (c & 0xFF) * 114) / 1000 > 140;
+			Ui.drawCentered(g, font, "Std", Ui.SMALL, x + w / 2, y + 3, light ? 0xFF11151B : 0xFFF0F3F6, false);
 		}
 	}
 
@@ -519,6 +553,13 @@ public class SlayerSettingsScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (picker != null) {
+			// Farbwähler offen: Klick hinein bedient ihn, Klick daneben schließt ihn
+			if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && picker.mouseClicked(event.x(), event.y())) return true;
+			picker = null;
+			SlayerConfig.save();
+			return true;
+		}
 		if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
 			shiftDown = event.hasShiftDown();
 			boolean wasFocused = searchFocused;
@@ -547,7 +588,24 @@ public class SlayerSettingsScreen extends Screen {
 	}
 
 	@Override
+	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+		if (picker != null && picker.mouseDragged(event.x(), event.y())) return true;
+		return super.mouseDragged(event, dx, dy);
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent event) {
+		if (picker != null && picker.mouseReleased()) return true;
+		return super.mouseReleased(event);
+	}
+
+	@Override
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+		if (picker != null) {
+			if (picker.contains(mx, my)) return true;
+			picker = null;
+			SlayerConfig.save();
+		}
 		for (NumberArea a : selectAreas) {
 			if (Ui.inside(mx, my, a.x(), a.y(), a.w(), a.h())) {
 				finishEditing();
@@ -574,6 +632,14 @@ public class SlayerSettingsScreen extends Screen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
+		if (picker != null) {
+			if (picker.keyPressed(event.key())) return true;
+			if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
+				picker = null;
+				SlayerConfig.save();
+				return true;
+			}
+		}
 		if (editing != null) {
 			switch (event.key()) {
 				case GLFW.GLFW_KEY_BACKSPACE -> {
@@ -611,6 +677,7 @@ public class SlayerSettingsScreen extends Screen {
 
 	@Override
 	public boolean charTyped(CharacterEvent event) {
+		if (picker != null && picker.charTyped(event.codepointAsString())) return true;
 		if (editing != null) {
 			String c = event.codepointAsString();
 			if (c.matches("\\d") && editText.length() < 4) editText += c;
