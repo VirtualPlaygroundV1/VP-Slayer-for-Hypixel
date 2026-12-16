@@ -112,6 +112,20 @@ public class GearGridScreen extends Screen {
 			if (plusHover) g.requestCursor(CursorTypes.POINTING_HAND);
 			gy += ((i / perRow) + 1) * GearUi.SLOT + 8;
 		}
+		// Pets: Quest-Pet und Boss-Pet (nicht im Rift)
+		String hoverText = null;
+		if (GearList.PET_TYPES.contains(type)) {
+			Ui.draw(g, font, "Pets", Ui.SEMIBOLD, gx, gy, Ui.CYAN);
+			gy += 11;
+			for (int b = 0; b < 2; b++) {
+				boolean boss = b == 1;
+				int sx = gx + b * (GearUi.SLOT + 30);
+				if (GearUi.petSlot(g, font, sx, gy, type, boss, mx, my)) hoverText = GearUi.petTooltip(type, boss);
+				Ui.draw(g, font, boss ? "Boss" : "Quest", Ui.SMALL, sx + GearUi.SLOT + 3, gy + 5, Ui.TEXT_DIM);
+				hotspots.add(new Ui.Hotspot(sx, gy, GearUi.SLOT, GearUi.SLOT, () -> minecraft.gui.setScreen(new GearPetPickScreen(this, type, boss))));
+			}
+			gy += GearUi.SLOT + 8;
+		}
 		// Legende
 		int ly = Math.min(gy, py + ph - 48);
 		int lx = gx;
@@ -186,6 +200,11 @@ public class GearGridScreen extends Screen {
 				() -> SlayerConfig.set(SlayerOptions.GEAR_WARN, !SlayerConfig.get(SlayerOptions.GEAR_WARN))));
 
 		if (hoverStack != null && !hoverStack.isEmpty()) g.setTooltipForNextFrame(font, hoverStack, mx, my);
+		else if (hoverText != null) {
+			List<Component> lines = new ArrayList<>();
+			for (String l : hoverText.split("\n")) lines.add(Component.literal(l));
+			g.setComponentTooltipForNextFrame(font, lines, mx, my);
+		}
 	}
 
 	private int legend(GuiGraphicsExtractor g, int x, int y, int color, String label) {

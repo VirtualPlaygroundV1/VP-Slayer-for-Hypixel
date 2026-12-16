@@ -46,6 +46,8 @@ public final class SlayerTracker {
 	private static String bossName = null;
 	/** Zeitpunkt des Boss-Spawns (System.nanoTime), 0 = unbekannt. */
 	private static long spawnTime = 0;
+	/** Wann der eigene Boss gespawnt ist (System.currentTimeMillis), für die Pet-Prüfung des Gear-Helfers. */
+	public static long bossSpawnAt = 0;
 	private static long lastCocoonTime = 0;
 	/** Die laufende Quest begann kurz nach einem Cocoon, also direkt mit dem Boss. */
 	private static boolean cocoonQuest = false;
@@ -245,6 +247,7 @@ public final class SlayerTracker {
 	 *                    false: erkannt über die Chat-Nachricht "SLAYER BOSS! ... spawned!" (Start = 1,5 s davor)
 	 */
 	private static void onBossSpawned(long now, boolean fromSidebar) {
+		if (state != State.BOSS_ALIVE) bossSpawnAt = System.currentTimeMillis();
 		state = State.BOSS_ALIVE;
 		TimeAnalysis.start(bossName);
 		spawnSoonShown = true;

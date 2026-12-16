@@ -301,6 +301,12 @@ public final class SlayerHud {
 			int color = ok ? GREEN : g.required ? RED : 0xFF8A93A0;
 			rows.add(Row.text(ok ? "✔ " : g.required ? "✘ " : "– ", g.name + amount + (g.required ? "" : " (optional)"), color));
 		}
+		// Quest-Pet (Pet-Regel beim Quest-Start)
+		io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.PetSlots pets = io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.pets(type);
+		if (pets.quest != null && !pets.quest.isEmpty() && io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.PET_TYPES.contains(type)) {
+			boolean ok = io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.same(pets.quest, io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.current());
+			rows.add(Row.text(ok ? "✔ " : "✘ ", "Pet: " + pets.quest, ok ? GREEN : RED));
+		}
 		return rows;
 	}
 

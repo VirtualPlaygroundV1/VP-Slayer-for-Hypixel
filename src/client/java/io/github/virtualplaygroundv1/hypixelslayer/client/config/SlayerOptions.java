@@ -853,7 +853,12 @@ public final class SlayerOptions {
 	public static final Option GEAR_HUD = new Option("gear_hud", "Meldungen", "Gear-Helfer", "Gear-Kästchen beim Quest-Start",
 			"Zeigt beim Quest-Start 10 Sekunden lang ein kleines Kästchen mit deiner Gear-Liste (grün = dabei, rot = fehlt, grau = Optional fehlt). Verschieben im Overlay-Editor.", true)
 			.en("Gear Box at Quest Start", "Shows a small box with your gear list for 10 seconds when a quest starts (green = there, red = missing, grey = optional missing). Move it in the overlay editor.");
-	public static final Option GEAR_HUD_WHEN = Option.select(GEAR_HUD, "gear_hud_when", "Wann anzeigen",
+	public static final Option GEAR_PET_WARN = new Option("gear_pet_warn", "Meldungen", "Gear-Helfer", "Pet-Warnung",
+			"Prüft kurz nach Quest-Start und Boss-Spawn, ob das Pet aus deiner Gear-Liste draußen ist (Quest-Pet bzw. Boss-Pet). "
+					+ "Setzt deine Pet-Regel (Autopet) ein falsches Pet ein, kommt \"FALSCHES PET!\" und eine Chat-Zeile.", true)
+			.en("Pet Warning", "Checks shortly after quest start and boss spawn whether the pet from your gear list is out (quest pet or boss pet). "
+					+ "If your pet rule (Autopet) equips a wrong pet, you get \"WRONG PET!\" and a chat line.");
+	public static final Option GEAR_HUD_WHEN =Option.select(GEAR_HUD, "gear_hud_when", "Wann anzeigen",
 					"Bei jeder Slayer-Quest oder nur bei der ersten Quest einer neuen Session dieses Slayers "
 							+ "(nach Spielstart oder nachdem die Session im Profit-Tracker beendet wurde).",
 					0, "Bei jeder Quest", "Bei Session-Start")
@@ -988,6 +993,8 @@ public final class SlayerOptions {
 	public static final Option MAYOR_COLOR = colorChoice(MAYOR_ALERT, "mayor_color");
 	public static final Option GEAR_WARN_POPUP = popupToggle(GEAR_WARN, "gear_warn_popup");
 	public static final Option GEAR_WARN_COLOR = colorChoice(GEAR_WARN_POPUP, "gear_warn_color");
+	public static final Option GEAR_PET_WARN_POPUP = popupToggle(GEAR_PET_WARN, "gear_pet_warn_popup");
+	public static final Option GEAR_PET_WARN_COLOR = colorChoice(GEAR_PET_WARN_POPUP, "gear_pet_warn_color");
 	public static final Option EMAN_BEACON_COLOR = colorChoice(EMAN_BEACON_POPUP, "eman_beacon_color");
 	public static final Option EMAN_LASER_COLOR = colorChoice(EMAN_LASER_POPUP, "eman_laser_color");
 	public static final Option EMAN_WEAPON_COLOR = colorChoice(EMAN_WEAPON_POPUP, "eman_weapon_color");
@@ -1016,7 +1023,8 @@ public final class SlayerOptions {
 			PROFIT_VAMP_UNIT, ALERT_DURATION,
 			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
 			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR,
-			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR);
+			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR,
+			GEAR_PET_WARN, GEAR_PET_WARN_POPUP, GEAR_PET_WARN_COLOR);
 
 	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED. */
 	public static boolean testMarked(Option o) {
@@ -1069,7 +1077,7 @@ public final class SlayerOptions {
 				TITLE_COCOON, TITLE_COCOON_COLOR,
 				COCOON_BOSSES, COCOON_MINIBOSSES, COCOON_MOBS,
 				BUFF_ALERT, BUFF_GOD, BUFF_COOKIE, BUFF_WISP, BUFF_GUMMY, BUFF_WARN_MINUTES, BUFF_ONLY_SLAYER, BUFF_COLOR,
-				GEAR_WARN, GEAR_WARN_POPUP, GEAR_WARN_COLOR, GEAR_HUD, GEAR_HUD_WHEN,
+				GEAR_WARN, GEAR_WARN_POPUP, GEAR_WARN_COLOR, GEAR_PET_WARN, GEAR_PET_WARN_POPUP, GEAR_PET_WARN_COLOR, GEAR_HUD, GEAR_HUD_WHEN,
 				MAYOR_ALERT, MAYOR_COLOR,
 				// Sounds
 				SOUND_SPAWN_SOON, SOUND_SPAWN, SOUND_KILL, SOUND_COCOON, SOUND_BUFF, SOUND_GOAL));
