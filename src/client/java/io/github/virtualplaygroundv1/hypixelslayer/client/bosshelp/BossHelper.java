@@ -117,6 +117,10 @@ public final class BossHelper {
 		boolean ichorUp;
 		/** Vampire: Killer Spring steht gerade. */
 		boolean springUp;
+		/** Vampire Stonewrath: Clotgoyles stehen; Stonewrath zuletzt im Schild; Boss fliegt seit; Lock gemeldet. */
+		boolean clotUp, lockAlerted;
+		long stoneSeen, flyStart;
+		double stoneGroundY = Double.NaN;
 		/** Vampire: "HEILEN!" wurde gemeldet; wieder scharf, sobald du über der Schwelle bist. */
 		boolean healAlerted;
 		// Revenant
@@ -230,6 +234,8 @@ public final class BossHelper {
 	private static final int C_BEACON = 0xFFFF2E4D;
 	private static final int C_ICHOR = 0xFFFF4D5E;
 	private static final int C_SPRING = 0xFFFFB547;
+	private static final int C_CLOT = 0xFFC77DFF;
+	private static final int C_CADAVER = 0xFFB0B0B0;
 	private static final int C_EGG = 0xFFFF8A00;
 	private static final int C_HEAD = 0xFFC77DFF;
 	private static final int C_TNT = 0xFFFF4D5E;
@@ -287,6 +293,8 @@ public final class BossHelper {
 		possessedTarget = -1;
 		ichors.clear();
 		springs.clear();
+		clotgoyles.clear();
+		cadavers.clear();
 		ownT5Chiefs.clear();
 		boolean anyEman = false, anyTara = false, anyInferno = false;
 		for (Boss b : bosses.values()) {
@@ -1147,6 +1155,10 @@ public final class BossHelper {
 	private static final List<Integer> ichors = new ArrayList<>();
 	/** Killer Springs der relevanten Bosse in diesem Tick. */
 	private static final List<Integer> springs = new ArrayList<>();
+	/** Stonewrath: lebende Clotgoyles und Kadaver (Clotgoyle mit 0 Leben). Positiv = Körper (Spieler-NPC), negativ = -(Namensschild-ID)-1. */
+	private static final List<Integer> clotgoyles = new ArrayList<>();
+	private static final List<Integer> cadavers = new ArrayList<>();
+	private static final Pattern CLOTGOYLE = Pattern.compile("Clotgoyle ([\\d,]+)/");
 	/** Leben aus der Aktionsleiste ("20/40❤"), -1 = unbekannt. */
 	private static int playerHearts = -1;
 	private static long playerHeartsAt = 0;
@@ -1217,8 +1229,16 @@ public final class BossHelper {
 			} else if (SPRING_TEXTURE.equals(tex)) {
 				springNow = true;
 				springs.add(stand.getId());
+			} else if (stand.hasCustomName() && stand.getCustomName() != null) {
+				// Stonewrath #1: "Clotgoyle 70/70❤" über einem Spieler-NPC; mit 0 Leben bleibt er als Kadaver liegen
+				Matcher cm = CLOTGOYLE.matcher(Sidebar.clean(stand.getCustomName().getString()));
+				if (cm.find()) {
+					int hp = Integer.parseInt(cm.group(1).replace(",", ""));
+					(hp > 0 ? clotgoyles : cadavers).add(clotBody(mc, stand, b.mobId));
+				}
 			}
 		}
+		stonewrath(mc, b, up, t);
 		if (ichorNow && !b.ichorUp) {
 			debug("Blood Ichor erschienen (" + ichors.size() + "), Schild: " + b.stack);
 			if (on(SlayerOptions.VAMP_ICHOR)) alert(SlayerOptions.VAMP_ICHOR_POPUP, "ichor" + b.plateId + "_" + t, "ICHOR!",
@@ -1261,6 +1281,74 @@ public final class BossHelper {
 			if (t - b.maniaSeen > 2_000 && on(SlayerOptions.VAMP_ICHOR))
 				alert(SlayerOptions.VAMP_ICHOR_POPUP, "mania" + b.plateId + "_" + t, "MANIA!", Lang.t("Boss im Rausch – aufpassen", "Boss in mania – careful"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFFB547), true);
 			b.maniaSeen = t;
+		}
+	}
+
+	/** Körper eines Clotgoyles (Spieler-NPC unter dem Namensschild); ohne Körper das Schild selbst als -(ID)-1. */
+	private static int clotBody(Minecraft mc, ArmorStand stand, int bossId) {
+		Player best = null;
+		double bestD = 1.5;
+		for (Player p : mc.level.getEntitiesOfClass(Player.class, stand.getBoundingBox().inflate(1.5, 3, 1.5))) {
+			if (p == mc.player || p.getId() == bossId || p.getY() > stand.getY() + 0.5) continue;
+			double d = Math.hypot(p.getX() - stand.getX(), p.getZ() - stand.getZ());
+			if (d < bestD) {
+				bestD = d;
+				best = p;
+			}
+		}
+		return best != null ? best.getId() : -stand.getId() - 1;
+	}
+
+	/**
+	 * Stonewrath (Beschreibung im Spiel): #1 drei Clotgoyles, jeder kostet dich ein Herz, solange er lebt; getötet werden sie
+	 * zu Kadavern. #2 Der Boss fliegt hoch und zielt auf dich, nach 2 s ist das Ziel fest – raus aus dem Ziel, die Explosion
+	 * zerstört Kadaver darin. #3 Kurz danach belebt der Boss übrige Kadaver wieder.
+	 */
+	private static void stonewrath(Minecraft mc, Boss b, String up, long t) {
+		if (!on(SlayerOptions.VAMP_STONEWRATH)) return;
+		boolean own = isOwn(b);
+		boolean clotNow = !clotgoyles.isEmpty();
+		if (clotNow && !b.clotUp) {
+			debug("Clotgoyles erschienen (" + clotgoyles.size() + "), Schild: " + b.stack);
+			if (own) alert(SlayerOptions.VAMP_STONEWRATH_POPUP, "clot" + b.plateId + "_" + t, "CLOTGOYLES!",
+					Lang.t("Alle töten – jeder kostet dich ❤", "Kill them all – each drains your ❤"),
+					SlayerOptions.alertColor(SlayerOptions.VAMP_STONEWRATH_COLOR, 0xC77DFF), true);
+		}
+		b.clotUp = clotNow;
+		Entity mob = b.mobId >= 0 ? mc.level.getEntity(b.mobId) : null;
+		if (up.contains("STONEWRATH")) {
+			if (t - b.stoneSeen > 2_000) {
+				// neues Auftreten: Countdown, danach fliegt der Boss hoch
+				debug("Stonewrath, Kadaver: " + cadavers.size() + ", Schild: " + b.stack);
+				b.stoneGroundY = mob != null ? mob.getY() : -1;
+				b.flyStart = 0;
+				b.lockAlerted = false;
+				if (own) alert(SlayerOptions.VAMP_STONEWRATH_POPUP, "stone" + b.plateId + "_" + t, "STONEWRATH!",
+						cadavers.isEmpty() ? Lang.t("Boss zielt gleich auf dich", "Boss is about to aim at you")
+								: Lang.t("Zu den Kadavern stellen", "Stand by the cadavers"),
+						SlayerOptions.alertColor(SlayerOptions.VAMP_STONEWRATH_COLOR, 0xB0B0B0), true);
+			}
+			b.stoneSeen = t;
+		}
+		if (Double.isNaN(b.stoneGroundY)) return;
+		if (b.flyStart == 0) {
+			boolean risen = mob != null && b.stoneGroundY >= 0 && mob.getY() > b.stoneGroundY + 2.5;
+			// Ersatz, falls der Boss nicht zu sehen ist: Countdown im Schild ist vorbei
+			boolean countdownOver = !up.contains("STONEWRATH") && t - b.stoneSeen > 300;
+			if (risen || countdownOver) {
+				b.flyStart = t;
+				debug("Stonewrath: Boss fliegt (" + (risen ? "Höhe" : "Countdown vorbei") + ")");
+			} else if (t - b.stoneSeen > 10_000) {
+				b.stoneGroundY = Double.NaN;
+			}
+			return;
+		}
+		if (!b.lockAlerted && t - b.flyStart >= 2_000) {
+			b.lockAlerted = true;
+			b.stoneGroundY = Double.NaN;
+			if (own) alert(SlayerOptions.VAMP_STONEWRATH_POPUP, "lock" + b.plateId + "_" + t, Lang.t("RAUS!", "MOVE!"),
+					Lang.t("Ziel steht fest – raus aus der Explosion", "Target locked – get out of the blast"),
+					SlayerOptions.alertColor(SlayerOptions.VAMP_STONEWRATH_COLOR, 0xB0B0B0), true);
 		}
 	}
 
@@ -1654,6 +1742,11 @@ public final class BossHelper {
 					}
 				}
 			}
+			// Vampire Stonewrath: lila Rahmen um lebende Clotgoyles, grauer um Kadaver
+			if (on(SlayerOptions.VAMP_STONEWRATH)) {
+				drawClot(mc, clotgoyles, C_CLOT, 0x44C77DFF, "CLOTGOYLE", partial);
+				drawClot(mc, cadavers, C_CADAVER, 0x44B0B0B0, Lang.t("KADAVER", "CADAVER"), partial);
+			}
 			if (on(SlayerOptions.EMAN_BEACON)) {
 				long now = System.currentTimeMillis();
 				for (Map.Entry<BlockPos, Long> e : beacons.entrySet()) {
@@ -1717,6 +1810,30 @@ public final class BossHelper {
 					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_EGG, 3f, 0x55FF8A00)).setAlwaysOnTop();
 					Gizmos.billboardText(Lang.t("EI", "EGG"), box.getCenter().add(0, 0.9, 0), TextGizmo.Style.forColorAndCentered(C_EGG)).setAlwaysOnTop();
 				}
+			}
+		}
+	}
+
+	/** Rahmen + Text (+ Linie) um Clotgoyles/Kadaver; ID negativ = nur das Namensschild bekannt. */
+	private static void drawClot(Minecraft mc, List<Integer> ids, int color, int fill, String label, float partial) {
+		for (int id : ids) {
+			boolean body = id >= 0;
+			Entity t = mc.level.getEntity(body ? id : -id - 1);
+			if (t == null) continue;
+			AABB box;
+			if (body) {
+				box = lerpBox(t, partial).inflate(0.1);
+			} else {
+				Vec3 p = t.getPosition(partial);
+				box = new AABB(p.x - 0.4, p.y - 1.9, p.z - 0.4, p.x + 0.4, p.y + 0.1, p.z + 0.4);
+			}
+			Gizmos.cuboid(box, GizmoStyle.strokeAndFill(color, 3f, fill)).setAlwaysOnTop();
+			Gizmos.billboardText(label, new Vec3(box.getCenter().x, box.maxY + 0.5, box.getCenter().z),
+					TextGizmo.Style.forColorAndCentered(color).withScale(1.1f)).setAlwaysOnTop();
+			if (on(SlayerOptions.VAMP_STONEWRATH_LINE)) {
+				Vec3 eye = mc.player.getEyePosition(partial);
+				Vec3 start = eye.add(mc.player.getViewVector(partial).scale(0.6));
+				Gizmos.line(start, box.getCenter(), color, 2.5f).setAlwaysOnTop();
 			}
 		}
 	}
