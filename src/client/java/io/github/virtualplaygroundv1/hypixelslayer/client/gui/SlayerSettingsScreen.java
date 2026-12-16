@@ -412,7 +412,7 @@ public class SlayerSettingsScreen extends Screen {
 		}
 	}
 
-	/** Zahlenfeld "−  60  +": Klick auf −/+ ändert um 1 (Shift: 10), Klick auf die Zahl zum Eintippen, Mausrad geht auch. */
+	/** Zahlenfeld "−  60  +": Klick auf −/+ ändert um 1 (Shift: 10), Klick auf die Zahl zum Eintippen (kein Mausrad). */
 	private void stepper(GuiGraphicsExtractor g, Option o, int x, int y, boolean active, int mx, int my, int top, int bottom) {
 		int h = 16, bw = 16;
 		boolean inView = my >= top && my < bottom;
@@ -604,20 +604,7 @@ public class SlayerSettingsScreen extends Screen {
 			picker = null;
 			SlayerConfig.save();
 		}
-		for (NumberArea a : selectAreas) {
-			if (Ui.inside(mx, my, a.x(), a.y(), a.w(), a.h())) {
-				finishEditing();
-				cycle(a.option(), scrollY > 0 ? 1 : -1);
-				return true;
-			}
-		}
-		for (NumberArea a : numberAreas) {
-			if (Ui.inside(mx, my, a.x(), a.y(), a.w(), a.h())) {
-				finishEditing();
-				SlayerConfig.setInt(a.option(), SlayerConfig.getInt(a.option()) + (scrollY > 0 ? 1 : -1) * (hasShiftDown() ? 10 : 1));
-				return true;
-			}
-		}
+		// Mausrad scrollt nur die Seite: Auswahlkästen und Zahlenfelder ändern sich nur per Klick (Wunsch 2026-12-16)
 		scroll = Math.max(0, Math.min(maxScroll, scroll - scrollY * 18));
 		return true;
 	}
