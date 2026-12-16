@@ -84,6 +84,7 @@ public class SlayerCarryScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partialTick) {
 		super.extractRenderState(g, mx, my, partialTick);
+		syncTextInput(focused != null);
 		hotspots.clear();
 		commits.clear();
 		fieldHotspots.clear();
@@ -897,6 +898,22 @@ public class SlayerCarryScreen extends Screen {
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
 		scroll = Math.max(0, Math.min(maxScroll, scroll - scrollY * 18));
 		return true;
+	}
+
+	/** Minecraft 26.3 (SDL): getippte Zeichen kommen nur an, solange die Texteingabe eingeschaltet ist. */
+	private boolean textInput = false;
+
+	private void syncTextInput(boolean want) {
+		if (want == textInput) return;
+		textInput = want;
+		if (want) minecraft.textInputManager().startTextInput(this);
+		else minecraft.textInputManager().stopTextInput(this);
+	}
+
+	@Override
+	public void removed() {
+		syncTextInput(false);
+		super.removed();
 	}
 
 	@Override

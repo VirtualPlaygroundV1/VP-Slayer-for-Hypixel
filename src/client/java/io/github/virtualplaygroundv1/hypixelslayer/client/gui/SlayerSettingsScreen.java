@@ -69,6 +69,7 @@ public class SlayerSettingsScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partialTick) {
 		super.extractRenderState(g, mx, my, partialTick);
+		syncTextInput(searchFocused || editing != null);
 		hotspots.clear();
 		numberAreas.clear();
 		selectAreas.clear();
@@ -565,6 +566,22 @@ public class SlayerSettingsScreen extends Screen {
 			return true;
 		}
 		return super.charTyped(event);
+	}
+
+	/** Minecraft 26.3 (SDL): getippte Zeichen kommen nur an, solange die Texteingabe eingeschaltet ist. */
+	private boolean textInput = false;
+
+	private void syncTextInput(boolean want) {
+		if (want == textInput) return;
+		textInput = want;
+		if (want) minecraft.textInputManager().startTextInput(this);
+		else minecraft.textInputManager().stopTextInput(this);
+	}
+
+	@Override
+	public void removed() {
+		syncTextInput(false);
+		super.removed();
 	}
 
 	@Override
