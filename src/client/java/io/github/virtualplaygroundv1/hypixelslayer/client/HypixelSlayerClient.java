@@ -55,6 +55,7 @@ public class HypixelSlayerClient implements ClientModInitializer {
 		SlayerProfitTracker.load();
 		RngMeter.load();
 		KillStats.load();
+		io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.load();
 		io.github.virtualplaygroundv1.hypixelslayer.client.slayer.TimeAnalysis.load();
 		CocoonStats.load();
 		LuckStats.load();
@@ -213,6 +214,10 @@ public class HypixelSlayerClient implements ClientModInitializer {
 				RareDropEffects.tick(client);
 				io.github.virtualplaygroundv1.hypixelslayer.client.profit.SellAssistant.tick();
 				io.github.virtualplaygroundv1.hypixelslayer.client.carry.CarryManager.tick(client);
+				// Gear-Helfer: SkyBlock-Ausrüstung aus dem Menü mitlesen, Warnung beim Quest-Start
+				if (client.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs)
+					io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.onContainer(cs);
+				io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.tick();
 			}
 			io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.BossHelper.tick(client);
 			io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.BossHelper.updateMarks(client);

@@ -40,6 +40,7 @@ public final class SlayerOptions {
 			Map.entry("Entwicklung", "Development"),
 			Map.entry("Boss-Hilfen", "Boss Helpers"),
 			Map.entry("Session-Ziele", "Session Goals"),
+			Map.entry("Gear-Helfer", "Gear Helper"),
 			Map.entry("Alle Bosse", "All Bosses"));
 
 	/** Kategorie- oder Abschnittsname in der Spielsprache. */
@@ -846,6 +847,13 @@ public final class SlayerOptions {
 	public static final Option BUFF_COLOR = colorChoice(BUFF_ALERT, "buff_color");
 
 	// Meldungen – Mayor
+	public static final Option GEAR_WARN = new Option("gear_warn", "Meldungen", "Gear-Helfer", "Warnung beim Quest-Start",
+			"Fehlt beim Quest-Start ein Pflicht-Item aus deiner Gear-Liste, kommt \"AUSRÜSTUNG FEHLT!\" und eine Chat-Zeile mit allem, was fehlt.", true)
+			.en("Warning at Quest Start", "If a required item from your gear list is missing when a quest starts, you get \"GEAR MISSING!\" and a chat line listing everything missing.");
+	public static final Option GEAR_HUD = new Option("gear_hud", "Meldungen", "Gear-Helfer", "Gear-Kästchen beim Quest-Start",
+			"Zeigt beim Quest-Start 10 Sekunden lang ein kleines Kästchen mit deiner Gear-Liste (grün = dabei, rot = fehlt). Verschieben im Overlay-Editor.", true)
+			.en("Gear Box at Quest Start", "Shows a small box with your gear list for 10 seconds when a quest starts (green = there, red = missing). Move it in the overlay editor.");
+
 	public static final Option MAYOR_ALERT = new Option("mayor_alert", "Meldungen", "Mayor", "Aatrox-Meldung",
 			"Meldet, wenn Aatrox (als Mayor oder Minister) mit Slayer-Perks ins Amt kommt und wenn seine Perks enden.", true)
 			.en("Aatrox Alert", "Alerts when Aatrox (as mayor or minister) takes office with slayer perks and when his perks end.");
@@ -971,6 +979,8 @@ public final class SlayerOptions {
 	public static final Option CARRY_PAYMENT_COLOR = colorChoice(CARRY_PAYMENT_ALERT, "carry_payment_color");
 	public static final Option CARRY_WRONG_TIER_COLOR = colorChoice(CARRY_WRONG_TIER, "carry_wrong_tier_color");
 	public static final Option MAYOR_COLOR = colorChoice(MAYOR_ALERT, "mayor_color");
+	public static final Option GEAR_WARN_POPUP = popupToggle(GEAR_WARN, "gear_warn_popup");
+	public static final Option GEAR_WARN_COLOR = colorChoice(GEAR_WARN_POPUP, "gear_warn_color");
 	public static final Option EMAN_BEACON_COLOR = colorChoice(EMAN_BEACON_POPUP, "eman_beacon_color");
 	public static final Option EMAN_LASER_COLOR = colorChoice(EMAN_LASER_POPUP, "eman_laser_color");
 	public static final Option EMAN_WEAPON_COLOR = colorChoice(EMAN_WEAPON_POPUP, "eman_weapon_color");
@@ -999,7 +1009,8 @@ public final class SlayerOptions {
 			PROFIT_VAMP_UNIT, ALERT_DURATION,
 			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
 			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR,
-			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR);
+			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR,
+			GEAR_WARN, GEAR_WARN_POPUP, GEAR_WARN_COLOR, GEAR_HUD);
 
 	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED. */
 	public static boolean testMarked(Option o) {
@@ -1052,6 +1063,7 @@ public final class SlayerOptions {
 				TITLE_COCOON, TITLE_COCOON_COLOR,
 				COCOON_BOSSES, COCOON_MINIBOSSES, COCOON_MOBS,
 				BUFF_ALERT, BUFF_GOD, BUFF_COOKIE, BUFF_WISP, BUFF_GUMMY, BUFF_WARN_MINUTES, BUFF_ONLY_SLAYER, BUFF_COLOR,
+				GEAR_WARN, GEAR_WARN_POPUP, GEAR_WARN_COLOR, GEAR_HUD,
 				MAYOR_ALERT, MAYOR_COLOR,
 				// Sounds
 				SOUND_SPAWN_SOON, SOUND_SPAWN, SOUND_KILL, SOUND_COCOON, SOUND_BUFF, SOUND_GOAL));

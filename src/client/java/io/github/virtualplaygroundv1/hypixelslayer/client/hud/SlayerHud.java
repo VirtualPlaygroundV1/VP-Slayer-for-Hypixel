@@ -58,6 +58,7 @@ public final class SlayerHud {
 		CARRY("carry", "Carrys", SlayerOptions.CARRY_HUD),
 		BOSS("boss", "Boss-Hilfe", SlayerOptions.BH_PHASE_HUD),
 		GOALS("goals", "Session-Ziele", SlayerOptions.GOALS_HUD),
+		GEAR("gear", "Gear-Check", SlayerOptions.GEAR_HUD),
 		/** Bildschirm-Meldungen (AlertHud): immer da, Größe über die Einstellung "Größe" unter Meldungen. */
 		ALERTS("alerts", "Bildschirm-Meldungen", null);
 
@@ -228,6 +229,10 @@ public final class SlayerHud {
 			// Standard: rechts, im unteren Viertel
 			x = screenW - w - MARGIN;
 			y = screenH * 3 / 4;
+		} else if (e == Element.GEAR) {
+			// Standard: links, im oberen Drittel
+			x = MARGIN;
+			y = screenH / 4;
 		} else if (e == Element.ALERTS) {
 			// Standard: Mitte, die unterste Meldung knapp über dem Fadenkreuz (wie bisher)
 			x = screenW / 2 - w / 2;
@@ -270,9 +275,32 @@ public final class SlayerHud {
 			case BOSS -> bossRows(preview);
 			case GOALS -> goalRows(preview);
 			case ALERTS -> new ArrayList<>();
+			case GEAR -> gearRows(preview);
 		};
 	}
 
+
+	// ------------------------------------------------------------------ Gear-Check (kurz beim Quest-Start)
+
+	private static List<Row> gearRows(boolean preview) {
+		List<Row> rows = new ArrayList<>();
+		if (preview) {
+			rows.add(Row.title("Gear · Inferno Demonlord", Ui.CYAN));
+			rows.add(Row.text("✔ ", "Pyrochaos Dagger", GREEN));
+			rows.add(Row.text("✔ ", "Crimson Chestplate", GREEN));
+			rows.add(Row.text("✘ ", "Wisp's Ice-Flavored Water", RED));
+			return rows;
+		}
+		String type = io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.hudType();
+		if (type == null) return rows;
+		rows.add(Row.title("Gear · " + type, Ui.CYAN));
+		for (io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.Entry g : io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.list(type)) {
+			boolean ok = io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.Check.present(g);
+			String amount = g.amount > 1 ? " ×" + g.amount : "";
+			rows.add(Row.text(ok ? "✔ " : "✘ ", g.name + amount + (g.required ? "" : Lang.t(" (optional)", " (optional)")), ok ? GREEN : RED));
+		}
+		return rows;
+	}
 
 	// ------------------------------------------------------------------ Session-Ziele
 
