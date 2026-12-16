@@ -111,6 +111,7 @@ public class GearPickScreen extends Screen {
 		int addW = Ui.width(font, add, Ui.SMALL) + 14;
 		GearUi.button(g, font, hotspots, add, px + pw - 10 - addW, by, true, mx, my, pickedId == null ? null : () -> {
 			GearList.Entry e = new GearList.Entry(pickedId, draft.name, GearList.iconKey(picked), draft.kind);
+			e.iconData = GearList.encodeIcon(picked);
 			e.required = draft.required;
 			e.amount = draft.amount;
 			GearList.add(type, e);

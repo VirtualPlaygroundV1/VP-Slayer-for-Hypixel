@@ -194,7 +194,7 @@ public class GearProfileScreen extends Screen {
 				}
 				continue;
 			}
-			ItemStack icon = iconFor(GearList.equipmentIcon(i));
+			ItemStack icon = GearList.equipmentStack(i);
 			if (GearUi.slot(g, font, sx, sy, icon, ids.contains(id) ? GearUi.OK : GearUi.NONE, false, mx, my)) {
 				String n = GearList.equipmentName(i);
 				hoverText = n != null && !n.isEmpty() ? n : SkyblockItems.displayName(id);
@@ -440,11 +440,6 @@ public class GearProfileScreen extends Screen {
 		return ids;
 	}
 
-	private static ItemStack iconFor(String key) {
-		Identifier id = key == null ? null : Identifier.tryParse(key);
-		Item item = id == null ? Items.PLAYER_HEAD : BuiltInRegistries.ITEM.getValue(id);
-		return new ItemStack(item == null ? Items.PLAYER_HEAD : item);
-	}
 
 	/** Aktives Pet aus der Tab-Liste ("[Lvl 200] Golden Dragon"), null = nicht zu sehen. */
 	private String pet() {
