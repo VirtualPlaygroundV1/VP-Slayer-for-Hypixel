@@ -32,6 +32,12 @@ public final class PurseApi {
 	private static double currentPurse = -1;
 	private static final Pattern MOTES = Pattern.compile("^Motes: (?<motes>[\\d,.]+)");
 	private static double currentMotes = -1;
+	private static boolean inRift = false;
+
+	/** Spieler ist im Rift (Seitenleiste zeigt Motes). Dort gibt es keine Mayor-Perks wie Aatrox. */
+	public static boolean inRift() {
+		return inRift;
+	}
 	private static long inventoryCloseTime = 0;
 	private static boolean screenWasOpen = false;
 
@@ -46,6 +52,8 @@ public final class PurseApi {
 		screenWasOpen = screenOpen;
 
 		boolean purseDone = false, motesDone = false;
+		// Rift: Seitenleiste zeigt "Motes:" statt "Purse:"
+		inRift = Sidebar.lines().stream().anyMatch(l -> MOTES.matcher(l).find());
 		for (String line : Sidebar.lines()) {
 			if (!motesDone) {
 				Matcher mm = MOTES.matcher(line);

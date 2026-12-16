@@ -299,7 +299,9 @@ public final class SlayerLevels {
 		if (tier < 1 || tier > s.maxTier()) return -1;
 		// Grund-XP: mit Aatrox (Slayer XP Buff) +25 %; gemessene Werte enthalten den Bonus schon
 		long base = s.bossXp()[tier - 1];
-		return MayorInfo.slayerXpBuff() ? Math.round(base * 1.25) : base;
+		// Im Rift gibt es keine Mayor-Perks: der Vampire bekommt den Aatrox-Bonus nicht
+		boolean rift = s.type().startsWith("Riftstalker");
+		return MayorInfo.slayerXpBuff() && !rift ? Math.round(base * 1.25) : base;
 	}
 
 	/** Spawn-Kosten eines Tiers: gemessen (Profit-Tracker), sonst aus dem Maddox-Menü, sonst unbekannt (-1). */

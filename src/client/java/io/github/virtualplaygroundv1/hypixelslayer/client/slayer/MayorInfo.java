@@ -143,6 +143,8 @@ public final class MayorInfo {
 	public static void tick() {
 		String alert = pendingAlert;
 		if (alert == null || Minecraft.getInstance().player == null) return;
+		// Im Rift gilt Aatrox nicht: Meldung erst nach dem Verlassen des Rifts zeigen
+		if (io.github.virtualplaygroundv1.hypixelslayer.client.profit.PurseApi.inRift()) return;
 		pendingAlert = null;
 		if (!SlayerConfig.get(SlayerOptions.MAYOR_ALERT)) return;
 		if (alert.isEmpty()) {
