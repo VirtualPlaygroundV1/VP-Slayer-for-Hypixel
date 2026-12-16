@@ -57,10 +57,47 @@ public final class SlayerOptions {
 	private static final String[] ALERT_COLORS_EN = {"Default", "Red", "Orange", "Yellow", "Green", "Turquoise", "Blue", "Purple", "Pink", "White"};
 	private static final int[] ALERT_COLOR_VALUES = {0, 0xFF4D5E, 0xFF9F43, 0xFFE15C, 0x4ADE80, 0x2DD4BF, 0x60A5FA, 0xC77DFF, 0xF472B6, 0xFFFFFF};
 
-	/** Farbe einer Bildschirm-Meldung: gewählte Farbe oder fallback bei "Standard". */
+	/** Farbe einer Bildschirm-Meldung: eigene Farbe (Farbwähler), sonst alte Auswahl, sonst fallback ("Standard"). */
 	public static int alertColor(Option colorOption, int fallback) {
-		int i = SlayerConfig.choice(colorOption);
-		return i <= 0 || i >= ALERT_COLOR_VALUES.length ? fallback : ALERT_COLOR_VALUES[i];
+		DEFAULT_COLORS.put(colorOption.key(), fallback & 0xFFFFFF);
+		Integer c = chosenColor(colorOption);
+		return c != null ? c : fallback;
+	}
+
+	/** Farb-Einstellungen (mit Farbwähler statt Namensliste). */
+	private static final java.util.Set<String> COLOR_KEYS = new java.util.HashSet<>();
+	/** Standardfarbe jeder Farb-Einstellung, sobald die Meldung einmal benutzt wurde (für die Anzeige im Menü). */
+	private static final Map<String, Integer> DEFAULT_COLORS = new java.util.concurrent.ConcurrentHashMap<>();
+
+	public static boolean isColor(Option o) {
+		return COLOR_KEYS.contains(o.key());
+	}
+
+	/** Selbst gewählte Farbe (RGB) oder null bei "Standard". Ältere Einstellungen (Farbname) werden weiter beachtet. */
+	private static Integer chosenColor(Option o) {
+		if (SlayerConfig.hasNumber(o.key() + "_rgb")) return (int) SlayerConfig.getNumber(o.key() + "_rgb", 0) & 0xFFFFFF;
+		int i = SlayerConfig.choice(o);
+		return i <= 0 || i >= ALERT_COLOR_VALUES.length ? null : ALERT_COLOR_VALUES[i];
+	}
+
+	/** Farbe, die im Menü angezeigt wird: gewählte oder bekannte Standardfarbe, null = Standard noch unbekannt. */
+	public static Integer displayColor(Option o) {
+		Integer c = chosenColor(o);
+		return c != null ? c : DEFAULT_COLORS.get(o.key());
+	}
+
+	public static boolean hasCustomColor(Option o) {
+		return chosenColor(o) != null;
+	}
+
+	public static void setCustomColor(Option o, int rgb, boolean save) {
+		SlayerConfig.setNumber(o.key() + "_rgb", rgb & 0xFFFFFF);
+		if (save) SlayerConfig.save();
+	}
+
+	public static void resetColor(Option o) {
+		SlayerConfig.removeNumber(o.key() + "_rgb");
+		SlayerConfig.setInt(o, 0);
 	}
 
 	private static final int[] FONT_COLOR_VALUES = {0xFFF0F3F6, 0xFFC9D1DB, 0xFFFFE15C, 0xFFFFB547, 0xFF86EFAC, 0xFF5EEAD4, 0xFF93C5FD, 0xFFF9A8D4};
@@ -79,8 +116,9 @@ public final class SlayerOptions {
 	}
 
 	private static Option colorChoice(Option parent, String key) {
-		return Option.select(parent, key, "Schriftfarbe", "Farbe der großen Schrift dieser Meldung.", 0, ALERT_COLORS_DE)
-				.en("Text Color", "Color of the big text of this alert.")
+		COLOR_KEYS.add(key);
+		return Option.select(parent, key, "Schriftfarbe", "Farbe der großen Schrift dieser Meldung. Klick auf das Farbfeld öffnet den Farbwähler.", 0, ALERT_COLORS_DE)
+				.en("Text Color", "Color of the big text of this alert. Click the color field to open the color picker.")
 				.choicesEn(ALERT_COLORS_EN);
 	}
 
@@ -955,6 +993,11 @@ public final class SlayerOptions {
 			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR,
 			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR,
 			ALERT_SIZE, HUD_AREA_ONLY);
+
+	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED oder Farbwähler (neu, alle Schriftfarben). */
+	public static boolean testMarked(Option o) {
+		return TEST_MARKED.contains(o) || isColor(o);
+	}
 
 	public static final List<Option> ALL = build();
 
