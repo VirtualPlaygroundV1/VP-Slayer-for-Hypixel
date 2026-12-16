@@ -169,6 +169,7 @@ public class HypixelSlayerClient implements ClientModInitializer {
 		ClientReceiveMessageEvents.GAME.register(SlayerTracker::onChat);
 		ClientReceiveMessageEvents.GAME.register(io.github.virtualplaygroundv1.hypixelslayer.client.slayer.BuffTracker::onChat);
 		ClientReceiveMessageEvents.GAME.register(SlayerProfitTracker::routeChat);
+		ClientReceiveMessageEvents.GAME.register(io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker::onChat);
 		ClientReceiveMessageEvents.GAME.register(io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.BossHelper::onActionBar);
 
 		// Profit-Tracker im Inventar: darüber zeichnen und bedienbar machen
@@ -215,9 +216,12 @@ public class HypixelSlayerClient implements ClientModInitializer {
 				io.github.virtualplaygroundv1.hypixelslayer.client.profit.SellAssistant.tick();
 				io.github.virtualplaygroundv1.hypixelslayer.client.carry.CarryManager.tick(client);
 				// Gear-Helfer: SkyBlock-Ausrüstung aus dem Menü mitlesen, Warnung beim Quest-Start
-				if (client.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs)
+				if (client.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> cs) {
 					io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.onContainer(cs);
+					io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.onContainer(cs);
+				}
 				io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.tick();
+				io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.tick();
 			}
 			io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.BossHelper.tick(client);
 			io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.BossHelper.updateMarks(client);

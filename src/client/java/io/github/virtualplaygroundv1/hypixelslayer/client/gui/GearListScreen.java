@@ -138,6 +138,45 @@ public class GearListScreen extends Screen {
 			}
 			y += 6;
 		}
+		// Pets: Quest-Pet und Boss-Pet (nicht im Rift)
+		String hoverText = null;
+		if (GearList.PET_TYPES.contains(type)) {
+			Ui.draw(g, font, "Pets", Ui.SEMIBOLD, cx, y, Ui.CYAN);
+			y += 11;
+			g.fill(cx, y, cx + cw, y + 1, Ui.PANEL_BORDER);
+			y += 4;
+			String active = io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.current();
+			for (int b = 0; b < 2; b++) {
+				boolean boss = b == 1;
+				int rowH = 22;
+				int hotspotsBefore = hotspots.size();
+				boolean visible = my >= top && my < bottom;
+				if (visible && Ui.inside(mx, my, cx - 2, y - 2, cw + 4, rowH)) Ui.fillRounded(g, cx - 2, y - 2, cw + 4, rowH, 3, 0xFF11151B);
+				String name = GearUi.petName(type, boss);
+				if (GearUi.petSlot(g, font, cx, y, type, boss, mx, my) && visible) hoverText = GearUi.petTooltip(type, boss);
+				hotspots.add(new Ui.Hotspot(cx, y, GearUi.SLOT, GearUi.SLOT, () -> minecraft.gui.setScreen(new GearPetPickScreen(this, type, boss))));
+				int rx = cx + cw - 10;
+				if (name != null) {
+					boolean delHover = Ui.inside(mx, my, rx - 2, y + 2, 12, 14) && visible;
+					Ui.draw(g, font, "✕", Ui.SMALL, rx, y + 5, delHover ? GearUi.RED : Ui.TEXT_DIM);
+					hotspots.add(new Ui.Hotspot(rx - 2, y + 2, 12, 14, () -> GearList.setPet(type, boss, null)));
+					if (delHover) g.requestCursor(CursorTypes.POINTING_HAND);
+				}
+				String choose = Lang.t("Pet wählen", "Choose pet");
+				int bw = Ui.width(font, choose, Ui.SMALL) + 14;
+				rx -= 8 + bw;
+				GearUi.button(g, font, hotspots, choose, rx, y + 2, false, mx, my,
+						() -> minecraft.gui.setScreen(new GearPetPickScreen(this, type, boss)));
+				String title = GearPetPickScreen.slotName(boss) + ": " + (name != null ? name : Lang.t("nicht gewählt", "not chosen"));
+				Ui.drawClipped(g, font, title, Ui.REGULAR, cx + 24, y + 1, name != null ? Ui.TEXT : Ui.TEXT_MUTED, rx - cx - 30);
+				boolean out = name != null && io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.same(name, active);
+				String info = GearPetPickScreen.slotHint(boss) + (out ? Lang.t(" · gerade draußen", " · out right now") : "");
+				Ui.drawClipped(g, font, info, Ui.SMALL, cx + 24, y + 11, out ? GearUi.GREEN : Ui.TEXT_DIM, rx - cx - 30);
+				if (y + rowH < top || y > bottom) hotspots.subList(hotspotsBefore, hotspots.size()).clear();
+				y += rowH + 2;
+			}
+			y += 6;
+		}
 		g.disableScissor();
 		int contentHeight = (y + (int) scroll) - top;
 		maxScroll = Math.max(0, contentHeight - (bottom - top));
@@ -166,6 +205,11 @@ public class GearListScreen extends Screen {
 				() -> SlayerConfig.set(SlayerOptions.GEAR_WARN, !SlayerConfig.get(SlayerOptions.GEAR_WARN))));
 
 		if (hoverStack != null && !hoverStack.isEmpty()) g.setTooltipForNextFrame(font, hoverStack, mx, my);
+		else if (hoverText != null) {
+			List<Component> lines = new ArrayList<>();
+			for (String l : hoverText.split("\n")) lines.add(Component.literal(l));
+			g.setComponentTooltipForNextFrame(font, lines, mx, my);
+		}
 	}
 
 	@Override

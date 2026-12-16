@@ -44,7 +44,6 @@ import java.util.regex.Pattern;
  */
 public class GearProfileScreen extends Screen {
 	private static final int TOP = 24, PAD = 8, GAP = 6;
-	private static final Pattern PET = Pattern.compile("\\[Lvl (\\d+)] (.+)");
 
 	private final Screen parent;
 	private final List<Ui.Hotspot> hotspots = new ArrayList<>();
@@ -225,7 +224,7 @@ public class GearProfileScreen extends Screen {
 
 	private void session(GuiGraphicsExtractor g, int x, int y, int w, int h) {
 		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Pet · Session", "Pet · Session"), null);
-		String pet = pet();
+		String pet = io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.currentLabel();
 		cy = kv(g, x, cy, w, "Pet", pet != null ? pet : Lang.t("unbekannt", "unknown"), pet != null ? GearUi.GOLD : Ui.TEXT_DIM);
 		if (SlayerProfitTracker.hasCategory()) {
 			SlayerProfitTracker.Data d = SlayerProfitTracker.session();
@@ -335,6 +334,24 @@ public class GearProfileScreen extends Screen {
 			}
 			gx += gw + 10;
 		}
+		// Pets: Quest-Pet und Boss-Pet (grüner Rand = gerade draußen)
+		if (GearList.PET_TYPES.contains(type)) {
+			int gw = Math.max(Ui.width(font, "Pets", Ui.SMALL), 2 * GearUi.SLOT);
+			if (gx + gw > x + w - 6 && gx > x + 6) {
+				gx = x + 6;
+				gy += 12 + 2 * GearUi.SLOT;
+			}
+			if (gy + 10 + GearUi.SLOT <= y + h - 16) {
+				Ui.draw(g, font, "Pets", Ui.SMALL, gx, gy, Ui.TEXT_MUTED);
+				for (int b = 0; b < 2; b++) {
+					boolean boss = b == 1;
+					int sx = gx + b * GearUi.SLOT;
+					if (GearUi.petSlot(g, font, sx, gy + 10, type, boss, mx, my)) hoverText = GearUi.petTooltip(type, boss);
+					hotspots.add(new Ui.Hotspot(sx, gy + 10, GearUi.SLOT, GearUi.SLOT,
+							() -> minecraft.gui.setScreen(new GearPetPickScreen(this, type, boss))));
+				}
+			}
+		}
 		// Fußzeile: was fehlt
 		List<GearList.Entry> missing = GearList.Check.missing(type, false);
 		int fy = y + h - 15;
@@ -441,17 +458,6 @@ public class GearProfileScreen extends Screen {
 	}
 
 
-	/** Aktives Pet aus der Tab-Liste ("[Lvl 200] Golden Dragon"), null = nicht zu sehen. */
-	private String pet() {
-		if (minecraft.getConnection() == null) return null;
-		for (PlayerInfo info : minecraft.getConnection().getListedOnlinePlayers()) {
-			Component c = info.getTabListDisplayName();
-			if (c == null) continue;
-			Matcher m = PET.matcher(Sidebar.clean(c.getString()).trim());
-			if (m.find()) return m.group(2).trim() + " " + m.group(1);
-		}
-		return null;
-	}
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {

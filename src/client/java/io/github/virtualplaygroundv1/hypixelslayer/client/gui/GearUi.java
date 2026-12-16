@@ -129,6 +129,40 @@ final class GearUi {
 		return w;
 	}
 
+	/** Gewähltes Pet eines Slots, oder null. */
+	static String petName(String type, boolean boss) {
+		GearList.PetSlots p = GearList.pets(type);
+		String n = boss ? p.boss : p.quest;
+		return n == null || n.isEmpty() ? null : n;
+	}
+
+	/**
+	 * Pet-Slot: Symbol des gewählten Pets, grüner Rand = gerade draußen, leer = "+".
+	 * @return true, wenn die Maus darüber ist
+	 */
+	static boolean petSlot(GuiGraphicsExtractor g, Font font, int x, int y, String type, boolean boss, int mx, int my) {
+		String name = petName(type, boss);
+		GearList.PetSlots p = GearList.pets(type);
+		ItemStack icon = name == null ? ItemStack.EMPTY : GearList.petIcon(name, boss ? p.bossIcon : p.questIcon);
+		boolean out = name != null && io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.same(name,
+				io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.current());
+		boolean hover = slot(g, font, x, y, icon, out ? OK : NONE, false, mx, my);
+		if (name == null) Ui.drawCentered(g, font, "+", Ui.SEMIBOLD, x + SLOT / 2, y + 5, hover ? Ui.TEXT : Ui.TEXT_DIM, false);
+		if (hover) g.requestCursor(CursorTypes.POINTING_HAND);
+		return hover;
+	}
+
+	/** Tooltip-Text eines Pet-Slots. */
+	static String petTooltip(String type, boolean boss) {
+		String name = petName(type, boss);
+		String head = GearPetPickScreen.slotName(boss) + ": " + (name != null ? name : Lang.t("nicht gewählt", "not chosen"));
+		String state = name == null ? Lang.t("Klick zum Wählen", "Click to choose")
+				: io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.same(name,
+						io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.current())
+						? Lang.t("gerade draußen", "out right now") : Lang.t("gerade nicht draußen", "not out right now");
+		return head + "\n" + GearPetPickScreen.slotHint(boss) + "\n" + state;
+	}
+
 	/** Punkt-Farbe für einen Slayer: grün = alles Pflicht dabei, rot = etwas fehlt, grau = keine Liste. */
 	static int dotColor(String type) {
 		if (!GearList.hasList(type)) return Ui.TEXT_DIM;

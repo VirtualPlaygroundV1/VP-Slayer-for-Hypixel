@@ -159,6 +159,57 @@ public final class GearList {
 		List<String> equipmentNames = new ArrayList<>();
 		/** 2 = Ausrüstung aus dem Menü "Equipment Sets" gelesen (ältere Daten kamen aus falschen Feldern). */
 		int equipmentVersion = 0;
+		/** Pet-Slots pro Slayer. */
+		Map<String, PetSlots> pets = new LinkedHashMap<>();
+		/** Eigene Pets aus dem Pet-Menü: Name → Symbol (JSON). */
+		Map<String, String> knownPets = new java.util.TreeMap<>();
+	}
+
+	// ------------------------------------------------------------------ Pets
+
+	/** Slayer mit Pet-Slots (ohne Vampire: im Rift gibt es keine Pets). */
+	public static final List<String> PET_TYPES = TYPES.subList(0, 5);
+
+	/** Zwei Pet-Slots: Pet-Regel beim Quest-Start (z. B. Ghoul) und beim Boss-Spawn (z. B. Golden Dragon). */
+	public static final class PetSlots {
+		public String quest, questIcon, boss, bossIcon;
+	}
+
+	public static PetSlots pets(String type) {
+		return data.pets.computeIfAbsent(type, k -> new PetSlots());
+	}
+
+	public static void setPet(String type, boolean boss, String name) {
+		PetSlots p = pets(type);
+		String icon = name == null ? null : data.knownPets.get(name);
+		if (boss) {
+			p.boss = name;
+			p.bossIcon = icon;
+		} else {
+			p.quest = name;
+			p.questIcon = icon;
+		}
+		save();
+	}
+
+	/** Bekannte eigene Pets (Name → Symbol), alphabetisch. */
+	public static Map<String, String> knownPets() {
+		return data.knownPets;
+	}
+
+	/** Pet aus dem Pet-Menü merken (Name ohne Level). */
+	public static void rememberPet(String name, ItemStack stack) {
+		if (data.knownPets.containsKey(name)) return;
+		String icon = encodeIcon(stack);
+		data.knownPets.put(name, icon == null ? "" : icon);
+		save();
+	}
+
+	/** Symbol eines Pets (aus dem Pet-Menü), Ersatz: Knochen. */
+	public static ItemStack petIcon(String name, String storedIcon) {
+		String s = storedIcon != null && !storedIcon.isEmpty() ? storedIcon : name == null ? null : data.knownPets.get(name);
+		ItemStack st = decodeIcon(s);
+		return st != null ? st : new ItemStack(Items.BONE);
 	}
 
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("hypixelslayer_gear.json");
@@ -473,6 +524,8 @@ public final class GearList {
 				if (d.equipmentIds == null) d.equipmentIds = new ArrayList<>();
 				if (d.equipmentIcons == null) d.equipmentIcons = new ArrayList<>();
 				if (d.equipmentNames == null) d.equipmentNames = new ArrayList<>();
+				if (d.pets == null) d.pets = new LinkedHashMap<>();
+				if (d.knownPets == null) d.knownPets = new java.util.TreeMap<>();
 				if (d.equipmentVersion < 2) {
 					// Alte Daten stammen aus falschen Feldern des neuen Menüs: verwerfen, bis /equipment neu gelesen wird
 					d.equipmentIds = new ArrayList<>();
