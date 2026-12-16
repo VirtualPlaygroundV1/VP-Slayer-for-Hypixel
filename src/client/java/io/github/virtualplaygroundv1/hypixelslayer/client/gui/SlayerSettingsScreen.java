@@ -346,10 +346,13 @@ public class SlayerSettingsScreen extends Screen {
 					}
 				}
 				y += rowH + 2;
+				if (o == SlayerOptions.RARE_DROP_STYLE) y = dropPreviewRow(g, mx, my, cx, cw, y, top, bottom);
 			}
 			y += 8;
 		}
 		g.disableScissor();
+		// Vorschau der Drop-Animation über dem Menü
+		io.github.virtualplaygroundv1.hypixelslayer.client.hud.DropAnimation.render(g);
 
 		int contentHeight = (y + (int) scroll) - top;
 		maxScroll = Math.max(0, contentHeight - (bottom - top));
@@ -455,6 +458,33 @@ public class SlayerSettingsScreen extends Screen {
 			g.requestCursor(CursorTypes.POINTING_HAND);
 		}
 		return y + rowH + 4;
+	}
+
+	/** Zeile "Vorschau  [▶ A] [▶ B] [▶ C] [▶ D]" unter der Auswahl der Drop-Animation. */
+	private int dropPreviewRow(GuiGraphicsExtractor g, int mx, int my, int cx, int cw, int y, int top, int bottom) {
+		int indent = 12, rowH = 18;
+		boolean enabled = SlayerConfig.get(SlayerOptions.RARE_DROP_EFFECTS);
+		boolean inView = my >= top && my < bottom && y + rowH > top && y < bottom;
+		g.fill(cx + 4, y - 1, cx + 5, y + rowH - 3, enabled ? Ui.PANEL_BORDER : 0xFF1A1F27);
+		Ui.draw(g, font, Lang.t("Vorschau ansehen", "Watch preview"), Ui.REGULAR, cx + 2 + indent, y + 3, enabled ? Ui.TEXT : Ui.TEXT_DIM);
+		String[] names = {"A", "B", "C", "D"};
+		int bw = 34, gap = 6;
+		int bx = cx + cw - 4 - (names.length * bw + (names.length - 1) * gap);
+		int selected = SlayerConfig.choice(SlayerOptions.RARE_DROP_STYLE);
+		for (int i = 0; i < names.length; i++) {
+			int x = bx + i * (bw + gap), by = y + 1;
+			boolean h = enabled && inView && Ui.inside(mx, my, x, by, bw, 14);
+			boolean sel = selected == i + 1;
+			Ui.box(g, x, by, bw, 14, 4, h ? 0xFF161B23 : sel ? 0xFF14223A : 0xFF11151B, h || sel ? Ui.BLUE_BORDER : 0xFF3A4250);
+			Ui.drawCentered(g, font, "▶ " + names[i], Ui.SMALL, x + bw / 2, by + 3, !enabled ? Ui.TEXT_DIM : h || sel ? Ui.TEXT : Ui.TEXT_MUTED, false);
+			if (h) {
+				int style = i + 1;
+				hotspots.add(new Ui.Hotspot(x, by, bw, 14,
+						() -> io.github.virtualplaygroundv1.hypixelslayer.client.profit.RareDropEffects.preview(style)));
+				g.requestCursor(CursorTypes.POINTING_HAND);
+			}
+		}
+		return y + rowH + 2;
 	}
 
 	private void addHotspot(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my, Runnable action) {
