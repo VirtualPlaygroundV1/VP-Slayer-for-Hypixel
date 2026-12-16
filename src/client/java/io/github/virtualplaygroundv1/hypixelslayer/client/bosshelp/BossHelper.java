@@ -121,6 +121,11 @@ public final class BossHelper {
 		boolean clotUp, lockAlerted;
 		long stoneSeen, flyStart;
 		double stoneGroundY = Double.NaN;
+		/** Stonewrath: Countdown im Schild ist vorbei (seit), letzte Debug-Höhe. */
+		long countdownEnd, lastHeightLog;
+		/** Lebende Clotgoyles (Schild-ID → Position) und Stellen, an denen einer gestorben ist (dort liegt der Kadaver). */
+		final Map<Integer, Vec3> clotLast = new HashMap<>();
+		final List<DeathSpot> deathSpots = new ArrayList<>();
 		/** Vampire: "HEILEN!" wurde gemeldet; wieder scharf, sobald du über der Schwelle bist. */
 		boolean healAlerted;
 		// Revenant
@@ -1159,6 +1164,32 @@ public final class BossHelper {
 	private static final List<Integer> clotgoyles = new ArrayList<>();
 	private static final List<Integer> cadavers = new ArrayList<>();
 	private static final Pattern CLOTGOYLE = Pattern.compile("Clotgoyle ([\\d,]+)/");
+	/** Kopf-Texturen an Todesstellen, schon ins Debug-Log geschrieben (um die Kadaver-Textur später fest einzutragen). */
+	private static final Set<String> loggedCadaverTex = new HashSet<>();
+
+	private record DeathSpot(Vec3 pos, long time) {}
+
+	/** Nächster Bloodfiend (egal wem er gehört) zu einem Objekt – so werden Ichor, Springs, Clotgoyles dem richtigen Boss zugeordnet. */
+	private static Boss nearestVampire(Minecraft mc, Entity e) {
+		Boss best = null;
+		double bestD = Double.MAX_VALUE;
+		for (Boss o : bosses.values()) {
+			if (o.type != Type.VAMPIRE) continue;
+			Entity c = o.mobId >= 0 ? mc.level.getEntity(o.mobId) : null;
+			if (c == null) c = mc.level.getEntity(o.plateId);
+			if (c == null) continue;
+			double d = c.distanceToSqr(e);
+			if (d < bestD) {
+				bestD = d;
+				best = o;
+			}
+		}
+		return best;
+	}
+
+	private static String fmt(Vec3 v) {
+		return String.format(Locale.ROOT, "%.1f %.1f %.1f", v.x, v.y, v.z);
+	}
 	/** Leben aus der Aktionsleiste ("20/40❤"), -1 = unbekannt. */
 	private static int playerHearts = -1;
 	private static long playerHeartsAt = 0;
@@ -1221,22 +1252,60 @@ public final class BossHelper {
 		// Killer Spring: ebenso über die Kopf-Textur ("KILLER SPRING 14.6s" im Schild ist nur der Countdown)
 		if (textureCache.size() > 500) textureCache.clear();
 		boolean ichorNow = false, springNow = false;
+		b.deathSpots.removeIf(s -> t - s.time() > 40_000);
+		Set<Integer> aliveNow = new HashSet<>();
+		List<ArmorStand> heads = new ArrayList<>();
 		for (ArmorStand stand : mc.level.getEntitiesOfClass(ArmorStand.class, center.getBoundingBox().inflate(20))) {
 			String tex = standTexture(stand);
 			if (ICHOR_TEXTURE.equals(tex)) {
+				// Mehrere Bloodfiends nebeneinander: Ichor/Spring gehört dem nächsten Boss (Test 3: Ichor eines fremden Bosses gemeldet)
+				if (nearestVampire(mc, stand) != b) continue;
 				ichorNow = true;
 				ichors.add(stand.getId());
 			} else if (SPRING_TEXTURE.equals(tex)) {
+				if (nearestVampire(mc, stand) != b) continue;
 				springNow = true;
 				springs.add(stand.getId());
+			} else if (!tex.isEmpty()) {
+				heads.add(stand);
 			} else if (stand.hasCustomName() && stand.getCustomName() != null) {
-				// Stonewrath #1: "Clotgoyle 70/70❤" über einem Spieler-NPC; mit 0 Leben bleibt er als Kadaver liegen
+				// Stonewrath #1: "Clotgoyle 70/70❤" über einem Spieler-NPC
 				Matcher cm = CLOTGOYLE.matcher(Sidebar.clean(stand.getCustomName().getString()));
-				if (cm.find()) {
+				if (cm.find() && nearestVampire(mc, stand) == b) {
 					int hp = Integer.parseInt(cm.group(1).replace(",", ""));
-					(hp > 0 ? clotgoyles : cadavers).add(clotBody(mc, stand, b.mobId));
+					int body = clotBody(mc, stand, b.mobId);
+					Entity be = mc.level.getEntity(body >= 0 ? body : -body - 1);
+					Vec3 pos = be != null ? be.position() : stand.position();
+					if (hp > 0) {
+						clotgoyles.add(body);
+						aliveNow.add(stand.getId());
+						b.clotLast.put(stand.getId(), pos);
+					}
 				}
 			}
+		}
+		// Gestorbene Clotgoyles (Schild weg oder 0 Leben): dort liegt danach der Kadaver
+		for (Iterator<Map.Entry<Integer, Vec3>> it = b.clotLast.entrySet().iterator(); it.hasNext(); ) {
+			Map.Entry<Integer, Vec3> e = it.next();
+			if (aliveNow.contains(e.getKey())) continue;
+			b.deathSpots.add(new DeathSpot(e.getValue(), t));
+			debug("Clotgoyle tot bei " + fmt(e.getValue()));
+			it.remove();
+		}
+		// Kadaver: Rüstungsständer mit Kopf an einer Todesstelle. Die Textur wird gelernt und ins Log geschrieben.
+		for (ArmorStand stand : heads) {
+			String tex = standTexture(stand);
+			boolean known = false;
+			{
+				for (DeathSpot s : b.deathSpots) {
+					if (Math.hypot(stand.getX() - s.pos().x, stand.getZ() - s.pos().z) < 1.6 && Math.abs(stand.getY() - s.pos().y) < 3) {
+						known = true;
+						if (loggedCadaverTex.add(tex)) debug("Kopf an Todesstelle (Kadaver?), Textur: " + tex);
+						break;
+					}
+				}
+			}
+			if (known && nearestVampire(mc, stand) == b) cadavers.add(-stand.getId() - 1);
 		}
 		stonewrath(mc, b, up, t);
 		if (ichorNow && !b.ichorUp) {
@@ -1318,10 +1387,11 @@ public final class BossHelper {
 		Entity mob = b.mobId >= 0 ? mc.level.getEntity(b.mobId) : null;
 		if (up.contains("STONEWRATH")) {
 			if (t - b.stoneSeen > 2_000) {
-				// neues Auftreten: Countdown, danach fliegt der Boss hoch
+				// neues Auftreten: Countdown ("STONEWRATH 3.0s"), danach fliegt der Boss hoch und zielt 2 s auf dich
 				debug("Stonewrath, Kadaver: " + cadavers.size() + ", Schild: " + b.stack);
-				b.stoneGroundY = mob != null ? mob.getY() : -1;
+				b.stoneGroundY = Double.POSITIVE_INFINITY;
 				b.flyStart = 0;
+				b.countdownEnd = 0;
 				b.lockAlerted = false;
 				if (own) alert(SlayerOptions.VAMP_STONEWRATH_POPUP, "stone" + b.plateId + "_" + t, "STONEWRATH!",
 						cadavers.isEmpty() ? Lang.t("Boss zielt gleich auf dich", "Boss is about to aim at you")
@@ -1329,27 +1399,37 @@ public final class BossHelper {
 						SlayerOptions.alertColor(SlayerOptions.VAMP_STONEWRATH_COLOR, 0xB0B0B0), true);
 			}
 			b.stoneSeen = t;
+			// Boden = tiefste Höhe während des Countdowns (der kleine SPECTRAL-Sprung zählt so nicht als Abflug, Test 3)
+			if (mob != null) b.stoneGroundY = Math.min(b.stoneGroundY, mob.getY());
 		}
 		if (Double.isNaN(b.stoneGroundY)) return;
-		if (b.flyStart == 0) {
-			boolean risen = mob != null && b.stoneGroundY >= 0 && mob.getY() > b.stoneGroundY + 2.5;
-			// Ersatz, falls der Boss nicht zu sehen ist: Countdown im Schild ist vorbei
-			boolean countdownOver = !up.contains("STONEWRATH") && t - b.stoneSeen > 300;
-			if (risen || countdownOver) {
-				b.flyStart = t;
-				debug("Stonewrath: Boss fliegt (" + (risen ? "Höhe" : "Countdown vorbei") + ")");
-			} else if (t - b.stoneSeen > 10_000) {
-				b.stoneGroundY = Double.NaN;
-			}
-			return;
+		boolean ground = b.stoneGroundY != Double.POSITIVE_INFINITY;
+		if (SlayerConfig.get(SlayerOptions.DEBUG) && mob != null && ground && t - b.lastHeightLog >= 250) {
+			b.lastHeightLog = t;
+			debug("Stonewrath: Boss-Höhe " + String.format(Locale.ROOT, "%+.1f", mob.getY() - b.stoneGroundY)
+					+ (b.countdownEnd > 0 ? " (" + (t - b.countdownEnd) + " ms nach Countdown)" : " (Countdown)"));
 		}
-		if (!b.lockAlerted && t - b.flyStart >= 2_000) {
+		if (up.contains("STONEWRATH")) return;
+		if (b.countdownEnd == 0) {
+			b.countdownEnd = t;
+			debug("Stonewrath: Countdown vorbei");
+		}
+		if (b.flyStart == 0) {
+			boolean risen = mob != null && ground && mob.getY() > b.stoneGroundY + 2.5;
+			// Ersatz, falls der Boss nicht zu sehen ist oder nicht steigt
+			if (risen || t - b.countdownEnd > 1_500) {
+				b.flyStart = risen ? t : b.countdownEnd + 500;
+				debug("Stonewrath: Boss fliegt (" + (risen ? "Höhe" : "geschätzt") + ", " + (b.flyStart - b.countdownEnd) + " ms nach Countdown)");
+			}
+		}
+		if (b.flyStart > 0 && !b.lockAlerted && t - b.flyStart >= 2_000) {
 			b.lockAlerted = true;
-			b.stoneGroundY = Double.NaN;
 			if (own) alert(SlayerOptions.VAMP_STONEWRATH_POPUP, "lock" + b.plateId + "_" + t, Lang.t("RAUS!", "MOVE!"),
 					Lang.t("Ziel steht fest – raus aus der Explosion", "Target locked – get out of the blast"),
 					SlayerOptions.alertColor(SlayerOptions.VAMP_STONEWRATH_COLOR, 0xB0B0B0), true);
 		}
+		// Höhe noch etwas weiter loggen (Explosion/Landung), dann Phase beenden
+		if (t - b.countdownEnd > 8_000) b.stoneGroundY = Double.NaN;
 	}
 
 	// ------------------------------------------------------------------ Chat
@@ -1825,7 +1905,9 @@ public final class BossHelper {
 				box = lerpBox(t, partial).inflate(0.1);
 			} else {
 				Vec3 p = t.getPosition(partial);
-				box = new AABB(p.x - 0.4, p.y - 1.9, p.z - 0.4, p.x + 0.4, p.y + 0.1, p.z + 0.4);
+				box = t.hasCustomName()
+						? new AABB(p.x - 0.4, p.y - 1.9, p.z - 0.4, p.x + 0.4, p.y + 0.1, p.z + 0.4) // Namensschild über dem Körper
+						: new AABB(p.x - 0.4, p.y + 1.3, p.z - 0.4, p.x + 0.4, p.y + 2.1, p.z + 0.4); // Kopf auf dem Ständer (Kadaver)
 			}
 			Gizmos.cuboid(box, GizmoStyle.strokeAndFill(color, 3f, fill)).setAlwaysOnTop();
 			Gizmos.billboardText(label, new Vec3(box.getCenter().x, box.maxY + 0.5, box.getCenter().z),
