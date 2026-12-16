@@ -633,7 +633,7 @@ public class SlayerSettingsScreen extends Screen {
 	public boolean keyPressed(KeyEvent event) {
 		if (picker != null) {
 			if (picker.keyPressed(event.key())) return true;
-			if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
+			if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) {
 				picker = null;
 				SlayerConfig.save();
 				return true;

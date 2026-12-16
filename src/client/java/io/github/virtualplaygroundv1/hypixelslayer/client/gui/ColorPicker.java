@@ -7,7 +7,7 @@ import io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerOptions;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.Locale;
 
@@ -185,11 +185,11 @@ public final class ColorPicker {
 	public boolean keyPressed(int key) {
 		if (!hexFocused) return false;
 		switch (key) {
-			case GLFW.GLFW_KEY_BACKSPACE -> {
+			case InputConstants.KEY_BACKSPACE -> {
 				if (!hex.isEmpty()) hex = hex.substring(0, hex.length() - 1);
 			}
-			case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> commitHex();
-			case GLFW.GLFW_KEY_ESCAPE -> {
+			case InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> commitHex();
+			case InputConstants.KEY_ESCAPE -> {
 				hexFocused = false;
 				setFromRgb(rgb());
 			}
