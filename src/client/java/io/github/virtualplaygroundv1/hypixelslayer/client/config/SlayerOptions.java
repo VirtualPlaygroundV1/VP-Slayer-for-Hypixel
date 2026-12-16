@@ -1,4 +1,4 @@
-package io.github.virtualplaygroundv1.hypixelslayer.client.config;
+		return TEST_MARKED.contains(o);package io.github.virtualplaygroundv1.hypixelslayer.client.config;
 
 import io.github.virtualplaygroundv1.hypixelslayer.client.Lang;
 import io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerConfig.Option;
@@ -999,10 +999,9 @@ public final class SlayerOptions {
 			PROFIT_VAMP_UNIT, ALERT_DURATION,
 			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
 			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR,
-			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR,
-			ALERT_SIZE, HUD_AREA_ONLY);
+			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR);
 
-	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED oder Farbwähler (neu, alle Schriftfarben). */
+	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED. */
 	public static boolean testMarked(Option o) {
 		return TEST_MARKED.contains(o) || isColor(o);
 	}

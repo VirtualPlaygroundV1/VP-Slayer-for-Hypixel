@@ -193,13 +193,10 @@ public class SlayerSettingsScreen extends Screen {
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("Meldungen")) {
-			int rowY = y;
 			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Meldungen verschieben", "Move Alerts"),
 					Lang.t("Position und Größe der Bildschirm-Meldungen ändern (Mausrad = Größe).",
 							"Change position and size of the on-screen alerts (mouse wheel = size)."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
-			// VORÜBERGEHEND (Test): neue Funktion gelb umranden
-			testOutline(g, cx - 3, rowY - 4, cw + 6, 36, top, bottom);
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("Profit")) {
