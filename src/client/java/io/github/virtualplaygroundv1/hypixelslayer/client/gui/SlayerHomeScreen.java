@@ -132,9 +132,10 @@ public class SlayerHomeScreen extends Screen {
 		tile(g, x0, y, third, tileH, Items.ENDER_EYE, Lang.t("Boss-Hilfe", "Boss Helper"),
 				Lang.t("Phasen, Hitbox, Warnungen", "Phases, hitbox, warnings"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, "Boss-Hilfen")));
-		// Geplant, noch ohne Funktion (nicht klickbar)
 		tile(g, x0 + third + gap, y, third, tileH, Items.DIAMOND_CHESTPLATE, Lang.t("Slayer-Gear-Helfer", "Slayer Gear Helper"),
-				Lang.t("Kommt bald", "Coming soon"), false, null, mx, my, null);
+				Lang.t("Profil und Ausrüstungs-Check", "Profile and gear check"), false, null, mx, my,
+				() -> minecraft.gui.setScreen(new GearProfileScreen(this)));
+		// Geplant, noch ohne Funktion (nicht klickbar)
 		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.KNOWLEDGE_BOOK, Lang.t("Slayer-Guides", "Slayer Guides"),
 				Lang.t("Kommt bald", "Coming soon"), false, null, mx, my, null);
 
