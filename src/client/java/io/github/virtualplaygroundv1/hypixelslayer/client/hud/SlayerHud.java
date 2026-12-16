@@ -297,7 +297,9 @@ public final class SlayerHud {
 		for (io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.Entry g : io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.list(type)) {
 			boolean ok = io.github.virtualplaygroundv1.hypixelslayer.client.gear.GearList.Check.present(g);
 			String amount = g.amount > 1 ? " ×" + g.amount : "";
-			rows.add(Row.text(ok ? "✔ " : "✘ ", g.name + amount + (g.required ? "" : Lang.t(" (optional)", " (optional)")), ok ? GREEN : RED));
+			// Fehlende Optional-Items grau statt rot: sie lösen auch keine Warnung aus
+			int color = ok ? GREEN : g.required ? RED : 0xFF8A93A0;
+			rows.add(Row.text(ok ? "✔ " : g.required ? "✘ " : "– ", g.name + amount + (g.required ? "" : " (optional)"), color));
 		}
 		return rows;
 	}

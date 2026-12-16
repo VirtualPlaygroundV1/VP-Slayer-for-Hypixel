@@ -153,6 +153,15 @@ public final class SlayerProfitTracker {
 
 	// ------------------------------------------------------------------ Zugriff
 
+	/** Beginn der laufenden Session eines Slayers ("Revenant Horror", alle Tiers), 0 = keine Session. */
+	public static long sessionStartOf(String type) {
+		long best = 0;
+		for (Map.Entry<String, Long> e : sessionStarts.entrySet()) {
+			if (e.getKey().startsWith(type) && (best == 0 || e.getValue() < best)) best = e.getValue();
+		}
+		return best;
+	}
+
 	public static boolean isEnabled() {
 		return SlayerConfig.get(SlayerOptions.PROFIT_ENABLED);
 	}

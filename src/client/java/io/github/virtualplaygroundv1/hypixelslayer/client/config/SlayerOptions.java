@@ -851,8 +851,15 @@ public final class SlayerOptions {
 			"Fehlt beim Quest-Start ein Pflicht-Item aus deiner Gear-Liste, kommt \"AUSRÜSTUNG FEHLT!\" und eine Chat-Zeile mit allem, was fehlt.", true)
 			.en("Warning at Quest Start", "If a required item from your gear list is missing when a quest starts, you get \"GEAR MISSING!\" and a chat line listing everything missing.");
 	public static final Option GEAR_HUD = new Option("gear_hud", "Meldungen", "Gear-Helfer", "Gear-Kästchen beim Quest-Start",
-			"Zeigt beim Quest-Start 10 Sekunden lang ein kleines Kästchen mit deiner Gear-Liste (grün = dabei, rot = fehlt). Verschieben im Overlay-Editor.", true)
-			.en("Gear Box at Quest Start", "Shows a small box with your gear list for 10 seconds when a quest starts (green = there, red = missing). Move it in the overlay editor.");
+			"Zeigt beim Quest-Start 10 Sekunden lang ein kleines Kästchen mit deiner Gear-Liste (grün = dabei, rot = fehlt, grau = Optional fehlt). Verschieben im Overlay-Editor.", true)
+			.en("Gear Box at Quest Start", "Shows a small box with your gear list for 10 seconds when a quest starts (green = there, red = missing, grey = optional missing). Move it in the overlay editor.");
+	public static final Option GEAR_HUD_WHEN = Option.select(GEAR_HUD, "gear_hud_when", "Wann anzeigen",
+					"Bei jeder Slayer-Quest oder nur bei der ersten Quest einer neuen Session dieses Slayers "
+							+ "(nach Spielstart oder nachdem die Session im Profit-Tracker beendet wurde).",
+					0, "Bei jeder Quest", "Bei Session-Start")
+			.en("When to Show", "At every slayer quest or only at the first quest of a new session of this slayer "
+					+ "(after starting the game or after the session was ended in the profit tracker).")
+			.choicesEn("Every quest", "Session start");
 
 	public static final Option MAYOR_ALERT = new Option("mayor_alert", "Meldungen", "Mayor", "Aatrox-Meldung",
 			"Meldet, wenn Aatrox (als Mayor oder Minister) mit Slayer-Perks ins Amt kommt und wenn seine Perks enden.", true)
@@ -1010,7 +1017,7 @@ public final class SlayerOptions {
 			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
 			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR,
 			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR,
-			GEAR_WARN, GEAR_WARN_POPUP, GEAR_WARN_COLOR, GEAR_HUD);
+			GEAR_WARN, GEAR_WARN_POPUP, GEAR_WARN_COLOR, GEAR_HUD, GEAR_HUD_WHEN);
 
 	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED. */
 	public static boolean testMarked(Option o) {
@@ -1063,7 +1070,7 @@ public final class SlayerOptions {
 				TITLE_COCOON, TITLE_COCOON_COLOR,
 				COCOON_BOSSES, COCOON_MINIBOSSES, COCOON_MOBS,
 				BUFF_ALERT, BUFF_GOD, BUFF_COOKIE, BUFF_WISP, BUFF_GUMMY, BUFF_WARN_MINUTES, BUFF_ONLY_SLAYER, BUFF_COLOR,
-				GEAR_WARN, GEAR_WARN_POPUP, GEAR_WARN_COLOR, GEAR_HUD,
+				GEAR_WARN, GEAR_WARN_POPUP, GEAR_WARN_COLOR, GEAR_HUD, GEAR_HUD_WHEN,
 				MAYOR_ALERT, MAYOR_COLOR,
 				// Sounds
 				SOUND_SPAWN_SOON, SOUND_SPAWN, SOUND_KILL, SOUND_COCOON, SOUND_BUFF, SOUND_GOAL));

@@ -81,13 +81,73 @@ public final class GearList {
 			this.kind = kind;
 		}
 
-		/** Symbol: das echte Item, wenn es dabei ist (mit Kopf-Textur), sonst das gespeicherte Minecraft-Item. */
+		/** Gespeichertes Symbol mit Modell/Kopf-Textur (JSON), damit es auch ohne das Item richtig aussieht. */
+		public String iconData;
+
+		/** Symbol: das echte Item, wenn es dabei ist (mit Kopf-Textur), sonst das gespeicherte Symbol. */
 		public ItemStack iconStack() {
 			ItemStack live = Check.find(id);
-			if (live != null) return live;
+			if (live != null) {
+				if (iconData == null) {
+					iconData = encodeIcon(live);
+					if (iconData != null) save();
+				}
+				return live;
+			}
+			if (iconData != null) {
+				ItemStack st = decodeIcon(iconData);
+				if (st != null) return st;
+			}
 			Identifier key = icon == null ? null : Identifier.tryParse(icon);
 			Item item = key == null ? Items.BARRIER : BuiltInRegistries.ITEM.getValue(key);
 			return new ItemStack(item == null ? Items.BARRIER : item);
+		}
+	}
+
+	// ------------------------------------------------------------------ Symbole speichern
+
+	private static final Map<String, ItemStack> ICON_CACHE = new java.util.HashMap<>();
+
+	private static <T> void copyComponent(ItemStack from, ItemStack to, net.minecraft.core.component.DataComponentType<T> type) {
+		T v = from.get(type);
+		if (v != null) to.set(type, v);
+	}
+
+	/**
+	 * Nur das Aussehen eines Items als JSON (Item, Modell, Kopf-Textur, Farbe, Glanz). SkyBlock-Ausrüstung ist z. B.
+	 * Papier mit eigenem Modell, daher reicht der Item-Name allein nicht. null, wenn es nicht geht.
+	 */
+	public static String encodeIcon(ItemStack stack) {
+		Minecraft mc = Minecraft.getInstance();
+		if (stack == null || stack.isEmpty() || mc.level == null) return null;
+		try {
+			ItemStack look = new ItemStack(stack.getItem());
+			copyComponent(stack, look, net.minecraft.core.component.DataComponents.ITEM_MODEL);
+			copyComponent(stack, look, net.minecraft.core.component.DataComponents.PROFILE);
+			copyComponent(stack, look, net.minecraft.core.component.DataComponents.DYED_COLOR);
+			copyComponent(stack, look, net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+			copyComponent(stack, look, net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
+			var ops = mc.level.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+			return ItemStack.CODEC.encodeStart(ops, look).result().map(Object::toString).orElse(null);
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	/** Gegenstück zu {@link #encodeIcon}; Ergebnis wird zwischengespeichert. */
+	public static ItemStack decodeIcon(String json) {
+		if (json == null || json.isEmpty()) return null;
+		ItemStack cached = ICON_CACHE.get(json);
+		if (cached != null) return cached;
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null) return null;
+		try {
+			var ops = mc.level.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+			ItemStack st = ItemStack.CODEC.parse(ops, com.google.gson.JsonParser.parseString(json)).result().orElse(null);
+			if (st != null) ICON_CACHE.put(json, st);
+			return st;
+		} catch (Exception e) {
+			return null;
 		}
 	}
 
@@ -97,6 +157,8 @@ public final class GearList {
 		List<String> equipmentIds = new ArrayList<>();
 		List<String> equipmentIcons = new ArrayList<>();
 		List<String> equipmentNames = new ArrayList<>();
+		/** 2 = Ausrüstung aus dem Menü "Equipment Sets" gelesen (ältere Daten kamen aus falschen Feldern). */
+		int equipmentVersion = 0;
 	}
 
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("hypixelslayer_gear.json");
@@ -137,6 +199,7 @@ public final class GearList {
 			for (Entry o : l) known |= o.id.equals(f.id());
 			if (known) continue;
 			Entry e = new Entry(f.id(), f.name(), iconKey(f.stack()), f.kind());
+			e.iconData = encodeIcon(f.stack());
 			e.required = f.kind() != Kind.CONSUMABLE;
 			l.add(e);
 			added++;
@@ -161,6 +224,18 @@ public final class GearList {
 		return i < data.equipmentNames.size() ? data.equipmentNames.get(i) : null;
 	}
 
+	/** Symbol eines Ausrüstungs-Teils (mit Modell), Ersatz: Spielerkopf. */
+	public static ItemStack equipmentStack(int i) {
+		String s = equipmentIcon(i);
+		if (s != null && s.startsWith("{")) {
+			ItemStack st = decodeIcon(s);
+			if (st != null) return st;
+		}
+		Identifier key = s == null || s.isEmpty() ? null : Identifier.tryParse(s);
+		Item item = key == null ? Items.PLAYER_HEAD : BuiltInRegistries.ITEM.getValue(key);
+		return new ItemStack(item == null ? Items.PLAYER_HEAD : item);
+	}
+
 	// ------------------------------------------------------------------ Prüfung
 
 	/** Was gerade dabei ist und was fehlt. */
@@ -181,9 +256,7 @@ public final class GearList {
 			for (int i = 0; i < data.equipmentIds.size(); i++) {
 				String id = data.equipmentIds.get(i);
 				if (id == null || id.isEmpty()) continue;
-				Identifier key = Identifier.tryParse(equipmentIcon(i) == null ? "" : equipmentIcon(i));
-				Item item = key == null ? Items.PLAYER_HEAD : BuiltInRegistries.ITEM.getValue(key);
-				out.add(new Found(id, equipmentName(i) != null ? equipmentName(i) : SkyblockItems.displayName(id), new ItemStack(item), Kind.EQUIPMENT));
+				out.add(new Found(id, equipmentName(i) != null ? equipmentName(i) : SkyblockItems.displayName(id), equipmentStack(i), Kind.EQUIPMENT));
 			}
 			return out;
 		}
@@ -223,6 +296,9 @@ public final class GearList {
 			for (ItemStack st : mc.player.getInventory().getNonEquipmentItems()) {
 				if (id.equals(SkyblockItems.internalName(st))) return st;
 			}
+			for (int i = 0; i < data.equipmentIds.size(); i++) {
+				if (id.equals(data.equipmentIds.get(i))) return equipmentStack(i);
+			}
 			return null;
 		}
 
@@ -245,28 +321,76 @@ public final class GearList {
 
 	// ------------------------------------------------------------------ Ausrüstungs-Menü mitlesen
 
-	/** Hypixel-Menü "Your Equipment and Stats": Halskette, Umhang, Gürtel, Handschuhe stehen in der zweiten Spalte. */
-	private static final int[] EQUIPMENT_SLOTS = {10, 19, 28, 37};
+	/**
+	 * Hypixel-Menü "(1/2) Equipment Sets" (/equipment), aufgebaut wie der Kleiderschrank: jede Spalte ist ein Set,
+	 * Zeile 1-4 = Halskette, Umhang, Gürtel, Handschuhe, Zeile 5 (Slot 36-44) = Knopf des Sets. Das angelegte Set hat
+	 * einen grünen Farbstoff bzw. "Equipped" im Namen. Altes Menü "Your Equipment and Stats": zweite Spalte (10/19/28/37).
+	 */
+	private static final int[] OLD_MENU_SLOTS = {10, 19, 28, 37};
+	private static String lastDumped = "";
 
 	public static void onContainer(AbstractContainerScreen<?> screen) {
 		String title = Sidebar.clean(screen.getTitle().getString());
 		if (!title.contains("Equipment")) return;
-		List<String> ids = new ArrayList<>(), icons = new ArrayList<>(), names = new ArrayList<>();
 		List<Slot> slots = screen.getMenu().slots;
-		for (int idx : EQUIPMENT_SLOTS) {
-			ItemStack st = idx < slots.size() ? slots.get(idx).getItem() : ItemStack.EMPTY;
-			String id = SkyblockItems.internalName(st);
-			ids.add(id == null ? "" : id);
-			icons.add(st.isEmpty() ? "" : iconKey(st));
-			names.add(id == null ? "" : Sidebar.clean(st.getHoverName().getString()));
+		dumpEquipmentMenu(title, slots);
+		int[] read;
+		if (title.contains("Equipment Sets")) {
+			int column = -1;
+			for (int c = 0; c < 9; c++) {
+				int idx = 36 + c;
+				if (idx >= slots.size()) break;
+				ItemStack button = slots.get(idx).getItem();
+				if (button.isEmpty()) continue;
+				String n = Sidebar.clean(button.getHoverName().getString()).toLowerCase(java.util.Locale.ROOT);
+				if (iconKey(button).contains("lime") || (n.contains("equipped") && !n.contains("unequipped"))) {
+					column = c;
+					break;
+				}
+			}
+			// Kein angelegtes Set auf dieser Seite (oder Menü lädt noch): nichts ändern
+			if (column < 0) return;
+			read = new int[] {column, 9 + column, 18 + column, 27 + column};
+		} else {
+			read = OLD_MENU_SLOTS;
 		}
-		if (ids.equals(data.equipmentIds)) return;
+		List<String> ids = new ArrayList<>(), icons = new ArrayList<>(), names = new ArrayList<>();
+		for (int idx : read) {
+			String id = SkyblockItems.internalName(idx < slots.size() ? slots.get(idx).getItem() : ItemStack.EMPTY);
+			ids.add(id == null ? "" : id);
+		}
 		// Menü noch nicht fertig geladen (alles leer): nichts überschreiben
 		if (ids.stream().allMatch(String::isEmpty) && !data.equipmentIds.isEmpty()) return;
+		if (ids.equals(data.equipmentIds) && data.equipmentVersion == 2) return;
+		for (int idx : read) {
+			ItemStack st = idx < slots.size() ? slots.get(idx).getItem() : ItemStack.EMPTY;
+			String id = SkyblockItems.internalName(st);
+			String icon = id == null ? null : encodeIcon(st);
+			icons.add(icon != null ? icon : st.isEmpty() || id == null ? "" : iconKey(st));
+			names.add(id == null ? "" : Sidebar.clean(st.getHoverName().getString()));
+		}
 		data.equipmentIds = ids;
 		data.equipmentIcons = icons;
 		data.equipmentNames = names;
+		data.equipmentVersion = 2;
 		save();
+		if (SlayerConfig.get(SlayerOptions.DEBUG)) HypixelSlayer.LOGGER.info("[Gear] Ausrüstung gelesen: {}", ids);
+	}
+
+	/** Debug: Aufbau des Ausrüstungs-Menüs ins Log schreiben (einmal pro Inhalt). */
+	private static void dumpEquipmentMenu(String title, List<Slot> slots) {
+		if (!SlayerConfig.get(SlayerOptions.DEBUG)) return;
+		StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < Math.min(54, slots.size()); i++) {
+			ItemStack st = slots.get(i).getItem();
+			if (st.isEmpty() || iconKey(st).contains("glass_pane")) continue;
+			sb.append("\n  Slot ").append(i).append(": ").append(Sidebar.clean(st.getHoverName().getString()))
+					.append(" [").append(SkyblockItems.internalName(st)).append(", ").append(iconKey(st)).append("]");
+		}
+		String dump = title + sb;
+		if (dump.equals(lastDumped)) return;
+		lastDumped = dump;
+		HypixelSlayer.LOGGER.info("[Gear] Menü '{}':{}", title, sb);
 	}
 
 	// ------------------------------------------------------------------ Warnung beim Quest-Start
@@ -275,6 +399,24 @@ public final class GearList {
 	/** Bis wann das Gear-Kästchen auf dem Bildschirm steht (System.currentTimeMillis). */
 	private static long hudUntil = 0;
 	private static String hudType = null;
+
+	/** Session, bei der das Kästchen zuletzt kam (Start-Zeit der Profit-Session, -1 = noch keine Session bekannt). */
+	private static final Map<String, Long> boxSession = new java.util.HashMap<>();
+
+	/** Einstellung "Wann anzeigen": immer, oder nur bei der ersten Quest einer neuen Session dieses Slayers. */
+	private static boolean showBoxNow(String type) {
+		long start = io.github.virtualplaygroundv1.hypixelslayer.client.profit.SlayerProfitTracker.sessionStartOf(type);
+		Long prev = boxSession.get(type);
+		boolean newSession;
+		if (prev == null) newSession = true;
+		else if (prev == -1L) {
+			// Erste Quest kam vor dem Session-Beginn im Tracker: diese Session gilt als schon angezeigt
+			if (start != 0) boxSession.put(type, start);
+			newSession = false;
+		} else newSession = start != prev;
+		if (newSession) boxSession.put(type, start == 0 ? -1L : start);
+		return SlayerConfig.choice(SlayerOptions.GEAR_HUD_WHEN) == 0 || newSession;
+	}
 
 	public static String hudType() {
 		return System.currentTimeMillis() < hudUntil ? hudType : null;
@@ -305,7 +447,7 @@ public final class GearList {
 		String type = currentType();
 		if (type == null || !hasList(type)) return;
 		List<Entry> missing = Check.missing(type, true);
-		if (SlayerConfig.get(SlayerOptions.GEAR_HUD)) {
+		if (SlayerConfig.get(SlayerOptions.GEAR_HUD) && showBoxNow(type)) {
 			hudType = type;
 			hudUntil = now + 10_000;
 		}
@@ -331,6 +473,12 @@ public final class GearList {
 				if (d.equipmentIds == null) d.equipmentIds = new ArrayList<>();
 				if (d.equipmentIcons == null) d.equipmentIcons = new ArrayList<>();
 				if (d.equipmentNames == null) d.equipmentNames = new ArrayList<>();
+				if (d.equipmentVersion < 2) {
+					// Alte Daten stammen aus falschen Feldern des neuen Menüs: verwerfen, bis /equipment neu gelesen wird
+					d.equipmentIds = new ArrayList<>();
+					d.equipmentIcons = new ArrayList<>();
+					d.equipmentNames = new ArrayList<>();
+				}
 				for (List<Entry> l : d.lists.values()) l.removeIf(e -> e == null || e.id == null);
 				data = d;
 			}
