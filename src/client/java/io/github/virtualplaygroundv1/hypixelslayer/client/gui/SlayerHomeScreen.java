@@ -135,9 +135,10 @@ public class SlayerHomeScreen extends Screen {
 		tile(g, x0 + third + gap, y, third, tileH, Items.DIAMOND_CHESTPLATE, Lang.t("Slayer-Gear-Helfer", "Slayer Gear Helper"),
 				Lang.t("Profil und Ausrüstungs-Check", "Profile and gear check"), false, null, mx, my,
 				() -> minecraft.gui.setScreen(new GearProfileScreen(this)));
-		// Geplant, noch ohne Funktion (nicht klickbar)
+		// Slayer-Guide (Hauptseite A, Unterseiten Zeitleiste und Coach)
 		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.KNOWLEDGE_BOOK, Lang.t("Slayer-Guides", "Slayer Guides"),
-				Lang.t("Kommt bald", "Coming soon"), false, null, mx, my, null);
+				Lang.t("Taktik, Ausrüstung, Coach", "Tactics, gear, coach"), false, null, mx, my,
+				() -> minecraft.gui.setScreen(new SlayerGuideScreen(this)));
 
 		// Reihe 5: Level-Prognose, Bank-Wächter, Verkaufen
 		y += tileH + gap;
