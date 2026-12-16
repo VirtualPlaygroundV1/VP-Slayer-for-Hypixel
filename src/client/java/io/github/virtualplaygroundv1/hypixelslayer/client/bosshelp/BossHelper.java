@@ -535,11 +535,11 @@ public final class BossHelper {
 			b.laserSince = now;
 			debug("Laser-Phase beginnt (Fahrzeug: " + mob.getVehicle().getClass().getSimpleName() + ")");
 			// Schlüssel pro Phase: der Boss hat mehrere Laser-Phasen pro Kampf (früher kam nur die erste)
-			if (on(SlayerOptions.EMAN_LASER)) alert("laser" + b.plateId + "_" + now, Lang.t("LASER-PHASE", "LASER PHASE"),
+			if (on(SlayerOptions.EMAN_LASER)) alert(SlayerOptions.EMAN_LASER_POPUP, "laser" + b.plateId + "_" + now, Lang.t("LASER-PHASE", "LASER PHASE"),
 					Lang.t("Boss unverwundbar – ausweichen", "Boss invulnerable – dodge"), SlayerOptions.alertColor(SlayerOptions.EMAN_LASER_COLOR, 0xC77DFF), true);
 		} else if (!laser && b.laser) {
 			debug("Laser-Phase vorbei nach " + (now - b.laserSince) / 1000.0 + " s (erwarteter langer Ritt " + expectedLongRide() / 1000.0 + " s)");
-			if (on(SlayerOptions.EMAN_LASER) && b.curHp != 0) alert("laserend" + b.plateId + "_" + now, Lang.t("LASER VORBEI!", "LASER OVER!"),
+			if (on(SlayerOptions.EMAN_LASER) && b.curHp != 0) alert(SlayerOptions.EMAN_LASER_POPUP, "laserend" + b.plateId + "_" + now, Lang.t("LASER VORBEI!", "LASER OVER!"),
 					Lang.t("Jetzt wieder Schaden machen", "Deal damage again"), SlayerOptions.alertColor(SlayerOptions.EMAN_LASER_COLOR, 0x4ADE80), false);
 		}
 		b.laser = laser;
@@ -552,10 +552,10 @@ public final class BossHelper {
 		if (on(SlayerOptions.EMAN_WEAPON) && b.curHp != 0) {
 			if (!shield && b.shieldShown) {
 				debug("Anzeige: Nahkampf / DPS");
-				alert("dps" + b.plateId + "_" + now, Lang.t("NAHKAMPF / DPS!", "MELEE / DPS!"), Lang.t("Schild ist weg", "Shield is down"), SlayerOptions.alertColor(SlayerOptions.EMAN_WEAPON_COLOR, 0x4ADE80), false);
+				alert(SlayerOptions.EMAN_WEAPON_POPUP, "dps" + b.plateId + "_" + now, Lang.t("NAHKAMPF / DPS!", "MELEE / DPS!"), Lang.t("Schild ist weg", "Shield is down"), SlayerOptions.alertColor(SlayerOptions.EMAN_WEAPON_COLOR, 0x4ADE80), false);
 			} else if (shield && !b.laser && (!b.shieldShown || b.shieldDuringLaser)) {
 				debug("Anzeige: Schild zerstören (" + b.hits + " Hits)");
-				alert("melee" + b.plateId + "_" + now, Lang.t("SCHILD ZERSTÖREN!", "SHIELD BREAK!"), b.hits + " Hits", SlayerOptions.alertColor(SlayerOptions.EMAN_WEAPON_COLOR, 0xE879F9), false);
+				alert(SlayerOptions.EMAN_WEAPON_POPUP, "melee" + b.plateId + "_" + now, Lang.t("SCHILD ZERSTÖREN!", "SHIELD BREAK!"), b.hits + " Hits", SlayerOptions.alertColor(SlayerOptions.EMAN_WEAPON_COLOR, 0xE879F9), false);
 			}
 		}
 		b.shieldDuringLaser = shield && b.laser;
@@ -582,7 +582,7 @@ public final class BossHelper {
 				flyingBeacons.add(e.getId());
 				ownBeaconPos.put(e.getId(), e.position());
 				ownBeaconSeen.put(e.getId(), now);
-				if (on(SlayerOptions.EMAN_BEACON)) alert("beaconthrow" + e.getId(), "BEACON!", Lang.t("Beacon fliegt – gleich zerstören", "Beacon incoming – break it"), SlayerOptions.alertColor(SlayerOptions.EMAN_BEACON_COLOR, 0xFF2E4D), true);
+				if (on(SlayerOptions.EMAN_BEACON)) alert(SlayerOptions.EMAN_BEACON_POPUP, "beaconthrow" + e.getId(), "BEACON!", Lang.t("Beacon fliegt – gleich zerstören", "Beacon incoming – break it"), SlayerOptions.alertColor(SlayerOptions.EMAN_BEACON_COLOR, 0xFF2E4D), true);
 				continue;
 			}
 			if (headPhase && head.is(Items.PLAYER_HEAD) && Sidebar.entityText(e).isEmpty()) {
@@ -591,7 +591,7 @@ public final class BossHelper {
 			}
 		}
 		if (count > b.heads && on(SlayerOptions.EMAN_HEADS)) {
-			alert("heads" + b.plateId + "_" + count, Lang.t("KÖPFE!", "SKULLS!"), count + Lang.t(" Köpfe wegschlagen", " heads to hit"), SlayerOptions.alertColor(SlayerOptions.EMAN_HEADS_COLOR, 0xC77DFF), true);
+			alert(SlayerOptions.EMAN_HEADS_POPUP, "heads" + b.plateId + "_" + count, Lang.t("KÖPFE!", "SKULLS!"), count + Lang.t(" Köpfe wegschlagen", " heads to hit"), SlayerOptions.alertColor(SlayerOptions.EMAN_HEADS_COLOR, 0xC77DFF), true);
 		}
 		b.heads = count;
 
@@ -614,7 +614,7 @@ public final class BossHelper {
 				if (!beacons.containsKey(pos) && !nearOwnBeacon(pos)) continue;
 				if (beacons.putIfAbsent(pos, now) == null) {
 					debug("Beacon-Block bei " + pos.toShortString());
-					if (on(SlayerOptions.EMAN_BEACON)) alert("beacon" + pos.asLong(), "BEACON!", Lang.t("Sofort zerstören!", "Break it now!"), SlayerOptions.alertColor(SlayerOptions.EMAN_BEACON_COLOR, 0xFF2E4D), true);
+					if (on(SlayerOptions.EMAN_BEACON)) alert(SlayerOptions.EMAN_BEACON_POPUP, "beacon" + pos.asLong(), "BEACON!", Lang.t("Sofort zerstören!", "Break it now!"), SlayerOptions.alertColor(SlayerOptions.EMAN_BEACON_COLOR, 0xFF2E4D), true);
 				}
 			}
 		}
@@ -700,7 +700,7 @@ public final class BossHelper {
 				debug("Dämon " + demonName(b) + " von " + b.owner + " (Mob " + (b.mobId >= 0 && mc.level.getEntity(b.mobId) != null
 						? mc.level.getEntity(b.mobId).getClass().getSimpleName() : "nicht gefunden") + ", Attunement " + b.liveAttunement + ")");
 				if (on(SlayerOptions.BLAZE_DEMONS)) {
-					alert("demon" + b.plateId, Lang.t("DÄMON: ", "DEMON: ") + demonName(b).toUpperCase(Locale.ROOT),
+					alert(SlayerOptions.BLAZE_DEMONS_POPUP, "demon" + b.plateId, Lang.t("DÄMON: ", "DEMON: ") + demonName(b).toUpperCase(Locale.ROOT),
 							b.liveAttunement != null ? daggerHint(mc, b.liveAttunement) : Lang.t("IMMUN", "IMMUNE"), SlayerOptions.alertColor(SlayerOptions.BLAZE_DEMONS_COLOR, 0xFF4D5E), true);
 				}
 			}
@@ -716,7 +716,7 @@ public final class BossHelper {
 				// Hypixel-Schild "7s 8 hits" sauber als "7 s · 8 Hits"
 				String pillar = m.group(1) + " s · " + m.group(2) + Lang.t(" Hits", " hits");
 				pillars.put(e.getId(), pillar);
-				if (on(SlayerOptions.BLAZE_PILLAR)) alert("pillar" + e.getId(), Lang.t("FEUERSÄULE!", "FIRE PILLAR!"), pillar, SlayerOptions.alertColor(SlayerOptions.BLAZE_PILLAR_COLOR, 0xFF8A00), true);
+				if (on(SlayerOptions.BLAZE_PILLAR)) alert(SlayerOptions.BLAZE_PILLAR_POPUP, "pillar" + e.getId(), Lang.t("FEUERSÄULE!", "FIRE PILLAR!"), pillar, SlayerOptions.alertColor(SlayerOptions.BLAZE_PILLAR_COLOR, 0xFF8A00), true);
 			}
 		}
 	}
@@ -740,6 +740,7 @@ public final class BossHelper {
 		b.attunement = att;
 		if (!on(SlayerOptions.BLAZE_DAGGER)) return;
 		String who = b.demon ? demonName(b).toUpperCase(Locale.ROOT) + " · " : "";
+		if (!SlayerConfig.active(SlayerOptions.BLAZE_DAGGER_POPUP)) return;
 		alertAlways(who + att, daggerHint(Minecraft.getInstance(), att), SlayerOptions.alertColor(SlayerOptions.BLAZE_DAGGER_COLOR, attColor(att)));
 	}
 
@@ -750,7 +751,7 @@ public final class BossHelper {
 	}
 
 	/**
-	 * Zeile unter dem Fadenkreuz: "SPIRIT · Deathripper Dagger · 4 Hits" (Dämonen mit Namen davor, "IMMUN" wenn man ihn
+	 * Zeile unter dem Fadenkreuz: "SPIRIT · 4 Hits" (Dämonen mit Namen davor, "IMMUN" wenn man ihn
 	 * gerade nicht treffen kann).
 	 */
 	private static void attunementLine(Minecraft mc, Boss b, List<String> texts, List<Integer> colors) {
@@ -762,7 +763,8 @@ public final class BossHelper {
 			return;
 		}
 		if (att == null) return;
-		StringBuilder line = new StringBuilder(who).append(att).append(" · ").append(daggerText(mc, att));
+		// Nur Modus und Treffer, ohne Waffennamen: "SPIRIT · 4 Hits"
+		StringBuilder line = new StringBuilder(who).append(att);
 		if (b.attHits >= 0) line.append(" · ").append(b.attHits).append(" Hits");
 		texts.add(line.toString());
 		colors.add(0xFF000000 | attColor(att));
@@ -840,7 +842,7 @@ public final class BossHelper {
 		boolean boom = b.stack.contains("Boom!");
 		if (boom && !b.boom) {
 			debug("Thermonuclear beginnt");
-			if (on(SlayerOptions.REV_THERMO)) alert("thermo" + b.plateId + "_" + System.currentTimeMillis() / 1000, "THERMONUCLEAR!",
+			if (on(SlayerOptions.REV_THERMO)) alert(SlayerOptions.REV_THERMO_POPUP, "thermo" + b.plateId + "_" + System.currentTimeMillis() / 1000, "THERMONUCLEAR!",
 					Lang.t("Explosion – weg vom Boss!", "Explosion – get away!"), SlayerOptions.alertColor(SlayerOptions.REV_THERMO_COLOR, 0xFF4D5E), true);
 		}
 		b.boom = boom;
@@ -848,14 +850,14 @@ public final class BossHelper {
 		boolean enraged = up.contains("ENRAGE");
 		if (enraged && !b.enraged) {
 			debug("Enrage beginnt");
-			if (on(SlayerOptions.REV_ENRAGE)) alert("enrage" + b.plateId + "_" + System.currentTimeMillis(), "ENRAGE!", Lang.t("Boss macht mehr Schaden", "Boss deals more damage"), SlayerOptions.alertColor(SlayerOptions.REV_ENRAGE_COLOR, 0xFF4D5E), true);
+			if (on(SlayerOptions.REV_ENRAGE)) alert(SlayerOptions.REV_ENRAGE_POPUP, "enrage" + b.plateId + "_" + System.currentTimeMillis(), "ENRAGE!", Lang.t("Boss macht mehr Schaden", "Boss deals more damage"), SlayerOptions.alertColor(SlayerOptions.REV_ENRAGE_COLOR, 0xFF4D5E), true);
 		}
 		b.enraged = enraged;
 		// Vorwarnung: gemessen 2026-12-09 stand ~6 s vor "ENRAGED" das Timer-Schild auf "Mad 02:19"
 		boolean mad = !enraged && MAD.matcher(b.stack).find();
 		if (mad && !b.mad) {
 			debug("Mad (Enrage kommt gleich)");
-			if (SlayerConfig.active(SlayerOptions.REV_ENRAGE_WARN)) alert("mad" + b.plateId + "_" + System.currentTimeMillis(),
+			if (SlayerConfig.active(SlayerOptions.REV_ENRAGE_WARN)) alert(SlayerOptions.REV_ENRAGE_WARN_POPUP, "mad" + b.plateId + "_" + System.currentTimeMillis(),
 					Lang.t("ENRAGE GLEICH!", "ENRAGE SOON!"), Lang.t("Boss macht gleich mehr Schaden", "Boss will deal more damage soon"), SlayerOptions.alertColor(SlayerOptions.REV_ENRAGE_WARN_COLOR, 0xFFB547), true);
 		} else if (!mad && b.mad) {
 			debug("Mad vorbei" + (enraged ? " – Enrage" : ""));
@@ -869,7 +871,7 @@ public final class BossHelper {
 			if (!isTnt) continue;
 			tnt.put(e.getId(), e instanceof PrimedTnt p ? p.getFuse() : -1);
 			if (on(SlayerOptions.REV_TNT) && e.distanceToSqr(mc.player) < 6 * 6) {
-				alert("tnt_" + System.currentTimeMillis() / 8000, "TNT!", Lang.t("Ausweichen!", "Dodge!"), SlayerOptions.alertColor(SlayerOptions.REV_TNT_COLOR, 0xFF4D5E), true);
+				alert(SlayerOptions.REV_TNT_POPUP, "tnt_" + System.currentTimeMillis() / 8000, "TNT!", Lang.t("Ausweichen!", "Dodge!"), SlayerOptions.alertColor(SlayerOptions.REV_TNT_COLOR, 0xFF4D5E), true);
 			}
 		}
 	}
@@ -943,11 +945,11 @@ public final class BossHelper {
 		boolean prot = pct > 0 || b.stack.contains("Protected") || pups > 0;
 		if (prot && !b.protectedPhase) {
 			debug("Welpen-Phase beginnt (" + pups + " Welpen)");
-			if (on(SlayerOptions.SVEN_PUPS)) alert("pups" + b.plateId + "_" + System.currentTimeMillis() / 1000, Lang.t("WELPEN!", "PUPS!"),
+			if (on(SlayerOptions.SVEN_PUPS)) alert(SlayerOptions.SVEN_PUPS_POPUP, "pups" + b.plateId + "_" + System.currentTimeMillis() / 1000, Lang.t("WELPEN!", "PUPS!"),
 					Lang.t("Welpen töten – Boss geschützt", "Kill the pups – boss protected"), SlayerOptions.alertColor(SlayerOptions.SVEN_PUPS_COLOR, 0xFFB547), true);
 		} else if (!prot && b.protectedPhase) {
 			debug("Welpen-Phase vorbei");
-			if (on(SlayerOptions.SVEN_PUPS)) alert("pupsend" + b.plateId + "_" + System.currentTimeMillis() / 1000, Lang.t("WELPEN WEG!", "PUPS GONE!"),
+			if (on(SlayerOptions.SVEN_PUPS)) alert(SlayerOptions.SVEN_PUPS_POPUP, "pupsend" + b.plateId + "_" + System.currentTimeMillis() / 1000, Lang.t("WELPEN WEG!", "PUPS GONE!"),
 					Lang.t("Jetzt wieder Schaden machen", "Deal damage again"), SlayerOptions.alertColor(SlayerOptions.SVEN_PUPS_COLOR, 0x4ADE80), false);
 		}
 		b.protectedPhase = prot;
@@ -971,7 +973,7 @@ public final class BossHelper {
 				debug("Besetzt: " + possessedName + " (Boss " + Format.fixedShort(b.curHp) + ")");
 				b.vulnAnnounced = 0; // neue Besetzung → der nächste Kill wird wieder gemeldet
 				if (on(SlayerOptions.SVEN_POSSESSED) && isOwn(b)) {
-					alert("poss" + b.plateId + "_" + possessed, Lang.t("TÖTE ", "KILL ") + possessedName.toUpperCase(Locale.ROOT) + " WOLF",
+					alert(SlayerOptions.SVEN_POSSESSED_POPUP, "poss" + b.plateId + "_" + possessed, Lang.t("TÖTE ", "KILL ") + possessedName.toUpperCase(Locale.ROOT) + " WOLF",
 							Lang.t("Der Boss steckt im " + possessedName + " Wolf", "The boss is inside the " + possessedName + " Wolf"), SlayerOptions.alertColor(SlayerOptions.SVEN_POSSESSED_COLOR, 0x4ADE80), true);
 				}
 			}
@@ -991,9 +993,9 @@ public final class BossHelper {
 			boolean wrong = pct > 0;
 			debug(wrong ? "Falscher Chief getötet: Spectrerush, Boss " + pct + " % geschützt" : "Richtiger Chief: Boss verwundbar");
 			if (on(SlayerOptions.SVEN_POSSESSED) && isOwn(b)) {
-				if (wrong) alert("wrong" + b.plateId + "_" + now / 3000, Lang.t("FALSCHER CHIEF!", "WRONG CHIEF!"),
+				if (wrong) alert(SlayerOptions.SVEN_POSSESSED_POPUP, "wrong" + b.plateId + "_" + now / 3000, Lang.t("FALSCHER CHIEF!", "WRONG CHIEF!"),
 						Lang.t("Spectrerush – Boss " + pct + " % geschützt", "Spectrerush – boss " + pct + "% protected"), SlayerOptions.alertColor(SlayerOptions.SVEN_POSSESSED_COLOR, 0xFF4D5E), true);
-				else alert("vuln" + b.plateId + "_" + now / 3000, Lang.t("VERWUNDBAR!", "VULNERABLE!"),
+				else alert(SlayerOptions.SVEN_POSSESSED_POPUP, "vuln" + b.plateId + "_" + now / 3000, Lang.t("VERWUNDBAR!", "VULNERABLE!"),
 						Lang.t("Jetzt Schaden auf den Boss", "Damage the boss now"), SlayerOptions.alertColor(SlayerOptions.SVEN_POSSESSED_COLOR, 0x4ADE80), true);
 			}
 		}
@@ -1112,7 +1114,7 @@ public final class BossHelper {
 		if (eggs == 0) b.eggAlerted = false;
 		if (eggs >= 4 && !b.eggAlerted && on(SlayerOptions.TARA_EGGS)) {
 			b.eggAlerted = true;
-			alert("eggs" + b.plateId + "_" + System.currentTimeMillis(), Lang.t("EIER ZERSTÖREN!", "KILL EGGS!"), "", SlayerOptions.alertColor(SlayerOptions.TARA_EGGS_COLOR, 0xFF8A00), true);
+			alert(SlayerOptions.TARA_EGGS_POPUP, "eggs" + b.plateId + "_" + System.currentTimeMillis(), Lang.t("EIER ZERSTÖREN!", "KILL EGGS!"), "", SlayerOptions.alertColor(SlayerOptions.TARA_EGGS_COLOR, 0xFF8A00), true);
 		}
 	}
 
@@ -1122,12 +1124,12 @@ public final class BossHelper {
 		String up = b.stack.toUpperCase(Locale.ROOT);
 		long t = System.currentTimeMillis();
 		if (up.contains("TWINCLAWS") && on(SlayerOptions.VAMP_TWINCLAWS)) {
-			alert("twin" + b.plateId + "_" + (t / 6_000), "TWINCLAWS!", Lang.t("Holy Ice benutzen!", "Use Holy Ice!"), SlayerOptions.alertColor(SlayerOptions.VAMP_TWINCLAWS_COLOR, 0x5EEAD4), true);
+			alert(SlayerOptions.VAMP_TWINCLAWS_POPUP, "twin" + b.plateId + "_" + (t / 6_000), "TWINCLAWS!", Lang.t("Holy Ice benutzen!", "Use Holy Ice!"), SlayerOptions.alertColor(SlayerOptions.VAMP_TWINCLAWS_COLOR, 0x5EEAD4), true);
 		}
 		boolean stake = b.stack.contains("҉") || (b.maxHp > 0 && b.curHp > 0 && b.curHp <= b.maxHp * 0.2);
-		if (stake && on(SlayerOptions.VAMP_STAKE)) alert("stake" + b.plateId, "STAKE!", Lang.t("Mit dem Steak Stake erledigen", "Finish it with the Steak Stake"), SlayerOptions.alertColor(SlayerOptions.VAMP_STAKE_COLOR, 0xFF4D5E), true);
-		if (up.contains("ICHOR") && on(SlayerOptions.VAMP_ICHOR)) alert("ichor" + b.plateId + "_" + (t / 10_000), "ICHOR!", Lang.t("Blutpfütze – ausweichen", "Blood pool – move"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFF4D5E), true);
-		if (up.contains("MANIA") && on(SlayerOptions.VAMP_ICHOR)) alert("mania" + b.plateId + "_" + (t / 10_000), "MANIA!", Lang.t("Boss im Rausch – aufpassen", "Boss in mania – careful"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFFB547), true);
+		if (stake && on(SlayerOptions.VAMP_STAKE)) alert(SlayerOptions.VAMP_STAKE_POPUP, "stake" + b.plateId, "STAKE!", Lang.t("Mit dem Steak Stake erledigen", "Finish it with the Steak Stake"), SlayerOptions.alertColor(SlayerOptions.VAMP_STAKE_COLOR, 0xFF4D5E), true);
+		if (up.contains("ICHOR") && on(SlayerOptions.VAMP_ICHOR)) alert(SlayerOptions.VAMP_ICHOR_POPUP, "ichor" + b.plateId + "_" + (t / 10_000), "ICHOR!", Lang.t("Blutpfütze – ausweichen", "Blood pool – move"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFF4D5E), true);
+		if (up.contains("MANIA") && on(SlayerOptions.VAMP_ICHOR)) alert(SlayerOptions.VAMP_ICHOR_POPUP, "mania" + b.plateId + "_" + (t / 10_000), "MANIA!", Lang.t("Boss im Rausch – aufpassen", "Boss in mania – careful"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFFB547), true);
 	}
 
 	// ------------------------------------------------------------------ Chat
@@ -1154,8 +1156,9 @@ public final class BossHelper {
 		return SlayerConfig.get(o);
 	}
 
-	/** Meldung einmal pro Schlüssel (innerhalb einer Minute). */
-	private static void alert(String key, String title, String sub, int color, boolean urgent) {
+	/** Meldung einmal pro Schlüssel (innerhalb einer Minute). Popup der Hilfe aus → keine Meldung. */
+	private static void alert(Option popup, String key, String title, String sub, int color, boolean urgent) {
+		if (!SlayerConfig.active(popup)) return;
 		if (recentAlerts.containsKey(key)) return;
 		recentAlerts.put(key, System.currentTimeMillis());
 		alertAlways(title, sub, color);
@@ -1377,7 +1380,7 @@ public final class BossHelper {
 					: b.hits > 0 ? "Hitshield (" + b.hits + ")"
 					: b.heads > 0 ? Lang.t("Köpfe (", "Skulls (") + b.heads + ")"
 					: Lang.t("Schaden", "Damage");
-			case INFERNO -> b.attunement != null ? b.attunement + (b.attHits >= 0 ? " ♨" + b.attHits : "") + " · " + dagger(b.attunement).split(" ")[0]
+			case INFERNO -> b.attunement != null ? b.attunement + (b.attHits >= 0 ? " · " + b.attHits + " Hits" : "")
 					: b.demon || !ownDemons().isEmpty() ? Lang.t("Dämonen", "Demons")
 					: Lang.t("Schaden", "Damage");
 			case REVENANT -> b.boom ? "Thermonuclear!" : Lang.t("Schaden", "Damage");

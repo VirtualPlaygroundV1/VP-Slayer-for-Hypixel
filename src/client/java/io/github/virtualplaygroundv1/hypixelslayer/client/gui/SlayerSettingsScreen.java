@@ -40,6 +40,8 @@ public class SlayerSettingsScreen extends Screen {
 	private final List<NumberArea> numberAreas = new ArrayList<>();
 	/** Zeilen mit Auswahl-Einstellung: Rechtsklick wählt die vorherige Möglichkeit. */
 	private final List<NumberArea> selectAreas = new ArrayList<>();
+	/** Auswahl-Einstellung unter der Maus: ←/→ wechseln die Möglichkeit. */
+	private Option hoveredSelect = null;
 	private String category = SlayerConfig.CATEGORIES.getFirst();
 	private String search = "";
 	private boolean searchFocused = false;
@@ -70,6 +72,7 @@ public class SlayerSettingsScreen extends Screen {
 		hotspots.clear();
 		numberAreas.clear();
 		selectAreas.clear();
+		hoveredSelect = null;
 
 		int pw = Math.min(width - 20, 480);
 		int ph = Math.min(height - 16, 300);
@@ -311,10 +314,11 @@ public class SlayerSettingsScreen extends Screen {
 					int sx = cx + cw - 4 - controlW, sy = y + (rowH - 6 - 14) / 2;
 					select(g, o, sx, sy, controlW, enabled, hover);
 					if (hover) {
-						// Links: nächste Möglichkeit, rechts: vorherige, Mausrad geht auch
+						// "<" (linke Hälfte der Auswahl) geht zurück, sonst weiter; Rechtsklick, Mausrad und ←/→ gehen auch
+						hotspots.add(new Ui.Hotspot(sx, sy, controlW / 2, 14, () -> cycle(o, -1)));
 						hotspots.add(new Ui.Hotspot(cx, Math.max(y - 3, top), cw, rowH, () -> cycle(o, 1)));
 						selectAreas.add(new NumberArea(cx, Math.max(y - 3, top), cw, rowH, o));
-						numberAreas.add(new NumberArea(sx, sy, controlW, 14, o));
+						hoveredSelect = o;
 						g.requestCursor(CursorTypes.POINTING_HAND);
 					}
 				} else {
@@ -489,6 +493,13 @@ public class SlayerSettingsScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+		for (NumberArea a : selectAreas) {
+			if (Ui.inside(mx, my, a.x(), a.y(), a.w(), a.h())) {
+				finishEditing();
+				cycle(a.option(), scrollY > 0 ? 1 : -1);
+				return true;
+			}
+		}
 		for (NumberArea a : numberAreas) {
 			if (Ui.inside(mx, my, a.x(), a.y(), a.w(), a.h())) {
 				finishEditing();
@@ -535,6 +546,10 @@ public class SlayerSettingsScreen extends Screen {
 					return true;
 				}
 			}
+		}
+		if (hoveredSelect != null && (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_LEFT || event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT)) {
+			cycle(hoveredSelect, event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT ? 1 : -1);
+			return true;
 		}
 		return super.keyPressed(event);
 	}

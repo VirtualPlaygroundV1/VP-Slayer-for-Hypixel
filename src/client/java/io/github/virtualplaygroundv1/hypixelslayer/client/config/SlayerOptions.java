@@ -71,6 +71,13 @@ public final class SlayerOptions {
 		return FONT_COLOR_VALUES[Math.max(0, Math.min(FONT_COLOR_VALUES.length - 1, i))];
 	}
 
+	/** Popup einer Boss-Hilfe einzeln abschaltbar; die Hilfe selbst (Markierung, Anzeige unterm Fadenkreuz) bleibt an. */
+	private static Option popupToggle(Option parent, String key) {
+		return new Option(parent, key, "Bildschirm-Meldung",
+				"Große Meldung in der Bildschirmmitte. Aus: nur die Hilfe selbst (Markierung, Anzeige unter dem Fadenkreuz), ohne Popup.", true)
+				.en("Screen Alert", "Big alert in the middle of the screen. Off: only the helper itself (marking, text below the crosshair), no popup.");
+	}
+
 	private static Option colorChoice(Option parent, String key) {
 		return Option.select(parent, key, "Schriftfarbe", "Farbe der großen Schrift dieser Meldung.", 0, ALERT_COLORS_DE)
 				.en("Text Color", "Color of the big text of this alert.")
@@ -800,6 +807,25 @@ public final class SlayerOptions {
 			"Schreibt alle Chat-Nachrichten bereinigt ins Log (latest.log). Hilft beim Anpassen der Erkennung.", false)
 			.en("Debug Log", "Writes all chat messages (cleaned) to the log (latest.log). Helps with tuning the detection.");
 
+	// Boss-Hilfen: Popup jeder Hilfe einzeln abschaltbar (die Hilfe selbst bleibt an)
+	public static final Option EMAN_BEACON_POPUP = popupToggle(EMAN_BEACON, "eman_beacon_popup");
+	public static final Option EMAN_LASER_POPUP = popupToggle(EMAN_LASER, "eman_laser_popup");
+	public static final Option EMAN_WEAPON_POPUP = popupToggle(EMAN_WEAPON, "eman_weapon_popup");
+	public static final Option EMAN_HEADS_POPUP = popupToggle(EMAN_HEADS, "eman_heads_popup");
+	public static final Option BLAZE_DAGGER_POPUP = popupToggle(BLAZE_DAGGER, "blaze_dagger_popup");
+	public static final Option BLAZE_PILLAR_POPUP = popupToggle(BLAZE_PILLAR, "blaze_pillar_popup");
+	public static final Option BLAZE_DEMONS_POPUP = popupToggle(BLAZE_DEMONS, "blaze_demons_popup");
+	public static final Option REV_THERMO_POPUP = popupToggle(REV_THERMO, "rev_thermo_popup");
+	public static final Option REV_TNT_POPUP = popupToggle(REV_TNT, "rev_tnt_popup");
+	public static final Option REV_ENRAGE_POPUP = popupToggle(REV_ENRAGE, "rev_enrage_popup");
+	public static final Option REV_ENRAGE_WARN_POPUP = popupToggle(REV_ENRAGE_WARN, "rev_enrage_warn_popup");
+	public static final Option SVEN_PUPS_POPUP = popupToggle(SVEN_PUPS, "sven_pups_popup");
+	public static final Option SVEN_POSSESSED_POPUP = popupToggle(SVEN_POSSESSED, "sven_possessed_popup");
+	public static final Option TARA_EGGS_POPUP = popupToggle(TARA_EGGS, "tara_eggs_popup");
+	public static final Option VAMP_TWINCLAWS_POPUP = popupToggle(VAMP_TWINCLAWS, "vamp_twinclaws_popup");
+	public static final Option VAMP_STAKE_POPUP = popupToggle(VAMP_STAKE, "vamp_stake_popup");
+	public static final Option VAMP_ICHOR_POPUP = popupToggle(VAMP_ICHOR, "vamp_ichor_popup");
+
 	// Schriftfarben aller übrigen Popup-Meldungen ("Standard" = bisherige Farbe der jeweiligen Meldung)
 	public static final Option RARE_DROP_COLOR = colorChoice(RARE_DROP_TITLE, "rare_drop_color");
 	public static final Option RNG_ALERT_COLOR = colorChoice(RNG_ALERT, "rng_alert_color");
@@ -810,23 +836,23 @@ public final class SlayerOptions {
 	public static final Option CARRY_PAYMENT_COLOR = colorChoice(CARRY_PAYMENT_ALERT, "carry_payment_color");
 	public static final Option CARRY_WRONG_TIER_COLOR = colorChoice(CARRY_WRONG_TIER, "carry_wrong_tier_color");
 	public static final Option MAYOR_COLOR = colorChoice(MAYOR_ALERT, "mayor_color");
-	public static final Option EMAN_BEACON_COLOR = colorChoice(EMAN_BEACON, "eman_beacon_color");
-	public static final Option EMAN_LASER_COLOR = colorChoice(EMAN_LASER, "eman_laser_color");
-	public static final Option EMAN_WEAPON_COLOR = colorChoice(EMAN_WEAPON, "eman_weapon_color");
-	public static final Option EMAN_HEADS_COLOR = colorChoice(EMAN_HEADS, "eman_heads_color");
-	public static final Option BLAZE_DAGGER_COLOR = colorChoice(BLAZE_DAGGER, "blaze_dagger_color");
-	public static final Option BLAZE_PILLAR_COLOR = colorChoice(BLAZE_PILLAR, "blaze_pillar_color");
-	public static final Option BLAZE_DEMONS_COLOR = colorChoice(BLAZE_DEMONS, "blaze_demons_color");
-	public static final Option REV_THERMO_COLOR = colorChoice(REV_THERMO, "rev_thermo_color");
-	public static final Option REV_TNT_COLOR = colorChoice(REV_TNT, "rev_tnt_color");
-	public static final Option REV_ENRAGE_COLOR = colorChoice(REV_ENRAGE, "rev_enrage_color");
-	public static final Option REV_ENRAGE_WARN_COLOR = colorChoice(REV_ENRAGE_WARN, "rev_enrage_warn_color");
-	public static final Option SVEN_PUPS_COLOR = colorChoice(SVEN_PUPS, "sven_pups_color");
-	public static final Option SVEN_POSSESSED_COLOR = colorChoice(SVEN_POSSESSED, "sven_possessed_color");
-	public static final Option TARA_EGGS_COLOR = colorChoice(TARA_EGGS, "tara_eggs_color");
-	public static final Option VAMP_TWINCLAWS_COLOR = colorChoice(VAMP_TWINCLAWS, "vamp_twinclaws_color");
-	public static final Option VAMP_STAKE_COLOR = colorChoice(VAMP_STAKE, "vamp_stake_color");
-	public static final Option VAMP_ICHOR_COLOR = colorChoice(VAMP_ICHOR, "vamp_ichor_color");
+	public static final Option EMAN_BEACON_COLOR = colorChoice(EMAN_BEACON_POPUP, "eman_beacon_color");
+	public static final Option EMAN_LASER_COLOR = colorChoice(EMAN_LASER_POPUP, "eman_laser_color");
+	public static final Option EMAN_WEAPON_COLOR = colorChoice(EMAN_WEAPON_POPUP, "eman_weapon_color");
+	public static final Option EMAN_HEADS_COLOR = colorChoice(EMAN_HEADS_POPUP, "eman_heads_color");
+	public static final Option BLAZE_DAGGER_COLOR = colorChoice(BLAZE_DAGGER_POPUP, "blaze_dagger_color");
+	public static final Option BLAZE_PILLAR_COLOR = colorChoice(BLAZE_PILLAR_POPUP, "blaze_pillar_color");
+	public static final Option BLAZE_DEMONS_COLOR = colorChoice(BLAZE_DEMONS_POPUP, "blaze_demons_color");
+	public static final Option REV_THERMO_COLOR = colorChoice(REV_THERMO_POPUP, "rev_thermo_color");
+	public static final Option REV_TNT_COLOR = colorChoice(REV_TNT_POPUP, "rev_tnt_color");
+	public static final Option REV_ENRAGE_COLOR = colorChoice(REV_ENRAGE_POPUP, "rev_enrage_color");
+	public static final Option REV_ENRAGE_WARN_COLOR = colorChoice(REV_ENRAGE_WARN_POPUP, "rev_enrage_warn_color");
+	public static final Option SVEN_PUPS_COLOR = colorChoice(SVEN_PUPS_POPUP, "sven_pups_color");
+	public static final Option SVEN_POSSESSED_COLOR = colorChoice(SVEN_POSSESSED_POPUP, "sven_possessed_color");
+	public static final Option TARA_EGGS_COLOR = colorChoice(TARA_EGGS_POPUP, "tara_eggs_color");
+	public static final Option VAMP_TWINCLAWS_COLOR = colorChoice(VAMP_TWINCLAWS_POPUP, "vamp_twinclaws_color");
+	public static final Option VAMP_STAKE_COLOR = colorChoice(VAMP_STAKE_POPUP, "vamp_stake_color");
+	public static final Option VAMP_ICHOR_COLOR = colorChoice(VAMP_ICHOR_POPUP, "vamp_ichor_color");
 
 	public static final List<Option> ALL = build();
 
@@ -859,12 +885,12 @@ public final class SlayerOptions {
 				CARRY_DONE_ALERT, CARRY_DONE_COLOR, CARRY_PAY_WARNING, CARRY_PAYMENT_ALERT, CARRY_PAYMENT_COLOR, CARRY_WRONG_TIER, CARRY_WRONG_TIER_COLOR,
 				// Boss-Hilfen
 				BH_HITBOX, BH_HIGHLIGHT, BH_MINIBOSS, BH_MARK_STYLE, BH_PARTY, BH_SOUND,
-				EMAN_BEACON, EMAN_BEACON_COLOR, EMAN_LASER, EMAN_LASER_COLOR, EMAN_HITS, EMAN_WEAPON, EMAN_WEAPON_COLOR, EMAN_HEADS, EMAN_HEADS_COLOR,
-				BLAZE_DAGGER, BLAZE_DAGGER_COLOR, BLAZE_PILLAR, BLAZE_PILLAR_COLOR, BLAZE_DEMONS, BLAZE_DEMONS_COLOR,
-				REV_THERMO, REV_THERMO_COLOR, REV_TNT, REV_TNT_COLOR, REV_ENRAGE, REV_ENRAGE_COLOR, REV_ENRAGE_WARN, REV_ENRAGE_WARN_COLOR,
-				SVEN_PUPS, SVEN_PUPS_COLOR, SVEN_POSSESSED, SVEN_POSSESSED_COLOR, SVEN_TRACER, SVEN_HIDE_OTHERS,
-				TARA_SPIDERS, TARA_EGGS, TARA_EGGS_COLOR,
-				VAMP_TWINCLAWS, VAMP_TWINCLAWS_COLOR, VAMP_STAKE, VAMP_STAKE_COLOR, VAMP_ICHOR, VAMP_ICHOR_COLOR,
+				EMAN_BEACON, EMAN_BEACON_POPUP, EMAN_BEACON_COLOR, EMAN_LASER, EMAN_LASER_POPUP, EMAN_LASER_COLOR, EMAN_HITS, EMAN_WEAPON, EMAN_WEAPON_POPUP, EMAN_WEAPON_COLOR, EMAN_HEADS, EMAN_HEADS_POPUP, EMAN_HEADS_COLOR,
+				BLAZE_DAGGER, BLAZE_DAGGER_POPUP, BLAZE_DAGGER_COLOR, BLAZE_PILLAR, BLAZE_PILLAR_POPUP, BLAZE_PILLAR_COLOR, BLAZE_DEMONS, BLAZE_DEMONS_POPUP, BLAZE_DEMONS_COLOR,
+				REV_THERMO, REV_THERMO_POPUP, REV_THERMO_COLOR, REV_TNT, REV_TNT_POPUP, REV_TNT_COLOR, REV_ENRAGE, REV_ENRAGE_POPUP, REV_ENRAGE_COLOR, REV_ENRAGE_WARN, REV_ENRAGE_WARN_POPUP, REV_ENRAGE_WARN_COLOR,
+				SVEN_PUPS, SVEN_PUPS_POPUP, SVEN_PUPS_COLOR, SVEN_POSSESSED, SVEN_POSSESSED_POPUP, SVEN_POSSESSED_COLOR, SVEN_TRACER, SVEN_HIDE_OTHERS,
+				TARA_SPIDERS, TARA_EGGS, TARA_EGGS_POPUP, TARA_EGGS_COLOR,
+				VAMP_TWINCLAWS, VAMP_TWINCLAWS_POPUP, VAMP_TWINCLAWS_COLOR, VAMP_STAKE, VAMP_STAKE_POPUP, VAMP_STAKE_COLOR, VAMP_ICHOR, VAMP_ICHOR_POPUP, VAMP_ICHOR_COLOR,
 				// Meldungen
 				CHAT_QUEST_START, CHAT_SPAWN_SOON, CHAT_SPAWN, CHAT_KILL, CHAT_COCOON,
 				TITLE_SPAWN_SOON, TITLE_SPAWN_SOON_COLOR, TITLE_SPAWN, TITLE_SPAWN_COLOR, TITLE_KILL, TITLE_KILL_COLOR,
