@@ -155,8 +155,8 @@ Hypixel Slayer is licensed under the **GNU Lesser General Public License v2.1** 
 - **[SBO – SkyblockOverhaul](https://github.com/SkyblockOverhaul/SBO)** (Apache-2.0): the design of the whole GUI
   (menus, settings, HUD and alerts) is modeled on SBO, and the way used items are subtracted from profit follows
   SBO's Diana tracker. The code is our own implementation.
-- **[Skyblocker](https://github.com/SkyblockerMod/Skyblocker)** (LGPL-3.0): the idea for the rare drop effects and the
-  list of rare drop items. The code was written from scratch.
+- **[Skyblocker](https://github.com/SkyblockerMod/Skyblocker)** (LGPL-3.0): the original list of rare drop items (since
+  extended). The rare drop animations and all code are our own.
 - **[SkyHanni-REPO](https://github.com/SkyHanniStudios/SkyHanni-REPO)** (MIT): the list of slayer items, downloaded at
   runtime.
 - **[NotEnoughUpdates-REPO](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO)** (MIT): bazaar name mapping,

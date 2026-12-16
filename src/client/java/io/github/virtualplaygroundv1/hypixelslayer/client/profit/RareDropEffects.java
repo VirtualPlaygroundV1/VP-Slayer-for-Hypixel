@@ -21,7 +21,8 @@ import java.util.regex.Pattern;
  * Seltene Drops: Bei bestimmten Items erscheint das Item mit einer der vier Animationen aus {@link DropAnimation}
  * (Name, Seltenheit und Wert), dazu ein Sound und eine Chat-Nachricht.
  * Ausgelöst durch Hypixels Chat-Meldung "CRAZY RARE DROP! (Scythe Blade) (+109 Magic Find)".
- * Item-Liste übernommen aus Skyblocker (RareDropSpecialEffects), https://github.com/SkyblockerMod/Skyblocker
+ * Ursprüngliche Item-Liste aus Skyblocker (RareDropSpecialEffects), https://github.com/SkyblockerMod/Skyblocker,
+ * seitdem auf Slayer-Drops gekürzt und erweitert. Animationen und Code sind eigen.
  */
 public final class RareDropEffects {
 	private RareDropEffects() {}
