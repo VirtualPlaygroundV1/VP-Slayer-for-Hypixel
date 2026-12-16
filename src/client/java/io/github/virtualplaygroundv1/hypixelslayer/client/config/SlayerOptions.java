@@ -1,4 +1,4 @@
-		return TEST_MARKED.contains(o);package io.github.virtualplaygroundv1.hypixelslayer.client.config;
+package io.github.virtualplaygroundv1.hypixelslayer.client.config;
 
 import io.github.virtualplaygroundv1.hypixelslayer.client.Lang;
 import io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerConfig.Option;
@@ -1003,7 +1003,7 @@ public final class SlayerOptions {
 
 	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED. */
 	public static boolean testMarked(Option o) {
-		return TEST_MARKED.contains(o) || isColor(o);
+		return TEST_MARKED.contains(o);
 	}
 
 	public static final List<Option> ALL = build();
