@@ -181,7 +181,7 @@ public final class DropAnimation {
 	private static void banner(GuiGraphicsExtractor g, Drop d, float p, float t) {
 		Font font = Minecraft.getInstance().font;
 		int w = g.guiWidth();
-		int bw = Math.round(Math.min(w * 0.42f, 200)), bh = 36;
+		int bw = Math.round(Math.min(w * 0.42f, 200)), bh = 38;
 		float tx = w - bw - 8;
 		float x;
 		if (p < 0.1f) x = lerp(w + 10, tx - 5, easeOut(seg(p, 0, 0.1f)));
@@ -203,8 +203,8 @@ public final class DropAnimation {
 
 		int textX = bx + 40, maxW = bw - 46;
 		Ui.drawClipped(g, font, d.kind(), Ui.SMALL, textX, by + 4, 0xFF000000 | d.color(), maxW);
-		Ui.drawClipped(g, font, d.name(), Ui.SEMIBOLD, textX, by + 13, 0xFF000000 | d.color(), maxW);
-		if (!d.value().isEmpty()) Ui.drawClipped(g, font, d.value(), Ui.SMALL, textX, by + 25, 0xFF000000 | COINS, maxW);
+		Ui.drawClipped(g, font, d.name(), Ui.SEMIBOLD, textX, by + 14, 0xFF000000 | d.color(), maxW);
+		if (!d.value().isEmpty()) Ui.drawClipped(g, font, d.value(), Ui.SMALL, textX, by + 26, 0xFF000000 | COINS, maxW);
 
 		// Glanz läuft einmal über das Banner
 		float ps = seg(p, 0.16f, 0.36f);
@@ -230,8 +230,9 @@ public final class DropAnimation {
 		g.pose().translate(cx, y);
 		g.pose().scale(scale, scale);
 		Ui.drawCentered(g, font, d.kind(), Ui.SMALL, 0, 0, argb(d.color(), alpha), true);
-		Ui.drawCentered(g, font, d.name(), Ui.TITLE, 0, 11, argb(d.color(), alpha), true);
-		if (!d.value().isEmpty()) Ui.drawCentered(g, font, d.value(), Ui.REGULAR, 0, 32, argb(COINS, alpha), true);
+		// Die große Schrift ragt über ihre y-Position hinaus: genug Abstand zur Zeile darüber
+		Ui.drawCentered(g, font, d.name(), Ui.TITLE, 0, 18, argb(d.color(), alpha), true);
+		if (!d.value().isEmpty()) Ui.drawCentered(g, font, d.value(), Ui.REGULAR, 0, 40, argb(COINS, alpha), true);
 		g.pose().popMatrix();
 	}
 

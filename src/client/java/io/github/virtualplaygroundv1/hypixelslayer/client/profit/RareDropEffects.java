@@ -28,7 +28,7 @@ public final class RareDropEffects {
 
 	private static final Pattern DROP = Pattern.compile(
 			// Zwischen Zahl und "Magic Find" steht Hypixels Symbol aus der eigenen Schrift (z. B. U+E01A) oder ✯
-			"^(?!.*:)(?<rarity>RARE|VERY RARE|CRAZY RARE|INSANE) DROP!\\s+\\(?(?:\\d+x )?(?<item>[^()]+?)\\)?(?:\\s+\\(\\+\\d+%?[^)]*?Magic Find\\))?$");
+			"^(?!.*:)(?<rarity>RARE|VERY RARE|CRAZY RARE|INSANE|PRAY TO RNGESUS|PRAY RNGESUS) DROP!\\s+\\(?(?:\\d+x )?(?<item>[^()]+?)\\)?(?:\\s+\\(\\+\\d+%?[^)]*?Magic Find\\))?$");
 
 	/** Anzeigename im Chat → NEU-Name. */
 	public static final Map<String, String> ITEMS = new LinkedHashMap<>();
