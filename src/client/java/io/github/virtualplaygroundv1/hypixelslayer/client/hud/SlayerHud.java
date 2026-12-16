@@ -57,7 +57,9 @@ public final class SlayerHud {
 		RNG("rng", "RNG-Meter", SlayerOptions.RNG_HUD),
 		CARRY("carry", "Carrys", SlayerOptions.CARRY_HUD),
 		BOSS("boss", "Boss-Hilfe", SlayerOptions.BH_PHASE_HUD),
-		GOALS("goals", "Session-Ziele", SlayerOptions.GOALS_HUD);
+		GOALS("goals", "Session-Ziele", SlayerOptions.GOALS_HUD),
+		/** Bildschirm-Meldungen (AlertHud): immer da, Größe über die Einstellung "Größe" unter Meldungen. */
+		ALERTS("alerts", "Bildschirm-Meldungen", null);
 
 		public final String id;
 		public final String displayName;
@@ -70,7 +72,7 @@ public final class SlayerHud {
 		}
 
 		public boolean enabled() {
-			return SlayerConfig.get(toggle);
+			return toggle == null || SlayerConfig.get(toggle);
 		}
 	}
 
@@ -123,8 +125,17 @@ public final class SlayerHud {
 			if (!e.enabled()) continue;
 			// Bei offenem Inventar/Menü zeichnet ProfitTrackerScreenHook den Tracker darüber (mit Klicks und Tooltips)
 			if (e == Element.PROFIT && mc.gui.screen() instanceof AbstractContainerScreen<?>) continue;
+			// Meldungen zeichnet AlertHud selbst (an dieser Position)
+			if (e == Element.ALERTS) continue;
+			// Alle Anzeigen außer dem Profit-Tracker (eigene Einstellung) nur in Slayer-Gebieten
+			if (e != Element.PROFIT && !preview && !visibleHere()) continue;
 			draw(g, mc.font, e, preview, g.guiWidth(), g.guiHeight());
 		}
+	}
+
+	/** Einstellung "Nur in Slayer-Gebieten": außerhalb (z. B. Hub, Insel) keine Anzeigen. */
+	public static boolean visibleHere() {
+		return !SlayerConfig.get(SlayerOptions.HUD_AREA_ONLY) || io.github.virtualplaygroundv1.hypixelslayer.client.profit.SlayerQuestApi.inSlayerArea();
 	}
 
 	/** Kasten im Stil der Mod: halbtransparenter Hintergrund mit Rahmen (oder nichts bei "Nur Text"). */
@@ -145,6 +156,7 @@ public final class SlayerHud {
 	}
 
 	private static int[] size(Element e, Font font, boolean preview, boolean inventory) {
+		if (e == Element.ALERTS) return new int[] {AlertHud.WIDTH, AlertHud.HEIGHT};
 		if (e == Element.PROFIT) {
 			return profitVisible(preview, inventory) ? ProfitTrackerDisplay.measure(font, preview, inventory) : new int[] {0, 0};
 		}
@@ -154,10 +166,15 @@ public final class SlayerHud {
 	// ------------------------------------------------------------------ Position und Größe
 
 	public static double scale(Element e) {
+		if (e == Element.ALERTS) return SlayerOptions.alertScale();
 		return SlayerConfig.getNumber(e.id + "_scale", 1.0);
 	}
 
 	public static void setScale(Element e, double scale) {
+		if (e == Element.ALERTS) {
+			SlayerOptions.setAlertScale(scale);
+			return;
+		}
 		SlayerConfig.setNumber(e.id + "_scale", Math.max(MIN_SCALE, Math.min(MAX_SCALE, Math.round(scale * 10) / 10.0)));
 	}
 
@@ -171,6 +188,7 @@ public final class SlayerHud {
 		SlayerConfig.removeNumber(e.id + "_x");
 		SlayerConfig.removeNumber(e.id + "_y");
 		SlayerConfig.removeNumber(e.id + "_scale");
+		if (e == Element.ALERTS) SlayerOptions.setAlertScale(1.0);
 	}
 
 	/** @param preview true = Beispieldaten (Editor, /slayer test hud) */
@@ -210,6 +228,10 @@ public final class SlayerHud {
 			// Standard: rechts, im unteren Viertel
 			x = screenW - w - MARGIN;
 			y = screenH * 3 / 4;
+		} else if (e == Element.ALERTS) {
+			// Standard: Mitte, die unterste Meldung knapp über dem Fadenkreuz (wie bisher)
+			x = screenW / 2 - w / 2;
+			y = (int) Math.round(screenH / 2.0 - 58 - (AlertHud.HEIGHT - AlertHud.BOTTOM_FROM_BASE) * scale);
 		} else if (e == Element.RNG) {
 			// Standard: oben rechts, unter den Effekt-Symbolen
 			x = screenW - w - MARGIN;
@@ -232,6 +254,7 @@ public final class SlayerHud {
 		g.pose().translate(b.x(), b.y());
 		g.pose().scale((float) b.scale(), (float) b.scale());
 		if (e == Element.PROFIT) ProfitTrackerDisplay.draw(g, font, preview, false, Double.NaN, Double.NaN);
+		else if (e == Element.ALERTS) AlertHud.drawPreview(g, font);
 		else drawBox(g, font, rows(e, preview));
 		g.pose().popMatrix();
 		return b;
@@ -246,6 +269,7 @@ public final class SlayerHud {
 			case CARRY -> preview ? carryRowsPreview() : carryRows();
 			case BOSS -> bossRows(preview);
 			case GOALS -> goalRows(preview);
+			case ALERTS -> new ArrayList<>();
 		};
 	}
 

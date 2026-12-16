@@ -55,6 +55,11 @@ public final class SlayerQuestApi {
 	private static SlayerType currentAreaType = null;
 	private static String lastArea = "";
 
+	/** Spieler steht in irgendeinem Slayer-Gebiet (egal welche Quest). */
+	public static boolean inSlayerArea() {
+		return currentAreaType != null;
+	}
+
 	public static boolean hasActiveQuest() {
 		return !latestCategory.isEmpty();
 	}
