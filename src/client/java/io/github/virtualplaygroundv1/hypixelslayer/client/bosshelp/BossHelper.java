@@ -555,7 +555,7 @@ public final class BossHelper {
 				alert(SlayerOptions.EMAN_WEAPON_POPUP, "dps" + b.plateId + "_" + now, Lang.t("NAHKAMPF / DPS!", "MELEE / DPS!"), Lang.t("Schild ist weg", "Shield is down"), SlayerOptions.alertColor(SlayerOptions.EMAN_WEAPON_COLOR, 0x4ADE80), false);
 			} else if (shield && !b.laser && (!b.shieldShown || b.shieldDuringLaser)) {
 				debug("Anzeige: Schild zerstören (" + b.hits + " Hits)");
-				alert(SlayerOptions.EMAN_WEAPON_POPUP, "melee" + b.plateId + "_" + now, Lang.t("SCHILD ZERSTÖREN!", "SHIELD BREAK!"), b.hits + " Hits", SlayerOptions.alertColor(SlayerOptions.EMAN_WEAPON_COLOR, 0xE879F9), false);
+				alert(SlayerOptions.EMAN_WEAPON_POPUP, "melee" + b.plateId + "_" + now, Lang.t("SCHILD ZERSTÖREN!", "SHIELD BREAK!"), hits(b.hits), SlayerOptions.alertColor(SlayerOptions.EMAN_WEAPON_COLOR, 0xE879F9), false);
 			}
 		}
 		b.shieldDuringLaser = shield && b.laser;
@@ -765,7 +765,7 @@ public final class BossHelper {
 		if (att == null) return;
 		// Nur Modus und Treffer, ohne Waffennamen: "SPIRIT · 4 Hits"
 		StringBuilder line = new StringBuilder(who).append(att);
-		if (b.attHits >= 0) line.append(" · ").append(b.attHits).append(" Hits");
+		if (b.attHits >= 0) line.append(" · ").append(hits(b.attHits));
 		texts.add(line.toString());
 		colors.add(0xFF000000 | attColor(att));
 	}
@@ -1152,6 +1152,11 @@ public final class BossHelper {
 
 	// ------------------------------------------------------------------ Meldungen
 
+	/** "1 Hit", "4 Hits". */
+	private static String hits(int n) {
+		return n + (n == 1 ? " Hit" : " Hits");
+	}
+
 	private static boolean on(Option o) {
 		return SlayerConfig.get(o);
 	}
@@ -1200,7 +1205,7 @@ public final class BossHelper {
 				} else if (b.laser) {
 					phaseLine = null;
 				} else if (b.hits > 0 && on(SlayerOptions.EMAN_HITS)) {
-					phaseLine = Lang.t("SCHILD ZERSTÖREN · ", "SHIELD BREAK · ") + b.hits + " Hits";
+					phaseLine = Lang.t("SCHILD ZERSTÖREN · ", "SHIELD BREAK · ") + hits(b.hits);
 					phaseColor = 0xFFE879F9;
 				} else if (b.hits <= 0 && b.curHp != 0 && on(SlayerOptions.EMAN_WEAPON)) {
 					phaseLine = Lang.t("NAHKAMPF / DPS", "MELEE / DPS");
@@ -1380,7 +1385,7 @@ public final class BossHelper {
 					: b.hits > 0 ? "Hitshield (" + b.hits + ")"
 					: b.heads > 0 ? Lang.t("Köpfe (", "Skulls (") + b.heads + ")"
 					: Lang.t("Schaden", "Damage");
-			case INFERNO -> b.attunement != null ? b.attunement + (b.attHits >= 0 ? " · " + b.attHits + " Hits" : "")
+			case INFERNO -> b.attunement != null ? b.attunement + (b.attHits >= 0 ? " · " + hits(b.attHits) : "")
 					: b.demon || !ownDemons().isEmpty() ? Lang.t("Dämonen", "Demons")
 					: Lang.t("Schaden", "Damage");
 			case REVENANT -> b.boom ? "Thermonuclear!" : Lang.t("Schaden", "Damage");
