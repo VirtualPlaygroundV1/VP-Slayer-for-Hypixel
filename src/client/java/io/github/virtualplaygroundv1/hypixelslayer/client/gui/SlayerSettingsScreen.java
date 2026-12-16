@@ -334,13 +334,13 @@ public class SlayerSettingsScreen extends Screen {
 					}
 				} else if (o.isSelect()) {
 					int sx = cx + cw - 4 - controlW, sy = y + (rowH - 6 - 14) / 2;
-					select(g, o, sx, sy, controlW, enabled, hover);
-					if (hover) {
-						// "<" (linke Hälfte der Auswahl) geht zurück, sonst weiter; Rechtsklick, Mausrad und ←/→ gehen auch
+					// Nur die Pfeile am Kasten ändern die Auswahl: "<" (linke Hälfte) zurück, ">" (rechte Hälfte) weiter.
+					// Kein Mausrad, kein Rechtsklick, kein Klick auf die Zeile (sonst verstellte man sie beim Scrollen, Wunsch 2026-12-16)
+					boolean boxHover = hover && Ui.inside(mx, my, sx, sy, controlW, 14);
+					select(g, o, sx, sy, controlW, enabled, boxHover);
+					if (boxHover) {
 						hotspots.add(new Ui.Hotspot(sx, sy, controlW / 2, 14, () -> cycle(o, -1)));
-						hotspots.add(new Ui.Hotspot(cx, Math.max(y - 3, top), cw, rowH, () -> cycle(o, 1)));
-						selectAreas.add(new NumberArea(cx, Math.max(y - 3, top), cw, rowH, o));
-						hoveredSelect = o;
+						hotspots.add(new Ui.Hotspot(sx + controlW / 2, sy, controlW - controlW / 2, 14, () -> cycle(o, 1)));
 						g.requestCursor(CursorTypes.POINTING_HAND);
 					}
 				} else {
