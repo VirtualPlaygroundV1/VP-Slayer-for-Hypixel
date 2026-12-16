@@ -382,6 +382,12 @@ public final class SlayerOptions {
 	public static final Option VAMP_ICHOR_LINE = new Option(VAMP_ICHOR, "vamp_ichor_line", "Linie zum Ichor",
 			"Zieht eine rote Linie von dir zum Blood Ichor deines Bosses, solange er steht (wie die Linie beim Sven T5).", true)
 			.en("Line to the Ichor", "Draws a red line from you to your boss's Blood Ichor while it is there (like the line for Sven T5).");
+	public static final Option VAMP_SPRING = new Option("vamp_spring", BH, VAMP_GROUP, "Killer Spring",
+			"Meldung, wenn eine Killer Spring erscheint, und oranger Rahmen um sie." + BETA_DE, true)
+			.en("Killer Spring", "Alert when a Killer Spring appears, and an orange frame around it." + BETA_EN);
+	public static final Option VAMP_SPRING_LINE = new Option(VAMP_SPRING, "vamp_spring_line", "Linie zur Killer Spring",
+			"Zieht eine orange Linie von dir zur Killer Spring deines Bosses, solange sie steht.", true)
+			.en("Line to the Killer Spring", "Draws an orange line from you to your boss's Killer Spring while it is there.");
 	public static final Option VAMP_HEAL = new Option("vamp_heal", BH, VAMP_GROUP, "Heilen-Warnung",
 			"Meldung \"HEILEN!\", wenn du in deinem Vampire-Kampf nur noch wenige Herzen hast." + BETA_DE, true)
 			.en("Heal Warning", "\"HEAL!\" alert when you have only a few hearts left in your vampire fight." + BETA_EN);
@@ -520,9 +526,9 @@ public final class SlayerOptions {
 			.choicesEn("Off", "Instead of percent", "Own line");
 	public static final Option HUD_MAYOR = new Option(HUD, "hud_mayor", "Mayor",
 			"Zeigt Slayer-Perks des aktuellen Mayors oder Ministers, z. B. \"Aatrox · +25 % XP · Quests ½ Preis\". "
-					+ "Ohne Slayer-Perks bleibt die Zeile weg.", true)
+					+ "Ohne Slayer-Perks und im Rift (dort gelten keine Mayor-Perks) bleibt die Zeile weg.", true)
 			.en("Mayor", "Shows slayer perks of the current mayor or minister, e.g. \"Aatrox · +25 % XP · quests ½ price\". "
-					+ "Hidden when there are no slayer perks.");
+					+ "Hidden when there are no slayer perks and in the Rift (mayor perks don't apply there).");
 	public static final Option HUD_LAST_KILL = new Option(HUD, "hud_last_kill", "Letzter Kill",
 			"Kill-Zeit deines letzten Slayer-Bosses.", true)
 			.en("Last Kill", "Kill time of your last slayer boss.");
@@ -900,11 +906,14 @@ public final class SlayerOptions {
 	public static final Option VAMP_STAKE_COLOR = colorChoice(VAMP_STAKE_POPUP, "vamp_stake_color");
 	public static final Option VAMP_ICHOR_COLOR = colorChoice(VAMP_ICHOR_POPUP, "vamp_ichor_color");
 	public static final Option VAMP_HEAL_COLOR = colorChoice(VAMP_HEAL, "vamp_heal_color");
+	public static final Option VAMP_SPRING_POPUP = popupToggle(VAMP_SPRING, "vamp_spring_popup");
+	public static final Option VAMP_SPRING_COLOR = colorChoice(VAMP_SPRING_POPUP, "vamp_spring_color");
 
 	/** VORÜBERGEHEND (Test Vampire-Fixes 2026-12-16): neue/geänderte Einstellungen bekommen einen gelben Rahmen. Nach dem Test entfernen. */
 	public static final java.util.Set<Option> TEST_MARKED = java.util.Set.of(
 			PROFIT_VAMP_UNIT, ALERT_DURATION,
-			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR);
+			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
+			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR);
 
 	public static final List<Option> ALL = build();
 
@@ -943,6 +952,7 @@ public final class SlayerOptions {
 				SVEN_PUPS, SVEN_PUPS_POPUP, SVEN_PUPS_COLOR, SVEN_POSSESSED, SVEN_POSSESSED_POPUP, SVEN_POSSESSED_COLOR, SVEN_TRACER, SVEN_HIDE_OTHERS,
 				TARA_SPIDERS, TARA_EGGS, TARA_EGGS_POPUP, TARA_EGGS_COLOR,
 				VAMP_TWINCLAWS, VAMP_TWINCLAWS_POPUP, VAMP_TWINCLAWS_COLOR, VAMP_STAKE, VAMP_STAKE_POPUP, VAMP_STAKE_COLOR, VAMP_ICHOR, VAMP_ICHOR_POPUP, VAMP_ICHOR_COLOR, VAMP_ICHOR_LINE,
+				VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE,
 				VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
 				// Meldungen
 				CHAT_QUEST_START, CHAT_SPAWN_SOON, CHAT_SPAWN, CHAT_KILL, CHAT_COCOON,

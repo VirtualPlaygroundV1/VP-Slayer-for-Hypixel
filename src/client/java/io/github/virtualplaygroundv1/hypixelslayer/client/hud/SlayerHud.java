@@ -417,7 +417,8 @@ public final class SlayerHud {
 		if (mobPhase && (etaMode == 2 || etaMode == 1 && (max <= 0 || !SlayerConfig.active(SlayerOptions.HUD_PROGRESS)))) {
 			rows.add(Row.text("Boss in: ", eta != null ? eta : "–", AMBER));
 		}
-		if (SlayerConfig.active(SlayerOptions.HUD_MAYOR)) {
+		// Im Rift gibt es keine Mayor-Perks: Aatrox-Zeile dort ausblenden
+		if (SlayerConfig.active(SlayerOptions.HUD_MAYOR) && !io.github.virtualplaygroundv1.hypixelslayer.client.profit.PurseApi.inRift()) {
 			String mayor = io.github.virtualplaygroundv1.hypixelslayer.client.slayer.MayorInfo.hudText();
 			if (mayor != null) rows.add(Row.text("Mayor: ", mayor, GREEN));
 		}

@@ -115,6 +115,8 @@ public final class BossHelper {
 		long twinSeen, maniaSeen;
 		/** Vampire: Blood Ichor steht gerade (Rüstungsständer mit Ichor-Kopf). */
 		boolean ichorUp;
+		/** Vampire: Killer Spring steht gerade. */
+		boolean springUp;
 		/** Vampire: "HEILEN!" wurde gemeldet; wieder scharf, sobald du über der Schwelle bist. */
 		boolean healAlerted;
 		// Revenant
@@ -227,6 +229,7 @@ public final class BossHelper {
 	private static final int C_BAD = 0xFFFF4D5E;
 	private static final int C_BEACON = 0xFFFF2E4D;
 	private static final int C_ICHOR = 0xFFFF4D5E;
+	private static final int C_SPRING = 0xFFFFB547;
 	private static final int C_EGG = 0xFFFF8A00;
 	private static final int C_HEAD = 0xFFC77DFF;
 	private static final int C_TNT = 0xFFFF4D5E;
@@ -283,6 +286,7 @@ public final class BossHelper {
 		pups = 0;
 		possessedTarget = -1;
 		ichors.clear();
+		springs.clear();
 		ownT5Chiefs.clear();
 		boolean anyEman = false, anyTara = false, anyInferno = false;
 		for (Boss b : bosses.values()) {
@@ -1134,15 +1138,20 @@ public final class BossHelper {
 
 	/** Kopf-Textur des Blood Ichor (Hash aus der textures.minecraft.net-URL, Quelle: SkyHanni-REPO Skulls.json). */
 	private static final String ICHOR_TEXTURE = "c0340923a6de4825a176813d133503eff186db0896e32b6704928c2a2bf68422";
+	/** Kopf-Textur der Killer Spring (SkyHanni-REPO Skulls.json, KILLER_SPRING). */
+	private static final String SPRING_TEXTURE = "77f7a7bc8ac86f23ca7bf98afeb76960227e1832fe209a3026f6ceb8bde74f54";
 	private static final Pattern TEXTURE_HASH = Pattern.compile("texture/([0-9a-f]+)");
-	/** Rüstungsständer-ID → ist ein Blood Ichor (Kopf-Textur nur einmal auslesen). */
-	private static final Map<Integer, Boolean> ichorCache = new HashMap<>();
+	/** Rüstungsständer-ID → Kopf-Textur-Hash ("" = andere/keine), nur einmal auslesen. */
+	private static final Map<Integer, String> textureCache = new HashMap<>();
 	/** Blood Ichors der relevanten Bosse in diesem Tick (für Linie und Rahmen). */
 	private static final List<Integer> ichors = new ArrayList<>();
+	/** Killer Springs der relevanten Bosse in diesem Tick. */
+	private static final List<Integer> springs = new ArrayList<>();
 	/** Leben aus der Aktionsleiste ("20/40❤"), -1 = unbekannt. */
 	private static int playerHearts = -1;
 	private static long playerHeartsAt = 0;
 	private static long lastActionBarLog = 0;
+	private static long lastHealthLog = 0;
 	private static final Pattern ACTION_HEARTS = Pattern.compile("([\\d,]+)/([\\d,]+)❤");
 
 	/** Aktionsleiste (über der Hotbar): Leben des Spielers mitlesen, im Rift für die Heilen-Warnung. */
@@ -1180,14 +1189,16 @@ public final class BossHelper {
 		return null;
 	}
 
-	private static boolean isIchor(ArmorStand stand) {
-		Boolean cached = ichorCache.get(stand.getId());
+	/** Kopf-Textur-Hash eines Rüstungsständers ("" = keine bekannte), zwischengespeichert. */
+	private static String standTexture(ArmorStand stand) {
+		String cached = textureCache.get(stand.getId());
 		if (cached != null) return cached;
 		ItemStack head = stand.getItemBySlot(EquipmentSlot.HEAD);
-		if (head.isEmpty()) return false; // Ausrüstung kommt manchmal erst nach dem Spawn: noch nicht merken
-		boolean ichor = ICHOR_TEXTURE.equals(skullTexture(head));
-		ichorCache.put(stand.getId(), ichor);
-		return ichor;
+		if (head.isEmpty()) return ""; // Ausrüstung kommt manchmal erst nach dem Spawn: noch nicht merken
+		String hash = skullTexture(head);
+		if (hash == null) hash = "";
+		textureCache.put(stand.getId(), hash);
+		return hash;
 	}
 
 	private static void vampire(Minecraft mc, Boss b, Entity center) {
@@ -1195,12 +1206,18 @@ public final class BossHelper {
 		long t = System.currentTimeMillis();
 		// Blood Ichor: Rüstungsständer mit Ichor-Kopf bis 20 Blöcke um den Boss. Nur das echte Ichor meldet,
 		// nicht der Text "ICHOR 1.8s" im Namensschild (kam schon beim Spawn, ohne dass ein Ichor erschien, Test 2026-12-16).
-		if (ichorCache.size() > 500) ichorCache.clear();
-		boolean ichorNow = false;
+		// Killer Spring: ebenso über die Kopf-Textur ("KILLER SPRING 14.6s" im Schild ist nur der Countdown)
+		if (textureCache.size() > 500) textureCache.clear();
+		boolean ichorNow = false, springNow = false;
 		for (ArmorStand stand : mc.level.getEntitiesOfClass(ArmorStand.class, center.getBoundingBox().inflate(20))) {
-			if (!isIchor(stand)) continue;
-			ichorNow = true;
-			ichors.add(stand.getId());
+			String tex = standTexture(stand);
+			if (ICHOR_TEXTURE.equals(tex)) {
+				ichorNow = true;
+				ichors.add(stand.getId());
+			} else if (SPRING_TEXTURE.equals(tex)) {
+				springNow = true;
+				springs.add(stand.getId());
+			}
 		}
 		if (ichorNow && !b.ichorUp) {
 			debug("Blood Ichor erschienen (" + ichors.size() + "), Schild: " + b.stack);
@@ -1208,14 +1225,26 @@ public final class BossHelper {
 					Lang.t("Ichor ist da – Linie folgen", "Ichor spawned – follow the line"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFF4D5E), true);
 		}
 		b.ichorUp = ichorNow;
-		// Heilen-Warnung: nur im eigenen Kampf, Leben aus der Aktionsleiste (höchstens 3 s alt)
-		if (isOwn(b) && on(SlayerOptions.VAMP_HEAL) && playerHearts >= 0 && t - playerHeartsAt < 3_000) {
+		if (springNow && !b.springUp) {
+			debug("Killer Spring erschienen (" + springs.size() + "), Schild: " + b.stack);
+			if (on(SlayerOptions.VAMP_SPRING)) alert(SlayerOptions.VAMP_SPRING_POPUP, "spring" + b.plateId + "_" + t, "KILLER SPRING!",
+					Lang.t("Spring zerstören – Linie folgen", "Destroy the spring – follow the line"), SlayerOptions.alertColor(SlayerOptions.VAMP_SPRING_COLOR, 0xFFB547), true);
+		}
+		b.springUp = springNow;
+		// Heilen-Warnung: nur im eigenen Kampf. Im Rift steht das Leben nicht in der Aktionsleiste (Test 2026-12-16: leer),
+		// sondern in der normalen Herzleiste: 2 Lebenspunkte = 1 ❤.
+		int hearts = playerHearts >= 0 && t - playerHeartsAt < 3_000 ? playerHearts : (int) Math.ceil(mc.player.getHealth() / 2f);
+		if (SlayerConfig.get(SlayerOptions.DEBUG) && isOwn(b) && t - lastHealthLog > 10_000) {
+			lastHealthLog = t;
+			debug("Leben: " + mc.player.getHealth() + " / " + mc.player.getMaxHealth() + " Lebenspunkte → " + hearts + " ❤ (Aktionsleiste " + playerHearts + ")");
+		}
+		if (isOwn(b) && on(SlayerOptions.VAMP_HEAL) && hearts > 0) {
 			int limit = SlayerConfig.getInt(SlayerOptions.VAMP_HEAL_HEARTS);
-			if (playerHearts <= limit && !b.healAlerted) {
+			if (hearts <= limit && !b.healAlerted) {
 				b.healAlerted = true;
 				alert(SlayerOptions.VAMP_HEAL, "heal" + b.plateId + "_" + t, Lang.t("HEILEN!", "HEAL!"),
-						Lang.t("Nur noch " + playerHearts + " ❤", "Only " + playerHearts + " ❤ left"), SlayerOptions.alertColor(SlayerOptions.VAMP_HEAL_COLOR, 0xFF4D5E), true);
-			} else if (playerHearts > limit) {
+						Lang.t("Nur noch " + hearts + " ❤", "Only " + hearts + " ❤ left"), SlayerOptions.alertColor(SlayerOptions.VAMP_HEAL_COLOR, 0xFF4D5E), true);
+			} else if (hearts > limit) {
 				b.healAlerted = false;
 			}
 		}
@@ -1598,6 +1627,30 @@ public final class BossHelper {
 						Vec3 eye = mc.player.getEyePosition(partial);
 						Vec3 start = eye.add(mc.player.getViewVector(partial).scale(0.6));
 						Gizmos.line(start, box.getCenter(), C_ICHOR, 3f).setAlwaysOnTop();
+					}
+				}
+			}
+			// Vampire: Killer Spring. Mehrere Ständer übereinander (gleiche x/z-Spalte): nur den auf Augenhöhe markieren (wie SkyHanni)
+			if (on(SlayerOptions.VAMP_SPRING) && !springs.isEmpty()) {
+				double eyeY = mc.player.getEyePosition(partial).y;
+				Map<Long, Entity> perColumn = new HashMap<>();
+				for (int id : springs) {
+					Entity t = mc.level.getEntity(id);
+					if (t == null) continue;
+					long col = ((long) Math.floorDiv(t.getBlockX(), 2) << 32) ^ (Math.floorDiv(t.getBlockZ(), 2) & 0xFFFFFFFFL);
+					Entity best = perColumn.get(col);
+					if (best == null || Math.abs(t.getY() + 1.7 - eyeY) < Math.abs(best.getY() + 1.7 - eyeY)) perColumn.put(col, t);
+				}
+				for (Entity t : perColumn.values()) {
+					Vec3 pos = t.getPosition(partial);
+					AABB box = new AABB(pos.x - 0.4, pos.y + 1.3, pos.z - 0.4, pos.x + 0.4, pos.y + 2.1, pos.z + 0.4);
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_SPRING, 3f, 0x44FFB547)).setAlwaysOnTop();
+					Gizmos.billboardText("SPRING", box.getCenter().add(0, 0.9, 0),
+							TextGizmo.Style.forColorAndCentered(C_SPRING).withScale(1.2f)).setAlwaysOnTop();
+					if (on(SlayerOptions.VAMP_SPRING_LINE)) {
+						Vec3 eye = mc.player.getEyePosition(partial);
+						Vec3 start = eye.add(mc.player.getViewVector(partial).scale(0.6));
+						Gizmos.line(start, box.getCenter(), C_SPRING, 3f).setAlwaysOnTop();
 					}
 				}
 			}
