@@ -97,7 +97,7 @@ public final class SessionGoals {
 	public static double profit() {
 		double p = 0;
 		for (Map.Entry<String, SlayerProfitTracker.Data> e : data.entrySet()) {
-			if (matches(e.getKey())) p += SlayerProfitTracker.profit(e.getValue(), SlayerProfitTracker.priceSource());
+			if (matches(e.getKey())) p += SlayerProfitTracker.coinProfit(e.getValue(), SlayerProfitTracker.priceSource(), e.getKey());
 		}
 		return p;
 	}

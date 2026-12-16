@@ -117,7 +117,8 @@ public final class CsvExport {
 				double drops = 0, used = 0;
 				for (Map.Entry<String, TrackedItem> e : d.items.entrySet()) drops += SlayerProfitTracker.itemValue(e.getKey(), e.getValue().totalAmount, src);
 				for (Map.Entry<String, Long> e : d.usedItems.entrySet()) used += SlayerProfitTracker.itemValue(e.getKey(), e.getValue(), src);
-				double profit = SlayerProfitTracker.profit(d, src);
+				// In Coins; beim Vampire stehen die Spawn-Kosten in Motes in ihrer Spalte und zählen nicht zum Profit
+				double profit = SlayerProfitTracker.coinProfit(d, src, h.category);
 				double hours = d.getTotalUptime() / 3_600_000.0;
 				t.add(h.type, h.number, h.category, date(h.start), date(h.end), dec(hours, 2), d.slayerCompletedCount,
 						num(drops), num(-d.slayerSpawnCost), num(used), num(profit), hours > 0 ? num(profit / hours) : "", src.sellName());

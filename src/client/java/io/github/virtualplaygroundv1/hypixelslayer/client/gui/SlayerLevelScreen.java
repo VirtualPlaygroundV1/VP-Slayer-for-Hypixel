@@ -113,7 +113,7 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 					p.xpPerBoss() > 0 ? Format.separators(p.xpPerBoss()) + Lang.t(" XP/Boss", " XP/boss") + (p.measured() ? "" : io.github.virtualplaygroundv1.hypixelslayer.client.slayer.MayorInfo.slayerXpBuff() ? Lang.t(" (Grund + Aatrox)", " (base + Aatrox)") : Lang.t(" (Grund)", " (base)")) : "", Ui.CYAN);
 			long cost = SlayerLevels.spawnCost(s, tier);
 			statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("Spawn-Kosten", "Spawn costs"), p.cost() >= 0 ? Format.fixedShort(p.cost()) : "–",
-					cost > 0 ? Format.fixedShort(cost) + Lang.t(" pro Boss", " per boss") : Lang.t("Tier einmal starten", "start tier once"), GOLD);
+					cost > 0 ? Format.fixedShort(cost) + currency(s) + Lang.t(" pro Boss", " per boss") : Lang.t("Tier einmal starten", "start tier once"), GOLD);
 			double sec = SlayerLevels.secondsPerBoss(category);
 			statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("Zeit bis Level-Up", "Time to level up"),
 					p.seconds() > 0 ? RngMeter.hoursMinutes(p.seconds()) : "–",
@@ -125,7 +125,7 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 			String line = Lang.t("Bis Max-Level (LVL ", "Until max level (LVL ") + s.maxLevel() + "): " + Format.separators(toMax) + " XP"
 					+ (pm.bosses() > 0 ? " · " + Format.separators(pm.bosses()) + Lang.t(" Bosse", " bosses") : "")
 					+ (pm.seconds() > 0 ? " · ≈ " + RngMeter.hoursMinutes(pm.seconds()) : "")
-					+ (pm.cost() > 0 ? " · " + Format.fixedShort(pm.cost()) + " Coins" : "");
+					+ (pm.cost() > 0 ? " · " + Format.fixedShort(pm.cost()) + currency(s) : "");
 			Ui.drawClipped(g, font, line, Ui.SMALL, x + 8, y + h - 16, Ui.TEXT_MUTED, w - 16);
 		}
 		return y + h;
@@ -156,7 +156,7 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 				Ui.fillRounded(g, x, y - 2, w, ROW, 2, 0xFF161B23);
 				tooltip = category + "\n" + Lang.t("Grund-XP: ", "Base XP: ") + s.bossXp()[t - 1]
 						+ (measured[0] ? "\n" + Lang.t("Deine gemessene XP: ", "Your measured XP: ") + Format.separators(per) : "")
-						+ (cost > 0 ? "\n" + Lang.t("Kosten pro XP: ", "Cost per XP: ") + String.format(Format.locale(), "%.1f", cost / (double) per) + " Coins" : "");
+						+ (cost > 0 ? "\n" + Lang.t("Kosten pro XP: ", "Cost per XP: ") + String.format(Format.locale(), "%.1f", cost / (double) per) + currency(s) : "");
 			}
 			Ui.draw(g, font, "Tier " + SlayerLevels.roman(t), Ui.SMALL, col[0], y, Ui.TEXT);
 			right(g, Format.separators(s.bossXp()[t - 1]), col[1], y, Ui.TEXT_MUTED);
@@ -223,6 +223,11 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 		return y;
 	}
 
+	/** Vampire (Rift) kostet Motes, alle anderen Slayer Coins. */
+	private static String currency(Slayer s) {
+		return io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerOptions.isVampire(SlayerLevels.category(s, 1)) ? " Motes" : " Coins";
+	}
+
 	private String guideTooltip(Slayer s, int lvl, long step, long total) {
 		StringBuilder sb = new StringBuilder("LVL " + lvl + ": " + Format.separators(step) + " XP ("
 				+ Format.separators(total) + Lang.t(" gesamt)", " total)"));
@@ -235,7 +240,7 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 			double sec = SlayerLevels.secondsPerBoss(category);
 			sb.append("\nTier ").append(SlayerLevels.roman(t)).append(": ").append(Format.separators(bosses)).append(Lang.t(" Bosse", " bosses"));
 			if (sec > 0) sb.append(" · ≈ ").append(RngMeter.hoursMinutes(sec * bosses));
-			if (cost > 0) sb.append(" · ").append(Format.fixedShort(cost * (double) bosses));
+			if (cost > 0) sb.append(" · ").append(Format.fixedShort(cost * (double) bosses)).append(currency(s));
 			sb.append(Lang.t(" (ab LVL 0: ", " (from LVL 0: ")).append(Format.separators(fromZero)).append(")");
 		}
 		return sb.toString();

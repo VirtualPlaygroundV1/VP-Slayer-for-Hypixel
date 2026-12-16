@@ -99,9 +99,14 @@ public final class ProfitTrackerDisplay {
 		List<Line> lines = new ArrayList<>();
 		ItemPriceSource priceSource = SlayerProfitTracker.priceSource();
 
+		// Vampire (Rift): Spawn-Kosten in Motes; Items je nach Einstellung in Motes oder Coins
+		boolean vamp = SlayerOptions.isVampire(category);
+		boolean motes = SlayerOptions.vampInMotes(category);
+
 		Line title = new Line();
 		title.style = Ui.SEMIBOLD;
 		title.cells.add(Cell.of(category + " Profit-Tracker", SlayerHud.bossColor(category)));
+		if (vamp) title.cells.add(Cell.of(motes ? " (Motes)" : " (Coins)", motes ? AQUA : GOLD));
 		lines.add(title);
 		lines.add(separator());
 
@@ -112,8 +117,7 @@ public final class ProfitTrackerDisplay {
 		for (Map.Entry<String, TrackedItem> e : data.items.entrySet()) {
 			String id = e.getKey();
 			TrackedItem item = e.getValue();
-			double pricePer = SkyblockItems.COIN.equals(id) ? 1.0 : SkyblockItems.getPrice(id, priceSource);
-			long price = (long) (pricePer * item.totalAmount);
+			long price = (long) SlayerProfitTracker.itemValue(id, item.totalAmount, priceSource, category);
 			if (inventory || !item.hidden) shown.put(id, price);
 			if (!item.hidden || !excludeHidden) profit += price;
 		}
@@ -132,12 +136,14 @@ public final class ProfitTrackerDisplay {
 		long spawnCost = data.slayerSpawnCost;
 		Line cost = new Line();
 		cost.cells.add(Cell.of(Lang.t("Spawn-Kosten: ", "Slayer Spawn Costs: "), GRAY));
-		cost.cells.add(Cell.of(Format.fixedShort(spawnCost), RED));
-		cost.tooltip = Lang.german()
-				? List.of("§7Du hast insgesamt §c" + Format.fixedShort(spawnCost) + " §7bezahlt,", "§7um die Slayer-Quests zu starten.")
-				: List.of("§7You paid §c" + Format.fixedShort(spawnCost) + " §7in total", "§7for starting the slayer quests.");
+		cost.cells.add(Cell.of(Format.fixedShort(spawnCost) + (vamp ? " Motes" : ""), RED));
+		String paid = Format.fixedShort(spawnCost) + (vamp ? " Motes" : "");
+		cost.tooltip = new ArrayList<>(Lang.german()
+				? List.of("§7Du hast insgesamt §c" + paid + " §7bezahlt,", "§7um die Slayer-Quests zu starten.")
+				: List.of("§7You paid §c" + paid + " §7in total", "§7for starting the slayer quests."));
+		if (vamp && !motes) cost.tooltip.add(Lang.t("§7Werden nicht vom Profit in Coins abgezogen.", "§7Not subtracted from the profit in coins."));
 		lines.add(cost);
-		profit += spawnCost;
+		if (!vamp || motes) profit += spawnCost;
 
 		// ---------- Bank-Wächter: was Auto-Slayer heute von der Bank genommen hat
 		if (BankGuard.enabled() && SlayerConfig.get(SlayerOptions.BANK_TRACKER_LINE)) {
@@ -326,10 +332,12 @@ public final class ProfitTrackerDisplay {
 
 	private static void addTotalProfit(List<Line> lines, double profit, long totalAmount, long duration, DisplayMode mode, String category) {
 		String prefix = profit < 0 ? "§c" : "§6";
+		// Vampire in Motes: Einheit "Motes" statt "Coins"
+		boolean motes = SlayerOptions.vampInMotes(category);
 		HourSnapshot snap = buildKey.startsWith("preview")
 				? new HourSnapshot("", totalAmount, duration > 0 ? profit / (duration / 3_600_000.0) : 0,
 						duration > 0 ? totalAmount / (duration / 3_600_000.0) : 0, duration)
-				: hourSnapshot(category + "|" + mode + "|" + SlayerProfitTracker.priceSource(), profit, totalAmount, duration);
+				: hourSnapshot(category + "|" + mode + "|" + SlayerProfitTracker.priceSource() + "|" + motes, profit, totalAmount, duration);
 		String hourPrefix = snap.perHour() < 0 ? "§c" : "§6";
 		List<String> stats = new ArrayList<>();
 		if (totalAmount > 0) stats.add(Lang.t("§7Profit pro Boss: ", "§7Profit per boss: ") + prefix + Format.fixedShort(profit / totalAmount));
@@ -339,10 +347,11 @@ public final class ProfitTrackerDisplay {
 		}
 
 		String profitLabel = mode.displayName() + Lang.t("-Profit: ", " Profit: ");
-		String text = profitLabel + Format.separators(profit) + " " + Format.coins(profit);
+		String unit = motes ? "Motes" : Format.coins(profit);
+		String text = profitLabel + Format.separators(profit) + " " + unit;
 		Line profitLine = new Line();
 		profitLine.cells.add(Cell.of(profitLabel, YELLOW));
-		profitLine.cells.add(Cell.of(Format.separators(profit) + " " + Format.coins(profit), profit < 0 ? RED : GOLD));
+		profitLine.cells.add(Cell.of(Format.separators(profit) + " " + unit, profit < 0 ? RED : GOLD));
 		List<String> tips = new ArrayList<>(stats);
 		tips.add("");
 		tips.add(Lang.t("§eKlicken zum Kopieren!", "§eClick to copy line!"));
@@ -363,10 +372,11 @@ public final class ProfitTrackerDisplay {
 		if (show && snap.duration() > 0) {
 			double perHour = snap.perHour();
 			String phLabel = Lang.t("Profit pro Stunde: ", "Profit Per Hour: ");
-			String perHourText = phLabel + Format.fixedShort(perHour) + " Coins";
+			String hourUnit = motes ? " Motes" : " Coins";
+			String perHourText = phLabel + Format.fixedShort(perHour) + hourUnit;
 			Line ph = new Line();
 			ph.cells.add(Cell.of(phLabel, YELLOW));
-			ph.cells.add(Cell.of(Format.fixedShort(perHour) + " Coins", perHour < 0 ? RED : GOLD));
+			ph.cells.add(Cell.of(Format.fixedShort(perHour) + hourUnit, perHour < 0 ? RED : GOLD));
 			ph.tooltip = List.of(
 					Lang.t("§7Stand nach Boss §e", "§7As of boss §e") + Format.separators(snap.completed())
 							+ Lang.t("§7, Uptime damals: §b", "§7, uptime then: §b") + Format.time(snap.duration()),

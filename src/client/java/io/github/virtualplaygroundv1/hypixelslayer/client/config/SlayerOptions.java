@@ -136,6 +136,26 @@ public final class SlayerOptions {
 			.en("Show Tracker", "When the profit tracker is on screen. Always: as soon as a slayer is tracked. Inventory only: only "
 					+ "while your inventory is open. Slayer area only: in the areas turned on below under \"Areas\".")
 			.choicesEn("Always", "Inventory only", "Slayer area only");
+	/** 0 = Motes, 1 = Coins. Nur für den Riftstalker Bloodfiend (Rift). */
+	public static final Option PROFIT_VAMP_UNIT = Option.select(PROFIT_ENABLED, "profit_vamp_unit", "Vampire: Werte in",
+					"Nur für den Riftstalker Bloodfiend: Motes zeigt die Items mit ihrem Mote-Verkaufswert und zieht die Spawn-Kosten "
+							+ "(Motes) ab. Coins zeigt die Items mit dem normalen Preis (Bazaar/AH); die Spawn-Kosten in Motes stehen dann "
+							+ "extra da und werden nicht abgezogen.", 0,
+					"Motes", "Coins")
+			.en("Vampire: Values in", "Riftstalker Bloodfiend only: Motes shows the items at their mote sell value and subtracts the "
+					+ "spawn costs (motes). Coins shows the items at their normal price (bazaar/AH); the spawn costs in motes are then "
+					+ "shown separately and not subtracted.")
+			.choicesEn("Motes", "Coins");
+
+	/** Profit-Kategorie des Vampire-Slayers (Rift, Kosten in Motes). */
+	public static boolean isVampire(String category) {
+		return category != null && category.startsWith("Riftstalker Bloodfiend");
+	}
+
+	/** Vampire-Tracker zeigt Werte in Motes. */
+	public static boolean vampInMotes(String category) {
+		return isVampire(category) && SlayerConfig.choice(PROFIT_VAMP_UNIT) == 0;
+	}
 
 	// Bank-Wächter fürs Auto-Slayer
 	public static final Option BANK_GUARD = new Option("bank_guard", "Profit", "Bank-Wächter", "Bank-Wächter",
@@ -357,8 +377,17 @@ public final class SlayerOptions {
 			"Meldung \"STAKE!\", sobald der Boss tief genug ist, dass du ihn mit dem Pflock erledigen kannst." + BETA_DE, true)
 			.en("Steak Stake", "\"STAKE!\" alert as soon as the boss is low enough to finish it with the stake." + BETA_EN);
 	public static final Option VAMP_ICHOR = new Option("vamp_ichor", BH, VAMP_GROUP, "Ichor und Mania",
-			"Meldung, wenn Ichor oder Mania aktiv werden." + BETA_DE, true)
-			.en("Ichor and Mania", "Alert when Ichor or Mania become active." + BETA_EN);
+			"Meldung, wenn ein Blood Ichor erscheint (mit rotem Rahmen markiert) oder Mania aktiv wird." + BETA_DE, true)
+			.en("Ichor and Mania", "Alert when a Blood Ichor appears (marked with a red frame) or Mania becomes active." + BETA_EN);
+	public static final Option VAMP_ICHOR_LINE = new Option(VAMP_ICHOR, "vamp_ichor_line", "Linie zum Ichor",
+			"Zieht eine rote Linie von dir zum Blood Ichor deines Bosses, solange er steht (wie die Linie beim Sven T5).", true)
+			.en("Line to the Ichor", "Draws a red line from you to your boss's Blood Ichor while it is there (like the line for Sven T5).");
+	public static final Option VAMP_HEAL = new Option("vamp_heal", BH, VAMP_GROUP, "Heilen-Warnung",
+			"Meldung \"HEILEN!\", wenn du in deinem Vampire-Kampf nur noch wenige Herzen hast." + BETA_DE, true)
+			.en("Heal Warning", "\"HEAL!\" alert when you have only a few hearts left in your vampire fight." + BETA_EN);
+	public static final Option VAMP_HEAL_HEARTS = Option.number(VAMP_HEAL, "vamp_heal_hearts", "Ab wie vielen Herzen",
+			"Die Meldung kommt, sobald du so viele Herzen (❤) oder weniger hast.", 3, 1, 20)
+			.en("At How Many Hearts", "The alert appears as soon as you have this many hearts (❤) or fewer.");
 
 	// Verkaufs-Assistent
 	public static final Option SELL_TOOLTIP = new Option("sell_tooltip", "Profit", "Verkaufs-Assistent", "Verkaufswege im Tooltip",
@@ -649,6 +678,21 @@ public final class SlayerOptions {
 			.en("Cocoon", "Sends a message when a boss or mob was cocooned (Primordial Belt / Bloodshot).");
 
 	// Meldungen – Bildschirm
+	/** Anzeigedauer der Popups in Sekunden, Index → {@link #alertSeconds()}. */
+	private static final double[] ALERT_SECONDS = {1, 1.5, 2, 2.5, 3, 4};
+	public static final Option ALERT_DURATION = Option.select("alert_duration", "Meldungen", "Bildschirm", null, "Anzeigedauer",
+					"Wie lange eine Meldung in der Bildschirmmitte stehen bleibt. Kürzer hilft bei schnellen Boss-Phasen. "
+							+ "Bis zu 3 Meldungen werden gleichzeitig untereinander angezeigt. Teure Drops und neue Bestzeiten bleiben etwas länger.",
+					2, "1 s", "1,5 s", "2 s", "2,5 s", "3 s", "4 s")
+			.en("Display Time", "How long an alert stays in the middle of the screen. Shorter helps with fast boss phases. "
+					+ "Up to 3 alerts are shown at the same time, one below the other. Expensive drops and new personal bests stay a bit longer.")
+			.choicesEn("1 s", "1.5 s", "2 s", "2.5 s", "3 s", "4 s");
+
+	public static double alertSeconds() {
+		int i = SlayerConfig.choice(ALERT_DURATION);
+		return ALERT_SECONDS[Math.max(0, Math.min(ALERT_SECONDS.length - 1, i))];
+	}
+
 	public static final Option TITLE_SPAWN_SOON = new Option("title_spawn_soon", "Meldungen", "Bildschirm", "Boss spawnt gleich",
 			"Zeigt \"Boss spawnt gleich!\" in der Bildschirmmitte an.", true)
 			.en("Boss Spawning Soon", "Shows \"Boss spawning soon!\" in the middle of the screen.");
@@ -855,6 +899,7 @@ public final class SlayerOptions {
 	public static final Option VAMP_TWINCLAWS_COLOR = colorChoice(VAMP_TWINCLAWS_POPUP, "vamp_twinclaws_color");
 	public static final Option VAMP_STAKE_COLOR = colorChoice(VAMP_STAKE_POPUP, "vamp_stake_color");
 	public static final Option VAMP_ICHOR_COLOR = colorChoice(VAMP_ICHOR_POPUP, "vamp_ichor_color");
+	public static final Option VAMP_HEAL_COLOR = colorChoice(VAMP_HEAL, "vamp_heal_color");
 
 	public static final List<Option> ALL = build();
 
@@ -873,7 +918,7 @@ public final class SlayerOptions {
 
 				// Profit
 				PROFIT_ENABLED, PROFIT_AFK_TIMEOUT, PROFIT_UPTIME, PROFIT_PER_HOUR, PROFIT_RECENT_DROPS,
-				PROFIT_EXCLUDE_HIDDEN, PROFIT_SHOW_WHERE,
+				PROFIT_EXCLUDE_HIDDEN, PROFIT_SHOW_WHERE, PROFIT_VAMP_UNIT,
 				SELL_TOOLTIP, SELL_TOOLTIP_RNG, SELL_PRICE_WARNING, SELL_PRICE_WINDOW,
 				BANK_GUARD, BANK_LIMIT_SESSION, BANK_LIMIT_DAY, BANK_ALERT_LIMIT, BANK_ALERT_LIMIT_COLOR, BANK_ALERT_80, BANK_ALERT_80_COLOR, BANK_WARN_SOUND, BANK_TRACKER_LINE));
 		all.addAll(AREA_LIST);
@@ -892,10 +937,11 @@ public final class SlayerOptions {
 				REV_THERMO, REV_THERMO_POPUP, REV_THERMO_COLOR, REV_TNT, REV_TNT_POPUP, REV_TNT_COLOR, REV_ENRAGE, REV_ENRAGE_POPUP, REV_ENRAGE_COLOR, REV_ENRAGE_WARN, REV_ENRAGE_WARN_POPUP, REV_ENRAGE_WARN_COLOR,
 				SVEN_PUPS, SVEN_PUPS_POPUP, SVEN_PUPS_COLOR, SVEN_POSSESSED, SVEN_POSSESSED_POPUP, SVEN_POSSESSED_COLOR, SVEN_TRACER, SVEN_HIDE_OTHERS,
 				TARA_SPIDERS, TARA_EGGS, TARA_EGGS_POPUP, TARA_EGGS_COLOR,
-				VAMP_TWINCLAWS, VAMP_TWINCLAWS_POPUP, VAMP_TWINCLAWS_COLOR, VAMP_STAKE, VAMP_STAKE_POPUP, VAMP_STAKE_COLOR, VAMP_ICHOR, VAMP_ICHOR_POPUP, VAMP_ICHOR_COLOR,
+				VAMP_TWINCLAWS, VAMP_TWINCLAWS_POPUP, VAMP_TWINCLAWS_COLOR, VAMP_STAKE, VAMP_STAKE_POPUP, VAMP_STAKE_COLOR, VAMP_ICHOR, VAMP_ICHOR_POPUP, VAMP_ICHOR_COLOR, VAMP_ICHOR_LINE,
+				VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
 				// Meldungen
 				CHAT_QUEST_START, CHAT_SPAWN_SOON, CHAT_SPAWN, CHAT_KILL, CHAT_COCOON,
-				TITLE_SPAWN_SOON, TITLE_SPAWN_SOON_COLOR, TITLE_SPAWN, TITLE_SPAWN_COLOR, TITLE_KILL, TITLE_KILL_COLOR,
+				ALERT_DURATION, TITLE_SPAWN_SOON, TITLE_SPAWN_SOON_COLOR, TITLE_SPAWN, TITLE_SPAWN_COLOR, TITLE_KILL, TITLE_KILL_COLOR,
 				TITLE_COCOON, TITLE_COCOON_COLOR,
 				COCOON_BOSSES, COCOON_MINIBOSSES, COCOON_MOBS,
 				BUFF_ALERT, BUFF_GOD, BUFF_COOKIE, BUFF_WISP, BUFF_GUMMY, BUFF_WARN_MINUTES, BUFF_ONLY_SLAYER, BUFF_COLOR,

@@ -168,6 +168,7 @@ public class HypixelSlayerClient implements ClientModInitializer {
 		ClientReceiveMessageEvents.GAME.register(SlayerTracker::onChat);
 		ClientReceiveMessageEvents.GAME.register(io.github.virtualplaygroundv1.hypixelslayer.client.slayer.BuffTracker::onChat);
 		ClientReceiveMessageEvents.GAME.register(SlayerProfitTracker::routeChat);
+		ClientReceiveMessageEvents.GAME.register(io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.BossHelper::onActionBar);
 
 		// Profit-Tracker im Inventar: darüber zeichnen und bedienbar machen
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> ProfitTrackerScreenHook.attach(screen));
