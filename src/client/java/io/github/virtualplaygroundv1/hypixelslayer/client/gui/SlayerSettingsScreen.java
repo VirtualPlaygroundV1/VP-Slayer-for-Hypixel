@@ -72,7 +72,7 @@ public class SlayerSettingsScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partialTick) {
 		super.extractRenderState(g, mx, my, partialTick);
-		syncTextInput(searchFocused || editing != null);
+		syncTextInput(searchFocused || editing != null || picker != null && picker.hexFocused());
 		hotspots.clear();
 		numberAreas.clear();
 		selectAreas.clear();
