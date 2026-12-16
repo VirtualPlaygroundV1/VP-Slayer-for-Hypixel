@@ -66,6 +66,10 @@ public final class SlayerOptions {
 
 	/** Farb-Einstellungen (mit Farbwähler statt Namensliste). */
 	private static final java.util.Set<String> COLOR_KEYS = new java.util.HashSet<>();
+	static {
+		// Allgemeine Schriftfarbe der Anzeigen bekommt ebenfalls den Farbwähler
+		COLOR_KEYS.add("font_color");
+	}
 	/** Standardfarbe jeder Farb-Einstellung, sobald die Meldung einmal benutzt wurde (für die Anzeige im Menü). */
 	private static final Map<String, Integer> DEFAULT_COLORS = new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -77,12 +81,15 @@ public final class SlayerOptions {
 	private static Integer chosenColor(Option o) {
 		if (SlayerConfig.hasNumber(o.key() + "_rgb")) return (int) SlayerConfig.getNumber(o.key() + "_rgb", 0) & 0xFFFFFF;
 		int i = SlayerConfig.choice(o);
+		// Schriftfarbe: Weiß (Index 0) ist der Standard, die alten Auswahl-Farben gelten weiter
+		if (o.key().equals("font_color")) return i <= 0 ? null : FONT_COLOR_VALUES[Math.min(FONT_COLOR_VALUES.length - 1, i)] & 0xFFFFFF;
 		return i <= 0 || i >= ALERT_COLOR_VALUES.length ? null : ALERT_COLOR_VALUES[i];
 	}
 
 	/** Farbe, die im Menü angezeigt wird: gewählte oder bekannte Standardfarbe, null = Standard noch unbekannt. */
 	public static Integer displayColor(Option o) {
 		Integer c = chosenColor(o);
+		if (c == null && o.key().equals("font_color")) return FONT_COLOR_VALUES[0] & 0xFFFFFF;
 		return c != null ? c : DEFAULT_COLORS.get(o.key());
 	}
 
@@ -104,6 +111,7 @@ public final class SlayerOptions {
 
 	/** Farbe des normalen (weißen) Texts in den Anzeigen, siehe {@link #FONT_COLOR}. */
 	public static int textColor() {
+		if (SlayerConfig.hasNumber("font_color_rgb")) return 0xFF000000 | ((int) SlayerConfig.getNumber("font_color_rgb", 0) & 0xFFFFFF);
 		int i = SlayerConfig.choice(FONT_COLOR);
 		return FONT_COLOR_VALUES[Math.max(0, Math.min(FONT_COLOR_VALUES.length - 1, i))];
 	}
@@ -126,10 +134,10 @@ public final class SlayerOptions {
 
 	public static final Option FONT_COLOR = Option.select("font_color", "Allgemein", "Darstellung", null, "Schriftfarbe",
 					"Farbe der normalen weißen Schrift in den Anzeigen (Slayer-HUD, Boss-Timer, RNG-Meter, Carry-HUD, Profit-Tracker, "
-							+ "Phasen-Anzeige). Farbige Werte und Meldungen behalten ihre eigene Farbe.",
+							+ "Phasen-Anzeige). Farbige Werte und Meldungen behalten ihre eigene Farbe. Klick auf das Farbfeld öffnet den Farbwähler.",
 					0, "Weiß", "Hellgrau", "Gelb", "Gold", "Hellgrün", "Türkis", "Hellblau", "Rosa")
 			.en("Text Color", "Color of the normal white text in the overlays (slayer HUD, boss timer, RNG meter, carry HUD, profit tracker, "
-					+ "phase display). Colored values and alerts keep their own color.")
+					+ "phase display). Colored values and alerts keep their own color. Click the color field to open the color picker.")
 			.choicesEn("White", "Light gray", "Yellow", "Gold", "Light green", "Turquoise", "Light blue", "Pink");
 
 	public static final Option LANGUAGE = Option.select("language", "Allgemein", "Sprache", null, "Sprache der Mod",
