@@ -388,6 +388,12 @@ public final class SlayerOptions {
 	public static final Option VAMP_SPRING_LINE = new Option(VAMP_SPRING, "vamp_spring_line", "Linie zur Killer Spring",
 			"Zieht eine orange Linie von dir zur Killer Spring deines Bosses, solange sie steht.", true)
 			.en("Line to the Killer Spring", "Draws an orange line from you to your boss's Killer Spring while it is there.");
+	public static final Option VAMP_STONEWRATH = new Option("vamp_stonewrath", BH, VAMP_GROUP, "Stonewrath",
+			"Lila Rahmen um die Clotgoyles, grauer um ihre Kadaver. Meldungen: \"CLOTGOYLES!\", \"STONEWRATH!\" (zu den Kadavern) und \"RAUS!\", sobald das Ziel feststeht." + BETA_DE, true)
+			.en("Stonewrath", "Purple frame around the Clotgoyles, grey frame around their cadavers. Alerts: \"CLOTGOYLES!\", \"STONEWRATH!\" (go to the cadavers) and \"MOVE!\" once the target is locked." + BETA_EN);
+	public static final Option VAMP_STONEWRATH_LINE = new Option(VAMP_STONEWRATH, "vamp_stonewrath_line", "Linien zu Clotgoyles und Kadavern",
+			"Zieht Linien von dir zu den Clotgoyles und Kadavern.", true)
+			.en("Lines to Clotgoyles and cadavers", "Draws lines from you to the Clotgoyles and cadavers.");
 	public static final Option VAMP_HEAL = new Option("vamp_heal", BH, VAMP_GROUP, "Heilen-Warnung",
 			"Meldung \"HEILEN!\", wenn du in deinem Vampire-Kampf nur noch wenige Herzen hast." + BETA_DE, true)
 			.en("Heal Warning", "\"HEAL!\" alert when you have only a few hearts left in your vampire fight." + BETA_EN);
@@ -908,12 +914,15 @@ public final class SlayerOptions {
 	public static final Option VAMP_HEAL_COLOR = colorChoice(VAMP_HEAL, "vamp_heal_color");
 	public static final Option VAMP_SPRING_POPUP = popupToggle(VAMP_SPRING, "vamp_spring_popup");
 	public static final Option VAMP_SPRING_COLOR = colorChoice(VAMP_SPRING_POPUP, "vamp_spring_color");
+	public static final Option VAMP_STONEWRATH_POPUP = popupToggle(VAMP_STONEWRATH, "vamp_stonewrath_popup");
+	public static final Option VAMP_STONEWRATH_COLOR = colorChoice(VAMP_STONEWRATH_POPUP, "vamp_stonewrath_color");
 
 	/** VORÜBERGEHEND (Test Vampire-Fixes 2026-12-16): neue/geänderte Einstellungen bekommen einen gelben Rahmen. Nach dem Test entfernen. */
 	public static final java.util.Set<Option> TEST_MARKED = java.util.Set.of(
 			PROFIT_VAMP_UNIT, ALERT_DURATION,
 			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
-			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR);
+			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR,
+			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR);
 
 	public static final List<Option> ALL = build();
 
@@ -953,6 +962,7 @@ public final class SlayerOptions {
 				TARA_SPIDERS, TARA_EGGS, TARA_EGGS_POPUP, TARA_EGGS_COLOR,
 				VAMP_TWINCLAWS, VAMP_TWINCLAWS_POPUP, VAMP_TWINCLAWS_COLOR, VAMP_STAKE, VAMP_STAKE_POPUP, VAMP_STAKE_COLOR, VAMP_ICHOR, VAMP_ICHOR_POPUP, VAMP_ICHOR_COLOR, VAMP_ICHOR_LINE,
 				VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE,
+				VAMP_STONEWRATH, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR, VAMP_STONEWRATH_LINE,
 				VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
 				// Meldungen
 				CHAT_QUEST_START, CHAT_SPAWN_SOON, CHAT_SPAWN, CHAT_KILL, CHAT_COCOON,
