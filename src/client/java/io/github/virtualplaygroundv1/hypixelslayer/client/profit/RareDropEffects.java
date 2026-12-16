@@ -2,12 +2,11 @@ package io.github.virtualplaygroundv1.hypixelslayer.client.profit;
 
 import io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerConfig;
 import io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerOptions;
-import io.github.virtualplaygroundv1.hypixelslayer.client.hud.AlertHud;
+import io.github.virtualplaygroundv1.hypixelslayer.client.hud.DropAnimation;
 import io.github.virtualplaygroundv1.hypixelslayer.client.slayer.SlayerTracker;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
@@ -19,8 +18,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Seltene Drops wie bei Skyblocker ("Special Effects → Rare Drop Effects"): Bei bestimmten Items fliegt das Item
- * mit der Totem-Animation in den Bildschirm, dazu Partikel, ein Sound, Name und Wert.
+ * Seltene Drops: Bei bestimmten Items erscheint das Item mit einer der vier Animationen aus {@link DropAnimation}
+ * (Name, Seltenheit und Wert), dazu ein Sound und eine Chat-Nachricht.
  * Ausgelöst durch Hypixels Chat-Meldung "CRAZY RARE DROP! (Scythe Blade) (+109 Magic Find)".
  * Item-Liste übernommen aus Skyblocker (RareDropSpecialEffects), https://github.com/SkyblockerMod/Skyblocker
  */
@@ -80,6 +79,8 @@ public final class RareDropEffects {
 	/** Effekt wartet auf das Item im Inventar (kommt oft erst kurz nach der Chat-Meldung an). */
 	private static String pendingId = null;
 	private static String pendingName = null;
+	private static String pendingKind = "";
+	private static String pendingValue = "";
 	private static int pendingTicks = 0;
 
 	public static void onChat(String clean) {
@@ -92,7 +93,7 @@ public final class RareDropEffects {
 			String id = "DYE_" + name.substring(0, name.length() - " Dye".length()).trim().toUpperCase(java.util.Locale.ROOT).replace(' ', '_');
 			if (!DYES.contains(id)) return;
 			SlayerQuestApi.debug("Dye-Drop: " + name + " (" + id + ")");
-			trigger(id, name);
+			trigger(id, name, "RARE DYE");
 			return;
 		}
 		Matcher pet = PET_DROP.matcher(line);
@@ -101,7 +102,7 @@ public final class RareDropEffects {
 			String id = PETS.get(name);
 			if (id == null) return;
 			SlayerQuestApi.debug("Pet-Drop: " + name);
-			trigger(id, name);
+			trigger(id, name, "PET DROP");
 			return;
 		}
 		Matcher m = DROP.matcher(line);
@@ -110,11 +111,16 @@ public final class RareDropEffects {
 		String id = ITEMS.get(name);
 		if (id == null) return;
 		SlayerQuestApi.debug("Seltener Drop: " + name + " (" + m.group("rarity") + ")");
-		trigger(id, name);
+		trigger(id, name, m.group("rarity") + " DROP");
 	}
 
 	/** Startet den Effekt (auch für /slayer test drop). */
 	public static void trigger(String id, String name) {
+		trigger(id, name, "CRAZY RARE DROP");
+	}
+
+	/** kind = Art des Drops für die Anzeige, z. B. "CRAZY RARE DROP" (wie Hypixel im Chat). */
+	public static void trigger(String id, String name, String kind) {
 		if (!SlayerConfig.get(SlayerOptions.RARE_DROP_EFFECTS)) return;
 		double price = SkyblockItems.getPrice(id, SlayerProfitTracker.priceSource());
 		String value = price > 0 ? Format.fixedShort(price) + " Coins" : "";
@@ -125,17 +131,37 @@ public final class RareDropEffects {
 					.append(Component.literal(value.isEmpty() ? "" : " (" + Format.fixedShort(price) + ")")
 							.withStyle(s -> s.withBold(false).withColor(ChatFormatting.GOLD))));
 		}
-		if (SlayerConfig.active(SlayerOptions.RARE_DROP_TITLE)) {
-			AlertHud.showImportant(name, value, SlayerOptions.alertColor(SlayerOptions.RARE_DROP_COLOR, AlertHud.COLOR_COCOON));
-		}
-		if (SlayerConfig.active(SlayerOptions.RARE_DROP_SOUND)) {
-			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f));
-		}
-		if (SlayerConfig.active(SlayerOptions.RARE_DROP_ANIMATION)) {
+		if (SlayerConfig.active(SlayerOptions.RARE_DROP_SOUND)) playSound();
+		if (SlayerConfig.choice(SlayerOptions.RARE_DROP_STYLE) > 0) {
 			pendingId = id;
 			pendingName = name;
+			pendingKind = kind;
+			pendingValue = value;
 			pendingTicks = 0;
 		}
+	}
+
+	private static void playSound() {
+		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f));
+	}
+
+	/** Beispiele für die Vorschau in den Einstellungen: NEU-Name, Name, Seltenheit (Symbol in PREVIEW_ITEMS). */
+	private static final String[][] PREVIEW = {
+			{"SCYTHE_BLADE", "Scythe Blade", "LEGENDARY"},
+			{"OVERFLUX_CAPACITOR", "Overflux Capacitor", "EPIC"},
+			{"JUDGEMENT_CORE", "Judgement Core", "LEGENDARY"},
+	};
+	private static final net.minecraft.world.item.Item[] PREVIEW_ITEMS = {Items.DIAMOND_HOE, Items.REDSTONE_TORCH, Items.ENDER_EYE};
+	private static int previewIndex = 0;
+
+	/** Vorschau-Knopf in den Einstellungen: spielt Variante style mit einem Beispiel-Drop ab (Sound, falls an). */
+	public static void preview(int style) {
+		int i = previewIndex++ % PREVIEW.length;
+		ItemStack stack = new ItemStack(PREVIEW_ITEMS[i]);
+		double price = SkyblockItems.getPrice(PREVIEW[i][0], SlayerProfitTracker.priceSource());
+		String value = price > 0 ? Format.fixedShort(price) + " Coins" : "";
+		if (SlayerConfig.active(SlayerOptions.RARE_DROP_SOUND)) playSound();
+		DropAnimation.play(style, stack, "CRAZY RARE DROP", PREVIEW[i][1], value, rarityColor(PREVIEW[i][2]));
 	}
 
 	/** Jeden Tick: Item im Inventar suchen und die Animation abspielen; nach 2 s mit Ersatz-Symbol. */
@@ -153,15 +179,38 @@ public final class RareDropEffects {
 			}
 		}
 		if (stack == null && ++pendingTicks < 40) return;
+		int color = stack != null ? rarityColor(stack) : 0xFFAA00;
 		if (stack == null) {
-			// Item ging in die Sacks oder ist nicht im Inventar: Ersatz-Symbol mit dem Namen
+			// Item ging in die Sacks oder ist nicht im Inventar: Ersatz-Symbol
 			stack = new ItemStack(Items.NETHER_STAR);
-			stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal(pendingName));
 		}
 		SlayerQuestApi.debug("Drop-Animation: " + pendingName + (pendingTicks >= 40 ? " (Ersatz-Symbol)" : ""));
-		mc.player.displayItemActivation(stack);
-		mc.particleEngine.createTrackingEmitter(mc.player, ParticleTypes.SCRAPE, 30);
+		DropAnimation.play(SlayerConfig.choice(SlayerOptions.RARE_DROP_STYLE), stack, pendingKind, pendingName, pendingValue, color);
 		pendingId = null;
 		pendingName = null;
+	}
+
+	/** Farbe der Seltenheit aus der letzten Beschreibungszeile ("LEGENDARY SWORD", "a EPIC a" nach Recombobulator). */
+	private static int rarityColor(ItemStack stack) {
+		java.util.List<String> lore = io.github.virtualplaygroundv1.hypixelslayer.client.slayer.RngMeter.loreLines(stack);
+		for (int i = lore.size() - 1; i >= 0; i--) {
+			String line = lore.get(i).trim().toUpperCase(java.util.Locale.ROOT);
+			if (line.isEmpty()) continue;
+			return rarityColor(line);
+		}
+		return 0xFFAA00;
+	}
+
+	/** Hypixel-Farben der Seltenheiten (Epic und Rare etwas heller, damit sie auf dunklem Grund lesbar sind). */
+	private static int rarityColor(String line) {
+		if (line.contains("DIVINE")) return 0x55FFFF;
+		if (line.contains("MYTHIC")) return 0xFF55FF;
+		if (line.contains("LEGENDARY")) return 0xFFAA00;
+		if (line.contains("EPIC")) return 0xC75CFF;
+		if (line.contains("UNCOMMON")) return 0x55FF55;
+		if (line.contains("SPECIAL")) return 0xFF5555;
+		if (line.contains("RARE")) return 0x6F86FF;
+		if (line.contains("COMMON")) return 0xFFFFFF;
+		return 0xFFAA00;
 	}
 }

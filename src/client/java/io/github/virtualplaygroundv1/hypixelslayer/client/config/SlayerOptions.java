@@ -386,18 +386,21 @@ public final class SlayerOptions {
 		return PRICE_WINDOW_HOURS[Math.max(0, Math.min(PRICE_WINDOW_HOURS.length - 1, SlayerConfig.choice(SELL_PRICE_WINDOW)))];
 	}
 
-	// Seltene Drops (wie Skyblocker "Rare Drop Effects")
+	// Seltene Drops
 	public static final Option RARE_DROP_EFFECTS = new Option("rare_drop_effects", "Allgemein", "Seltene Drops", "Effekte bei seltenen Drops",
 			"Bei seltenen Drops (Scythe Blade, Shredded Sinew, Severed Hand, Warden Heart, Overflux Capacitor, Judgement Core, "
-					+ "Archfiend Dice …) fliegt das Item in den Bildschirm.", true)
+					+ "Archfiend Dice …) erscheint das Item groß auf dem Bildschirm, mit Name, Seltenheit und Wert.", true)
 			.en("Rare Drop Effects", "On rare drops (Scythe Blade, Shredded Sinew, Severed Hand, Warden Heart, Overflux Capacitor, "
-					+ "Judgement Core, Archfiend Dice …) the item flies onto your screen.");
-	public static final Option RARE_DROP_ANIMATION = new Option(RARE_DROP_EFFECTS, "rare_drop_animation", "Item-Animation",
-			"Das Item fliegt wie beim Totem der Unsterblichkeit in die Bildschirmmitte, mit Partikeln um dich herum.", true)
-			.en("Item Animation", "The item flies into the middle of the screen like a Totem of Undying, with particles around you.");
-	public static final Option RARE_DROP_TITLE = new Option(RARE_DROP_EFFECTS, "rare_drop_title", "Name und Wert",
-			"Zeigt Name und Preis des Items auf dem Bildschirm an.", true)
-			.en("Name and Value", "Shows the item's name and price on screen.");
+					+ "Judgement Core, Archfiend Dice …) the item appears big on your screen, with name, rarity and value.");
+	public static final Option RARE_DROP_STYLE = Option.select(RARE_DROP_EFFECTS, "rare_drop_style", "Animation",
+			"Wie der Drop auf dem Bildschirm erscheint (Item, Name, Seltenheit und Wert). Mit den Knöpfen darunter kannst du "
+					+ "dir jede Variante ansehen. A: Item ploppt mit Strahlen auf. B: Lichtsäule von oben. C: Einschlag mit Druckwelle. "
+					+ "D: Banner oben rechts, die Bildschirmmitte bleibt frei.", 1,
+			"Aus", "A · Strahlen", "B · Lichtsäule", "C · Einschlag", "D · Banner")
+			.en("Animation", "How the drop appears on screen (item, name, rarity and value). Use the buttons below to watch each "
+					+ "variant. A: item pops up with rays. B: light pillar from above. C: impact with shockwave. "
+					+ "D: banner at the top right, the middle of the screen stays free.")
+			.choicesEn("Off", "A · Rays", "B · Light Pillar", "C · Impact", "D · Banner");
 	public static final Option RARE_DROP_CHAT = new Option(RARE_DROP_EFFECTS, "rare_drop_chat", "Im Chat",
 			"Chat-Nachricht mit Name und Preis des Items.", true)
 			.en("In Chat", "Chat message with the item's name and price.");
@@ -827,7 +830,6 @@ public final class SlayerOptions {
 	public static final Option VAMP_ICHOR_POPUP = popupToggle(VAMP_ICHOR, "vamp_ichor_popup");
 
 	// Schriftfarben aller übrigen Popup-Meldungen ("Standard" = bisherige Farbe der jeweiligen Meldung)
-	public static final Option RARE_DROP_COLOR = colorChoice(RARE_DROP_TITLE, "rare_drop_color");
 	public static final Option RNG_ALERT_COLOR = colorChoice(RNG_ALERT, "rng_alert_color");
 	public static final Option BANK_ALERT_LIMIT_COLOR = colorChoice(BANK_ALERT_LIMIT, "bank_alert_limit_color");
 	public static final Option BANK_ALERT_80_COLOR = colorChoice(BANK_ALERT_80, "bank_alert_80_color");
@@ -861,7 +863,7 @@ public final class SlayerOptions {
 				// Allgemein
 				PACK_FONT, FONT_COLOR,
 				LANGUAGE,
-				RARE_DROP_EFFECTS, RARE_DROP_ANIMATION, RARE_DROP_TITLE, RARE_DROP_COLOR, RARE_DROP_CHAT, RARE_DROP_SOUND,
+				RARE_DROP_EFFECTS, RARE_DROP_STYLE, RARE_DROP_CHAT, RARE_DROP_SOUND,
 				// HUD
 				HUD, HUD_TITLE, HUD_STATUS, HUD_PROGRESS, HUD_BAR, HUD_ETA, HUD_MAYOR, HUD_LAST_KILL, HUD_BEST_KILL, HUD_BACKGROUND,
 				GOALS_HUD,
@@ -907,6 +909,10 @@ public final class SlayerOptions {
 
 	/** Alte Einstellungen (bis 1.0.0) in die neuen Auswahl-Einstellungen übernehmen. */
 	static void migrate(Map<String, Boolean> values, Map<String, Double> numbers) {
+		// 1.0.2: Item-Animation (an/aus, Totem-Effekt) → Auswahl der Animation; aus bleibt aus
+		if (!numbers.containsKey(RARE_DROP_STYLE.key()) && Boolean.FALSE.equals(values.get("rare_drop_animation"))) {
+			numbers.put(RARE_DROP_STYLE.key(), 0.0);
+		}
 		if (!numbers.containsKey(PROFIT_UPTIME.key()) && values.containsKey("profit_show_uptime")) {
 			boolean show = values.get("profit_show_uptime");
 			boolean onlySession = values.getOrDefault("profit_only_session_uptime", true);

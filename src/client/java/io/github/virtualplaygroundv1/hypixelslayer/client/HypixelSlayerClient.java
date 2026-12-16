@@ -177,6 +177,8 @@ public class HypixelSlayerClient implements ClientModInitializer {
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("hypixelslayer", "boss_center"),
 				io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.BossHelper::extractCenter);
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("hypixelslayer", "alerts"), AlertHud::extract);
+		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("hypixelslayer", "drop_animation"),
+				io.github.virtualplaygroundv1.hypixelslayer.client.hud.DropAnimation::extract);
 
 		// Boss-Hilfen: Hitbox, Beacon, Eier usw. in die Welt zeichnen
 		net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents.END_EXTRACTION.register(
