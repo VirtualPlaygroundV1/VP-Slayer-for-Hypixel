@@ -168,7 +168,7 @@ public class SlayerGuideScreen extends GuideBase {
 		int bx = x + 10;
 		bx += videoButton(g, Lang.t("Ganzes Video ansehen", "Watch full video"), src.url, bx, cy, accent) + 6;
 		Guide.Chapter c = src.chapter(t.tier);
-		if (c != null) videoButton(g, "T" + t.tier + Lang.t(" im Video · ", " in the video · ") + c.time(), src.at(c.t), bx, cy, accent);
+		if (c != null) videoButton(g, "T" + t.tier + Lang.t(" im Video · ", " in the video · ") + c.time(), src.link(c), bx, cy, accent);
 		return y + h + 8;
 	}
 
@@ -220,7 +220,7 @@ public class SlayerGuideScreen extends GuideBase {
 			Guide.Chapter c = s.source.chapter(t.tier);
 			int bx = x + Ui.width(font, lbl, Ui.SMALL) + 8;
 			videoButton(g, c != null ? "T" + t.tier + Lang.t(" im Video · ", " in the video · ") + c.time() : Lang.t("Video ansehen", "Watch video"),
-					c != null ? s.source.at(c.t) : s.source.url, bx, y, accent);
+					c != null ? s.source.link(c) : s.source.url, bx, y, accent);
 			y += 22;
 		}
 		Guide.Gear gr = t.gear;
@@ -236,7 +236,7 @@ public class SlayerGuideScreen extends GuideBase {
 			int gx = left ? x : x + colW + 10;
 			int gy = left ? leftY : rightY;
 			gy = heading(g, (String) groups[i][0], gx, gy);
-			if (items == null || items.isEmpty()) gy = para(g, Lang.t("– nichts Besonderes / [von euch]", "– nothing special"), Ui.SMALL, gx, gy, colW, Ui.TEXT_DIM);
+			if (items == null || items.isEmpty()) gy = para(g, Lang.t("– nichts Besonderes", "– nothing special"), Ui.SMALL, gx, gy, colW, Ui.TEXT_DIM);
 			else for (String it : items) gy = bullet(g, it, gx, gy, colW, Ui.TEXT) + 1;
 			gy += 8;
 			if (left) leftY = gy;
@@ -274,15 +274,24 @@ public class SlayerGuideScreen extends GuideBase {
 		for (String tip : s.general) y = bullet(g, tip, x, y, w, Ui.TEXT) + 2;
 		y += 6;
 		if (s.source != null && s.source.url != null && !s.source.chapters.isEmpty()) {
-			y = heading(g, Lang.t("Kapitel im Video von ", "Chapters in the video by ") + s.source.author, x, y);
+			boolean several = s.source.chapters.stream().anyMatch(c -> c.by != null);
+			y = heading(g, several ? Lang.t("Kapitel in den Videos", "Chapters in the videos")
+					: Lang.t("Kapitel im Video von ", "Chapters in the video by ") + s.source.author, x, y);
 			int colW = (w - 6) / 2;
-			for (int i = 0; i < s.source.chapters.size(); i++) {
-				Guide.Chapter c = s.source.chapters.get(i);
-				int bx = x + (i % 2) * (colW + 6);
-				int by = y + (i / 2) * 18;
-				videoButton(g, c.time() + "  " + c.label, s.source.at(c.t), bx, by, s.argb());
+			java.util.List<String> labels = new java.util.ArrayList<>();
+			int widest = 0;
+			for (Guide.Chapter c : s.source.chapters) {
+				String l = c.time() + "  " + c.label + (c.by != null ? "  · " + c.by : "");
+				labels.add(l);
+				widest = Math.max(widest, Ui.width(font, l, Ui.SMALL) + 20);
 			}
-			y += (s.source.chapters.size() + 1) / 2 * 18 + 6;
+			int cols = widest > colW ? 1 : 2;
+			for (int i = 0; i < labels.size(); i++) {
+				int bx = x + (i % cols) * (colW + 6);
+				int by = y + (i / cols) * 18;
+				videoButton(g, labels.get(i), s.source.link(s.source.chapters.get(i)), bx, by, s.argb());
+			}
+			y += (labels.size() + cols - 1) / cols * 18 + 6;
 		}
 		y = heading(g, Lang.t("Phasen-Skips", "Phase skips"), x, y);
 		y = para(g, Lang.t("Noch keine Skips eingetragen. Sie kommen von erfahrenen Spielern und werden mit der Zeitanalyse der Mod nachgemessen.",
