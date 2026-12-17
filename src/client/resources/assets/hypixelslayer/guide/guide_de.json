@@ -201,8 +201,33 @@
       "general": [
         "Aspect of the Dragons und Ice Spray Wand wirken nicht, er ist immun gegen Wasser.",
         "Bester Spawn-Ort für T3/T4 laut SkyKings: oben auf dem Void Sepulture (viel Platz).",
-        "Die Hälfte seines Schadens ist Nahkampf – Abstand halten hilft."
+        "Die Hälfte seines Schadens ist Nahkampf – Abstand halten hilft.",
+        "God Potion und Booster Cookie immer aktiv: mehr Schaden, mehr Combat Wisdom (schnellere Spawns) und Magic Find.",
+        "Hit-Schilde mit Summons knacken: Necromancer Sword oder Summoning Ring mit Tank-Zombies; Reaper Scythe hält 3 statt 2 Summons.",
+        "Siphon (Heilung über Schaden) wirkt nur in der Schaden-Phase – im Hit-Schild machst du kaum Schaden und heilst dich deshalb kaum.",
+        "Attack Speed bis zur Grenze von 82 bringt mehr Treffer: Crochet Tiger Plushy (Pet-Item, +35), Itchy-Power, Tunings.",
+        "Mit viel Leben (z. B. Mastiff) heilen Mana-/Overflux besser als ein Heil-Zauberstab, weil sie Prozente heilen. Power Orb vor dem Boss setzen.",
+        "Soulflow: Voidedge Katana (Soulcry) und das Final-Destination-Set (beim Schleichen) brauchen Soulflow – Soulflow Pile ins Accessory Bag, Lesser Soulflow Engine in einen Minion.",
+        "Nützliche Attribute (Shards): Bruiser (+30 % gegen Ender-Mobs), Zealot (Verteidigung gegen Ender-Mobs), Power Dragon (+30 % gegen Bosse), Barbarian Duke (+25 % Nahkampf), Burning Soul (Attack Speed), Cinderbat (Magic Find).",
+        "Boss-Drops hängen von Magic Find ab, nicht von Looting. RNG-Meter zuerst auf Null Atom (für die Vorpal Katana), später auf Judgement Core.",
+        "Minibosses töten (Fähigkeit + schleichen) – sie bringen den Boss schneller."
       ],
+      "source": {
+        "author": "Asxent",
+        "title": "The ULTIMATE Enderman Slayer Progression Guide (Ironman)",
+        "date": "März 2026",
+        "url": "https://www.youtube.com/watch?v=380h8rvoW_U",
+        "note": "Viele Ausrüstungs-Tipps stammen aus diesem Ironman-Guide – mit Erlaubnis des Erstellers. Auf normalen Profilen kannst du vieles einfach kaufen.",
+        "chapters": [
+          {"label": "Lohnt es sich? Voraussetzungen", "t": 46},
+          {"label": "T1 Voidgloom", "t": 127, "tier": 1},
+          {"label": "T2 Voidgloom", "t": 227, "tier": 2},
+          {"label": "T3 Voidgloom", "t": 451, "tier": 3},
+          {"label": "Soulflow, Attribute, Vorpal", "t": 699},
+          {"label": "T4 Voidgloom", "t": 963, "tier": 4},
+          {"label": "T4-Kampf mit Phase-Skip", "t": 1265}
+        ]
+      },
       "abilities": [
         {"name": "Dissonance", "from": 1, "what": "Teleportiert sich hinter oder neben dich.", "counter": "Mitdrehen."},
         {"name": "Malevolent Hitshield", "from": 1, "what": "Bei 100 %, ⅔ und ⅓ Leben ein Schild aus 15/30/60/100 Treffern (T1–T4). Jeder Treffer zählt 1, egal wie stark. Ab T3 wird der Boss alle 3 s stärker, solange das Schild steht.", "counter": "Schnell schlagen; Pfeile zählen je 1 (Juju/Terminator machen dabei auch Schaden).", "mod": "„SHIELD BREAK · 56 hits“ unter dem Fadenkreuz + Meldung „SHIELD BREAK!“ / „MELEE / DPS!“.", "ta": "SHIELD"},
@@ -212,8 +237,8 @@
       ],
       "tiers": [
         {"tier": 1, "hp": "300.000", "cost": "2.000 Coins", "xp": "5", "unlock": "Sven T4",
-         "steps": ["Endermen im End besiegen.", "15 Treffer fürs Schild, dann Schaden – dreimal."],
-         "gear": {"weapons": ["Aspect of the Dragons"], "armor": ["Dragon-Rüstung (Strong/Unstable)"], "extra": ["Wand of Healing (alle 7 s)", "Aspect of the End", "Radiant Power Orb"], "equipment": ["volle Ender-Ausrüstung"], "pets": ["Griffin (Uncommon)", "Tiger"], "buffs": []},
+         "steps": ["Endermen im End besiegen.", "15 Treffer fürs Schild, dann Schaden – dreimal.", "Mit den Null Spheres die Voidwalker Katana bauen – sie ist der Anfang der Enderman-Waffen."],
+         "gear": {"weapons": ["Pooch Sword (Silky)", "Voidwalker Katana (aus Null Spheres)"], "armor": ["Mastiff-Rüstung (viel Leben) oder Dragon-Rüstung"], "extra": ["Aspect of the End", "Radiant oder Mana-Flux Power Orb"], "equipment": ["volle Ender-Ausrüstung"], "pets": ["Enderman (Crit Damage, passt zu Mastiff)", "sonst beliebig"], "buffs": ["300–400 Magical Power", "God Potion + Booster Cookie"]},
          "phases": [
            {"name": "Schild 1", "kind": "shield", "weight": 2, "short": "15 Treffer", "what": "Hit-Schild.", "todo": "15× schlagen.", "ta": "SHIELD"},
            {"name": "Schaden", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Normaler Kampf.", "todo": "Schaden machen."},
@@ -224,8 +249,8 @@
          ],
          "drops": ["Null Sphere"]},
         {"tier": 2, "hp": "12.000.000", "cost": "7.500 Coins", "xp": "25", "unlock": "Voidgloom T1",
-         "steps": ["30 Treffer pro Schild.", "Ab ½ Leben Beacons – sofort zerstören.", "Summons können das Schild für dich treffen."],
-         "gear": {"weapons": ["Voidedge Katana"], "armor": ["3/4 Necron + Tarantula-Helm (ab Enderman Slayer 4: volle Final Destination)"], "extra": ["Wand of Restoration", "Aspect of the End", "Florid Zombie Sword", "Mana-/Overflux Power Orb (optional)"], "equipment": ["volle Ender-Ausrüstung"], "pets": ["Baby Yeti (mind. Epic)", "Enderman (mind. Epic)"], "buffs": []},
+         "steps": ["30 Treffer pro Schild – Summons (Tank-Zombies) treffen das Schild für dich.", "Ab ½ Leben Beacons – sofort hinstellen und zerstören, sonst stirbst du.", "Power Orb vor dem Spawn setzen."],
+         "gear": {"weapons": ["Voidedge Katana", "Necromancer Sword oder Summoning Ring (Tank-Zombies)"], "armor": ["Mastiff-Rüstung oder 3/4 Necron + Tarantula-Helm (ab Enderman Slayer 4: volle Final Destination)"], "extra": ["Mana-/Overflux Power Orb", "Aspect of the End", "Florid Zombie Sword", "Wand of Restoration (nicht mit Mastiff)"], "equipment": ["volle Ender-Ausrüstung"], "pets": ["Enderman (mind. Epic)", "Lion oder Tiger (mind. Epic)"], "buffs": ["400–500 Magical Power", "Crochet Tiger Plushy (Pet-Item, +35 Attack Speed)", "God Potion + Booster Cookie"]},
          "phases": [
            {"name": "Schild 1", "kind": "shield", "weight": 2, "short": "30 Treffer", "what": "Hit-Schild.", "todo": "30× schlagen.", "ta": "SHIELD"},
            {"name": "Schaden", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf.", "todo": "Schaden machen."},
@@ -236,8 +261,8 @@
          ],
          "drops": ["Summoning Eye", "Endersnake Rune", "Twilight Arrow Poison"]},
         {"tier": 3, "hp": "50.000.000", "cost": "20.000 Coins", "xp": "100", "unlock": "Voidgloom T2",
-         "steps": ["60 Treffer pro Schild – solange das Schild steht, wird er stärker.", "Ab ⅔ Beacons, ab ⅓ Köpfe alle 7–8 s.", "Abstand halten, Summons setzen. Laut SkyKings ca. 300–400k Schaden pro Treffer."],
-         "gear": {"weapons": ["Vorpal Katana (oder Voidedge mit mehr Magic Power)"], "armor": ["volle Final Destination (5k–10k Kills)"], "extra": ["Wand of Atonement", "Aspect of the End", "Florid Zombie Sword", "Overflux (Budget: Manaflux)"], "equipment": ["volles Molten-Set"], "pets": ["Baby Yeti (Legendary)", "Enderman (Legendary)"], "buffs": []},
+         "steps": ["60 Treffer pro Schild – solange das Schild steht, wird er stärker. Summons setzen, Abstand halten.", "Ab ⅔ Beacons, ab ⅓ Köpfe alle 7–8 s – Köpfe ansehen, auf Beacons stellen.", "In der Schaden-Phase schleichen und Soulcry benutzen (Final-Destination-Bonus: +200 % Ferocity gegen Endermen).", "Laut SkyKings ca. 300–400k Schaden pro Treffer."],
+         "gear": {"weapons": ["Vorpal Katana (oder Voidedge mit mehr Magic Power)", "Necromancer Sword (Summons)", "Fire Veil Wand (Zusatzschaden)"], "armor": ["volle Final Destination (10k–15k Kills; Last Stand)"], "extra": ["Wand of Restoration oder Atonement", "Aspect of the End", "Florid Zombie Sword", "Overflux (Budget: Manaflux)"], "equipment": ["volles Molten-Set oder Ender-Ausrüstung"], "pets": ["Enderman (Legendary)", "Lion oder Tiger (Legendary)"], "buffs": ["Soulflow im Soulflow Pile", "God Potion + Booster Cookie"]},
          "phases": [
            {"name": "Schild 1", "kind": "shield", "weight": 2, "short": "60 Treffer", "what": "Hit-Schild.", "todo": "60× schlagen.", "ta": "SHIELD"},
            {"name": "Schaden", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf.", "todo": "Schaden machen."},
@@ -248,8 +273,8 @@
          ],
          "drops": ["Null Atom", "Transmission Tuner", "Hazmat Enderman", "Big Brain III"]},
         {"tier": 4, "hp": "210.000.000", "cost": "50.000 Coins", "xp": "500", "unlock": "Voidgloom T3",
-         "steps": ["100 Treffer pro Schild.", "Laser bei 175 Mio., 105 Mio. und 35 Mio.: über die Strahlen springen.", "Köpfe nicht sammeln lassen (Schaden verdoppelt sich).", "Laut SkyKings ca. 800k Schaden pro Treffer ohne FD-Fähigkeit."],
-         "gear": {"weapons": ["Atomsplit Katana", "Florid Zombie Sword (oder Scylla/Hyperion)"], "armor": ["volle Final Destination (25k Kills)"], "extra": ["Wand of Atonement", "Aspect of the End/Void", "Overflux oder Plasmaflux", "Vampire Dentist Relic (Heilung)"], "equipment": ["[von euch] – Forum: Molten 2/4, Primordial Belt, Manticore Claw"], "pets": ["Ender Dragon (Legendary)", "Enderman (Legendary/Mythic)", "Baby Yeti (Legendary)"], "buffs": ["God Potion (Sprung-Boost für die Laser)"]},
+         "steps": ["100 Treffer pro Schild.", "Laser bei 175 Mio., 105 Mio. und 35 Mio.: über die Strahlen springen.", "Köpfe nicht sammeln lassen (Schaden verdoppelt sich).", "Phase-Skip: mit ca. 2 Mio. Schaden pro Treffer überspringst du die letzte Phase – spart etwa 30 s pro Boss.", "Am Ende kommt eine Todes-Aura, der du nicht ausweichen kannst – vorher voll heilen.", "Laut SkyKings ca. 800k Schaden pro Treffer ohne FD-Fähigkeit."],
+         "gear": {"weapons": ["Terminator (beste Waffe für Hit-Schilde und Phase-Skip; Fatal Tempo)", "Atomsplit Katana", "Necromancer Sword (Summons)", "Fire Veil Wand", "Florid Zombie Sword (oder Scylla/Hyperion)"], "armor": ["volle Final Destination (15k–25k Kills)"], "extra": ["Wand of Atonement", "Aspect of the End/Void", "Overflux oder Plasmaflux", "Vampire Dentist Relic (optional, Heilung)"], "equipment": ["volle Ender-Ausrüstung (doppelte Werte im End) oder Dungeon-Set; Forum: Molten 2/4, Primordial Belt, Manticore Claw"], "pets": ["Golden Dragon (wichtigster Schadens-Sprung, ca. 1 Mrd. in der Bank)", "Ender Dragon (Legendary)", "Enderman (Legendary/Mythic)"], "buffs": ["God Potion (Sprung-Boost für die Laser)", "ca. 1.000 Magical Power", "Ender Artifact (−20 % Schaden von Endermen)", "Bubblegum (Pet-Item: Power Orb hält doppelt so lange)"]},
          "phases": [
            {"name": "Schild 1", "kind": "shield", "weight": 3, "short": "100 Treffer", "what": "Hit-Schild.", "todo": "100× schlagen, Hit-Waffe in der Hand.", "ta": "SHIELD"},
            {"name": "Laser 1", "kind": "immune", "weight": 3, "short": "Laser", "what": "Bei 175 Mio.: sitzen, dann 12 Strahlen.", "todo": "Über die Strahlen springen, nah bleiben.", "mistake": "Zu weit weglaufen – dort gibt es auch Schaden.", "mod": "„LASER · 5.2 s“.", "ta": "LASER"},

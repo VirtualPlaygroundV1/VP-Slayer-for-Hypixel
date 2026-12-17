@@ -201,8 +201,33 @@
       "general": [
         "Aspect of the Dragons and Ice Spray Wand don't work, and it is immune to water.",
         "Best spawn spot for T3/T4 according to SkyKings: on top of the Void Sepulture (lots of space).",
-        "Half of its damage is melee – keeping distance helps."
+        "Half of its damage is melee – keeping distance helps.",
+        "Keep a God Potion and Booster Cookie active: more damage, more combat wisdom (faster spawns) and magic find.",
+        "Break hit shields with summons: Necromancer Sword or Summoning Ring with tank zombies; the Reaper Scythe holds 3 summons instead of 2.",
+        "Siphon (healing from damage) only works in the damage phase – during the hit shield you deal almost no damage, so you barely heal.",
+        "Attack speed up to the cap of 82 gives more hits: Crochet Tiger Plushy (pet item, +35), Itchy power, tunings.",
+        "With lots of health (e.g. Mastiff), Mana-/Overflux heal better than a healing wand because they heal a percentage. Place your power orb before the boss.",
+        "Soulflow: the Voidedge Katana (Soulcry) and the Final Destination set (while sneaking) use soulflow – Soulflow Pile in your accessory bag, Lesser Soulflow Engine in a minion.",
+        "Useful attributes (shards): Bruiser (+30% vs ender mobs), Zealot (defense vs ender mobs), Power Dragon (+30% vs bosses), Barbarian Duke (+25% melee), Burning Soul (attack speed), Cinderbat (magic find).",
+        "Boss drops depend on magic find, not looting. Set the RNG meter to Null Atom first (for the Vorpal Katana), later to Judgement Core.",
+        "Kill minibosses (ability + sneak) – they spawn the boss faster."
       ],
+      "source": {
+        "author": "Asxent",
+        "title": "The ULTIMATE Enderman Slayer Progression Guide (Ironman)",
+        "date": "March 2026",
+        "url": "https://www.youtube.com/watch?v=380h8rvoW_U",
+        "note": "Many gear tips come from this Ironman guide – with the creator's permission. On normal profiles you can simply buy a lot of it.",
+        "chapters": [
+          {"label": "Is it worth it? Requirements", "t": 46},
+          {"label": "T1 Voidgloom", "t": 127, "tier": 1},
+          {"label": "T2 Voidgloom", "t": 227, "tier": 2},
+          {"label": "T3 Voidgloom", "t": 451, "tier": 3},
+          {"label": "Soulflow, attributes, Vorpal", "t": 699},
+          {"label": "T4 Voidgloom", "t": 963, "tier": 4},
+          {"label": "T4 fight with phase skip", "t": 1265}
+        ]
+      },
       "abilities": [
         {"name": "Dissonance", "from": 1, "what": "Teleports behind or next to you.", "counter": "Turn with it."},
         {"name": "Malevolent Hitshield", "from": 1, "what": "At 100%, ⅔ and ⅓ health a shield of 15/30/60/100 hits (T1–T4). Every hit counts as 1, no matter how strong. From T3 on the boss gets stronger every 3 s while the shield is up.", "counter": "Hit fast; arrows count 1 each (Juju/Terminator also deal damage while doing so).", "mod": "“SHIELD BREAK · 56 hits” under the crosshair + “SHIELD BREAK!” / “MELEE / DPS!” alerts.", "ta": "SHIELD"},
@@ -212,8 +237,8 @@
       ],
       "tiers": [
         {"tier": 1, "hp": "300,000", "cost": "2,000 Coins", "xp": "5", "unlock": "Sven T4",
-         "steps": ["Kill endermen in the End.", "15 hits for the shield, then damage – three times."],
-         "gear": {"weapons": ["Aspect of the Dragons"], "armor": ["Dragon armor (Strong/Unstable)"], "extra": ["Wand of Healing (every 7 s)", "Aspect of the End", "Radiant Power Orb"], "equipment": ["full Ender equipment"], "pets": ["Griffin (Uncommon)", "Tiger"], "buffs": []},
+         "steps": ["Kill endermen in the End.", "15 hits for the shield, then damage – three times.", "Use the Null Spheres to build the Voidwalker Katana – it starts the Enderman weapon line."],
+         "gear": {"weapons": ["Pooch Sword (Silky)", "Voidwalker Katana (from Null Spheres)"], "armor": ["Mastiff armor (lots of health) or Dragon armor"], "extra": ["Aspect of the End", "Radiant or Mana-Flux Power Orb"], "equipment": ["full Ender equipment"], "pets": ["Enderman (crit damage, fits Mastiff)", "otherwise any"], "buffs": ["300–400 magical power", "God Potion + Booster Cookie"]},
          "phases": [
            {"name": "Shield 1", "kind": "shield", "weight": 2, "short": "15 hits", "what": "Hit shield.", "todo": "Hit 15×.", "ta": "SHIELD"},
            {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Normal fight.", "todo": "Deal damage."},
@@ -224,8 +249,8 @@
          ],
          "drops": ["Null Sphere"]},
         {"tier": 2, "hp": "12,000,000", "cost": "7,500 Coins", "xp": "25", "unlock": "Voidgloom T1",
-         "steps": ["30 hits per shield.", "Beacons from ½ health – destroy them right away.", "Summons can hit the shield for you."],
-         "gear": {"weapons": ["Voidedge Katana"], "armor": ["3/4 Necron + Tarantula helmet (from Enderman Slayer 4: full Final Destination)"], "extra": ["Wand of Restoration", "Aspect of the End", "Florid Zombie Sword", "Mana/Overflux Power Orb (optional)"], "equipment": ["full Ender equipment"], "pets": ["Baby Yeti (Epic+)", "Enderman (Epic+)"], "buffs": []},
+         "steps": ["30 hits per shield – summons (tank zombies) hit the shield for you.", "Beacons from ½ health – stand on them and destroy them right away, or you die.", "Place your power orb before spawning."],
+         "gear": {"weapons": ["Voidedge Katana", "Necromancer Sword or Summoning Ring (tank zombies)"], "armor": ["Mastiff armor or 3/4 Necron + Tarantula helmet (from Enderman Slayer 4: full Final Destination)"], "extra": ["Mana/Overflux Power Orb", "Aspect of the End", "Florid Zombie Sword", "Wand of Restoration (not with Mastiff)"], "equipment": ["full Ender equipment"], "pets": ["Enderman (Epic+)", "Lion or Tiger (Epic+)"], "buffs": ["400–500 magical power", "Crochet Tiger Plushy (pet item, +35 attack speed)", "God Potion + Booster Cookie"]},
          "phases": [
            {"name": "Shield 1", "kind": "shield", "weight": 2, "short": "30 hits", "what": "Hit shield.", "todo": "Hit 30×.", "ta": "SHIELD"},
            {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
@@ -236,8 +261,8 @@
          ],
          "drops": ["Summoning Eye", "Endersnake Rune", "Twilight Arrow Poison"]},
         {"tier": 3, "hp": "50,000,000", "cost": "20,000 Coins", "xp": "100", "unlock": "Voidgloom T2",
-         "steps": ["60 hits per shield – it gets stronger while the shield is up.", "Beacons from ⅔, heads every 7–8 s from ⅓.", "Keep distance, use summons. According to SkyKings about 300–400k damage per hit."],
-         "gear": {"weapons": ["Vorpal Katana (or Voidedge with more magical power)"], "armor": ["full Final Destination (5k–10k kills)"], "extra": ["Wand of Atonement", "Aspect of the End", "Florid Zombie Sword", "Overflux (budget: Manaflux)"], "equipment": ["full Molten set"], "pets": ["Baby Yeti (Legendary)", "Enderman (Legendary)"], "buffs": []},
+         "steps": ["60 hits per shield – it gets stronger while the shield is up. Use summons, keep distance.", "Beacons from ⅔, heads every 7–8 s from ⅓ – look at heads, stand on beacons.", "In the damage phase sneak and use Soulcry (Final Destination bonus: +200% ferocity vs endermen).", "According to SkyKings about 300–400k damage per hit."],
+         "gear": {"weapons": ["Vorpal Katana (or Voidedge with more magical power)", "Necromancer Sword (summons)", "Fire Veil Wand (extra damage)"], "armor": ["full Final Destination (10k–15k kills; Last Stand)"], "extra": ["Wand of Restoration or Atonement", "Aspect of the End", "Florid Zombie Sword", "Overflux (budget: Manaflux)"], "equipment": ["full Molten set or Ender equipment"], "pets": ["Enderman (Legendary)", "Lion or Tiger (Legendary)"], "buffs": ["Soulflow in a Soulflow Pile", "God Potion + Booster Cookie"]},
          "phases": [
            {"name": "Shield 1", "kind": "shield", "weight": 2, "short": "60 hits", "what": "Hit shield.", "todo": "Hit 60×.", "ta": "SHIELD"},
            {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
@@ -248,8 +273,8 @@
          ],
          "drops": ["Null Atom", "Transmission Tuner", "Hazmat Enderman", "Big Brain III"]},
         {"tier": 4, "hp": "210,000,000", "cost": "50,000 Coins", "xp": "500", "unlock": "Voidgloom T3",
-         "steps": ["100 hits per shield.", "Lasers at 175M, 105M and 35M: jump over the beams.", "Don't let heads pile up (damage doubles).", "According to SkyKings about 800k damage per hit without the FD ability."],
-         "gear": {"weapons": ["Atomsplit Katana", "Florid Zombie Sword (or Scylla/Hyperion)"], "armor": ["full Final Destination (25k kills)"], "extra": ["Wand of Atonement", "Aspect of the End/Void", "Overflux or Plasmaflux", "Vampire Dentist Relic (healing)"], "equipment": ["[help wanted] – forums: Molten 2/4, Primordial Belt, Manticore Claw"], "pets": ["Ender Dragon (Legendary)", "Enderman (Legendary/Mythic)", "Baby Yeti (Legendary)"], "buffs": ["God Potion (jump boost for the lasers)"]},
+         "steps": ["100 hits per shield.", "Lasers at 175M, 105M and 35M: jump over the beams.", "Don't let heads pile up (damage doubles).", "Phase skip: with about 2M damage per hit you skip the last phase – saves about 30 s per boss.", "At the end comes a death aura you can't dodge – heal up fully before it.", "According to SkyKings about 800k damage per hit without the FD ability."],
+         "gear": {"weapons": ["Terminator (best weapon for hit shields and the phase skip; Fatal Tempo)", "Atomsplit Katana", "Necromancer Sword (summons)", "Fire Veil Wand", "Florid Zombie Sword (or Scylla/Hyperion)"], "armor": ["full Final Destination (15k–25k kills)"], "extra": ["Wand of Atonement", "Aspect of the End/Void", "Overflux or Plasmaflux", "Vampire Dentist Relic (optional, healing)"], "equipment": ["full Ender equipment (double stats in the End) or dungeon set; forums: Molten 2/4, Primordial Belt, Manticore Claw"], "pets": ["Golden Dragon (biggest damage jump, about 1B in the bank)", "Ender Dragon (Legendary)", "Enderman (Legendary/Mythic)"], "buffs": ["God Potion (jump boost for the lasers)", "about 1,000 magical power", "Ender Artifact (−20% damage from endermen)", "Bubblegum (pet item: power orb lasts twice as long)"]},
          "phases": [
            {"name": "Shield 1", "kind": "shield", "weight": 3, "short": "100 hits", "what": "Hit shield.", "todo": "Hit 100×, hit weapon in hand.", "ta": "SHIELD"},
            {"name": "Laser 1", "kind": "immune", "weight": 3, "short": "Laser", "what": "At 175M: sits, then 12 beams.", "todo": "Jump over the beams, stay close.", "mistake": "Running too far – you take damage there too.", "mod": "“LASER · 5.2 s”.", "ta": "LASER"},
