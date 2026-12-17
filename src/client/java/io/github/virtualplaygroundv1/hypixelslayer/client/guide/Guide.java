@@ -70,8 +70,17 @@ public final class Guide {
 
 		/** Link, der bei der angegebenen Sekunde startet (0 = Anfang). */
 		public String at(int seconds) {
-			if (url == null || seconds <= 0) return url;
-			return url + (url.contains("?") ? "&" : "?") + "t=" + seconds + "s";
+			return at(url, seconds);
+		}
+
+		/** Link zu einem Kapitel – aus dem eigenen Video des Kapitels, falls es eins hat. */
+		public String link(Chapter c) {
+			return at(c.url != null ? c.url : url, c.t);
+		}
+
+		private static String at(String base, int seconds) {
+			if (base == null || seconds <= 0) return base;
+			return base + (base.contains("?") ? "&" : "?") + "t=" + seconds + "s";
 		}
 
 		/** Kapitel zu einem Tier, null = keins. */
@@ -87,6 +96,8 @@ public final class Guide {
 		public int t;
 		/** Tier, zu dem das Kapitel gehört; 0 = allgemein. */
 		public int tier;
+		/** Optional: anderes Video als das Haupt-Video der Quelle, und dessen Ersteller. */
+		public String url, by;
 
 		public String time() {
 			return t / 60 + ":" + String.format("%02d", t % 60);

@@ -24,17 +24,17 @@
       "tiers": [
         {"tier": 1, "hp": "500", "cost": "2,000 Coins", "xp": "5", "unlock": "none",
          "steps": ["Kill zombies in the Graveyard until the boss spawns.", "Kill the boss with a melee weapon – it only has 500 health."],
-         "gear": {"weapons": ["Undead Sword or Rogue Sword"], "armor": ["none needed"], "extra": [], "equipment": [], "pets": ["none needed"], "buffs": []},
+         "gear": {"weapons": ["Undead Sword or Rogue Sword"], "armor": ["none needed"], "extra": [], "equipment": [], "pets": ["Ghoul (for faster spawning)"], "buffs": []},
          "phases": [{"name": "Fight", "kind": "damage", "weight": 10, "short": "Damage", "what": "A short melee fight.", "todo": "Hit it.", "mistake": "Shooting it with a bow – arrows heal it."}],
          "drops": ["Revenant Flesh"]},
         {"tier": 2, "hp": "20,000", "cost": "7,500 Coins", "xp": "25", "unlock": "Combat 5, Revenant T1",
          "steps": ["From now on Pestilence damages everything around you – bring health.", "Don't stand still (Slam Dunk)."],
-         "gear": {"weapons": ["Aspect of the End"], "armor": ["Glacite or Ender armor (full)"], "extra": [], "equipment": [], "pets": ["Grandma Wolf (Common) or Enderman (Rare)"], "buffs": []},
+         "gear": {"weapons": ["Aspect of the End"], "armor": ["Glacite or Ender armor (full)"], "extra": [], "equipment": [], "pets": ["Grandma Wolf (Common) or Enderman (Rare)", "Ghoul (for faster spawning)"], "buffs": []},
          "phases": [{"name": "Fight", "kind": "damage", "weight": 10, "short": "Damage", "what": "Life Drain and Pestilence.", "todo": "Keep dealing damage.", "mistake": "Too little health."}],
          "drops": ["Foul Flesh", "Undead Catalyst", "Pestilence Rune"]},
         {"tier": 3, "hp": "400,000", "cost": "20,000 Coins", "xp": "100", "unlock": "Combat 10, Revenant T2",
          "steps": ["Deal as much damage as possible in the first 40 s.", "Get ready at “Mad”, heal or keep distance during the enrage.", "Minibosses (Revenant Sycophant) can spawn."],
-         "gear": {"weapons": ["Dreadlord Sword"], "armor": ["Strong Dragon"], "extra": ["Wand of Healing"], "equipment": [], "pets": ["Enderman (Epic)"], "buffs": []},
+         "gear": {"weapons": ["Dreadlord Sword"], "armor": ["Strong Dragon"], "extra": ["Wand of Healing"], "equipment": [], "pets": ["Enderman (Epic)", "Ghoul (for faster spawning)"], "buffs": []},
          "phases": [
            {"name": "First 40 s", "kind": "damage", "weight": 6, "short": "Damage", "what": "Normal fight.", "todo": "Max damage – the less health it has at the enrage, the better.", "mistake": "Wasting time."},
            {"name": "Enrage", "kind": "danger", "weight": 3, "short": "Enrage", "what": "12 s faster and much stronger.", "todo": "Heal, keep distance, or keep hitting if you can take it.", "mistake": "Missing the “Mad”.", "mod": "“ENRAGE SOON!” warns you beforehand."},
@@ -43,7 +43,7 @@
          "drops": ["Revenant Shard", "Smite VI", "Beheaded Horror"]},
         {"tier": 4, "hp": "1,500,000", "cost": "50,000 Coins", "xp": "500", "unlock": "Combat 15, Revenant T3",
          "steps": ["Like T3, but much more health and damage.", "According to SkyKings: play T4 until Zombie Slayer 7 before going for T5.", "Minibosses: Revenant Champion and Deformed Revenant."],
-         "gear": {"weapons": ["Revenant Falchion or Livid Dagger"], "armor": ["Strong Dragon"], "extra": ["Wand of Healing"], "equipment": [], "pets": ["Enderman (Epic) or Tiger"], "buffs": []},
+         "gear": {"weapons": ["Revenant Falchion or Livid Dagger"], "armor": ["Strong Dragon"], "extra": ["Wand of Healing"], "equipment": [], "pets": ["Enderman (Epic) or Tiger", "Ghoul (for faster spawning)"], "buffs": []},
          "phases": [
            {"name": "First 40 s", "kind": "damage", "weight": 6, "short": "Damage", "what": "Normal fight.", "todo": "Max damage."},
            {"name": "Enrage", "kind": "danger", "weight": 3, "short": "Enrage", "what": "12 s faster and much stronger.", "todo": "Heal or keep distance.", "mod": "“ENRAGE SOON!” warns you beforehand."},
@@ -52,7 +52,7 @@
          "drops": ["Scythe Blade", "Snake Rune", "Festering Maggot", "Beheaded Horror"]},
         {"tier": 5, "hp": "10,000,000", "cost": "100,000 Coins", "xp": "1,500", "unlock": "Combat 25, Zombie Slayer 7, Revenant T4",
          "steps": ["Atoned Horror: melee only, it is immune to ability damage and regenerates.", "Always run around it so no TNT hits you – every hit heals it by 500,000.", "On Thermonuclear (bedrock + “Boom!”) run more than 7 blocks away, then straight back.", "Below ⅓ health twice as much TNT."],
-         "gear": {"weapons": ["Livid Dagger or Reaper Falchion"], "armor": ["Shadow Assassin (full)"], "extra": [], "equipment": [], "pets": ["Baby Yeti (Epic)"], "buffs": []},
+         "gear": {"weapons": ["Livid Dagger or Reaper Falchion"], "armor": ["Shadow Assassin (full)"], "extra": [], "equipment": [], "pets": ["Baby Yeti (Epic)", "Ghoul (for faster spawning)"], "buffs": []},
          "phases": [
            {"name": "Fight with TNT", "kind": "damage", "weight": 8, "short": "Damage + TNT", "what": "A TNT circle under you every second.", "todo": "Run and hit, never stand still.", "mistake": "Getting hit by TNT – the boss heals.", "ta": "DAMAGE"},
            {"name": "Thermonuclear", "kind": "immune", "weight": 3, "short": "Boom!", "what": "Charges a huge explosion (about 5 s), radius 7 blocks.", "todo": "Run away, then straight back.", "mistake": "Running too late = dead.", "mod": "“THERMONUCLEAR!” alert.", "ta": "THERMO"},
@@ -81,17 +81,17 @@
       "tiers": [
         {"tier": 1, "hp": "2,500", "cost": "2,000 Coins", "xp": "5", "unlock": "Revenant T2",
          "steps": ["Kill spiders in the Spider's Den.", "Back against a wall against Backstab."],
-         "gear": {"weapons": ["Spider Sword (Sharpness + Bane of Arthropods)"], "armor": ["Hardened Diamond"], "extra": ["Spider Talisman"], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "gear": {"weapons": ["Spider Sword (Sharpness + Bane of Arthropods)"], "armor": ["Hardened Diamond"], "extra": ["Spider Talisman"], "equipment": [], "pets": ["Tarantula (for faster spawning)"], "buffs": []},
          "phases": [{"name": "Fight", "kind": "damage", "weight": 10, "short": "Damage", "what": "Short fight with Backstab.", "todo": "Stand against a wall and hit it."}],
          "drops": ["Tarantula Web"]},
         {"tier": 2, "hp": "50,000", "cost": "7,500 Coins", "xp": "25", "unlock": "Tarantula T1",
          "steps": ["Noxious Paralysis lowers healing and speed – kill it fast."],
-         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["Tarantula (for faster spawning)"], "buffs": []},
          "phases": [{"name": "Fight", "kind": "damage", "weight": 10, "short": "Damage", "what": "Backstab + Paralysis.", "todo": "Wall behind you, deal damage."}],
          "drops": ["Toxic Arrow Poison", "Spider Catalyst", "Bite Rune"]},
         {"tier": 3, "hp": "1,000,000", "cost": "20,000 Coins", "xp": "100", "unlock": "Tarantula T2",
          "steps": ["At ⅔ and ⅓ health: destroy the egg sacs above the boss.", "Miniboss: Tarantula Vermin."],
-         "gear": {"weapons": ["[help wanted]"], "armor": ["Tarantula armor (from Spider Slayer 4) or Radiant Power Orb + Spider Hat"], "extra": ["Radiant Power Orb"], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "gear": {"weapons": ["[help wanted]"], "armor": ["Tarantula armor (from Spider Slayer 4) or Radiant Power Orb + Spider Hat"], "extra": ["Radiant Power Orb"], "equipment": [], "pets": ["Tarantula (for faster spawning)"], "buffs": []},
          "phases": [
            {"name": "Start", "kind": "damage", "weight": 4, "short": "Damage", "what": "Normal fight.", "todo": "Deal damage."},
            {"name": "Web ⅔", "kind": "shield", "weight": 2, "short": "Eggs", "what": "It webs itself in, 2 egg sacs above it.", "todo": "Destroy the egg sacs.", "ta": "EGGS"},
@@ -102,7 +102,7 @@
          "drops": ["Tarantula Catalyst", "Fly Swatter", "Tarantula Talisman", "Bane of Arthropods VI"]},
         {"tier": 4, "hp": "2,500,000", "cost": "50,000 Coins", "xp": "500", "unlock": "Tarantula T3",
          "steps": ["3 egg sacs with 6 hits each.", "Clear the bats (Bat Barrage).", "Minibosses: Tarantula Beast, Mutant Tarantula."],
-         "gear": {"weapons": ["[help wanted]"], "armor": ["Tarantula armor (10,000+ kills on the armor recommended)"], "extra": ["Spider Shortbow for the egg sacs"], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "gear": {"weapons": ["[help wanted]"], "armor": ["Tarantula armor (10,000+ kills on the armor recommended)"], "extra": ["Spider Shortbow for the egg sacs"], "equipment": [], "pets": ["Tarantula (for faster spawning)"], "buffs": []},
          "phases": [
            {"name": "Start", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight + bats.", "todo": "Deal damage."},
            {"name": "Web ⅔", "kind": "shield", "weight": 2, "short": "Eggs", "what": "3 egg sacs.", "todo": "Destroy them.", "ta": "EGGS"},
@@ -113,7 +113,7 @@
          "drops": ["Digested Mosquito", "Vial of Venom", "Darkness Within Rune", "Paragon Shard"]},
         {"tier": 5, "hp": "10,000,000 + 20,000,000", "cost": "100,000 Coins", "xp": "1,500", "unlock": "Combat 25, Spider Slayer 7, Tarantula T4",
          "steps": ["4 egg sacs with 9 hits each, otherwise Primordial Minions spawn.", "It is immune to ability damage and regenerates.", "After the kill the Conjoined Brood comes with double stats.", "Minibosses: Primordial Jockey, Primordial Viscount."],
-         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["Tarantula (for faster spawning)"], "buffs": []},
          "phases": [
            {"name": "Start", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight + bats.", "todo": "Deal damage."},
            {"name": "Web ⅔", "kind": "shield", "weight": 2, "short": "Eggs", "what": "4 egg sacs.", "todo": "Destroy them.", "ta": "EGGS"},
@@ -128,26 +128,54 @@
       "type": "Sven Packmaster",
       "short": "Sven",
       "color": "D7DCE3",
-      "about": "Wolf slayer in the Hub (Ruins, Howling Cave). From T2 on it deals true damage that ignores defense. At 50% it calls pups. In T5 it fights alongside four Alpha Chiefs.",
+      "about": "Wolf slayer in the Hub (Ruins, Howling Cave). From T2 on it deals true damage that ignores defense. At 50% it calls pups. In T5 (since December 2026) it fights alongside four Alpha Chiefs that it flies into.",
       "general": [
         "Against true damage, health/healing helps – not defense.",
         "Pups drown in water – the wiki mentions a pond next to the mountain at the Ruins.",
-        "It despawns if it runs into the village, and after 4 minutes."
+        "With Mastiff, healing wands (e.g. Wand of Healing) barely help – use a power orb and a Zombie Sword instead.",
+        "True defense helps against its true damage: Wolf pet +10, God Potion +20, Dwarf Turtle Shelmet +10, True Protection +5.",
+        "From T3 on it doesn't regenerate while pups are alive and is very slow – the moment to heal.",
+        "It is immune to ranged and ability damage – melee only. (The Ragnarok is fine: it only buffs your damage.)",
+        "It despawns if it runs into the village, and after 4 minutes.",
+        "Remove Bloodfrenzy stacks: right-click with the Pooch or Shaman Sword while it howls (it stands still for a moment before leaping at you).",
+        "Heart of the Forest: activate Galatea's Might and the strength boost – almost every video recommends it.",
+        "Healing matters most: keep the Wand of Atonement active, at low health use the Florid Zombie Sword or better a Gloomlock.",
+        "Useful attributes: Animal Ruler and Animal Resistance, Warrior, Veil (true defense), Shellwise (no knockback), Elite, Payback, Vitality, attack speed up to 82.",
+        "Talismans: Wolf Ring and Blood Chalice; the Wolf pet gives resistance against wolves.",
+        "With very strong gear you can ignore the T5 mechanics and just brute-force it – for everyone else it pays to learn the chief attacks."
       ],
+      "source": {
+        "author": "Fiyrthgu",
+        "title": "How To Beat Tier 5 And 4 Sven",
+        "date": "December 2026",
+        "url": "https://www.youtube.com/watch?v=SKAK3xWP-DA",
+        "note": "Compiled from videos by Fiyrthgu, Traple, lace and notchy about the December 2026 Sven update. You'll find all videos under Tips & Skips.",
+        "chapters": [
+          {"label": "Attributes", "t": 1, "by": "Fiyrthgu"},
+          {"label": "T4 boss with pups", "t": 80, "tier": 4, "by": "Fiyrthgu"},
+          {"label": "T5 boss and chief attacks", "t": 202, "tier": 5, "by": "Fiyrthgu"},
+          {"label": "T5 with midgame gear: setup", "t": 1, "by": "Traple", "url": "https://www.youtube.com/watch?v=E_ZKia86DTs"},
+          {"label": "T5 simply explained", "t": 190, "by": "Traple", "url": "https://www.youtube.com/watch?v=E_ZKia86DTs"},
+          {"label": "T5 fights with commentary", "t": 268, "by": "Traple", "url": "https://www.youtube.com/watch?v=E_ZKia86DTs"},
+          {"label": "Wolfhound instead of Crimson", "t": 239, "by": "lace", "url": "https://www.youtube.com/watch?v=Xr60lM1D3o8"},
+          {"label": "New slayer necklace (best in slot)", "t": 670, "by": "lace", "url": "https://www.youtube.com/watch?v=Xr60lM1D3o8"},
+          {"label": "T5 in 3 minutes (gyro trick)", "t": 1, "by": "notchy", "url": "https://www.youtube.com/watch?v=u4Onj-R5VEs"}
+        ]
+      },
       "abilities": [
         {"name": "Maul", "from": 1, "what": "Damage around it every second, true damage from T2 on (T2 10 … T5 400).", "counter": "Health and healing."},
-        {"name": "Bloodfrenzy", "from": 1, "what": "Stacks from hits and killed pups – makes it faster and stronger.", "counter": "Kill it fast."},
+        {"name": "Bloodfrenzy", "from": 1, "what": "Stacks from hits and killed pups (number on the nameplate) – the higher, the faster and stronger it gets.", "counter": "While it howls, right-click with the Pooch or Shaman Sword – that removes the stacks."},
         {"name": "Ferocious Charge", "from": 1, "what": "Stops briefly and leaps at you.", "counter": "Dodge."},
-        {"name": "Call the Pups", "from": 1, "what": "At 50% health it calls pups; each gives it 25% damage resistance (T4: 4 pups = immune).", "counter": "Kill at least one pup (required on T4). Fight in water.", "mod": "“Pups” phase in the time analysis."},
-        {"name": "Howl", "from": 3, "what": "Howls and deals true damage around it for 3 s, growing with Bloodfrenzy.", "counter": "Keep distance."},
-        {"name": "The Alpha Council", "from": 5, "what": "Four Alpha Chiefs join the fight. The boss possesses one of them; 1M damage drives it out. Killing a possessed chief = boss stunned and vulnerable.", "counter": "Kill the possessed chief.", "mod": "Green outline + “KILL” on the right chief, a line to it, other chiefs can be hidden."},
+        {"name": "Call the Pups", "from": 1, "what": "At 50% health it calls pups; each gives it 25% damage resistance (T4: 4 pups = immune). The pups hit hard and are hard to hit.", "counter": "Kill at least one pup (required on T4). The Wolf Repellent kills a pup with a right-click (8 s cooldown). Fight in water.", "mod": "“Pups” phase in the time analysis."},
+        {"name": "Howl", "from": 3, "what": "Howls and deals true damage around it for 3 s, growing with Bloodfrenzy.", "counter": "Keep distance – and use the moment for the right-click against Bloodfrenzy."},
+        {"name": "The Alpha Council", "from": 5, "what": "Four Alpha Chiefs: Warrior (tan), Ranger (brown), Explosive (black), Howling (orange-white-black). The boss flies into one of them. Kill that chief → the boss comes out and is vulnerable. Wrong chief: the boss only takes 20% damage.", "counter": "Kill the possessed chief.", "mod": "Green outline + “KILL” on the right chief, a line to it, other chiefs can be hidden."},
         {"name": "Spectrerush", "from": 5, "what": "A normal killed chief charges at you (2,000 true damage).", "counter": "Dodge."},
-        {"name": "Dematerialization / Polterage", "from": 5, "what": "At 66% it turns invisible before every possession. At 33% it floats, teleports and two chiefs attack at once.", "counter": "Stay calm, follow the mod's outline."}
+        {"name": "Dematerialization / Polterage", "from": 5, "what": "From 66% it flies into a chief invisibly – you only see which after 2–6 s by its attack: Warrior gets fast and leaps at you, Ranger jumps back and spits three times, Explosive teleports around, Howling makes red blocks and fangs from the ground. From 33% it no longer possesses a chief and dives straight at you.", "counter": "Wait for the attack, then kill that chief. If you picked wrong, heal – the next switch comes after a few seconds."}
       ],
       "tiers": [
         {"tier": 1, "hp": "10,000", "cost": "2,000 Coins", "xp": "5", "unlock": "Tarantula T2",
          "steps": ["Kill wolves in the Ruins.", "At 50% a pup spawns."],
-         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["Wolf (Epic/Legendary)"], "buffs": []},
+         "gear": {"weapons": ["Zombie Sword (heals instantly) or another melee weapon"], "armor": ["Armor with lots of health (Growth)"], "extra": [], "equipment": ["Optional"], "pets": ["Wolf (Epic/Legendary)", "Hound (for faster spawning)"], "buffs": ["Booster Cookie and God Potion"]},
          "phases": [
            {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "Normal fight.", "todo": "Deal damage."},
            {"name": "Pup", "kind": "shield", "weight": 2, "short": "Pup", "what": "1 pup, −25% damage on the boss.", "todo": "Kill the pup.", "ta": "PUPS"},
@@ -156,7 +184,7 @@
          "drops": ["Wolf Tooth"]},
         {"tier": 2, "hp": "500,000", "cost": "7,500 Coins", "xp": "25", "unlock": "Sven T1",
          "steps": ["First boss with true damage – health over defense.", "2 pups at 50%."],
-         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["Wolf (Epic/Legendary)"], "buffs": []},
+         "gear": {"weapons": ["Shaman Sword (right-click against Bloodfrenzy)", "Zombie Sword or Ornate Zombie Sword (healing)"], "armor": ["Superior Dragon or other armor with lots of health (Growth)", "Armor of the Pack (armor from the Sven slayer)"], "extra": ["Dwarf Turtle Shelmet (pet item, against knockback)"], "equipment": ["Optional"], "pets": ["Wolf (Epic/Legendary)", "Hound (for faster spawning)"], "buffs": ["Booster Cookie and God Potion"]},
          "phases": [
            {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "True damage from Maul.", "todo": "Deal damage."},
            {"name": "Pups", "kind": "shield", "weight": 3, "short": "Pups", "what": "2 pups.", "todo": "Kill the pups.", "ta": "PUPS"},
@@ -165,7 +193,7 @@
          "drops": ["Hamster Wheel", "Spirit Rune"]},
         {"tier": 3, "hp": "2,500,000", "cost": "20,000 Coins", "xp": "100", "unlock": "Sven T2",
          "steps": ["3 pups, Howl deals area damage.", "While pups are alive it doesn't regenerate and is slow – use that to heal."],
-         "gear": {"weapons": ["[help wanted]"], "armor": ["Mastiff armor (with Wolf pet)"], "extra": ["Dwarf Turtle Shelmet against knockback"], "equipment": [], "pets": ["Wolf (Legendary)"], "buffs": []},
+         "gear": {"weapons": ["Shaman Sword or Pooch Sword", "Ornate Zombie Sword (healing)"], "armor": ["Mastiff armor (with Wolf pet)"], "extra": ["Radiant Power Orb (ideal with Mastiff)", "Dwarf Turtle Shelmet (pet item, against knockback)"], "equipment": ["Optional"], "pets": ["Wolf (Legendary)", "Hound (for faster spawning)"], "buffs": ["Booster Cookie and God Potion"]},
          "phases": [
            {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "Maul + Howl.", "todo": "Deal damage."},
            {"name": "Pups", "kind": "shield", "weight": 3, "short": "Pups", "what": "3 pups.", "todo": "Kill the pups.", "ta": "PUPS"},
@@ -173,24 +201,24 @@
          ],
          "drops": ["Furball", "Critical VI", "Red Claw Egg"]},
         {"tier": 4, "hp": "10,000,000", "cost": "50,000 Coins", "xp": "500", "unlock": "Sven T3",
-         "steps": ["At 50%: 4 pups = boss fully immune. Kill at least one!", "Fighting in water makes the pups drown."],
-         "gear": {"weapons": ["[help wanted]"], "armor": ["Mastiff armor"], "extra": ["Dwarf Turtle Shelmet"], "equipment": [], "pets": ["Wolf (Legendary)"], "buffs": []},
+         "steps": ["Since the December 2026 update: 10M health.", "At 50%: 4 pups = boss fully immune, every killed pup −25%. Kill as many pups as you can!", "Bloodfrenzy rises with hits and killed pups – right-click with the Pooch/Shaman Sword while it howls.", "Fighting in water makes the pups drown."],
+         "gear": {"weapons": ["Pooch Sword or Shaman Sword (right-click against Bloodfrenzy)", "Wolf Repellent (pups with one click)"], "armor": ["Mastiff armor (strongly recommended)"], "extra": ["Dwarf Turtle Shelmet (pet item)", "Wand of Atonement"], "equipment": ["Optional"], "pets": ["Wolf (Legendary)", "Hound (for faster spawning)"], "buffs": ["Booster Cookie and God Potion", "Galatea's Might + strength boost (Heart of the Forest)"]},
          "phases": [
            {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "Maul + Howl.", "todo": "Deal damage."},
-           {"name": "Pups", "kind": "immune", "weight": 3, "short": "Pups", "what": "4 pups – boss immune.", "todo": "Kill the pups, nothing else works.", "ta": "PUPS"},
+           {"name": "Pups", "kind": "immune", "weight": 3, "short": "Pups", "what": "4 pups – boss immune, every killed pup −25%.", "todo": "Kill the pups (Wolf Repellent), nothing else works.", "ta": "PUPS"},
            {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Finish it."}
          ],
          "drops": ["Overflux Capacitor", "Grizzly Salmon", "Couture Rune", "Paragon Shard"]},
         {"tier": 5, "hp": "60,000,000", "cost": "100,000 Coins", "xp": "1,500", "unlock": "Combat 25, Wolf Slayer 7, Sven T4",
-         "steps": ["Packmaster Soul fights with 4 Alpha Chiefs.", "Find and kill the possessed chief – then the boss is stunned.", "At 66% it turns invisible before every possession, at 33% two chiefs attack at once."],
-         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "steps": ["Packmaster Soul fights with 4 Alpha Chiefs. It visibly flies into one – kill that chief, then it comes out and you hit it. This repeats until it is at 66%.", "From 66% it flies into a chief invisibly: wait 2–6 s for the attack and kill the right one. Wrong chief = only 20% damage on the boss.", "From 33% it no longer possesses a chief, dives at you and then runs away – stay on it, dodge the fangs from the ground, heal.", "Benchmark: 500k–900k damage per hit. With a Ragnarok in phase 1 you can jump straight to the next phase."],
+         "gear": {"weapons": ["Pooch Sword (with Butcher)", "Ragnarok (phase skip in phase 1)", "Florid Zombie Sword or better Gloomlock (healing)", "Weirder Tuba (more damage)", "Gyrokinetic Wand", "Wolf Repellent (with low damage)"], "armor": ["Wolfhound (upgrade of Mastiff, takes less damage)", "or Burning/Fiery Crimson with opals + Warden or Primordial Helmet", "Budget: Mastiff – works, but heal a lot"], "extra": ["Wand of Atonement (always active)", "Mana-/Overflux or Plasmaflux"], "equipment": ["Rift Necklace (best in slot: new slayer necklace from Soul of the Omega, optional/expensive)", "Annihilation Cloak (×1.05 damage vs slayer bosses)"], "pets": ["Wolf (level 100, resistance against wolves)", "Golden Dragon", "Hound (for faster spawning)"], "buffs": ["Booster Cookie and God Potion", "700–800 magical power", "Galatea's Might + strength boost (Heart of the Forest)", "Wolf Ring, Blood Chalice"]},
          "phases": [
-           {"name": "Chiefs", "kind": "shield", "weight": 5, "short": "Chiefs", "what": "The boss possesses a chief.", "todo": "Kill the possessed chief.", "mod": "“KILL” + green outline on the right chief.", "ta": "CHIEFS"},
-           {"name": "Stunned", "kind": "damage", "weight": 3, "short": "Damage", "what": "Boss vulnerable.", "todo": "Deal full damage."},
-           {"name": "From 66%", "kind": "shield", "weight": 4, "short": "Invisible", "what": "Invisible before every possession.", "todo": "Follow the mod's outline.", "ta": "CHIEFS"},
-           {"name": "From 33%", "kind": "danger", "weight": 4, "short": "Polterage", "what": "It teleports, 2 chiefs at once.", "todo": "Survive, work through the chiefs."}
+           {"name": "Phase 1: chiefs", "kind": "shield", "weight": 5, "short": "Chiefs", "what": "It visibly flies into a chief.", "todo": "Kill that chief, then hit the boss.", "mod": "“KILL” + green outline on the right chief.", "ta": "CHIEFS"},
+           {"name": "Boss out", "kind": "damage", "weight": 3, "short": "Damage", "what": "Boss vulnerable.", "todo": "Deal full damage (Ragnarok)."},
+           {"name": "From 66%", "kind": "shield", "weight": 4, "short": "Invisible", "what": "Invisibly into a chief.", "todo": "Wait for the attack, kill the right chief.", "mistake": "Hitting the wrong chief – the boss only takes 20% damage.", "ta": "CHIEFS"},
+           {"name": "From 33%", "kind": "danger", "weight": 4, "short": "Final fight", "what": "No more chiefs, it dives at you and runs away.", "todo": "Stay on it, dodge, heal."}
          ],
-         "drops": ["Soul of the Omega", "Plasma Nucleus", "Ever Regenerating Heart", "Packmaster Shard", "Golden Tooth"]}
+         "drops": ["Soul of the Omega", "Plasma Nucleus", "Ever Regenerating Heart", "Packmaster Shard", "Golden Tooth", "Pointy Eye (Critical VII)", "Nature's Spirit (Butcher VII)", "Butcher VI"]}
       ]
     },
     {
@@ -208,7 +236,7 @@
         "Attack speed up to the cap of 82 gives more hits: Crochet Tiger Plushy (pet item, +35), Itchy power, tunings.",
         "With lots of health (e.g. Mastiff), Mana-/Overflux heal better than a healing wand because they heal a percentage. Place your power orb before the boss.",
         "Soulflow: the Voidedge Katana (Soulcry) and the Final Destination set (while sneaking) use soulflow – Soulflow Pile in your accessory bag, Lesser Soulflow Engine in a minion.",
-        "Useful attributes (shards): Bruiser (+30% vs ender mobs), Zealot (defense vs ender mobs), Power Dragon (+30% vs bosses), Barbarian Duke (+25% melee), Burning Soul (attack speed), Cinderbat (magic find).",
+        "Useful attributes (shards): Bruiser (+30% vs ender mobs), Zealot (defense vs ender mobs), Power Dragon (+30% vs bosses), Barbarian Duke (+25% melee), Burning Soul (attack speed), Shellwise (no knockback – you stay in hitting range), Cinderbat (magic find).",
         "Boss drops depend on magic find, not looting. Set the RNG meter to Null Atom first (for the Vorpal Katana), later to Judgement Core.",
         "Kill minibosses (ability + sneak) – they spawn the boss faster."
       ],
@@ -217,7 +245,7 @@
         "title": "The ULTIMATE Enderman Slayer Progression Guide (Ironman)",
         "date": "March 2026",
         "url": "https://www.youtube.com/watch?v=380h8rvoW_U",
-        "note": "Many gear tips come from this Ironman guide – with the creator's permission. On normal profiles you can simply buy a lot of it.",
+        "note": "Many gear tips come from this Ironman guide. On normal profiles you can simply buy a lot of it.",
         "chapters": [
           {"label": "Is it worth it? Requirements", "t": 46},
           {"label": "T1 Voidgloom", "t": 127, "tier": 1},
@@ -238,7 +266,7 @@
       "tiers": [
         {"tier": 1, "hp": "300,000", "cost": "2,000 Coins", "xp": "5", "unlock": "Sven T4",
          "steps": ["Kill endermen in the End.", "15 hits for the shield, then damage – three times.", "Use the Null Spheres to build the Voidwalker Katana – it starts the Enderman weapon line."],
-         "gear": {"weapons": ["Pooch Sword (Silky)", "Voidwalker Katana (from Null Spheres)"], "armor": ["Mastiff armor (lots of health) or Dragon armor"], "extra": ["Aspect of the End", "Radiant or Mana-Flux Power Orb"], "equipment": ["full Ender equipment"], "pets": ["Enderman (crit damage, fits Mastiff)", "otherwise any"], "buffs": ["300–400 magical power", "God Potion + Booster Cookie"]},
+         "gear": {"weapons": ["Pooch Sword (Silky)", "Voidwalker Katana (from Null Spheres)"], "armor": ["Mastiff armor (lots of health) or Dragon armor"], "extra": ["Aspect of the End", "Radiant or Mana-Flux Power Orb"], "equipment": ["full Ender equipment"], "pets": ["Enderman (crit damage, fits Mastiff; also for faster spawning)", "otherwise any"], "buffs": ["300–400 magical power", "God Potion + Booster Cookie"]},
          "phases": [
            {"name": "Shield 1", "kind": "shield", "weight": 2, "short": "15 hits", "what": "Hit shield.", "todo": "Hit 15×.", "ta": "SHIELD"},
            {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Normal fight.", "todo": "Deal damage."},
@@ -250,7 +278,7 @@
          "drops": ["Null Sphere"]},
         {"tier": 2, "hp": "12,000,000", "cost": "7,500 Coins", "xp": "25", "unlock": "Voidgloom T1",
          "steps": ["30 hits per shield – summons (tank zombies) hit the shield for you.", "Beacons from ½ health – stand on them and destroy them right away, or you die.", "Place your power orb before spawning."],
-         "gear": {"weapons": ["Voidedge Katana", "Necromancer Sword or Summoning Ring (tank zombies)"], "armor": ["Mastiff armor or 3/4 Necron + Tarantula helmet (from Enderman Slayer 4: full Final Destination)"], "extra": ["Mana/Overflux Power Orb", "Aspect of the End", "Florid Zombie Sword", "Wand of Restoration (not with Mastiff)"], "equipment": ["full Ender equipment"], "pets": ["Enderman (Epic+)", "Lion or Tiger (Epic+)"], "buffs": ["400–500 magical power", "Crochet Tiger Plushy (pet item, +35 attack speed)", "God Potion + Booster Cookie"]},
+         "gear": {"weapons": ["Voidedge Katana", "Necromancer Sword or Summoning Ring (tank zombies)"], "armor": ["Mastiff armor or 3/4 Necron + Tarantula helmet (from Enderman Slayer 4: full Final Destination)"], "extra": ["Mana/Overflux Power Orb", "Aspect of the End", "Florid Zombie Sword", "Wand of Restoration (not with Mastiff)"], "equipment": ["full Ender equipment"], "pets": ["Enderman (Epic+; also for faster spawning)", "Lion or Tiger (Epic+)"], "buffs": ["400–500 magical power", "Crochet Tiger Plushy (pet item, +35 attack speed)", "God Potion + Booster Cookie"]},
          "phases": [
            {"name": "Shield 1", "kind": "shield", "weight": 2, "short": "30 hits", "what": "Hit shield.", "todo": "Hit 30×.", "ta": "SHIELD"},
            {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
@@ -262,7 +290,7 @@
          "drops": ["Summoning Eye", "Endersnake Rune", "Twilight Arrow Poison"]},
         {"tier": 3, "hp": "50,000,000", "cost": "20,000 Coins", "xp": "100", "unlock": "Voidgloom T2",
          "steps": ["60 hits per shield – it gets stronger while the shield is up. Use summons, keep distance.", "Beacons from ⅔, heads every 7–8 s from ⅓ – look at heads, stand on beacons.", "In the damage phase sneak and use Soulcry (Final Destination bonus: +200% ferocity vs endermen).", "According to SkyKings about 300–400k damage per hit."],
-         "gear": {"weapons": ["Vorpal Katana (or Voidedge with more magical power)", "Necromancer Sword (summons)", "Fire Veil Wand (extra damage)"], "armor": ["full Final Destination (10k–15k kills; Last Stand)"], "extra": ["Wand of Restoration or Atonement", "Aspect of the End", "Florid Zombie Sword", "Overflux (budget: Manaflux)"], "equipment": ["full Molten set or Ender equipment"], "pets": ["Enderman (Legendary)", "Lion or Tiger (Legendary)"], "buffs": ["Soulflow in a Soulflow Pile", "God Potion + Booster Cookie"]},
+         "gear": {"weapons": ["Vorpal Katana (or Voidedge with more magical power)", "Necromancer Sword (summons)", "Fire Veil Wand (extra damage)"], "armor": ["full Final Destination (10k–15k kills; Last Stand)"], "extra": ["Wand of Restoration or Atonement", "Aspect of the End", "Florid Zombie Sword", "Overflux (budget: Manaflux)"], "equipment": ["full Molten set or Ender equipment"], "pets": ["Enderman (Legendary; also for faster spawning)", "Lion or Tiger (Legendary)"], "buffs": ["Soulflow in a Soulflow Pile", "God Potion + Booster Cookie"]},
          "phases": [
            {"name": "Shield 1", "kind": "shield", "weight": 2, "short": "60 hits", "what": "Hit shield.", "todo": "Hit 60×.", "ta": "SHIELD"},
            {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
@@ -274,7 +302,7 @@
          "drops": ["Null Atom", "Transmission Tuner", "Hazmat Enderman", "Big Brain III"]},
         {"tier": 4, "hp": "210,000,000", "cost": "50,000 Coins", "xp": "500", "unlock": "Voidgloom T3",
          "steps": ["100 hits per shield.", "Lasers at 175M, 105M and 35M: jump over the beams.", "Don't let heads pile up (damage doubles).", "Phase skip: with about 2M damage per hit you skip the last phase – saves about 30 s per boss.", "At the end comes a death aura you can't dodge – heal up fully before it.", "According to SkyKings about 800k damage per hit without the FD ability."],
-         "gear": {"weapons": ["Terminator (best weapon for hit shields and the phase skip; Fatal Tempo)", "Atomsplit Katana", "Necromancer Sword (summons)", "Fire Veil Wand", "Florid Zombie Sword (or Scylla/Hyperion)"], "armor": ["full Final Destination (15k–25k kills)"], "extra": ["Wand of Atonement", "Aspect of the End/Void", "Overflux or Plasmaflux", "Vampire Dentist Relic (optional, healing)"], "equipment": ["full Ender equipment (double stats in the End) or dungeon set; forums: Molten 2/4, Primordial Belt, Manticore Claw"], "pets": ["Golden Dragon (biggest damage jump, about 1B in the bank)", "Ender Dragon (Legendary)", "Enderman (Legendary/Mythic)"], "buffs": ["God Potion (jump boost for the lasers)", "about 1,000 magical power", "Ender Artifact (−20% damage from endermen)", "Bubblegum (pet item: power orb lasts twice as long)"]},
+         "gear": {"weapons": ["Terminator (best weapon for hit shields and the phase skip; Fatal Tempo)", "Atomsplit Katana", "Necromancer Sword (summons)", "Fire Veil Wand", "Florid Zombie Sword (or Scylla/Hyperion)"], "armor": ["full Final Destination (15k–25k kills)"], "extra": ["Wand of Atonement", "Aspect of the End/Void", "Overflux or Plasmaflux", "Vampire Dentist Relic (optional, healing)"], "equipment": ["full Ender equipment (double stats in the End) or dungeon set; forums: Molten 2/4, Primordial Belt, Manticore Claw"], "pets": ["Golden Dragon (biggest damage jump, about 1B in the bank)", "Ender Dragon (Legendary)", "Enderman (Legendary/Mythic; also for faster spawning)"], "buffs": ["God Potion (jump boost for the lasers)", "about 1,000 magical power", "Ender Artifact (−20% damage from endermen)", "Bubblegum (pet item: power orb lasts twice as long)"]},
          "phases": [
            {"name": "Shield 1", "kind": "shield", "weight": 3, "short": "100 hits", "what": "Hit shield.", "todo": "Hit 100×, hit weapon in hand.", "ta": "SHIELD"},
            {"name": "Laser 1", "kind": "immune", "weight": 3, "short": "Laser", "what": "At 175M: sits, then 12 beams.", "todo": "Jump over the beams, stay close.", "mistake": "Running too far – you take damage there too.", "mod": "“LASER · 5.2 s”.", "ta": "LASER"},
@@ -309,7 +337,7 @@
         "title": "Complete Blaze Slayer Progression Guide 2026",
         "date": "October 2026",
         "url": "https://www.youtube.com/watch?v=bnfPi9AgDfI",
-        "note": "Gear, fight flow and cheese spots in this guide come from this video – with the creator's permission. The video shows everything in real fights.",
+        "note": "Gear, fight flow and cheese spots in this guide come from this video. The video shows everything in real fights.",
         "chapters": [
           {"label": "T1 Blaze Slayer", "t": 37, "tier": 1},
           {"label": "T2 Blaze Slayer", "t": 185, "tier": 2},
@@ -334,7 +362,7 @@
       "tiers": [
         {"tier": 1, "hp": "2,500,000", "cost": "10,000 Coins", "xp": "5", "unlock": "Voidgloom T3",
          "steps": ["Kill blazes on the Crimson Isle.", "At 50% Quazii first, then Typhoeus.", "Keep doing T1 until Blaze LVL 2 – that unlocks the Firedust and Twilight Dagger you need for T2."],
-         "gear": {"weapons": ["Any melee weapon (Hyperion or Spirit Sceptre with Aurora/Storm is comfortable)"], "armor": ["Almost anything works, e.g. Necron"], "extra": ["Moody Grappleshot", "Wand of Atonement (if needed)"], "equipment": ["Vanquished set"], "pets": ["Any"], "buffs": ["at least 500 magical power"]},
+         "gear": {"weapons": ["Any melee weapon (Hyperion or Spirit Sceptre with Aurora/Storm is comfortable)"], "armor": ["Almost anything works, e.g. Necron"], "extra": ["Moody Grappleshot", "Wand of Atonement (if needed)"], "equipment": ["Vanquished set"], "pets": ["Any combat pet", "Wisp (for faster spawning)"], "buffs": ["at least 500 magical power"]},
          "phases": [
            {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
            {"name": "Demons", "kind": "shield", "weight": 4, "short": "Demons", "what": "Quazii, then Typhoeus.", "todo": "Kill them one after the other.", "ta": "DEMONS"},
@@ -343,7 +371,7 @@
          "drops": ["Derelict Ashe"]},
         {"tier": 2, "hp": "10,000,000", "cost": "25,000 Coins", "xp": "25", "unlock": "Inferno T1",
          "steps": ["Only matching dagger hits count now (attunement).", "Fire pillar: use the Withercloak right before the countdown ends and tank the hit."],
-         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger"], "armor": ["Burning Crimson + Warden Helmet (Hot is the minimum)"], "extra": ["Withercloak (required for pillars)", "Moody Grappleshot", "Wand of Atonement", "Overflux Power Orb", "Hyperion (helps a lot)"], "equipment": ["Vanquished set"], "pets": ["Blaze (level 100)"], "buffs": ["Re-heated Gummy Polar Bear", "at least 800 magical power (Strong or Silky)", "Wisp's Ice-Flavored Water (if needed)"]},
+         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger"], "armor": ["Burning Crimson + Warden Helmet (Hot is the minimum)"], "extra": ["Withercloak (required for pillars)", "Moody Grappleshot", "Wand of Atonement", "Overflux Power Orb", "Hyperion (helps a lot)"], "equipment": ["Vanquished set"], "pets": ["Blaze (level 100)", "Wisp (for faster spawning)"], "buffs": ["Re-heated Gummy Polar Bear", "at least 800 magical power (Strong or Silky)", "Wisp's Ice-Flavored Water (if needed)"]},
          "phases": [
            {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Attunement", "what": "Follow the dagger mode, pillars.", "todo": "Switch modes, hit."},
            {"name": "Demons", "kind": "shield", "weight": 5, "short": "Demons", "what": "Every demon has its own shield.", "todo": "Mind the mode for each demon.", "ta": "DEMONS"},
@@ -352,7 +380,7 @@
          "drops": ["Kelvin Inverter", "Mana Disintegrator", "Lavatears Rune", "Scorched Books"]},
         {"tier": 3, "hp": "45,000,000", "cost": "60,000 Coins", "xp": "100", "unlock": "Inferno T2",
          "steps": ["Fire pits from 33% – use the cheese spots.", "Use the Ragnarok when the demons spawn; Quazii heals itself with its beam – dodge it.", "Keep doing T3 until Blaze LVL 4 – only the Kindlebane and Mawdredge daggers make T4 doable."],
-         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger (from Blaze LVL 4: Kindlebane + Mawdredge)"], "armor": ["Fiery Crimson + Warden Helmet", "Habanero Tactics IV (highly recommended)"], "extra": ["Ragnarok (demon phase)", "Withercloak", "Hyperion", "Wand of Atonement", "Overflux or Warning Flare", "Moody Grappleshot"], "equipment": ["Vanquished set"], "pets": ["Blaze", "Golden Dragon (only with 700M+ in the bank)"], "buffs": ["Re-heated Gummy Polar Bear", "at least 1,200 magical power", "Wisp's Ice-Flavored Water (if needed)"]},
+         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger (from Blaze LVL 4: Kindlebane + Mawdredge)"], "armor": ["Fiery Crimson + Warden Helmet", "Habanero Tactics IV (highly recommended)"], "extra": ["Ragnarok (demon phase)", "Withercloak", "Hyperion", "Wand of Atonement", "Overflux or Warning Flare", "Moody Grappleshot"], "equipment": ["Vanquished set"], "pets": ["Blaze", "Golden Dragon (only with 700M+ in the bank)", "Wisp (for faster spawning)"], "buffs": ["Re-heated Gummy Polar Bear", "at least 1,200 magical power", "Wisp's Ice-Flavored Water (if needed)"]},
          "phases": [
            {"name": "Up to 66%", "kind": "damage", "weight": 4, "short": "Attunement", "what": "Follow the dagger mode.", "todo": "Switch modes, hit."},
            {"name": "Demons 1", "kind": "shield", "weight": 4, "short": "Demons", "what": "Quazii's beam heals it.", "todo": "Ragnarok, dodge, mode per demon.", "ta": "DEMONS"},
