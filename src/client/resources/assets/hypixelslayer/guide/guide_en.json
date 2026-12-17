@@ -1,0 +1,429 @@
+{
+  "updated": "12/17/2026",
+  "sources": "Hypixel SkyBlock Wiki (hypixelskyblock.minecraft.wiki), SkyKings guides (skykings.net), Hypixel forums, video guides credited per slayer. Own words, as of 12/17/2026. [DRAFT – being checked by players]",
+  "slayers": [
+    {
+      "type": "Revenant Horror",
+      "short": "Revenant",
+      "color": "E46F5B",
+      "about": "The first slayer. Kill zombies in the Graveyard, the Crypts and the Coal Mine until the boss spawns. From tier V on it is called Atoned Horror and becomes a real boss fight.",
+      "general": [
+        "Arrows heal the boss – use melee only.",
+        "Aspect of the Dragons and Ice Spray Wand don't work on it.",
+        "Don't stand on one block for too long: that triggers a Slam Dunk with true damage.",
+        "If the boss doesn't damage you for a while, it regenerates. After 3 minutes it despawns and the quest fails."
+      ],
+      "abilities": [
+        {"name": "Life Drain", "from": 1, "what": "Drains your health every few seconds and heals itself.", "counter": "Bring enough health/healing, deal damage fast."},
+        {"name": "Pestilence", "from": 2, "what": "Area damage every second and −25% armor.", "counter": "Health over defense, bring healing."},
+        {"name": "Enrage", "from": 3, "what": "After 40 s it becomes “Mad”, 5 s later “Enraged” for 12 s: faster and much more damage.", "counter": "Deal as much damage as possible before the enrage; keep distance or heal while enraged.", "mod": "Early warning “ENRAGE SOON!” as soon as “Mad” shows on the nameplate."},
+        {"name": "Redemption", "from": 5, "what": "Immune to ability/magic damage and regenerates constantly (1/1000 of its health per second).", "counter": "Melee weapons only. Keep dealing damage."},
+        {"name": "Explosive Assault (TNT)", "from": 5, "what": "Every second a circle appears under you, shortly after TNT flies into its center. Each TNT hit heals the boss by 500,000. Twice as often below ⅓ health.", "counter": "Keep moving, run circles around the boss."},
+        {"name": "Thermonuclear", "from": 5, "what": "About every 30 s it stops, bedrock spreads and “Boom!” appears. After about 5 s a lightning explosion within 7 blocks – instant death.", "counter": "As soon as the bedrock grows: run more than 7 blocks away, then come straight back.", "mod": "“THERMONUCLEAR!” alert and its own phase in the time analysis."}
+      ],
+      "tiers": [
+        {"tier": 1, "hp": "500", "cost": "2,000 Coins", "xp": "5", "unlock": "none",
+         "steps": ["Kill zombies in the Graveyard until the boss spawns.", "Kill the boss with a melee weapon – it only has 500 health."],
+         "gear": {"weapons": ["Undead Sword or Rogue Sword"], "armor": ["none needed"], "extra": [], "equipment": [], "pets": ["none needed"], "buffs": []},
+         "phases": [{"name": "Fight", "kind": "damage", "weight": 10, "short": "Damage", "what": "A short melee fight.", "todo": "Hit it.", "mistake": "Shooting it with a bow – arrows heal it."}],
+         "drops": ["Revenant Flesh"]},
+        {"tier": 2, "hp": "20,000", "cost": "7,500 Coins", "xp": "25", "unlock": "Combat 5, Revenant T1",
+         "steps": ["From now on Pestilence damages everything around you – bring health.", "Don't stand still (Slam Dunk)."],
+         "gear": {"weapons": ["Aspect of the End"], "armor": ["Glacite or Ender armor (full)"], "extra": [], "equipment": [], "pets": ["Grandma Wolf (Common) or Enderman (Rare)"], "buffs": []},
+         "phases": [{"name": "Fight", "kind": "damage", "weight": 10, "short": "Damage", "what": "Life Drain and Pestilence.", "todo": "Keep dealing damage.", "mistake": "Too little health."}],
+         "drops": ["Foul Flesh", "Undead Catalyst", "Pestilence Rune"]},
+        {"tier": 3, "hp": "400,000", "cost": "20,000 Coins", "xp": "100", "unlock": "Combat 10, Revenant T2",
+         "steps": ["Deal as much damage as possible in the first 40 s.", "Get ready at “Mad”, heal or keep distance during the enrage.", "Minibosses (Revenant Sycophant) can spawn."],
+         "gear": {"weapons": ["Dreadlord Sword"], "armor": ["Strong Dragon"], "extra": ["Wand of Healing"], "equipment": [], "pets": ["Enderman (Epic)"], "buffs": []},
+         "phases": [
+           {"name": "First 40 s", "kind": "damage", "weight": 6, "short": "Damage", "what": "Normal fight.", "todo": "Max damage – the less health it has at the enrage, the better.", "mistake": "Wasting time."},
+           {"name": "Enrage", "kind": "danger", "weight": 3, "short": "Enrage", "what": "12 s faster and much stronger.", "todo": "Heal, keep distance, or keep hitting if you can take it.", "mistake": "Missing the “Mad”.", "mod": "“ENRAGE SOON!” warns you beforehand."},
+           {"name": "Rest", "kind": "damage", "weight": 4, "short": "Damage", "what": "Normal fight again.", "todo": "Finish it."}
+         ],
+         "drops": ["Revenant Shard", "Smite VI", "Beheaded Horror"]},
+        {"tier": 4, "hp": "1,500,000", "cost": "50,000 Coins", "xp": "500", "unlock": "Combat 15, Revenant T3",
+         "steps": ["Like T3, but much more health and damage.", "According to SkyKings: play T4 until Zombie Slayer 7 before going for T5.", "Minibosses: Revenant Champion and Deformed Revenant."],
+         "gear": {"weapons": ["Revenant Falchion or Livid Dagger"], "armor": ["Strong Dragon"], "extra": ["Wand of Healing"], "equipment": [], "pets": ["Enderman (Epic) or Tiger"], "buffs": []},
+         "phases": [
+           {"name": "First 40 s", "kind": "damage", "weight": 6, "short": "Damage", "what": "Normal fight.", "todo": "Max damage."},
+           {"name": "Enrage", "kind": "danger", "weight": 3, "short": "Enrage", "what": "12 s faster and much stronger.", "todo": "Heal or keep distance.", "mod": "“ENRAGE SOON!” warns you beforehand."},
+           {"name": "Rest", "kind": "damage", "weight": 5, "short": "Damage", "what": "Normal fight again.", "todo": "Finish it."}
+         ],
+         "drops": ["Scythe Blade", "Snake Rune", "Festering Maggot", "Beheaded Horror"]},
+        {"tier": 5, "hp": "10,000,000", "cost": "100,000 Coins", "xp": "1,500", "unlock": "Combat 25, Zombie Slayer 7, Revenant T4",
+         "steps": ["Atoned Horror: melee only, it is immune to ability damage and regenerates.", "Always run around it so no TNT hits you – every hit heals it by 500,000.", "On Thermonuclear (bedrock + “Boom!”) run more than 7 blocks away, then straight back.", "Below ⅓ health twice as much TNT."],
+         "gear": {"weapons": ["Livid Dagger or Reaper Falchion"], "armor": ["Shadow Assassin (full)"], "extra": [], "equipment": [], "pets": ["Baby Yeti (Epic)"], "buffs": []},
+         "phases": [
+           {"name": "Fight with TNT", "kind": "damage", "weight": 8, "short": "Damage + TNT", "what": "A TNT circle under you every second.", "todo": "Run and hit, never stand still.", "mistake": "Getting hit by TNT – the boss heals.", "ta": "DAMAGE"},
+           {"name": "Thermonuclear", "kind": "immune", "weight": 3, "short": "Boom!", "what": "Charges a huge explosion (about 5 s), radius 7 blocks.", "todo": "Run away, then straight back.", "mistake": "Running too late = dead.", "mod": "“THERMONUCLEAR!” alert.", "ta": "THERMO"},
+           {"name": "Below ⅓", "kind": "danger", "weight": 4, "short": "Double TNT", "what": "TNT comes twice as often.", "todo": "Keep moving even more."}
+         ],
+         "drops": ["Revenant Viscera", "Shredded Sinew", "Severed Hand", "Warden Heart", "Scythe Blade"]}
+      ]
+    },
+    {
+      "type": "Tarantula Broodfather",
+      "short": "Tarantula",
+      "color": "B9C46A",
+      "about": "Spider slayer in the Spider's Den. From T3 on it spins webs with egg sacs, from T5 on it merges with the Broodmother into the Conjoined Brood after dying.",
+      "general": [
+        "Aspect of the Dragons and Ice Spray Wand don't work.",
+        "Slam Dunk if you or it stand on one block for too long.",
+        "Regenerates if it doesn't hit you for a while. Despawns after 3 minutes."
+      ],
+      "abilities": [
+        {"name": "Backstab", "from": 1, "what": "Jumps behind you and deals more damage (T1 +20% … T5 +80%).", "counter": "Stand with your back against a wall."},
+        {"name": "Noxious Paralysis", "from": 2, "what": "Less vitality and speed while it lives (T5: −75% and no absorption).", "counter": "Bring more healing, kill it fast."},
+        {"name": "Web of Lies (egg sacs)", "from": 3, "what": "At ⅔ and ⅓ health it jumps away, spins a web and teleporting is blocked. Egg sacs hang above it (T3: 2 × 3 hits, T4: 3 × 6, T5: 4 × 9). Sacs you don't destroy hatch into enemies.", "counter": "Destroy the egg sacs fast; on higher tiers with a Spider Shortbow or better. Piercing, reach and Duplex help.", "mod": "“Eggs” phase in the time analysis."},
+        {"name": "Bat Barrage", "from": 4, "what": "Keeps sending bats (damage based on max health) that are immune to magic.", "counter": "Remove the bats with melee/arrows."},
+        {"name": "Till Death Do Us Part", "from": 5, "what": "After the kill it calls the Broodmother and merges into the Conjoined Brood (double T5 stats, only Backstab and Noxious Paralysis).", "counter": "Save health/healing for a second round."}
+      ],
+      "tiers": [
+        {"tier": 1, "hp": "2,500", "cost": "2,000 Coins", "xp": "5", "unlock": "Revenant T2",
+         "steps": ["Kill spiders in the Spider's Den.", "Back against a wall against Backstab."],
+         "gear": {"weapons": ["Spider Sword (Sharpness + Bane of Arthropods)"], "armor": ["Hardened Diamond"], "extra": ["Spider Talisman"], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "phases": [{"name": "Fight", "kind": "damage", "weight": 10, "short": "Damage", "what": "Short fight with Backstab.", "todo": "Stand against a wall and hit it."}],
+         "drops": ["Tarantula Web"]},
+        {"tier": 2, "hp": "50,000", "cost": "7,500 Coins", "xp": "25", "unlock": "Tarantula T1",
+         "steps": ["Noxious Paralysis lowers healing and speed – kill it fast."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "phases": [{"name": "Fight", "kind": "damage", "weight": 10, "short": "Damage", "what": "Backstab + Paralysis.", "todo": "Wall behind you, deal damage."}],
+         "drops": ["Toxic Arrow Poison", "Spider Catalyst", "Bite Rune"]},
+        {"tier": 3, "hp": "1,000,000", "cost": "20,000 Coins", "xp": "100", "unlock": "Tarantula T2",
+         "steps": ["At ⅔ and ⅓ health: destroy the egg sacs above the boss.", "Miniboss: Tarantula Vermin."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["Tarantula armor (from Spider Slayer 4) or Radiant Power Orb + Spider Hat"], "extra": ["Radiant Power Orb"], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "phases": [
+           {"name": "Start", "kind": "damage", "weight": 4, "short": "Damage", "what": "Normal fight.", "todo": "Deal damage."},
+           {"name": "Web ⅔", "kind": "shield", "weight": 2, "short": "Eggs", "what": "It webs itself in, 2 egg sacs above it.", "todo": "Destroy the egg sacs.", "ta": "EGGS"},
+           {"name": "Middle", "kind": "damage", "weight": 4, "short": "Damage", "what": "Normal fight.", "todo": "Deal damage."},
+           {"name": "Web ⅓", "kind": "shield", "weight": 2, "short": "Eggs", "what": "Egg sacs again.", "todo": "Destroy the egg sacs.", "ta": "EGGS"},
+           {"name": "Finish", "kind": "damage", "weight": 3, "short": "Finish", "what": "Remaining health.", "todo": "Finish it."}
+         ],
+         "drops": ["Tarantula Catalyst", "Fly Swatter", "Tarantula Talisman", "Bane of Arthropods VI"]},
+        {"tier": 4, "hp": "2,500,000", "cost": "50,000 Coins", "xp": "500", "unlock": "Tarantula T3",
+         "steps": ["3 egg sacs with 6 hits each.", "Clear the bats (Bat Barrage).", "Minibosses: Tarantula Beast, Mutant Tarantula."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["Tarantula armor (10,000+ kills on the armor recommended)"], "extra": ["Spider Shortbow for the egg sacs"], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "phases": [
+           {"name": "Start", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight + bats.", "todo": "Deal damage."},
+           {"name": "Web ⅔", "kind": "shield", "weight": 2, "short": "Eggs", "what": "3 egg sacs.", "todo": "Destroy them.", "ta": "EGGS"},
+           {"name": "Middle", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight + bats.", "todo": "Deal damage."},
+           {"name": "Web ⅓", "kind": "shield", "weight": 2, "short": "Eggs", "what": "3 egg sacs.", "todo": "Destroy them.", "ta": "EGGS"},
+           {"name": "Finish", "kind": "damage", "weight": 3, "short": "Finish", "what": "Remaining health.", "todo": "Finish it."}
+         ],
+         "drops": ["Digested Mosquito", "Vial of Venom", "Darkness Within Rune", "Paragon Shard"]},
+        {"tier": 5, "hp": "10,000,000 + 20,000,000", "cost": "100,000 Coins", "xp": "1,500", "unlock": "Combat 25, Spider Slayer 7, Tarantula T4",
+         "steps": ["4 egg sacs with 9 hits each, otherwise Primordial Minions spawn.", "It is immune to ability damage and regenerates.", "After the kill the Conjoined Brood comes with double stats.", "Minibosses: Primordial Jockey, Primordial Viscount."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "phases": [
+           {"name": "Start", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight + bats.", "todo": "Deal damage."},
+           {"name": "Web ⅔", "kind": "shield", "weight": 2, "short": "Eggs", "what": "4 egg sacs.", "todo": "Destroy them.", "ta": "EGGS"},
+           {"name": "Middle", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
+           {"name": "Web ⅓", "kind": "shield", "weight": 2, "short": "Eggs", "what": "4 egg sacs.", "todo": "Destroy them.", "ta": "EGGS"},
+           {"name": "Conjoined Brood", "kind": "danger", "weight": 6, "short": "Brood", "what": "Second round with double stats.", "todo": "Push through, keep healing ready."}
+         ],
+         "drops": ["Primordial Eye", "Shriveled Wasp", "Ensnared Snail", "Tarantula Silk", "Primordial Shard"]}
+      ]
+    },
+    {
+      "type": "Sven Packmaster",
+      "short": "Sven",
+      "color": "D7DCE3",
+      "about": "Wolf slayer in the Hub (Ruins, Howling Cave). From T2 on it deals true damage that ignores defense. At 50% it calls pups. In T5 it fights alongside four Alpha Chiefs.",
+      "general": [
+        "Against true damage, health/healing helps – not defense.",
+        "Pups drown in water – the wiki mentions a pond next to the mountain at the Ruins.",
+        "It despawns if it runs into the village, and after 4 minutes."
+      ],
+      "abilities": [
+        {"name": "Maul", "from": 1, "what": "Damage around it every second, true damage from T2 on (T2 10 … T5 400).", "counter": "Health and healing."},
+        {"name": "Bloodfrenzy", "from": 1, "what": "Stacks from hits and killed pups – makes it faster and stronger.", "counter": "Kill it fast."},
+        {"name": "Ferocious Charge", "from": 1, "what": "Stops briefly and leaps at you.", "counter": "Dodge."},
+        {"name": "Call the Pups", "from": 1, "what": "At 50% health it calls pups; each gives it 25% damage resistance (T4: 4 pups = immune).", "counter": "Kill at least one pup (required on T4). Fight in water.", "mod": "“Pups” phase in the time analysis."},
+        {"name": "Howl", "from": 3, "what": "Howls and deals true damage around it for 3 s, growing with Bloodfrenzy.", "counter": "Keep distance."},
+        {"name": "The Alpha Council", "from": 5, "what": "Four Alpha Chiefs join the fight. The boss possesses one of them; 1M damage drives it out. Killing a possessed chief = boss stunned and vulnerable.", "counter": "Kill the possessed chief.", "mod": "Green outline + “KILL” on the right chief, a line to it, other chiefs can be hidden."},
+        {"name": "Spectrerush", "from": 5, "what": "A normal killed chief charges at you (2,000 true damage).", "counter": "Dodge."},
+        {"name": "Dematerialization / Polterage", "from": 5, "what": "At 66% it turns invisible before every possession. At 33% it floats, teleports and two chiefs attack at once.", "counter": "Stay calm, follow the mod's outline."}
+      ],
+      "tiers": [
+        {"tier": 1, "hp": "10,000", "cost": "2,000 Coins", "xp": "5", "unlock": "Tarantula T2",
+         "steps": ["Kill wolves in the Ruins.", "At 50% a pup spawns."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["Wolf (Epic/Legendary)"], "buffs": []},
+         "phases": [
+           {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "Normal fight.", "todo": "Deal damage."},
+           {"name": "Pup", "kind": "shield", "weight": 2, "short": "Pup", "what": "1 pup, −25% damage on the boss.", "todo": "Kill the pup.", "ta": "PUPS"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Finish it."}
+         ],
+         "drops": ["Wolf Tooth"]},
+        {"tier": 2, "hp": "500,000", "cost": "7,500 Coins", "xp": "25", "unlock": "Sven T1",
+         "steps": ["First boss with true damage – health over defense.", "2 pups at 50%."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["Wolf (Epic/Legendary)"], "buffs": []},
+         "phases": [
+           {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "True damage from Maul.", "todo": "Deal damage."},
+           {"name": "Pups", "kind": "shield", "weight": 3, "short": "Pups", "what": "2 pups.", "todo": "Kill the pups.", "ta": "PUPS"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Finish it."}
+         ],
+         "drops": ["Hamster Wheel", "Spirit Rune"]},
+        {"tier": 3, "hp": "2,500,000", "cost": "20,000 Coins", "xp": "100", "unlock": "Sven T2",
+         "steps": ["3 pups, Howl deals area damage.", "While pups are alive it doesn't regenerate and is slow – use that to heal."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["Mastiff armor (with Wolf pet)"], "extra": ["Dwarf Turtle Shelmet against knockback"], "equipment": [], "pets": ["Wolf (Legendary)"], "buffs": []},
+         "phases": [
+           {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "Maul + Howl.", "todo": "Deal damage."},
+           {"name": "Pups", "kind": "shield", "weight": 3, "short": "Pups", "what": "3 pups.", "todo": "Kill the pups.", "ta": "PUPS"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Finish it."}
+         ],
+         "drops": ["Furball", "Critical VI", "Red Claw Egg"]},
+        {"tier": 4, "hp": "10,000,000", "cost": "50,000 Coins", "xp": "500", "unlock": "Sven T3",
+         "steps": ["At 50%: 4 pups = boss fully immune. Kill at least one!", "Fighting in water makes the pups drown."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["Mastiff armor"], "extra": ["Dwarf Turtle Shelmet"], "equipment": [], "pets": ["Wolf (Legendary)"], "buffs": []},
+         "phases": [
+           {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "Maul + Howl.", "todo": "Deal damage."},
+           {"name": "Pups", "kind": "immune", "weight": 3, "short": "Pups", "what": "4 pups – boss immune.", "todo": "Kill the pups, nothing else works.", "ta": "PUPS"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Finish it."}
+         ],
+         "drops": ["Overflux Capacitor", "Grizzly Salmon", "Couture Rune", "Paragon Shard"]},
+        {"tier": 5, "hp": "60,000,000", "cost": "100,000 Coins", "xp": "1,500", "unlock": "Combat 25, Wolf Slayer 7, Sven T4",
+         "steps": ["Packmaster Soul fights with 4 Alpha Chiefs.", "Find and kill the possessed chief – then the boss is stunned.", "At 66% it turns invisible before every possession, at 33% two chiefs attack at once."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": [], "equipment": [], "pets": ["[help wanted]"], "buffs": []},
+         "phases": [
+           {"name": "Chiefs", "kind": "shield", "weight": 5, "short": "Chiefs", "what": "The boss possesses a chief.", "todo": "Kill the possessed chief.", "mod": "“KILL” + green outline on the right chief.", "ta": "CHIEFS"},
+           {"name": "Stunned", "kind": "damage", "weight": 3, "short": "Damage", "what": "Boss vulnerable.", "todo": "Deal full damage."},
+           {"name": "From 66%", "kind": "shield", "weight": 4, "short": "Invisible", "what": "Invisible before every possession.", "todo": "Follow the mod's outline.", "ta": "CHIEFS"},
+           {"name": "From 33%", "kind": "danger", "weight": 4, "short": "Polterage", "what": "It teleports, 2 chiefs at once.", "todo": "Survive, work through the chiefs."}
+         ],
+         "drops": ["Soul of the Omega", "Plasma Nucleus", "Ever Regenerating Heart", "Packmaster Shard", "Golden Tooth"]}
+      ]
+    },
+    {
+      "type": "Voidgloom Seraph",
+      "short": "Voidgloom",
+      "color": "C77DFF",
+      "about": "Enderman slayer in the End. Three hit shields, beacons from T2, heads from T3, and the laser phase in T4.",
+      "general": [
+        "Aspect of the Dragons and Ice Spray Wand don't work, and it is immune to water.",
+        "Best spawn spot for T3/T4 according to SkyKings: on top of the Void Sepulture (lots of space).",
+        "Half of its damage is melee – keeping distance helps."
+      ],
+      "abilities": [
+        {"name": "Dissonance", "from": 1, "what": "Teleports behind or next to you.", "counter": "Turn with it."},
+        {"name": "Malevolent Hitshield", "from": 1, "what": "At 100%, ⅔ and ⅓ health a shield of 15/30/60/100 hits (T1–T4). Every hit counts as 1, no matter how strong. From T3 on the boss gets stronger every 3 s while the shield is up.", "counter": "Hit fast; arrows count 1 each (Juju/Terminator also deal damage while doing so).", "mod": "“SHIELD BREAK · 56 hits” under the crosshair + “SHIELD BREAK!” / “MELEE / DPS!” alerts.", "ta": "SHIELD"},
+        {"name": "Yang Glyphs (beacons)", "from": 2, "what": "Holds a beacon for 2 s and throws it. Not destroyed = deadly. It doesn't throw any while the shield is up.", "counter": "Stand on/next to the beacon and destroy it.", "mod": "Alert + beacon highlight."},
+        {"name": "Nukekubi Fixations (heads)", "from": 3, "what": "From ⅓ health heads appear every 7–8 s; each deals damage, doubled for every additional head.", "counter": "Look at heads for 0.5 s and hit them away, don't let them pile up.", "mod": "Alert + head highlight."},
+        {"name": "Broken Heart Radiation (lasers)", "from": 4, "what": "At 175M, 105M and 35M health: sits for 8 s, then invulnerable with 12 lasers over 6 s. Getting hit = lots of damage and less healing.", "counter": "Jump over the beams (jump boost from the God Potion), don't run too far away.", "mod": "“LASER · 5.2 s” counts down the remaining time.", "ta": "LASER"}
+      ],
+      "tiers": [
+        {"tier": 1, "hp": "300,000", "cost": "2,000 Coins", "xp": "5", "unlock": "Sven T4",
+         "steps": ["Kill endermen in the End.", "15 hits for the shield, then damage – three times."],
+         "gear": {"weapons": ["Aspect of the Dragons"], "armor": ["Dragon armor (Strong/Unstable)"], "extra": ["Wand of Healing (every 7 s)", "Aspect of the End", "Radiant Power Orb"], "equipment": ["full Ender equipment"], "pets": ["Griffin (Uncommon)", "Tiger"], "buffs": []},
+         "phases": [
+           {"name": "Shield 1", "kind": "shield", "weight": 2, "short": "15 hits", "what": "Hit shield.", "todo": "Hit 15×.", "ta": "SHIELD"},
+           {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Normal fight.", "todo": "Deal damage."},
+           {"name": "Shield 2", "kind": "shield", "weight": 2, "short": "⅔", "what": "Hit shield.", "todo": "Hit 15×.", "ta": "SHIELD"},
+           {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Normal fight.", "todo": "Deal damage."},
+           {"name": "Shield 3", "kind": "shield", "weight": 2, "short": "⅓", "what": "Hit shield.", "todo": "Hit 15×.", "ta": "SHIELD"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Finish it."}
+         ],
+         "drops": ["Null Sphere"]},
+        {"tier": 2, "hp": "12,000,000", "cost": "7,500 Coins", "xp": "25", "unlock": "Voidgloom T1",
+         "steps": ["30 hits per shield.", "Beacons from ½ health – destroy them right away.", "Summons can hit the shield for you."],
+         "gear": {"weapons": ["Voidedge Katana"], "armor": ["3/4 Necron + Tarantula helmet (from Enderman Slayer 4: full Final Destination)"], "extra": ["Wand of Restoration", "Aspect of the End", "Florid Zombie Sword", "Mana/Overflux Power Orb (optional)"], "equipment": ["full Ender equipment"], "pets": ["Baby Yeti (Epic+)", "Enderman (Epic+)"], "buffs": []},
+         "phases": [
+           {"name": "Shield 1", "kind": "shield", "weight": 2, "short": "30 hits", "what": "Hit shield.", "todo": "Hit 30×.", "ta": "SHIELD"},
+           {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
+           {"name": "Shield 2", "kind": "shield", "weight": 2, "short": "⅔", "what": "Hit shield.", "todo": "Hit 30×.", "ta": "SHIELD"},
+           {"name": "Beacons", "kind": "danger", "weight": 4, "short": "Beacons", "what": "From ½ it throws beacons.", "todo": "Destroy beacons right away, damage in between."},
+           {"name": "Shield 3", "kind": "shield", "weight": 2, "short": "⅓", "what": "Hit shield.", "todo": "Hit 30×.", "ta": "SHIELD"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest + beacons.", "todo": "Finish it."}
+         ],
+         "drops": ["Summoning Eye", "Endersnake Rune", "Twilight Arrow Poison"]},
+        {"tier": 3, "hp": "50,000,000", "cost": "20,000 Coins", "xp": "100", "unlock": "Voidgloom T2",
+         "steps": ["60 hits per shield – it gets stronger while the shield is up.", "Beacons from ⅔, heads every 7–8 s from ⅓.", "Keep distance, use summons. According to SkyKings about 300–400k damage per hit."],
+         "gear": {"weapons": ["Vorpal Katana (or Voidedge with more magical power)"], "armor": ["full Final Destination (5k–10k kills)"], "extra": ["Wand of Atonement", "Aspect of the End", "Florid Zombie Sword", "Overflux (budget: Manaflux)"], "equipment": ["full Molten set"], "pets": ["Baby Yeti (Legendary)", "Enderman (Legendary)"], "buffs": []},
+         "phases": [
+           {"name": "Shield 1", "kind": "shield", "weight": 2, "short": "60 hits", "what": "Hit shield.", "todo": "Hit 60×.", "ta": "SHIELD"},
+           {"name": "Damage", "kind": "damage", "weight": 4, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
+           {"name": "Shield 2", "kind": "shield", "weight": 2, "short": "⅔", "what": "Hit shield.", "todo": "Hit 60×.", "ta": "SHIELD"},
+           {"name": "Beacons", "kind": "danger", "weight": 4, "short": "Beacons", "what": "Beacons flying.", "todo": "Destroy them right away."},
+           {"name": "Shield 3", "kind": "shield", "weight": 2, "short": "⅓", "what": "Hit shield.", "todo": "Hit 60×.", "ta": "SHIELD"},
+           {"name": "Heads", "kind": "danger", "weight": 4, "short": "Heads", "what": "Beacons + heads.", "todo": "Look at heads and hit them away."}
+         ],
+         "drops": ["Null Atom", "Transmission Tuner", "Hazmat Enderman", "Big Brain III"]},
+        {"tier": 4, "hp": "210,000,000", "cost": "50,000 Coins", "xp": "500", "unlock": "Voidgloom T3",
+         "steps": ["100 hits per shield.", "Lasers at 175M, 105M and 35M: jump over the beams.", "Don't let heads pile up (damage doubles).", "According to SkyKings about 800k damage per hit without the FD ability."],
+         "gear": {"weapons": ["Atomsplit Katana", "Florid Zombie Sword (or Scylla/Hyperion)"], "armor": ["full Final Destination (25k kills)"], "extra": ["Wand of Atonement", "Aspect of the End/Void", "Overflux or Plasmaflux", "Vampire Dentist Relic (healing)"], "equipment": ["[help wanted] – forums: Molten 2/4, Primordial Belt, Manticore Claw"], "pets": ["Ender Dragon (Legendary)", "Enderman (Legendary/Mythic)", "Baby Yeti (Legendary)"], "buffs": ["God Potion (jump boost for the lasers)"]},
+         "phases": [
+           {"name": "Shield 1", "kind": "shield", "weight": 3, "short": "100 hits", "what": "Hit shield.", "todo": "Hit 100×, hit weapon in hand.", "ta": "SHIELD"},
+           {"name": "Laser 1", "kind": "immune", "weight": 3, "short": "Laser", "what": "At 175M: sits, then 12 beams.", "todo": "Jump over the beams, stay close.", "mistake": "Running too far – you take damage there too.", "mod": "“LASER · 5.2 s”.", "ta": "LASER"},
+           {"name": "Shield 2", "kind": "shield", "weight": 3, "short": "⅔", "what": "Hit shield + beacons afterwards.", "todo": "Hit 100×.", "ta": "SHIELD"},
+           {"name": "Laser 2", "kind": "immune", "weight": 3, "short": "Laser", "what": "At 105M.", "todo": "Jump.", "ta": "LASER"},
+           {"name": "Shield 3", "kind": "shield", "weight": 3, "short": "⅓", "what": "Hit shield, heads afterwards.", "todo": "Hit 100×.", "ta": "SHIELD"},
+           {"name": "Laser 3", "kind": "immune", "weight": 3, "short": "Laser", "what": "At 35M.", "todo": "Jump.", "ta": "LASER"},
+           {"name": "Finish", "kind": "damage", "weight": 3, "short": "Finish", "what": "Rest with heads and beacons.", "todo": "Clear heads, finish it."}
+         ],
+         "drops": ["Judgement Core", "Ender Artifact Upgrade", "Etherwarp Merger", "Pocket Espresso Machine", "Handy Blood Chalice", "Sinful Dice"]}
+      ]
+    },
+    {
+      "type": "Inferno Demonlord",
+      "short": "Inferno",
+      "color": "FFB547",
+      "about": "Blaze slayer on the Crimson Isle. From T2 on you can only hurt it with the matching dagger (attunement). It splits into the demons Quazii and Typhoeus: at 50% on T1/T2, twice (66% and 33%) on T3/T4.",
+      "general": [
+        "Moody Grappleshot (from the Desperate Engineer at the Smoldering Tomb entrance): right-click blazes to lasso them – they stop flying, take double damage and can be pulled to a cheese spot.",
+        "Cheese spots against fire pits: with a Re-heated Gummy Polar Bear stand on the small pillars in the Smoldering Tomb; without a gummy use the two raised spots at the Smoldering Tomb entrance. Spawn the boss near the pillars.",
+        "Fire pits also can't spawn under you if you: stand inside a skull (Etherwarp onto the block below), on a half slab, or right on the corner of a block.",
+        "Use the Hyperion about once every 5 seconds: Wither Impact gives damage reduction and an absorption shield – especially important on T4.",
+        "Re-heated Gummy Polar Bear: blazes don't attack you during the boss, plus combat wisdom. On Ironman, wait for Infernal Minions instead.",
+        "Vanquished equipment set: on the Crimson Isle −10% damage taken, ×1.1 damage and +10 vitality – get it early.",
+        "Useful attributes (shards): Barbarian Duke X (Warrior), Flare (Blazing), Ghost and Tortoise (true defense), Power Dragon (boss damage), Spike (Payback).",
+        "From Blaze LVL 6: Pyrochaos + Deathripper Dagger (Deathripper heals), Alert Flare, Blazetekk Ham Radio – after that you no longer need the Sorrow Chestplate or the Withercloak. From LVL 7: SOS Flare.",
+        "Vitality on Crimson armor and equipment helps with healing.",
+        "Wisp's Ice-Flavored Water if you keep dying."
+      ],
+      "source": {
+        "author": "Asxent",
+        "title": "Complete Blaze Slayer Progression Guide 2026",
+        "date": "October 2026",
+        "url": "https://www.youtube.com/watch?v=bnfPi9AgDfI",
+        "note": "Gear, fight flow and cheese spots in this guide come from this video – with the creator's permission. The video shows everything in real fights.",
+        "chapters": [
+          {"label": "T1 Blaze Slayer", "t": 37, "tier": 1},
+          {"label": "T2 Blaze Slayer", "t": 185, "tier": 2},
+          {"label": "Attributes (shards)", "t": 428},
+          {"label": "T3 Blaze Slayer", "t": 463, "tier": 3},
+          {"label": "Cheese spots explained", "t": 583},
+          {"label": "T4 Blaze Slayer", "t": 789, "tier": 4},
+          {"label": "T4 fight on a cheese spot", "t": 990},
+          {"label": "T4 no gummy, T2 daggers", "t": 1104},
+          {"label": "After Blaze LVL 6", "t": 1266}
+        ]
+      },
+      "abilities": [
+        {"name": "Immolate", "from": 1, "what": "True damage every second, more the lower its health.", "counter": "Healing, vitality."},
+        {"name": "Demonsplit", "from": 1, "what": "It splits (T1/T2 at 50%, T3/T4 at 66% and 33%): kill Quazii first, then Typhoeus, then it comes back. No Immolate during the demons.", "counter": "Quazii first, Typhoeus once it can be hit. The demons have an attunement too. From T3 on use the Ragnarok when the demons spawn.", "mod": "One line per demon with attunement, dagger and hits.", "ta": "DEMONS"},
+        {"name": "Hellion Shield (attunement)", "from": 2, "what": "99% less damage except from hits with the dagger in the matching mode. Switches after 8 hits: Ashen → Spirit → Auric → Crystal.", "counter": "Always switch to the matching dagger mode (Firedust/Kindlebane: Ashen/Auric, Twilight/Mawdredge: Spirit/Crystal).", "mod": "“SPIRIT · 4 hits” under the crosshair."},
+        {"name": "Fire Pillars", "from": 2, "what": "Throws a fire pillar with a countdown – when it runs out you take one-shot true damage. On T3/T4 from 66%.", "counter": "Use the Withercloak right before the countdown ends and tank the hit – or break the pillar in time (8 hits, a Wisp pet helps).", "mod": "Alert + pillar highlight."},
+        {"name": "DDR Apocalypse (fire pits)", "from": 3, "what": "From 33% fire pits under you, burning after 1.5 s – one-shot danger (T4: 2,865 true damage per second).", "counter": "Step out or use the cheese spots."},
+        {"name": "ROFLcopter (Quazii)", "from": 3, "what": "Spinning beam, heals Quazii by 20% when it hits you.", "counter": "Dodge."},
+        {"name": "Trail of Fire (Typhoeus)", "from": 4, "what": "Fire trail with 1,350 true damage.", "counter": "Don't walk through it."}
+      ],
+      "tiers": [
+        {"tier": 1, "hp": "2,500,000", "cost": "10,000 Coins", "xp": "5", "unlock": "Voidgloom T3",
+         "steps": ["Kill blazes on the Crimson Isle.", "At 50% Quazii first, then Typhoeus.", "Keep doing T1 until Blaze LVL 2 – that unlocks the Firedust and Twilight Dagger you need for T2."],
+         "gear": {"weapons": ["Any melee weapon (Hyperion or Spirit Sceptre with Aurora/Storm is comfortable)"], "armor": ["Almost anything works, e.g. Necron"], "extra": ["Moody Grappleshot", "Wand of Atonement (if needed)"], "equipment": ["Vanquished set"], "pets": ["Any"], "buffs": ["at least 500 magical power"]},
+         "phases": [
+           {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
+           {"name": "Demons", "kind": "shield", "weight": 4, "short": "Demons", "what": "Quazii, then Typhoeus.", "todo": "Kill them one after the other.", "ta": "DEMONS"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "It comes back.", "todo": "Finish it."}
+         ],
+         "drops": ["Derelict Ashe"]},
+        {"tier": 2, "hp": "10,000,000", "cost": "25,000 Coins", "xp": "25", "unlock": "Inferno T1",
+         "steps": ["Only matching dagger hits count now (attunement).", "Fire pillar: use the Withercloak right before the countdown ends and tank the hit."],
+         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger"], "armor": ["Burning Crimson + Warden Helmet (Hot is the minimum)"], "extra": ["Withercloak (required for pillars)", "Moody Grappleshot", "Wand of Atonement", "Overflux Power Orb", "Hyperion (helps a lot)"], "equipment": ["Vanquished set"], "pets": ["Blaze (level 100)"], "buffs": ["Re-heated Gummy Polar Bear", "at least 800 magical power (Strong or Silky)", "Wisp's Ice-Flavored Water (if needed)"]},
+         "phases": [
+           {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Attunement", "what": "Follow the dagger mode, pillars.", "todo": "Switch modes, hit."},
+           {"name": "Demons", "kind": "shield", "weight": 5, "short": "Demons", "what": "Every demon has its own shield.", "todo": "Mind the mode for each demon.", "ta": "DEMONS"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Finish it."}
+         ],
+         "drops": ["Kelvin Inverter", "Mana Disintegrator", "Lavatears Rune", "Scorched Books"]},
+        {"tier": 3, "hp": "45,000,000", "cost": "60,000 Coins", "xp": "100", "unlock": "Inferno T2",
+         "steps": ["Fire pits from 33% – use the cheese spots.", "Use the Ragnarok when the demons spawn; Quazii heals itself with its beam – dodge it.", "Keep doing T3 until Blaze LVL 4 – only the Kindlebane and Mawdredge daggers make T4 doable."],
+         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger (from Blaze LVL 4: Kindlebane + Mawdredge)"], "armor": ["Fiery Crimson + Warden Helmet", "Habanero Tactics IV (highly recommended)"], "extra": ["Ragnarok (demon phase)", "Withercloak", "Hyperion", "Wand of Atonement", "Overflux or Warning Flare", "Moody Grappleshot"], "equipment": ["Vanquished set"], "pets": ["Blaze", "Golden Dragon (only with 700M+ in the bank)"], "buffs": ["Re-heated Gummy Polar Bear", "at least 1,200 magical power", "Wisp's Ice-Flavored Water (if needed)"]},
+         "phases": [
+           {"name": "Up to 66%", "kind": "damage", "weight": 4, "short": "Attunement", "what": "Follow the dagger mode.", "todo": "Switch modes, hit."},
+           {"name": "Demons 1", "kind": "shield", "weight": 4, "short": "Demons", "what": "Quazii's beam heals it.", "todo": "Ragnarok, dodge, mode per demon.", "ta": "DEMONS"},
+           {"name": "Up to 33%", "kind": "damage", "weight": 4, "short": "Pillars", "what": "Fire pillars from now on.", "todo": "Withercloak right before it ends."},
+           {"name": "Demons 2", "kind": "shield", "weight": 4, "short": "Demons", "what": "Second split.", "todo": "Ragnarok, mode per demon.", "ta": "DEMONS"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Fire pits + lots of true damage.", "todo": "Stay on the cheese spot, spam the Hyperion."}
+         ],
+         "drops": ["Archfiend Dice", "Scorched Power Crystal", "Smoldering VI"]},
+        {"tier": 4, "hp": "150,000,000", "cost": "150,000 Coins", "xp": "500", "unlock": "Inferno T3",
+         "steps": ["Like T3, but much more health and true damage; Typhoeus leaves a fire trail.", "Lock in from 33%: switch to the Sorrow Chestplate in the last demon phase – after that the boss deals huge true damage.", "Use the Hyperion about once every 5 seconds; stay around 3,000 health."],
+         "gear": {"weapons": ["Kindlebane Dagger", "Mawdredge Dagger (Smoldering V)"], "armor": ["Infernal Crimson (Fiery works but is much weaker)", "Habanero Tactics IV minimum, V better", "Warden Helmet (later Infernal Crimson Helmet or Crown of Avarice)", "Sorrow Chestplate to swap in"], "extra": ["Hyperion", "Ragnarok", "Withercloak", "Overflux or Warning Flare", "Wand of Atonement", "Moody Grappleshot"], "equipment": ["Demonslayer Gauntlet (required)", "Primordial Belt or Black Belt", "David's Cloak", "Rift Necklace"], "pets": ["Blaze", "Golden Dragon (level 200, 700M+ in the bank)", "Wisp (max) for spawning"], "buffs": ["Re-heated Gummy Polar Bear", "1,200+ magical power (1,500 is good)", "Wisp's Ice-Flavored Water (if needed)"]},
+         "phases": [
+           {"name": "Up to 66%", "kind": "damage", "weight": 4, "short": "Attunement", "what": "Follow the dagger mode.", "todo": "Switch modes.", "mod": "Dagger display under the crosshair."},
+           {"name": "Demons 1", "kind": "shield", "weight": 4, "short": "Demons", "what": "Quazii's beam, Typhoeus' fire trail.", "todo": "Ragnarok, dodge, mode per demon.", "ta": "DEMONS"},
+           {"name": "Up to 33%", "kind": "damage", "weight": 4, "short": "Pillars", "what": "Fire pillars.", "todo": "Withercloak right before it ends."},
+           {"name": "Demons 2", "kind": "shield", "weight": 4, "short": "Demons", "what": "Last split.", "todo": "Switch to the Sorrow Chestplate, Ragnarok.", "ta": "DEMONS"},
+           {"name": "Finish", "kind": "damage", "weight": 5, "short": "Finish", "what": "Fire pits + very high true damage.", "todo": "Cheese spot, Hyperion every 5 s."}
+         ],
+         "drops": ["Wilson's Engineering Plans", "Subzero Inverter", "High Class Archfiend Dice", "Duplex I", "Fiery Burst Rune"]}
+      ]
+    },
+    {
+      "type": "Riftstalker Bloodfiend",
+      "short": "Vampire",
+      "color": "FF4D5E",
+      "about": "Vampire slayer in the Rift (Stillgore Château). Everything is counted in hearts and motes. You need a Globulate Timecharm to spawn it. From 20% health the Steak Stake kills it instantly.",
+      "general": [
+        "Upgrade the Montezuma pet and the Enigma Cloak early (mana regeneration).",
+        "Only use the Healing Melon when it can heal fully – otherwise you run out of mana.",
+        "Impel: prefer right click (or both) over left click, left clicks often don't register with ping."
+      ],
+      "abilities": [
+        {"name": "Coagulation", "from": 1, "what": "Constantly drains your hearts (T1 0.5 … T5 1.5 per second).", "counter": "Healing Melon, Anti-Bite Scarf."},
+        {"name": "Mania", "from": 1, "what": "Immune for 26 s, red circle with a green safe ring. Damage per second outside the ring.", "counter": "Stand in the green ring. From T4 on Twinclaws comes too – walk against the knockback, don't jump.", "mod": "“MANIA!” alert."},
+        {"name": "Twinclaws", "from": 2, "what": "Two claws every 7 s (front/back), T2 3 … T5 8 hearts.", "counter": "Holy Ice about 0.5–1 s after the indicator starts (80% less damage for 1.5 s). Move sideways to the boss.", "mod": "“TWINCLAWS!” alert."},
+        {"name": "Stonewrath", "from": 2, "what": "3 Clotgoyles (−1 heart each while alive); killed ones turn into corpses. Then it flies up, aims at you for 2 s and slams down – corpses in the impact are gone. It revives the remaining corpses.", "counter": "Kill the Clotgoyles, move out of the target, lure the corpses into the explosion.", "mod": "Outline + “CLOTGOYLES!”, “STONEWRATH!”, “MOVE!”."},
+        {"name": "Impel", "from": 3, "what": "During Mania the screen shows CLICK UP, CLICK DOWN, JUMP or SNEAK – do it within 2–2.5 s (T5: 20 hearts damage if you fail).", "counter": "Do it right away; use right click for clicks."},
+        {"name": "Killer Spring", "from": 3, "what": "A candle spring lands nearby. Compress it within 15 s by alternating left and right click, otherwise everyone dies.", "counter": "Go there right away and alternate clicks.", "mod": "Alert + outline + line to the spring."},
+        {"name": "Blood Ichor", "from": 5, "what": "An ichor appears; after 25 s you're dead. Twinclaws destroy it.", "counter": "Lead the Twinclaws onto the ichor.", "mod": "Alert + outline + line to the ichor."},
+        {"name": "Steak Stake", "from": 1, "what": "From 20% health (T1 125 … T5 600) the Steak Stake kills it instantly – saves about ⅕ of the fight.", "counter": "Switch to the stake in time.", "mod": "“STAKE!” alert."}
+      ],
+      "tiers": [
+        {"tier": 1, "hp": "625", "cost": "2,000 Motes", "xp": "10", "unlock": "Sven T3",
+         "steps": ["Mania at 50%: get into the green ring.", "Healing Melon against Coagulation."],
+         "gear": {"weapons": ["[help wanted]"], "armor": ["[help wanted]"], "extra": ["Healing Melon", "Globulate Timecharm"], "equipment": ["Enigma Cloak"], "pets": ["Montezuma"], "buffs": []},
+         "phases": [
+           {"name": "Up to 50%", "kind": "damage", "weight": 5, "short": "Damage", "what": "Fight.", "todo": "Deal damage."},
+           {"name": "Mania", "kind": "immune", "weight": 3, "short": "Mania", "what": "Immune for 26 s.", "todo": "Green ring."},
+           {"name": "Stake", "kind": "damage", "weight": 3, "short": "≤20%", "what": "From 20%.", "todo": "Steak Stake."}
+         ],
+         "drops": ["Coven Seal"]},
+        {"tier": 2, "hp": "1,100", "cost": "4,000 Motes", "xp": "25", "unlock": "Vampire T1",
+         "steps": ["Twinclaws every 7 s – Holy Ice.", "Stonewrath: kill the Clotgoyles, move out of the target."],
+         "gear": {"weapons": ["Silver-Laced Karambit", "Steak Stake"], "armor": ["[help wanted]"], "extra": ["Holy Ice", "Juicy Healing Melon", "Maddox Batphone"], "equipment": ["Anti-Bite Scarf"], "pets": ["Montezuma"], "buffs": []},
+         "phases": [
+           {"name": "Fight", "kind": "damage", "weight": 4, "short": "Twinclaws", "what": "Twinclaws every 7 s.", "todo": "Time the Holy Ice."},
+           {"name": "Mania", "kind": "immune", "weight": 3, "short": "Mania", "what": "At 60%.", "todo": "Green ring."},
+           {"name": "Stonewrath", "kind": "danger", "weight": 3, "short": "Stonewrath", "what": "Clotgoyles + slam.", "todo": "Kill, dodge."},
+           {"name": "Stake", "kind": "damage", "weight": 2, "short": "≤20%", "what": "From 20%.", "todo": "Steak Stake."}
+         ],
+         "drops": ["Soultwist Rune", "Bubba Blister", "Quantum III"]},
+        {"tier": 3, "hp": "1,800", "cost": "5,000 Motes", "xp": "60", "unlock": "Vampire T2",
+         "steps": ["Mania at 75% and 40%, with Impel.", "Killer Spring after the second Mania – compress it right away."],
+         "gear": {"weapons": ["Super Sharp 'n Stabby Steak Stake", "Silver-Laced Karambit"], "armor": ["Leggings of the Coven (required later)"], "extra": ["Holy Ice", "Juicy Healing Melon", "Re-Heated Gummy Polar Bear (optional)"], "equipment": ["Anti-Bite Scarf"], "pets": ["Montezuma"], "buffs": []},
+         "phases": [
+           {"name": "Fight", "kind": "damage", "weight": 3, "short": "Damage", "what": "Twinclaws.", "todo": "Holy Ice."},
+           {"name": "Mania 75%", "kind": "immune", "weight": 3, "short": "Mania+Impel", "what": "Mania with Impel.", "todo": "Ring + follow the prompt."},
+           {"name": "Stonewrath", "kind": "danger", "weight": 2, "short": "Stonewrath", "what": "Clotgoyles.", "todo": "Kill, dodge."},
+           {"name": "Mania 40%", "kind": "immune", "weight": 3, "short": "Mania+Impel", "what": "Mania with Impel.", "todo": "Ring + prompt."},
+           {"name": "Spring + Stake", "kind": "danger", "weight": 3, "short": "Spring", "what": "Killer Spring, then ≤20%.", "todo": "Compress the spring, then stake."}
+         ],
+         "drops": ["Guardian Lucky Block", "Fang-tastic Chocolate Chip"]},
+        {"tier": 4, "hp": "2,400", "cost": "7,000 Motes", "xp": "120", "unlock": "Combat 15, Vampire T3",
+         "steps": ["Twinclaws during Mania too – don't jump, walk against the knockback.", "Move sideways to the boss against Twinclaws.", "Best tier to farm the Vampiric Timecharm."],
+         "gear": {"weapons": ["Silver-Twist Karambit", "Super Sharp 'n Stabby Steak Stake"], "armor": ["Leggings of the Coven"], "extra": ["Holy Ice", "Luscious Healing Melon"], "equipment": ["Anti-Bite Scarf (Mythic)"], "pets": ["Montezuma"], "buffs": []},
+         "phases": [
+           {"name": "Fight", "kind": "damage", "weight": 3, "short": "Damage", "what": "Twinclaws.", "todo": "Holy Ice."},
+           {"name": "Mania", "kind": "immune", "weight": 3, "short": "Mania", "what": "With Twinclaws + Impel.", "todo": "Stay in the ring."},
+           {"name": "Stonewrath", "kind": "danger", "weight": 3, "short": "Stonewrath", "what": "Clotgoyles + slam.", "todo": "Kill, dodge."},
+           {"name": "Mania", "kind": "immune", "weight": 3, "short": "Mania", "what": "Second Mania.", "todo": "Stay in the ring."},
+           {"name": "Spring + Stake", "kind": "danger", "weight": 3, "short": "Spring", "what": "Killer Spring, then ≤20%.", "todo": "Compress the spring, stake."}
+         ],
+         "drops": ["Unfanged Vampire Part", "McGrubber's Burger", "Guardian Lucky Block"]},
+        {"tier": 5, "hp": "3,000", "cost": "10,000 Motes", "xp": "150", "unlock": "Combat 25, Vampire T4",
+         "steps": ["Mania at 80%, 60% and 40% (15 hearts if you fail).", "Impel more often and 20 hearts damage – react right away.", "Blood Ichor: destroy it with Twinclaws, you only get a few tries."],
+         "gear": {"weapons": ["Silver-Twist Karambit", "Super Sharp 'n Stabby Steak Stake", "Weirder Tuba"], "armor": ["Leggings of the Coven", "Lively Sepulture Chestplate"], "extra": ["Holy Ice", "Luscious Healing Melon"], "equipment": ["Anti-Bite Scarf (Mythic)", "Vampire Dentist Relic"], "pets": ["Montezuma"], "buffs": ["Strength Elixir (+3 Rift damage)"]},
+         "phases": [
+           {"name": "Fight", "kind": "damage", "weight": 3, "short": "Damage", "what": "Twinclaws + ichor.", "todo": "Holy Ice, destroy the ichor with Twinclaws."},
+           {"name": "Mania 80%", "kind": "immune", "weight": 3, "short": "Mania", "what": "Mania + Impel.", "todo": "Ring, prompt."},
+           {"name": "Stonewrath", "kind": "danger", "weight": 2, "short": "Stonewrath", "what": "Clotgoyles.", "todo": "Kill, dodge."},
+           {"name": "Mania 60%", "kind": "immune", "weight": 3, "short": "Mania", "what": "Mania + Impel.", "todo": "Ring, prompt."},
+           {"name": "Mania 40%", "kind": "immune", "weight": 3, "short": "Mania", "what": "Mania + Impel.", "todo": "Ring, prompt."},
+           {"name": "Spring + Stake", "kind": "danger", "weight": 3, "short": "Spring", "what": "Killer Spring, then ≤20%.", "todo": "Spring, stake."}
+         ],
+         "drops": ["The One (Bundle)", "Unfanged Vampire Part", "McGrubber's Burger"]}
+      ]
+    }
+  ]
+}

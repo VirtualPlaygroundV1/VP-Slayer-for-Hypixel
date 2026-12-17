@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Slayer-Guide: Inhalte aus assets/hypixelslayer/guide/guide_de.json (in der Mod), Coach-Häkchen des Spielers in
+ * Slayer-Guide: Inhalte aus assets/hypixelslayer/guide/guide_de.json bzw. guide_en.json (in der Mod), Coach-Häkchen des Spielers in
  * config/hypixelslayer_guide.json.
  */
 public final class Guide {
@@ -43,6 +43,8 @@ public final class Guide {
 		public List<String> general = new ArrayList<>();
 		public List<Ability> abilities = new ArrayList<>();
 		public List<Tier> tiers = new ArrayList<>();
+		/** Video-Guide, aus dem Ausrüstung und Ablauf stammen (mit Erlaubnis des Erstellers); null = keiner. */
+		public Source source;
 
 		public int argb() {
 			try {
@@ -59,6 +61,35 @@ public final class Guide {
 
 		public int maxTier() {
 			return tiers.isEmpty() ? 1 : tiers.getLast().tier;
+		}
+	}
+
+	public static final class Source {
+		public String author, title, url, date, note;
+		public List<Chapter> chapters = new ArrayList<>();
+
+		/** Link, der bei der angegebenen Sekunde startet (0 = Anfang). */
+		public String at(int seconds) {
+			if (url == null || seconds <= 0) return url;
+			return url + (url.contains("?") ? "&" : "?") + "t=" + seconds + "s";
+		}
+
+		/** Kapitel zu einem Tier, null = keins. */
+		public Chapter chapter(int tier) {
+			for (Chapter c : chapters) if (c.tier == tier) return c;
+			return null;
+		}
+	}
+
+	public static final class Chapter {
+		public String label;
+		/** Startzeit in Sekunden. */
+		public int t;
+		/** Tier, zu dem das Kapitel gehört; 0 = allgemein. */
+		public int tier;
+
+		public String time() {
+			return t / 60 + ":" + String.format("%02d", t % 60);
 		}
 	}
 
@@ -93,11 +124,22 @@ public final class Guide {
 		}
 	}
 
-	private static Data data;
+	private static Data dataDe, dataEn;
 
+	/** Guide in der Sprache der Mod (Englisch fällt auf Deutsch zurück, falls die Datei fehlt). */
 	public static Data data() {
-		if (data == null) load();
-		return data;
+		if (io.github.virtualplaygroundv1.hypixelslayer.client.Lang.german()) {
+			if (dataDe == null) dataDe = load("guide_de.json");
+			return dataDe;
+		}
+		if (dataEn == null) {
+			dataEn = load("guide_en.json");
+			if (dataEn.slayers.isEmpty()) {
+				if (dataDe == null) dataDe = load("guide_de.json");
+				dataEn = dataDe;
+			}
+		}
+		return dataEn;
 	}
 
 	public static Slayer slayer(String type) {
@@ -105,17 +147,22 @@ public final class Guide {
 		return data().slayers.isEmpty() ? null : data().slayers.getFirst();
 	}
 
-	private static void load() {
-		data = new Data();
-		try (InputStream in = Guide.class.getResourceAsStream("/assets/hypixelslayer/guide/guide_de.json")) {
-			if (in == null) return;
+	private static Data load(String file) {
+		try (InputStream in = Guide.class.getResourceAsStream("/assets/hypixelslayer/guide/" + file)) {
+			if (in == null) return new Data();
 			try (Reader r = new InputStreamReader(in, StandardCharsets.UTF_8)) {
 				Data d = new Gson().fromJson(r, Data.class);
-				if (d != null && d.slayers != null) data = d;
+				if (d != null && d.slayers != null) return d;
 			}
 		} catch (Exception e) {
-			HypixelSlayer.LOGGER.warn("Slayer-Guide konnte nicht geladen werden: {}", e.toString());
+			HypixelSlayer.LOGGER.warn("Slayer-Guide {} konnte nicht geladen werden: {}", file, e.toString());
 		}
+		return new Data();
+	}
+
+	/** Text ist eine offene Lücke, die Spieler noch füllen sollen (wird gelb dargestellt). */
+	public static boolean isOpen(String text) {
+		return text != null && (text.contains("[von euch]") || text.contains("[help wanted]"));
 	}
 
 	// ------------------------------------------------------------------ Coach: Häkchen des Spielers

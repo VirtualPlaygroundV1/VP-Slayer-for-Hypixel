@@ -198,7 +198,7 @@ abstract class GuideBase extends Screen {
 	/** Aufzählungspunkt. @return y darunter */
 	int bullet(GuiGraphicsExtractor g, String text, int x, int y, int w, int color) {
 		Ui.draw(g, font, "•", Ui.SMALL, x, y, Ui.TEXT_DIM);
-		boolean missing = text.contains("[von euch]");
+		boolean missing = Guide.isOpen(text);
 		return para(g, text, Ui.SMALL, x + 8, y, w - 8, missing ? 0xFFE0A85A : color);
 	}
 

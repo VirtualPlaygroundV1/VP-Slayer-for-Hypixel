@@ -128,7 +128,7 @@ public class GuideCoachScreen extends GuideBase {
 			int hintW = it.hint() != null ? Ui.width(font, it.hint(), Ui.SMALL) + 6 : 0;
 			Ui.drawClipped(g, font, it.label(), Ui.SMALL, midX + 20, cy + 3, on ? Ui.TEXT_MUTED : Ui.TEXT, midW - 26 - hintW);
 			if (it.detail() != null) {
-				Ui.drawClipped(g, font, it.detail(), Ui.SMALL, midX + 20, cy + 12, it.detail().contains("[von euch]") ? 0xFFE0A85A : Ui.TEXT_DIM, midW - 26 - hintW);
+				Ui.drawClipped(g, font, it.detail(), Ui.SMALL, midX + 20, cy + 12, Guide.isOpen(it.detail()) ?0xFFE0A85A : Ui.TEXT_DIM, midW - 26 - hintW);
 				if (hover && Ui.width(font, it.detail(), Ui.SMALL) > midW - 26 - hintW) hoverText = it.detail();
 			}
 			if (it.hint() != null) Ui.draw(g, font, it.hint(), Ui.SMALL, midX + midW - hintW, cy + 7, Ui.CYAN);

@@ -266,25 +266,50 @@
       "type": "Inferno Demonlord",
       "short": "Inferno",
       "color": "FFB547",
-      "about": "Blaze-Slayer auf der Crimson Isle. Ab T2 kann man ihn nur mit dem passenden Dolch treffen (Attunement). Bei 50 % teilt er sich in die Dämonen Quazii und Typhoeus.",
+      "about": "Blaze-Slayer auf der Crimson Isle. Ab T2 kann man ihn nur mit dem passenden Dolch treffen (Attunement). Er teilt sich in die Dämonen Quazii und Typhoeus: auf T1/T2 bei 50 %, auf T3/T4 zweimal (66 % und 33 %).",
       "general": [
-        "Feuergruben spawnen nicht unter dir, wenn du: in einem Totenkopf stehst (Etherwarp auf den unteren Block), auf einer halben Stufe oder ganz auf der Ecke eines Blocks.",
+        "Moody Grappleshot (beim Desperate Engineer am Eingang vom Smoldering Tomb): Blazes per Rechtsklick einfangen – sie hören auf zu fliegen, nehmen doppelten Schaden und lassen sich zu einem Cheese-Spot ziehen.",
+        "Cheese-Spots gegen Feuergruben: mit Re-heated Gummy Polar Bear auf den kleinen Säulen im Smoldering Tomb stehen; ohne Gummy auf die zwei erhöhten Stellen am Eingang vom Smoldering Tomb. Den Boss in der Nähe der Säulen spawnen.",
+        "Feuergruben spawnen außerdem nicht unter dir, wenn du: in einem Totenkopf stehst (Etherwarp auf den unteren Block), auf einer halben Stufe oder ganz auf der Ecke eines Blocks.",
+        "Hyperion etwa alle 5 Sekunden einmal benutzen: Wither Impact gibt Schadensreduktion und ein Absorptionsschild – gerade auf T4 sehr wichtig.",
+        "Re-heated Gummy Polar Bear: Blazes greifen dich während des Bosses nicht an, dazu Combat Wisdom. Auf Ironman stattdessen auf Infernal Minions warten.",
+        "Vanquished-Equipment-Set: auf der Crimson Isle −10 % Schaden, ×1,1 Schaden und +10 Vitality – früh holen.",
+        "Nützliche Attribute (Shards): Barbarian Duke X (Warrior), Flare (Blazing), Ghost und Tortoise (True Defense), Power Dragon (Boss-Schaden), Spike (Payback).",
+        "Ab Blaze LVL 6: Pyrochaos + Deathripper Dagger (Deathripper heilt), Alert Flare, Blazetekk Ham Radio – danach braucht man Sorrow Chestplate und Withercloak nicht mehr. Ab LVL 7: SOS Flare.",
         "Vitality auf Crimson-Rüstung und Ausrüstung hilft beim Heilen.",
         "Wisp's Ice-Flavored Water, wenn du zu oft stirbst."
       ],
+      "source": {
+        "author": "Asxent",
+        "title": "Complete Blaze Slayer Progression Guide 2026",
+        "date": "Oktober 2026",
+        "url": "https://www.youtube.com/watch?v=bnfPi9AgDfI",
+        "note": "Ausrüstung, Ablauf und Cheese-Spots in diesem Guide stammen aus dem Video – mit Erlaubnis des Erstellers. Im Video siehst du alles im echten Kampf.",
+        "chapters": [
+          {"label": "T1 Blaze Slayer", "t": 37, "tier": 1},
+          {"label": "T2 Blaze Slayer", "t": 185, "tier": 2},
+          {"label": "Attribute (Shards)", "t": 428},
+          {"label": "T3 Blaze Slayer", "t": 463, "tier": 3},
+          {"label": "Cheese-Spots erklärt", "t": 583},
+          {"label": "T4 Blaze Slayer", "t": 789, "tier": 4},
+          {"label": "T4-Kampf mit Cheese-Spot", "t": 990},
+          {"label": "T4 ohne Gummy, T2-Dolche", "t": 1104},
+          {"label": "Ab Blaze LVL 6", "t": 1266}
+        ]
+      },
       "abilities": [
         {"name": "Immolate", "from": 1, "what": "True Damage jede Sekunde, je weniger Leben er hat, desto mehr.", "counter": "Heilung, Vitality."},
-        {"name": "Demonsplit", "from": 1, "what": "Bei 50 % teilt er sich: erst Quazii, dann Typhoeus besiegen, danach kommt er zurück.", "counter": "Quazii zuerst, Typhoeus erst wenn er angreifbar ist.", "mod": "Eigene Zeile pro Dämon mit Attunement, Dolch und Treffern.", "ta": "DEMONS"},
-        {"name": "Hellion Shield (Attunement)", "from": 2, "what": "99 % weniger Schaden, außer durch Treffer mit dem Dolch im passenden Modus. Nach 8 Treffern wechselt er: Ashen → Spirit → Auric → Crystal.", "counter": "Dolch-Modus immer passend wechseln.", "mod": "„SPIRIT · 4 Hits“ unter dem Fadenkreuz."},
-        {"name": "Fire Pillars", "from": 2, "what": "Wirft eine Feuersäule. 8× schlagen in 7 s, sonst sterben alle.", "counter": "Sofort zur Säule, Withercloak hilft.", "mod": "Meldung + Markierung der Säule."},
-        {"name": "DDR Apocalypse (Feuergruben)", "from": 3, "what": "Feuergruben unter dir, nach 1,5 s brennt es (T4: 2.865 True Damage pro Sekunde).", "counter": "Rausgehen oder die Cheese-Spots nutzen."},
+        {"name": "Demonsplit", "from": 1, "what": "Er teilt sich (T1/T2 bei 50 %, T3/T4 bei 66 % und 33 %): erst Quazii, dann Typhoeus besiegen, danach kommt er zurück. Während der Dämonen gibt es kein Immolate.", "counter": "Quazii zuerst, Typhoeus erst wenn er angreifbar ist. Die Dämonen haben auch ein Attunement. Ab T3 beim Spawn der Dämonen Ragnarok benutzen.", "mod": "Eigene Zeile pro Dämon mit Attunement, Dolch und Treffern.", "ta": "DEMONS"},
+        {"name": "Hellion Shield (Attunement)", "from": 2, "what": "99 % weniger Schaden, außer durch Treffer mit dem Dolch im passenden Modus. Nach 8 Treffern wechselt er: Ashen → Spirit → Auric → Crystal.", "counter": "Dolch-Modus immer passend wechseln (Firedust/Kindlebane: Ashen/Auric, Twilight/Mawdredge: Spirit/Crystal).", "mod": "„SPIRIT · 4 Hits“ unter dem Fadenkreuz."},
+        {"name": "Fire Pillars", "from": 2, "what": "Wirft eine Feuersäule mit Countdown – läuft er ab, gibt es One-Shot True Damage. Auf T3/T4 ab 66 %.", "counter": "Kurz bevor der Countdown abläuft Withercloak benutzen und den Treffer tanken – oder die Säule rechtzeitig zerschlagen (8×, Wisp-Pet hilft).", "mod": "Meldung + Markierung der Säule."},
+        {"name": "DDR Apocalypse (Feuergruben)", "from": 3, "what": "Ab 33 % Feuergruben unter dir, nach 1,5 s brennt es – One-Shot-Gefahr (T4: 2.865 True Damage pro Sekunde).", "counter": "Rausgehen oder die Cheese-Spots nutzen."},
         {"name": "ROFLcopter (Quazii)", "from": 3, "what": "Drehender Strahl, heilt Quazii um 20 % wenn er dich trifft.", "counter": "Ausweichen."},
         {"name": "Trail of Fire (Typhoeus)", "from": 4, "what": "Feuerspur mit 1.350 True Damage.", "counter": "Nicht durchlaufen."}
       ],
       "tiers": [
         {"tier": 1, "hp": "2.500.000", "cost": "10.000 Coins", "xp": "5", "unlock": "Voidgloom T3",
-         "steps": ["Blazes auf der Crimson Isle besiegen.", "Bei 50 % erst Quazii, dann Typhoeus."],
-         "gear": {"weapons": ["Livid Dagger"], "armor": ["Superior oder Shadow Assassin (voll)"], "extra": [], "equipment": [], "pets": ["Lion (Rare) mit Shelmet"], "buffs": []},
+         "steps": ["Blazes auf der Crimson Isle besiegen.", "Bei 50 % erst Quazii, dann Typhoeus.", "T1 so lange machen, bis Blaze LVL 2 erreicht ist – das schaltet Firedust und Twilight Dagger frei, die du für T2 brauchst."],
+         "gear": {"weapons": ["Beliebige Nahkampfwaffe (Hyperion oder Spirit Sceptre mit Aurora/Storm ist angenehm)"], "armor": ["Fast alles reicht, z. B. Necron"], "extra": ["Moody Grappleshot", "Wand of Atonement (bei Bedarf)"], "equipment": ["Vanquished-Set"], "pets": ["Beliebig"], "buffs": ["mind. 500 Magical Power"]},
          "phases": [
            {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Schaden", "what": "Kampf.", "todo": "Schaden machen."},
            {"name": "Dämonen", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Quazii, dann Typhoeus.", "todo": "Nacheinander besiegen.", "ta": "DEMONS"},
@@ -292,8 +317,8 @@
          ],
          "drops": ["Derelict Ashe"]},
         {"tier": 2, "hp": "10.000.000", "cost": "25.000 Coins", "xp": "25", "unlock": "Inferno T1",
-         "steps": ["Nur noch passende Dolch-Treffer zählen (Attunement).", "Feuersäulen sofort 8× schlagen."],
-         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger"], "armor": ["Hot Crimson (voll); bei Problemen ein Sorrow-Teil"], "extra": ["Withercloak (für Säulen)", "Wand of Atonement", "Power Orb"], "equipment": [], "pets": ["Lion (Epic)", "Tiger (Epic)"], "buffs": ["Wisp's Ice-Flavored Water (bei Bedarf)"]},
+         "steps": ["Nur noch passende Dolch-Treffer zählen (Attunement).", "Feuersäule: kurz vor Ablauf des Countdowns Withercloak benutzen und den Treffer tanken."],
+         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger"], "armor": ["Burning Crimson + Warden Helmet (Hot ist das Minimum)"], "extra": ["Withercloak (Pflicht für Säulen)", "Moody Grappleshot", "Wand of Atonement", "Overflux Power Orb", "Hyperion (hilft sehr)"], "equipment": ["Vanquished-Set"], "pets": ["Blaze (Level 100)"], "buffs": ["Re-heated Gummy Polar Bear", "mind. 800 Magical Power (Strong oder Silky)", "Wisp's Ice-Flavored Water (bei Bedarf)"]},
          "phases": [
            {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Attunement", "what": "Dolch-Modus folgen, Säulen.", "todo": "Modus wechseln, schlagen."},
            {"name": "Dämonen", "kind": "shield", "weight": 5, "short": "Dämonen", "what": "Jeder Dämon hat ein eigenes Schild.", "todo": "Modus pro Dämon beachten.", "ta": "DEMONS"},
@@ -301,21 +326,25 @@
          ],
          "drops": ["Kelvin Inverter", "Mana Disintegrator", "Lavatears Rune", "Scorched Books"]},
         {"tier": 3, "hp": "45.000.000", "cost": "60.000 Coins", "xp": "100", "unlock": "Inferno T2",
-         "steps": ["Feuergruben – Cheese-Spots nutzen.", "Quazii heilt sich mit seinem Strahl – ausweichen."],
-         "gear": {"weapons": ["Kindlebane Dagger", "Mawdredge Dagger"], "armor": ["Hot Crimson 10✪; bei Problemen Sorrow Chestplate"], "extra": ["Moody Grappleshot", "Wand of Atonement", "Withercloak", "Florid Zombie Sword", "Gloomlock (empfohlen)"], "equipment": [], "pets": ["Griffin (Legendary)", "Wolf oder Wisp zum Spawnen"], "buffs": ["Wisp's Ice-Flavored Water (bei Bedarf)"]},
+         "steps": ["Feuergruben ab 33 % – Cheese-Spots nutzen.", "Beim Spawn der Dämonen Ragnarok benutzen; Quazii heilt sich mit seinem Strahl – ausweichen.", "T3 so lange machen, bis Blaze LVL 4 erreicht ist – erst die Kindlebane- und Mawdredge-Dolche machen T4 machbar."],
+         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger (ab Blaze LVL 4: Kindlebane + Mawdredge)"], "armor": ["Fiery Crimson + Warden Helmet", "Habanero Tactics IV (sehr empfohlen)"], "extra": ["Ragnarok (Dämonen-Phase)", "Withercloak", "Hyperion", "Wand of Atonement", "Overflux oder Warning Flare", "Moody Grappleshot"], "equipment": ["Vanquished-Set"], "pets": ["Blaze", "Golden Dragon (nur mit 700 Mio.+ in der Bank)"], "buffs": ["Re-heated Gummy Polar Bear", "mind. 1.200 Magical Power", "Wisp's Ice-Flavored Water (bei Bedarf)"]},
          "phases": [
-           {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Attunement", "what": "Dolch + Säulen + Feuergruben.", "todo": "Modus wechseln, Gruben meiden."},
-           {"name": "Dämonen", "kind": "shield", "weight": 5, "short": "Dämonen", "what": "Quazii-Strahl heilt ihn.", "todo": "Ausweichen.", "ta": "DEMONS"},
-           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Fertig machen."}
+           {"name": "Bis 66 %", "kind": "damage", "weight": 4, "short": "Attunement", "what": "Dolch-Modus folgen.", "todo": "Modus wechseln, schlagen."},
+           {"name": "Dämonen 1", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Quazii-Strahl heilt ihn.", "todo": "Ragnarok, ausweichen, Modus pro Dämon.", "ta": "DEMONS"},
+           {"name": "Bis 33 %", "kind": "damage", "weight": 4, "short": "Säulen", "what": "Ab jetzt Feuersäulen.", "todo": "Withercloak kurz vor Ablauf."},
+           {"name": "Dämonen 2", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Zweite Teilung.", "todo": "Ragnarok, Modus pro Dämon.", "ta": "DEMONS"},
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Feuergruben + viel True Damage.", "todo": "Auf dem Cheese-Spot bleiben, Hyperion spammen."}
          ],
          "drops": ["Archfiend Dice", "Scorched Power Crystal", "Smoldering VI"]},
         {"tier": 4, "hp": "150.000.000", "cost": "150.000 Coins", "xp": "500", "unlock": "Inferno T3",
-         "steps": ["Wie T3, Typhoeus hinterlässt eine Feuerspur.", "In der zweiten Dämonen-Phase bei Bedarf Sorrow Leggings statt Crimson anziehen."],
-         "gear": {"weapons": ["Kindlebane Dagger", "Mawdredge Dagger"], "armor": ["3/4 Burning Crimson 5✪ + Sorrow Chestplate"], "extra": ["Moody Grappleshot", "Wand of Atonement", "Withercloak", "Florid Zombie Sword", "Power Orb", "Gloomlock"], "equipment": [], "pets": ["Ender Dragon (Legendary, empfohlen)", "Griffin (Legendary, günstig)", "Wolf oder Wisp zum Spawnen"], "buffs": ["Wisp's Ice-Flavored Water (bei Bedarf)"]},
+         "steps": ["Wie T3, aber deutlich mehr Leben und True Damage; Typhoeus hinterlässt eine Feuerspur.", "Ab 33 % konzentrieren: bei der letzten Dämonen-Phase auf die Sorrow Chestplate wechseln – danach macht der Boss enorm viel True Damage.", "Hyperion etwa alle 5 Sekunden einmal benutzen; um die 3.000 Leben halten."],
+         "gear": {"weapons": ["Kindlebane Dagger", "Mawdredge Dagger (Smoldering V)"], "armor": ["Infernal Crimson (Fiery geht, ist aber deutlich schwächer)", "Habanero Tactics IV Minimum, V besser", "Warden Helmet (später Infernal Crimson Helmet oder Crown of Avarice)", "Sorrow Chestplate zum Wechseln"], "extra": ["Hyperion", "Ragnarok", "Withercloak", "Overflux oder Warning Flare", "Wand of Atonement", "Moody Grappleshot"], "equipment": ["Demonslayer Gauntlet (Pflicht)", "Primordial Belt oder Black Belt", "David's Cloak", "Rift Necklace"], "pets": ["Blaze", "Golden Dragon (Level 200, 700 Mio.+ in der Bank)", "Wisp (max.) zum Spawnen"], "buffs": ["Re-heated Gummy Polar Bear", "1.200+ Magical Power (1.500 gut)", "Wisp's Ice-Flavored Water (bei Bedarf)"]},
          "phases": [
-           {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Attunement", "what": "Dolch + Säulen + Feuergruben.", "todo": "Modus wechseln.", "mod": "Dolch-Anzeige unter dem Fadenkreuz."},
-           {"name": "Dämonen", "kind": "shield", "weight": 5, "short": "Dämonen", "what": "Quazii-Strahl, Typhoeus-Feuerspur.", "todo": "Ausweichen, Modus pro Dämon.", "ta": "DEMONS"},
-           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Fertig machen."}
+           {"name": "Bis 66 %", "kind": "damage", "weight": 4, "short": "Attunement", "what": "Dolch-Modus folgen.", "todo": "Modus wechseln.", "mod": "Dolch-Anzeige unter dem Fadenkreuz."},
+           {"name": "Dämonen 1", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Quazii-Strahl, Typhoeus-Feuerspur.", "todo": "Ragnarok, ausweichen, Modus pro Dämon.", "ta": "DEMONS"},
+           {"name": "Bis 33 %", "kind": "damage", "weight": 4, "short": "Säulen", "what": "Feuersäulen.", "todo": "Withercloak kurz vor Ablauf."},
+           {"name": "Dämonen 2", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Letzte Teilung.", "todo": "Auf Sorrow Chestplate wechseln, Ragnarok.", "ta": "DEMONS"},
+           {"name": "Finish", "kind": "damage", "weight": 5, "short": "Finish", "what": "Feuergruben + sehr viel True Damage.", "todo": "Cheese-Spot, Hyperion alle 5 s."}
          ],
          "drops": ["Wilson's Engineering Plans", "Subzero Inverter", "High Class Archfiend Dice", "Duplex I", "Fiery Burst Rune"]}
       ]
