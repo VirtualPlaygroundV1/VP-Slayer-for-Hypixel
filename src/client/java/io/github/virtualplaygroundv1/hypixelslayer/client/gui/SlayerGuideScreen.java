@@ -115,7 +115,7 @@ public class SlayerGuideScreen extends GuideBase {
 		if (t != null) {
 			cy = switch (tab) {
 				case 0 -> overview(g, s, t, cx, cy, cw);
-				case 1 -> gear(g, t, cx, cy, cw);
+				case 1 -> gear(g, s, t, cx, cy, cw);
 				case 2 -> phases(g, t, cx, cy, cw, mx, my);
 				case 3 -> tips(g, s, cx, cy, cw);
 				default -> drops(g, t, cx, cy, cw);
@@ -127,7 +127,53 @@ public class SlayerGuideScreen extends GuideBase {
 		endScroll(g, cy, areaTop, areaBottom, cx + cw + 4);
 	}
 
+	// ------------------------------------------------------------------ Video-Quelle
+
+	/** Knopf mit Play-Dreieck, öffnet den Link über Minecrafts Link-Abfrage. @return Breite */
+	private int videoButton(GuiGraphicsExtractor g, String label, String url, int x, int y, int accent) {
+		int bw = Ui.width(font, label, Ui.SMALL) + 20;
+		boolean hover = Ui.inside(lastMx, lastMy, x, y, bw, 15);
+		Ui.box(g, x, y, bw, 15, 3, hover ? Ui.TILE_HOVER : 0xFF0F1319, hover ? Ui.BLUE_BORDER : Ui.TILE_BORDER);
+		for (int i = 0; i < 4; i++) g.fill(x + 6 + i, y + 4 + i, x + 7 + i, y + 11 - i, accent);
+		Ui.draw(g, font, label, Ui.SMALL, x + 14, y + 4, hover ? Ui.TEXT : Ui.TEXT_MUTED);
+		if (url != null) {
+			hotspots.add(new Ui.Hotspot(x, y, bw, 15, () -> net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLinkNow(this, java.net.URI.create(url))));
+			if (hover) g.requestCursor(CursorTypes.POINTING_HAND);
+		}
+		return bw;
+	}
+
+	/** Hervorgehobene Karte: aus welchem Video der Guide stammt, mit Knöpfen zum ganzen Video und zum Kapitel des Tiers. */
+	private int sourceCard(GuiGraphicsExtractor g, Guide.Slayer s, Guide.Tier t, int x, int y, int w) {
+		Guide.Source src = s.source;
+		if (src == null || src.url == null) return y;
+		int accent = s.argb();
+		List<String> note = src.note == null ? List.of() : Ui.wrap(font, src.note, Ui.SMALL, w - 16);
+		int h = 8 + 10 + 12 + 10 + note.size() * 10 + 4 + 15 + 8;
+		Ui.box(g, x, y, w, h, 4, 0xFF0F1319, Ui.TILE_BORDER);
+		g.fill(x + 1, y + 3, x + 3, y + h - 3, accent);
+		int cy = y + 8;
+		Ui.draw(g, font, Lang.t("VIDEO-GUIDE · QUELLE", "VIDEO GUIDE · SOURCE"), Ui.SMALL, x + 10, cy, Ui.CYAN);
+		cy += 10;
+		Ui.drawClipped(g, font, src.title, Ui.SEMIBOLD, x + 10, cy, Ui.TEXT, w - 18);
+		cy += 12;
+		String by = Lang.t("von ", "by ") + src.author + (src.date == null ? "" : " · " + src.date);
+		Ui.draw(g, font, by, Ui.SMALL, x + 10, cy, Ui.TEXT_MUTED);
+		cy += 10;
+		for (String l : note) {
+			Ui.draw(g, font, l, Ui.SMALL, x + 10, cy, Ui.TEXT_DIM);
+			cy += 10;
+		}
+		cy += 4;
+		int bx = x + 10;
+		bx += videoButton(g, Lang.t("Ganzes Video ansehen", "Watch full video"), src.url, bx, cy, accent) + 6;
+		Guide.Chapter c = src.chapter(t.tier);
+		if (c != null) videoButton(g, "T" + t.tier + Lang.t(" im Video · ", " in the video · ") + c.time(), src.at(c.t), bx, cy, accent);
+		return y + h + 8;
+	}
+
 	private int overview(GuiGraphicsExtractor g, Guide.Slayer s, Guide.Tier t, int x, int y, int w) {
+		y = sourceCard(g, s, t, x, y, w);
 		y = para(g, s.about, Ui.SMALL, x, y, w, Ui.TEXT_MUTED) + 6;
 		// Werte
 		String[][] kv = {
@@ -166,7 +212,17 @@ public class SlayerGuideScreen extends GuideBase {
 		return y;
 	}
 
-	private int gear(GuiGraphicsExtractor g, Guide.Tier t, int x, int y, int w) {
+	private int gear(GuiGraphicsExtractor g, Guide.Slayer s, Guide.Tier t, int x, int y, int w) {
+		if (s.source != null && s.source.url != null) {
+			int accent = s.argb();
+			String lbl = Lang.t("Empfehlungen aus dem Video von ", "Recommendations from the video by ") + s.source.author;
+			Ui.draw(g, font, lbl, Ui.SMALL, x, y + 4, Ui.TEXT_MUTED);
+			Guide.Chapter c = s.source.chapter(t.tier);
+			int bx = x + Ui.width(font, lbl, Ui.SMALL) + 8;
+			videoButton(g, c != null ? "T" + t.tier + Lang.t(" im Video · ", " in the video · ") + c.time() : Lang.t("Video ansehen", "Watch video"),
+					c != null ? s.source.at(c.t) : s.source.url, bx, y, accent);
+			y += 22;
+		}
 		Guide.Gear gr = t.gear;
 		Object[][] groups = {
 				{Lang.t("Waffen", "Weapons"), gr.weapons}, {Lang.t("Rüstung", "Armor"), gr.armor},
@@ -217,6 +273,17 @@ public class SlayerGuideScreen extends GuideBase {
 		y = heading(g, Lang.t("Allgemeine Tipps", "General tips"), x, y);
 		for (String tip : s.general) y = bullet(g, tip, x, y, w, Ui.TEXT) + 2;
 		y += 6;
+		if (s.source != null && s.source.url != null && !s.source.chapters.isEmpty()) {
+			y = heading(g, Lang.t("Kapitel im Video von ", "Chapters in the video by ") + s.source.author, x, y);
+			int colW = (w - 6) / 2;
+			for (int i = 0; i < s.source.chapters.size(); i++) {
+				Guide.Chapter c = s.source.chapters.get(i);
+				int bx = x + (i % 2) * (colW + 6);
+				int by = y + (i / 2) * 18;
+				videoButton(g, c.time() + "  " + c.label, s.source.at(c.t), bx, by, s.argb());
+			}
+			y += (s.source.chapters.size() + 1) / 2 * 18 + 6;
+		}
 		y = heading(g, Lang.t("Phasen-Skips", "Phase skips"), x, y);
 		y = para(g, Lang.t("Noch keine Skips eingetragen. Sie kommen von erfahrenen Spielern und werden mit der Zeitanalyse der Mod nachgemessen.",
 				"No skips yet. They come from experienced players and are measured with the mod's time analysis."), Ui.SMALL, x, y, w, 0xFFE0A85A);
