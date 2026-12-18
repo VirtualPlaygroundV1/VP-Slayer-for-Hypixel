@@ -48,7 +48,7 @@ public class SlayerKillStatsScreen extends Screen {
 	private boolean analysis = false;
 
 	public SlayerKillStatsScreen(Screen parent) {
-		super(Component.literal("Hypixel Slayer"));
+		super(Component.literal("VP Slayer for Hypixel"));
 		this.parent = parent;
 		String current = SlayerProfitTracker.category();
 		selected = SlayerHistoryScreen.SLAYERS.getFirst();

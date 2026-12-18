@@ -59,7 +59,7 @@ public class SlayerSettingsScreen extends Screen {
 	private record NumberArea(int x, int y, int w, int h, Option option) {}
 
 	public SlayerSettingsScreen(Screen parent) {
-		super(Component.literal("Hypixel Slayer"));
+		super(Component.literal("VP Slayer for Hypixel"));
 		this.parent = parent;
 	}
 
@@ -92,7 +92,7 @@ public class SlayerSettingsScreen extends Screen {
 
 		int searchW = Math.min(170, pw / 3);
 		int searchX = px + pw - 28 - searchW;
-		Ui.drawClipped(g, font, "Hypixel Slayer " + HypixelSlayerClient.version() + Lang.t(" für MC 26.2", " for MC 26.2"), Ui.SEMIBOLD,
+		Ui.drawClipped(g, font, "VP Slayer for Hypixel " + HypixelSlayerClient.version(), Ui.SEMIBOLD,
 				px + 28, py + 9, Ui.CYAN, searchX - px - 36);
 
 		// Suchfeld

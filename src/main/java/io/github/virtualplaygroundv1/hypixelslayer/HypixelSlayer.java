@@ -11,6 +11,6 @@ public class HypixelSlayer implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		// Wird beim Start von Client und Server ausgeführt.
-		LOGGER.info("Hypixel Slayer wurde geladen!");
+		LOGGER.info("VP Slayer for Hypixel wurde geladen!");
 	}
 }

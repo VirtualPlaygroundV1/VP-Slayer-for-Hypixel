@@ -34,7 +34,7 @@ public abstract class SlayerPageScreen extends Screen {
 	protected int mouseTop, mouseBottom;
 
 	protected SlayerPageScreen(Screen parent) {
-		super(Component.literal("Hypixel Slayer"));
+		super(Component.literal("VP Slayer for Hypixel"));
 		this.parent = parent;
 		String current = SlayerProfitTracker.category();
 		selected = SlayerHistoryScreen.SLAYERS.getFirst();
