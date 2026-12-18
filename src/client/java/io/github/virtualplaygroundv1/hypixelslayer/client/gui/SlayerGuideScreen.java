@@ -12,12 +12,12 @@ import java.util.List;
 
 /**
  * Slayer-Guide, Hauptseite (Layout A "Nachschlagewerk"): links die Slayer, oben die Tiers und Reiter (Überblick,
- * Ausrüstung, Phasen, Tipps & Skips, Drops). Von hier geht es zur Kampf-Zeitleiste und zum Coach.
+ * Ausrüstung, Phasen, Tipps, Drops). Von hier geht es zur Kampf-Zeitleiste und zum Coach.
  */
 public class SlayerGuideScreen extends GuideBase {
 	private static final int SIDEBAR = 112;
-	private static final String[] TABS_DE = {"Überblick", "Ausrüstung", "Phasen", "Tipps & Skips", "Drops"};
-	private static final String[] TABS_EN = {"Overview", "Gear", "Phases", "Tips & Skips", "Drops"};
+	private static final String[] TABS_DE = {"Überblick", "Ausrüstung", "Phasen", "Tipps", "Drops"};
+	private static final String[] TABS_EN = {"Overview", "Gear", "Phases", "Tips", "Drops"};
 	private int tab = 0;
 
 	public SlayerGuideScreen(Screen parent) {
@@ -294,9 +294,6 @@ public class SlayerGuideScreen extends GuideBase {
 			}
 			y += (labels.size() + cols - 1) / cols * 18 + 6;
 		}
-		y = heading(g, Lang.t("Phasen Skips", "Phase skips"), x, y);
-		y = para(g, Lang.t("Noch keine Skips eingetragen. Sie kommen von erfahrenen Spielern und werden mit der Zeitanalyse der Mod nachgemessen.",
-				"No skips yet. They come from experienced players and are measured with the mod's time analysis."), Ui.SMALL, x, y, w, 0xFFE0A85A);
 		return y;
 	}
 
