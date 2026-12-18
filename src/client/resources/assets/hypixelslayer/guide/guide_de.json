@@ -1,6 +1,6 @@
 {
   "updated": "16.12.2026",
-  "sources": "Hypixel SkyBlock Wiki (hypixelskyblock.minecraft.wiki), SkyKings-Guides (skykings.net), Hypixel-Forum. Eigene Worte, Stand 16.12.2026. [ENTWURF – wird von Spielern geprüft]",
+  "sources": "Hypixel SkyBlock Wiki (hypixelskyblock.minecraft.wiki), SkyKings Guides (skykings.net), Hypixel Forum. Eigene Worte, Stand 16.12.2026. [ENTWURF, wird von Spielern geprüft]",
   "slayers": [
     {
       "type": "Revenant Horror",
@@ -8,7 +8,7 @@
       "color": "E46F5B",
       "about": "Der erste Slayer. Zombies im Graveyard, in den Crypts und im Coal Mine besiegen, bis der Boss erscheint. Ab Tier V heißt er Atoned Horror und wird zu einem echten Bosskampf.",
       "general": [
-        "Pfeile heilen den Boss – nur Nahkampf benutzen.",
+        "Pfeile heilen den Boss, also nur Nahkampf benutzen.",
         "Aspect of the Dragons und Ice Spray Wand wirken bei ihm nicht.",
         "Nicht zu lange auf einem Block stehen: dann gibt es einen Slam Dunk mit True Damage.",
         "Macht der Boss länger keinen Schaden an dir, regeneriert er sich. Nach 3 Minuten verschwindet er und die Quest ist verloren."
@@ -17,33 +17,33 @@
         {"name": "Life Drain", "from": 1, "what": "Saugt dir alle paar Sekunden Leben ab und heilt sich.", "counter": "Genug Leben/Heilung mitbringen, schnell Schaden machen."},
         {"name": "Pestilence", "from": 2, "what": "Schaden in einem Bereich jede Sekunde und −25 % Rüstung.", "counter": "Mehr Leben statt Verteidigung, Heilung dabei haben."},
         {"name": "Enrage", "from": 3, "what": "Nach 40 s wird er „Mad“, 5 s später 12 s lang „Enraged“: schneller und viel mehr Schaden.", "counter": "Vor dem Enrage möglichst viel Schaden machen, während Enrage Abstand halten oder heilen.", "mod": "Frühwarnung „ENRAGE SOON!“ sobald „Mad“ am Namensschild steht."},
-        {"name": "Redemption", "from": 5, "what": "Immun gegen Fähigkeits-/Magie-Schaden und regeneriert ständig (1/1000 Leben pro Sekunde).", "counter": "Nur Nahkampf-Waffen. Dauerhaft Schaden machen."},
-        {"name": "Explosive Assault (TNT)", "from": 5, "what": "Jede Sekunde ein Kreis unter dir, kurz danach fliegt TNT in die Mitte. Jeder TNT-Treffer heilt den Boss um 500.000. Ab ⅓ Leben doppelt so oft.", "counter": "Ständig in Bewegung bleiben, um den Boss herumlaufen."},
-        {"name": "Thermonuclear", "from": 5, "what": "Etwa alle 30 s bleibt er stehen, Bedrock breitet sich aus, „Boom!“ erscheint. Nach ca. 5 s Blitz-Explosion im Umkreis von 7 Blöcken – tötet sofort.", "counter": "Sobald die Bedrock-Fläche wächst: mehr als 7 Blöcke weglaufen, danach sofort zurück.", "mod": "Meldung „THERMONUCLEAR!“ und Phase in der Zeitanalyse."}
+        {"name": "Redemption", "from": 5, "what": "Immun gegen Fähigkeitsschaden oder Magieschaden und regeneriert ständig (1/1000 Leben pro Sekunde).", "counter": "Nur Nahkampfwaffen. Dauerhaft Schaden machen."},
+        {"name": "Explosive Assault (TNT)", "from": 5, "what": "Jede Sekunde ein Kreis unter dir, kurz danach fliegt TNT in die Mitte. Jeder TNT Treffer heilt den Boss um 500.000. Ab ⅓ Leben doppelt so oft.", "counter": "Ständig in Bewegung bleiben, um den Boss herumlaufen."},
+        {"name": "Thermonuclear", "from": 5, "what": "Etwa alle 30 s bleibt er stehen, Bedrock breitet sich aus, „Boom!“ erscheint. Nach ca. 5 s Blitzexplosion im Umkreis von 7 Blöcken, die sofort tötet.", "counter": "Sobald die Bedrock Fläche wächst: mehr als 7 Blöcke weglaufen, danach sofort zurück.", "mod": "Meldung „THERMONUCLEAR!“ und Phase in der Zeitanalyse."}
       ],
       "tiers": [
         {"tier": 1, "hp": "500", "cost": "2.000 Coins", "xp": "5", "unlock": "keine",
-         "steps": ["Zombies im Graveyard besiegen bis der Boss kommt.", "Boss mit einer Nahkampf-Waffe besiegen – er hat nur 500 Leben."],
+         "steps": ["Zombies im Graveyard besiegen bis der Boss kommt.", "Boss mit einer Nahkampfwaffe besiegen, er hat nur 500 Leben."],
          "gear": {"weapons": ["Undead Sword oder Rogue Sword"], "armor": ["keine nötig"], "extra": [], "equipment": [], "pets": ["Ghoul (zum schnelleren Spawnen)"], "buffs": []},
-         "phases": [{"name": "Kampf", "kind": "damage", "weight": 10, "short": "Schaden", "what": "Ein kurzer Nahkampf.", "todo": "Draufschlagen.", "mistake": "Mit dem Bogen schießen – Pfeile heilen ihn."}],
+         "phases": [{"name": "Kampf", "kind": "damage", "weight": 10, "short": "Schaden", "what": "Ein kurzer Nahkampf.", "todo": "Draufschlagen.", "mistake": "Mit dem Bogen schießen, denn Pfeile heilen ihn."}],
          "drops": ["Revenant Flesh"]},
         {"tier": 2, "hp": "20.000", "cost": "7.500 Coins", "xp": "25", "unlock": "Combat 5, Revenant T1",
-         "steps": ["Ab jetzt macht Pestilence Schaden um dich herum – Leben mitbringen.", "Nicht stehen bleiben (Slam Dunk)."],
-         "gear": {"weapons": ["Aspect of the End"], "armor": ["Glacite- oder Ender-Rüstung (voll)"], "extra": [], "equipment": [], "pets": ["Grandma Wolf (Common) oder Enderman (Rare)", "Ghoul (zum schnelleren Spawnen)"], "buffs": []},
+         "steps": ["Ab jetzt macht Pestilence Schaden um dich herum, also Leben mitbringen.", "Nicht stehen bleiben (Slam Dunk)."],
+         "gear": {"weapons": ["Aspect of the End"], "armor": ["Glacite oder Ender Rüstung (voll)"], "extra": [], "equipment": [], "pets": ["Grandma Wolf (Common) oder Enderman (Rare)", "Ghoul (zum schnelleren Spawnen)"], "buffs": []},
          "phases": [{"name": "Kampf", "kind": "damage", "weight": 10, "short": "Schaden", "what": "Life Drain und Pestilence.", "todo": "Durchgehend Schaden machen.", "mistake": "Zu wenig Leben."}],
          "drops": ["Foul Flesh", "Undead Catalyst", "Pestilence Rune"]},
         {"tier": 3, "hp": "400.000", "cost": "20.000 Coins", "xp": "100", "unlock": "Combat 10, Revenant T2",
          "steps": ["Möglichst viel Schaden in den ersten 40 s machen.", "Bei „Mad“ vorbereiten, im Enrage heilen oder Abstand halten.", "Minibosses (Revenant Sycophant) können erscheinen."],
-         "gear": {"weapons": ["Dreadlord Sword"], "armor": ["Strong Dragon"], "extra": ["Heil-Zauberstab (Wand of Healing)"], "equipment": [], "pets": ["Enderman (Epic)", "Ghoul (zum schnelleren Spawnen)"], "buffs": []},
+         "gear": {"weapons": ["Dreadlord Sword"], "armor": ["Strong Dragon"], "extra": ["Heilzauberstab (Wand of Healing)"], "equipment": [], "pets": ["Enderman (Epic)", "Ghoul (zum schnelleren Spawnen)"], "buffs": []},
          "phases": [
-           {"name": "Erste 40 s", "kind": "damage", "weight": 6, "short": "Schaden", "what": "Normaler Kampf.", "todo": "Maximalen Schaden machen – je weniger Leben er beim Enrage hat, desto besser.", "mistake": "Zeit verschenken."},
+           {"name": "Erste 40 s", "kind": "damage", "weight": 6, "short": "Schaden", "what": "Normaler Kampf.", "todo": "Maximalen Schaden machen: Je weniger Leben er beim Enrage hat, desto besser.", "mistake": "Zeit verschenken."},
            {"name": "Enrage", "kind": "danger", "weight": 3, "short": "Enrage", "what": "12 s schneller und viel stärker.", "todo": "Heilen, Abstand halten oder weiterhauen wenn du es aushältst.", "mistake": "Das „Mad“ übersehen.", "mod": "„ENRAGE SOON!“ warnt vorher."},
            {"name": "Rest", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Wieder normaler Kampf.", "todo": "Fertig machen."}
          ],
          "drops": ["Revenant Shard", "Smite VI", "Beheaded Horror"]},
         {"tier": 4, "hp": "1.500.000", "cost": "50.000 Coins", "xp": "500", "unlock": "Combat 15, Revenant T3",
          "steps": ["Wie T3, aber deutlich mehr Leben und Schaden.", "Laut SkyKings: T4 bis Zombie Slayer 7 spielen, bevor T5 geht.", "Minibosses: Revenant Champion und Deformed Revenant."],
-         "gear": {"weapons": ["Revenant Falchion oder Livid Dagger"], "armor": ["Strong Dragon"], "extra": ["Heil-Zauberstab"], "equipment": [], "pets": ["Enderman (Epic) oder Tiger", "Ghoul (zum schnelleren Spawnen)"], "buffs": []},
+         "gear": {"weapons": ["Revenant Falchion oder Livid Dagger"], "armor": ["Strong Dragon"], "extra": ["Heilzauberstab"], "equipment": [], "pets": ["Enderman (Epic) oder Tiger", "Ghoul (zum schnelleren Spawnen)"], "buffs": []},
          "phases": [
            {"name": "Erste 40 s", "kind": "damage", "weight": 6, "short": "Schaden", "what": "Normaler Kampf.", "todo": "Maximalen Schaden machen."},
            {"name": "Enrage", "kind": "danger", "weight": 3, "short": "Enrage", "what": "12 s schneller und viel stärker.", "todo": "Heilen oder Abstand halten.", "mod": "„ENRAGE SOON!“ warnt vorher."},
@@ -51,10 +51,10 @@
          ],
          "drops": ["Scythe Blade", "Snake Rune", "Festering Maggot", "Beheaded Horror"]},
         {"tier": 5, "hp": "10.000.000", "cost": "100.000 Coins", "xp": "1.500", "unlock": "Combat 25, Zombie Slayer 7, Revenant T4",
-         "steps": ["Atoned Horror: nur Nahkampf, er ist immun gegen Fähigkeits-Schaden und regeneriert.", "Immer um ihn herumlaufen, damit dich kein TNT trifft – jeder Treffer heilt ihn um 500.000.", "Bei Thermonuclear (Bedrock + „Boom!“) über 7 Blöcke weglaufen, dann sofort zurück.", "Ab ⅓ Leben kommt doppelt so viel TNT."],
+         "steps": ["Atoned Horror: nur Nahkampf, er ist immun gegen Fähigkeitsschaden und regeneriert.", "Immer um ihn herumlaufen, damit dich kein TNT trifft. Jeder Treffer heilt ihn um 500.000.", "Bei Thermonuclear (Bedrock + „Boom!“) über 7 Blöcke weglaufen, dann sofort zurück.", "Ab ⅓ Leben kommt doppelt so viel TNT."],
          "gear": {"weapons": ["Livid Dagger oder Reaper Falchion"], "armor": ["Shadow Assassin (voll)"], "extra": [], "equipment": [], "pets": ["Baby Yeti (Epic)", "Ghoul (zum schnelleren Spawnen)"], "buffs": []},
          "phases": [
-           {"name": "Kampf mit TNT", "kind": "damage", "weight": 8, "short": "Schaden + TNT", "what": "Jede Sekunde ein TNT-Kreis unter dir.", "todo": "Laufen und schlagen, nie stehen bleiben.", "mistake": "Vom TNT getroffen werden – der Boss heilt sich.", "ta": "DAMAGE"},
+           {"name": "Kampf mit TNT", "kind": "damage", "weight": 8, "short": "Schaden + TNT", "what": "Jede Sekunde ein TNT Kreis unter dir.", "todo": "Laufen und schlagen, nie stehen bleiben.", "mistake": "Vom TNT getroffen werden, denn dann heilt sich der Boss.", "ta": "DAMAGE"},
            {"name": "Thermonuclear", "kind": "immune", "weight": 3, "short": "Boom!", "what": "Er lädt eine riesige Explosion auf (ca. 5 s), Radius 7 Blöcke.", "todo": "Weglaufen, danach direkt zurück.", "mistake": "Zu spät weglaufen = tot.", "mod": "Meldung „THERMONUCLEAR!“.", "ta": "THERMO"},
            {"name": "Unter ⅓", "kind": "danger", "weight": 4, "short": "Doppelt TNT", "what": "TNT kommt doppelt so oft.", "todo": "Noch mehr in Bewegung bleiben."}
          ],
@@ -65,112 +65,143 @@
       "type": "Tarantula Broodfather",
       "short": "Tarantula",
       "color": "B9C46A",
-      "about": "Spinnen-Slayer im Spider's Den. Ab T3 baut er Netze mit Eiersäcken, ab T5 verschmilzt er nach dem Tod mit der Broodmother zur Conjoined Brood.",
+      "about": "Spinnen Slayer im Spider's Den. Ab T3 baut er Netze mit Eiersäcken, ab T4 schickt er Fledermäuse, ab T5 verschmilzt er nach dem Tod mit der Broodmother zur Conjoined Brood.",
       "general": [
         "Aspect of the Dragons und Ice Spray Wand wirken nicht.",
         "Slam Dunk, wenn du oder er zu lange auf einem Block stehen.",
-        "Regeneriert, wenn er dich länger nicht trifft. Nach 3 Minuten verschwindet er."
+        "Regeneriert, wenn er dich länger nicht trifft. Nach 3 Minuten verschwindet er.",
+        "Eiersäcke: Spider Shortbow macht 2×, Mosquito Shortbow 3× Schaden an ihnen. Duplex schießt einen zweiten Pfeil, Piercing trifft mehrere Säcke auf einmal. Tipp: Rechtsklick halten und dabei Linksklick spammen.",
+        "Attack Speed bis 82 bringt das Maximum von 4 Treffern pro Sekunde: Itchy Powerstone und Crochet Tiger Plushy (Pet Item, +35).",
+        "Du heilst über Drain (früher Siphon): mehr Schaden = mehr Heilung. Bei T5 deshalb nicht weglaufen, sondern stehen bleiben und schnell Schaden machen, sonst springt er dich einfach an.",
+        "Bane of Arthropods VI/VII ist hier die beste Verzauberung und geht inzwischen zusammen mit Sharpness. Dazu Venomous, Swarm, Critical, Cleave gegen Spinnengruppen.",
+        "Kein Giant's Sword oder Shadow Fury: Scorpion Foil oder Sting haben Bonusschaden gegen Spinnen und sind hier besser und billiger.",
+        "Tarantula Pet, Tarantula oder Primordial Chestplate helfen gegen Noxious Paralysis (Antiheilung).",
+        "Schnellstes Spawnen: Crimson Isle (Burning Desert, Flaming Spiders) mit Burning/Fiery Crimson, sonst Spider's Den. Wenn die Crimson Isle laggt (z. B. bei Mayor Aatrox), lieber im Spider's Den. Gute Spieler schaffen 135–150 Bosse pro Stunde.",
+        "Pet Regeln (Autopet): beim Boss Spawn das Schadens Pet, nach dem Kill wieder das Tarantula Pet (1,5× Combat XP gegen Spinnen).",
+        "RNG Meter nicht auf Tarantula Silk: bei vollem Meter rollst du keine anderen RNG Drops mehr. Die Videos empfehlen Shriveled Wasp.",
+        "Für Profis: Mit 4/4 Crimson trifft der Swipe über 1 Mio. Tötet er einen Primordial Jockey, zählt dieser doppelt (Kill Duping) und der nächste Boss kommt sofort."
       ],
+      "source": {
+        "author": "PaperZealot",
+        "title": "Ultimate Tarantula Slayer Guide (T1-T5)",
+        "date": "Februar 2026",
+        "url": "https://www.youtube.com/watch?v=RysjXQuVriA",
+        "note": "Zusammengestellt aus Videos von PaperZealot, oaspy, Kappri, offset, Zj2 und sevyie (Februar bis November 2026). Alle Videos findest du unter Tipps & Skips.",
+        "chapters": [
+          {"label": "T1–T4: Rüstung und Waffe", "t": 27, "by": "PaperZealot"},
+          {"label": "T5: Nicht weglaufen, 82 Attack Speed", "t": 151, "tier": 5, "by": "PaperZealot"},
+          {"label": "Spawnen auf der Crimson Isle", "t": 315, "by": "PaperZealot"},
+          {"label": "T1 für Anfänger", "t": 11, "tier": 1, "by": "oaspy", "url": "https://www.youtube.com/watch?v=3oL6Fg-N_30"},
+          {"label": "T3: Eiersäcke und Mastiff", "t": 218, "tier": 3, "by": "oaspy", "url": "https://www.youtube.com/watch?v=3oL6Fg-N_30"},
+          {"label": "T4 mit Scorpion Foil / Livid Dagger", "t": 365, "tier": 4, "by": "oaspy", "url": "https://www.youtube.com/watch?v=3oL6Fg-N_30"},
+          {"label": "T5: Mosquito Shortbow und Fledermäuse", "t": 52, "by": "Kappri", "url": "https://www.youtube.com/watch?v=PBDTitxppQ4"},
+          {"label": "Kill Duping mit Crimson", "t": 183, "by": "Kappri", "url": "https://www.youtube.com/watch?v=PBDTitxppQ4"},
+          {"label": "Welches RNG Meter?", "t": 275, "by": "Kappri", "url": "https://www.youtube.com/watch?v=PBDTitxppQ4"},
+          {"label": "T5 schnell: Eiertrick mit dem Bogen", "t": 477, "by": "offset", "url": "https://www.youtube.com/watch?v=gQhpeo9bwoI"},
+          {"label": "Spider's Den oder Crimson Isle?", "t": 210, "by": "Zj2", "url": "https://www.youtube.com/watch?v=FzHytX4bm24"},
+          {"label": "Setup und Test über 1 Stunde", "t": 30, "by": "sevyie", "url": "https://www.youtube.com/watch?v=Ts4rBL0XUks"}
+        ]
+      },
       "abilities": [
         {"name": "Backstab", "from": 1, "what": "Springt hinter dich und macht mehr Schaden (T1 +20 % … T5 +80 %).", "counter": "Mit dem Rücken an eine Wand stellen."},
-        {"name": "Noxious Paralysis", "from": 2, "what": "Weniger Vitality und Speed, solange er lebt (T5: −75 % und keine Absorption).", "counter": "Mehr Heilung mitbringen, schnell töten."},
-        {"name": "Web of Lies (Eiersäcke)", "from": 3, "what": "Bei ⅔ und ⅓ Leben springt er weg, spinnt sich ein und Teleport geht nicht. Über ihm hängen Eiersäcke (T3: 2 × 3 Treffer, T4: 3 × 6, T5: 4 × 9). Nicht zerstörte schlüpfen als Gegner.", "counter": "Eiersäcke schnell zerstören, ab höheren Tiers mit Spider Shortbow oder besser; Piercing, Reichweite und Duplex helfen.", "mod": "Phase „Eier“ in der Zeitanalyse."},
-        {"name": "Bat Barrage", "from": 4, "what": "Schickt immer wieder Fledermäuse (Schaden nach max. Leben), die gegen Magie immun sind.", "counter": "Fledermäuse mit Nahkampf/Pfeilen entfernen."},
-        {"name": "Till Death Do Us Part", "from": 5, "what": "Nach dem Kill ruft er die Broodmother und verschmilzt zur Conjoined Brood (doppelte T5-Werte, nur Backstab und Noxious Paralysis).", "counter": "Leben/Heilung für eine zweite Runde aufheben."}
+        {"name": "Noxious Paralysis", "from": 2, "what": "Weniger Vitality und Speed, solange er lebt (T5: −75 % und keine Absorption).", "counter": "Mehr Heilung mitbringen, schnell töten. Tarantula Pet oder Tarantula oder Primordial Chestplate helfen."},
+        {"name": "Web of Lies (Eiersäcke)", "from": 3, "what": "Bei ⅔ und ⅓ Leben springt er weg, spinnt sich ein und Teleport geht nicht. Über ihm hängen Eiersäcke (T3: 2 × 3 Treffer, T4: 3 × 6, T5: 4 × 9). Nicht zerstörte schlüpfen als Gegner.", "counter": "Eiersäcke schnell zerstören: Spider Shortbow (2×) oder Mosquito Shortbow (3×), dazu Duplex und Piercing. T4 mit Spider Shortbow: 3 Schuss pro Sack, T5: 5 Schuss (Mosquito: 3).", "mod": "Phase „Eier“ in der Zeitanalyse."},
+        {"name": "Bat Barrage", "from": 4, "what": "Schickt immer wieder Fledermäuse (Schaden nach max. Leben), die gegen Magie immun sind. Laut Videos die häufigste Todesursache.", "counter": "Fledermäuse schnell wegmachen: Hyperion oder Withered Bouquet of Lies (die Blüten springen von Fledermaus zu Fledermaus), sonst Nahkampf/Pfeile."},
+        {"name": "Till Death Do Us Part", "from": 5, "what": "Nach dem Kill ruft er die Broodmother und verschmilzt zur Conjoined Brood (doppelte T5 Werte, nur Backstab und Noxious Paralysis).", "counter": "Leben/Heilung für eine zweite Runde aufheben."}
       ],
       "tiers": [
         {"tier": 1, "hp": "2.500", "cost": "2.000 Coins", "xp": "5", "unlock": "Revenant T2",
-         "steps": ["Spinnen im Spider's Den besiegen.", "Rücken an eine Wand gegen Backstab."],
-         "gear": {"weapons": ["Spider Sword (Sharpness + Bane of Arthropods)"], "armor": ["Hardened Diamond"], "extra": ["Spider Talisman"], "equipment": [], "pets": ["Tarantula (zum schnelleren Spawnen)"], "buffs": []},
+         "steps": ["Spinnen im Spider's Den besiegen.", "Rücken an eine Wand gegen Backstab.", "Fast jede Ausrüstung reicht, rund 100 Magical Power."],
+         "gear": {"weapons": ["Aspect of the End oder Spider Sword (Bane of Arthropods)"], "armor": ["Ender Rüstung oder jede andere Rüstung"], "extra": ["Spider Talisman"], "equipment": ["Optional"], "pets": ["Enderman, Lion oder Tiger (Schaden)", "Tarantula (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion", "ca. 100 Magical Power"]},
          "phases": [{"name": "Kampf", "kind": "damage", "weight": 10, "short": "Schaden", "what": "Kurzer Kampf mit Backstab.", "todo": "An die Wand stellen und schlagen."}],
          "drops": ["Tarantula Web"]},
         {"tier": 2, "hp": "50.000", "cost": "7.500 Coins", "xp": "25", "unlock": "Tarantula T1",
-         "steps": ["Noxious Paralysis senkt Heilung und Tempo – schnell töten."],
-         "gear": {"weapons": ["[von euch]"], "armor": ["[von euch]"], "extra": [], "equipment": [], "pets": ["Tarantula (zum schnelleren Spawnen)"], "buffs": []},
+         "steps": ["Noxious Paralysis senkt Heilung und Tempo, also schnell töten.", "Reforge mit Crit Chance und Strength (z. B. Commando), Ziel: 100 % Crit Chance."],
+         "gear": {"weapons": ["Aspect of the End", "Zombie Sword, Florid Zombie Sword oder Wand of Healing (Heilung)"], "armor": ["Ender oder Unstable Dragon Rüstung"], "extra": null, "equipment": ["Optional"], "pets": ["Enderman, Lion oder Tiger (Schaden)", "Tarantula (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion", "ca. 100 Magical Power"]},
          "phases": [{"name": "Kampf", "kind": "damage", "weight": 10, "short": "Schaden", "what": "Backstab + Paralysis.", "todo": "Wand im Rücken, Schaden machen."}],
          "drops": ["Toxic Arrow Poison", "Spider Catalyst", "Bite Rune"]},
         {"tier": 3, "hp": "1.000.000", "cost": "20.000 Coins", "xp": "100", "unlock": "Tarantula T2",
-         "steps": ["Bei ⅔ und ⅓ Leben: Eiersäcke über dem Boss zerstören.", "Miniboss: Tarantula Vermin."],
-         "gear": {"weapons": ["[von euch]"], "armor": ["Tarantula-Rüstung (ab Spider Slayer 4) oder Radiant Power Orb + Spider Hat"], "extra": ["Radiant Power Orb"], "equipment": [], "pets": ["Tarantula (zum schnelleren Spawnen)"], "buffs": []},
+         "steps": ["Bei ⅔ und ⅓ Leben: Eiersäcke über dem Boss mit der Spider Shortbow zerstören.", "Wenn die Eier kommen, zurückgehen und nicht in den Netzen hängen bleiben.", "Miniboss: Tarantula Vermin."],
+         "gear": {"weapons": ["Hyper Cleaver (Cleave: trifft ganze Spinnengruppen, schnelleres Spawnen) oder Livid Dagger", "Spider Shortbow (2× Schaden an Eiersäcken)"], "armor": ["Unstable Dragon oder Mastiff (sehr gutes Überleben)", "Tarantula Rüstung (ab Spider Slayer 4) oder Radiant Power Orb + Spider Hat"], "extra": ["Radiant Power Orb", "Wand of Healing, falls du Probleme hast"], "equipment": ["Optional"], "pets": ["Enderman, Lion oder Tiger (Schaden)", "Tarantula (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion", "mind. 100 Magical Power", "Itchy Powerstone + Crochet Tiger Plushy (Attack Speed)"]},
          "phases": [
            {"name": "Start", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Normaler Kampf.", "todo": "Schaden machen."},
-           {"name": "Netz ⅔", "kind": "shield", "weight": 2, "short": "Eier", "what": "Er spinnt sich ein, 2 Eiersäcke über ihm.", "todo": "Eiersäcke zerstören.", "ta": "EGGS"},
+           {"name": "Netz ⅔", "kind": "shield", "weight": 2, "short": "Eier", "what": "Er spinnt sich ein, 2 Eiersäcke über ihm.", "todo": "Eiersäcke mit der Spider Shortbow zerstören.", "mistake": "In den Netzen hängen bleiben.", "ta": "EGGS"},
            {"name": "Mitte", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Normaler Kampf.", "todo": "Schaden machen."},
            {"name": "Netz ⅓", "kind": "shield", "weight": 2, "short": "Eier", "what": "Wieder Eiersäcke.", "todo": "Eiersäcke zerstören.", "ta": "EGGS"},
-           {"name": "Finish", "kind": "damage", "weight": 3, "short": "Finish", "what": "Rest-Leben.", "todo": "Fertig machen."}
+           {"name": "Finish", "kind": "damage", "weight": 3, "short": "Finish", "what": "Restleben.", "todo": "Fertig machen."}
          ],
          "drops": ["Tarantula Catalyst", "Fly Swatter", "Tarantula Talisman", "Bane of Arthropods VI"]},
         {"tier": 4, "hp": "2.500.000", "cost": "50.000 Coins", "xp": "500", "unlock": "Tarantula T3",
-         "steps": ["3 Eiersäcke mit je 6 Treffern.", "Fledermäuse (Bat Barrage) wegmachen.", "Minibosses: Tarantula Beast, Mutant Tarantula."],
-         "gear": {"weapons": ["[von euch]"], "armor": ["Tarantula-Rüstung (10.000+ Kills auf der Rüstung empfohlen)"], "extra": ["Spider Shortbow für die Eiersäcke"], "equipment": [], "pets": ["Tarantula (zum schnelleren Spawnen)"], "buffs": []},
+         "steps": ["3 Eiersäcke mit je 6 Treffern, mit Spider Shortbow 3 Schuss pro Sack.", "Fledermäuse (Bat Barrage) wegmachen, sie ziehen dir viel Leben ab.", "Minibosses: Tarantula Beast, Mutant Tarantula."],
+         "gear": {"weapons": ["Scorpion Foil (Bonusschaden gegen Spinnen) oder Livid Dagger", "Spider Shortbow mit Duplex I (günstig, ca. 900k)"], "armor": ["Unstable Dragon oder Mastiff", "Tarantula Rüstung (10.000+ Kills auf der Rüstung empfohlen)"], "extra": ["Wand of Healing, falls du Probleme hast"], "equipment": ["Dungeon Cloak oder Molten Equipment (optional)"], "pets": ["Enderman, Lion oder Tiger (Schaden)", "Tarantula (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion", "250–400 Magical Power", "Itchy Powerstone + Crochet Tiger Plushy (Attack Speed)"]},
          "phases": [
            {"name": "Start", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf + Fledermäuse.", "todo": "Schaden machen."},
-           {"name": "Netz ⅔", "kind": "shield", "weight": 2, "short": "Eier", "what": "3 Eiersäcke.", "todo": "Zerstören.", "ta": "EGGS"},
-           {"name": "Mitte", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf + Fledermäuse.", "todo": "Schaden machen."},
+           {"name": "Netz ⅔", "kind": "shield", "weight": 2, "short": "Eier", "what": "3 Eiersäcke.", "todo": "Zerstören (3 Schuss pro Sack mit Spider Shortbow).", "ta": "EGGS"},
+           {"name": "Mitte", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf + Fledermäuse.", "todo": "Schaden machen, Fledermäuse wegmachen."},
            {"name": "Netz ⅓", "kind": "shield", "weight": 2, "short": "Eier", "what": "3 Eiersäcke.", "todo": "Zerstören.", "ta": "EGGS"},
-           {"name": "Finish", "kind": "damage", "weight": 3, "short": "Finish", "what": "Rest-Leben.", "todo": "Fertig machen."}
+           {"name": "Finish", "kind": "damage", "weight": 3, "short": "Finish", "what": "Restleben.", "todo": "Fertig machen."}
          ],
          "drops": ["Digested Mosquito", "Vial of Venom", "Darkness Within Rune", "Paragon Shard"]},
         {"tier": 5, "hp": "10.000.000 + 20.000.000", "cost": "100.000 Coins", "xp": "1.500", "unlock": "Combat 25, Spider Slayer 7, Tarantula T4",
-         "steps": ["4 Eiersäcke mit je 9 Treffern, sonst kommen Primordial Minions.", "Er ist immun gegen Fähigkeits-Schaden und regeneriert.", "Nach dem Kill kommt die Conjoined Brood mit doppelten Werten.", "Minibosses: Primordial Jockey, Primordial Viscount."],
-         "gear": {"weapons": ["[von euch]"], "armor": ["[von euch]"], "extra": [], "equipment": [], "pets": ["Tarantula (zum schnelleren Spawnen)"], "buffs": []},
+         "steps": ["Nicht weglaufen: er springt dich an und die Antiheilung tötet dich. Stehen bleiben und schnell Schaden machen.", "4 Eiersäcke mit je 9 Treffern, sonst kommen Primordial Minions. Mosquito Shortbow: 3 Schuss pro Sack, Spider Shortbow: 5.", "Fledermäuse sind die häufigste Todesursache. Mit Hyperion oder Withered Bouquet of Lies schnell wegmachen.", "Er ist immun gegen Fähigkeitsschaden und regeneriert.", "Nach dem Kill kommt die Conjoined Brood mit doppelten Werten.", "Minibosses: Primordial Jockey, Primordial Viscount."],
+         "gear": {"weapons": ["Scorpion Foil oder Sting (Bane VII + Venomous VII, Swarm)", "Mosquito Shortbow mit Duplex + Piercing (3× an Eiersäcken, ca. 16 Mio., optional), sonst Spider Shortbow", "Hyperion oder Withered Bouquet of Lies (gegen die Fledermäuse)"], "armor": ["Burning/Fiery oder Infernal Crimson (4/4)", "Budget: ¾ Necron + Maxor Boots, oder Mastiff (geht bis T5)", "Primordial oder Tarantula Chestplate (gegen Noxious Paralysis)"], "extra": ["Mana Flux oder Overflux (Heilung, optional)"], "equipment": ["Shriveled Bracelet (Combat Wisdom)", "Rift Necklace", "David's Cloak", "Primordial Belt (optional/teuer)"], "pets": ["Golden Dragon (optional/teuer), sonst Ankylosaurus, Lion oder Tiger", "Tarantula (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion", "500–700 Magical Power", "82 Attack Speed (Itchy oder Hurtful)"]},
          "phases": [
-           {"name": "Start", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf + Fledermäuse.", "todo": "Schaden machen."},
-           {"name": "Netz ⅔", "kind": "shield", "weight": 2, "short": "Eier", "what": "4 Eiersäcke.", "todo": "Zerstören.", "ta": "EGGS"},
-           {"name": "Mitte", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf.", "todo": "Schaden machen."},
+           {"name": "Start", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf + Fledermäuse.", "todo": "Stehen bleiben und Schaden machen.", "mistake": "Weglaufen, er springt dich an."},
+           {"name": "Netz ⅔", "kind": "shield", "weight": 2, "short": "Eier", "what": "4 Eiersäcke.", "todo": "Mit dem Bogen zerstören: Rechtsklick halten, Linksklick spammen.", "ta": "EGGS"},
+           {"name": "Mitte", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf + Fledermäuse.", "todo": "Schaden machen, Fledermäuse wegmachen."},
            {"name": "Netz ⅓", "kind": "shield", "weight": 2, "short": "Eier", "what": "4 Eiersäcke.", "todo": "Zerstören.", "ta": "EGGS"},
            {"name": "Conjoined Brood", "kind": "danger", "weight": 6, "short": "Brood", "what": "Zweite Runde mit doppelten Werten.", "todo": "Durchziehen, Heilung bereithalten."}
          ],
-         "drops": ["Primordial Eye", "Shriveled Wasp", "Ensnared Snail", "Tarantula Silk", "Primordial Shard"]}
+         "drops": ["Primordial Eye", "Shriveled Wasp", "Ensnared Snail", "Tarantula Silk", "Primordial Shard", "Paragon Shard", "Brick Red Dye"]}
       ]
     },
     {
       "type": "Sven Packmaster",
       "short": "Sven",
       "color": "D7DCE3",
-      "about": "Wolf-Slayer im Hub (Ruins, Howling Cave). Ab T2 macht er True Damage, der Verteidigung ignoriert. Bei 50 % ruft er Welpen. In T5 (seit Dezember 2026) kämpft er mit vier Alpha Chiefs, in die er hineinfliegt.",
+      "about": "Wolf Slayer im Hub (Ruins, Howling Cave). Ab T2 macht er True Damage, der Verteidigung ignoriert. Bei 50 % ruft er Welpen. In T5 (seit Dezember 2026) kämpft er mit vier Alpha Chiefs, in die er hineinfliegt.",
       "general": [
         "Gegen True Damage hilft Leben/Heilung, nicht Verteidigung.",
-        "Im Wasser ertrinken die Welpen – ein Teich neben dem Berg bei den Ruins wird im Wiki genannt.",
-        "Mit Mastiff bringen Heil-Zauberstäbe (z. B. Wand of Healing) fast nichts – besser Power Orb und Zombie Sword.",
-        "True Defense hilft gegen seinen True Damage: Wolf-Pet +10, God Potion +20, Dwarf Turtle Shelmet +10, True Protection +5.",
-        "Ab T3 regeneriert er nicht, solange Welpen leben, und ist sehr langsam – der Moment zum Heilen.",
-        "Er ist immun gegen Fernkampf- und Fähigkeits-Schaden – nur Nahkampf. (Ragnarok ist erlaubt: er verstärkt nur deinen Schaden.)",
+        "Im Wasser ertrinken die Welpen. Ein Teich neben dem Berg bei den Ruins wird im Wiki genannt.",
+        "Mit Mastiff bringen Heilzauberstäbe (z. B. Wand of Healing) fast nichts, besser Power Orb und Zombie Sword.",
+        "True Defense hilft gegen seinen True Damage: Wolf Pet +10, God Potion +20, Dwarf Turtle Shelmet +10, True Protection +5.",
+        "Ab T3 regeneriert er nicht, solange Welpen leben, und ist sehr langsam. Das ist der Moment zum Heilen.",
+        "Er ist immun gegen Fernkampfschaden und Fähigkeitsschaden, also nur Nahkampf. (Ragnarok ist erlaubt: er verstärkt nur deinen Schaden.)",
         "Er verschwindet, wenn er ins Dorf läuft, und nach 4 Minuten.",
-        "Bloodfrenzy-Stapel abbauen: Rechtsklick mit Pooch oder Shaman Sword, während er heult (er bleibt kurz stehen, bevor er dich anspringt).",
-        "Heart of the Forest: Galatea's Might und den Strength-Boost aktivieren – fast alle Videos empfehlen das.",
+        "Bloodfrenzy Stapel abbauen: Rechtsklick mit Pooch oder Shaman Sword, während er heult (er bleibt kurz stehen, bevor er dich anspringt).",
+        "Heart of the Forest: Galatea's Might und den Strength Boost aktivieren, fast alle Videos empfehlen das.",
         "Heilung ist das Wichtigste: Wand of Atonement immer aktiv, bei wenig Leben Florid Zombie Sword oder besser Gloomlock.",
         "Nützliche Attribute: Animal Ruler und Animal Resistance, Warrior, Veil (True Defense), Shellwise (kein Rückstoß), Elite, Payback, Vitality, Attack Speed bis 82.",
-        "Talismane: Wolf Ring und Blood Chalice; das Wolf-Pet gibt Resistenz gegen Wölfe.",
-        "Mit sehr starkem Gear kann man die T5-Mechanik ignorieren und einfach durchschlagen – für alle anderen lohnt es sich, die Chief-Angriffe zu lernen."
+        "Talismane: Wolf Ring und Blood Chalice; das Wolf Pet gibt Resistenz gegen Wölfe.",
+        "Mit sehr starkem Gear kann man die T5 Mechanik ignorieren und einfach durchschlagen. Für alle anderen lohnt es sich, die Chief Angriffe zu lernen."
       ],
       "source": {
         "author": "Fiyrthgu",
         "title": "How To Beat Tier 5 And 4 Sven",
         "date": "Dezember 2026",
         "url": "https://www.youtube.com/watch?v=SKAK3xWP-DA",
-        "note": "Zusammengestellt aus Videos von Fiyrthgu, Traple, lace und notchy zum Sven-Update vom Dezember 2026. Alle Videos findest du unter Tipps & Skips.",
+        "note": "Zusammengestellt aus Videos von Fiyrthgu, Traple, lace und notchy zum Sven Update vom Dezember 2026. Alle Videos findest du unter Tipps & Skips.",
         "chapters": [
           {"label": "Attribute", "t": 1, "by": "Fiyrthgu"},
-          {"label": "T4-Boss mit Welpen", "t": 80, "tier": 4, "by": "Fiyrthgu"},
-          {"label": "T5-Boss und Chief-Angriffe", "t": 202, "tier": 5, "by": "Fiyrthgu"},
-          {"label": "T5 mit Midgame-Gear: Setup", "t": 1, "by": "Traple", "url": "https://www.youtube.com/watch?v=E_ZKia86DTs"},
+          {"label": "T4 Boss mit Welpen", "t": 80, "tier": 4, "by": "Fiyrthgu"},
+          {"label": "T5 Boss und Chief Angriffe", "t": 202, "tier": 5, "by": "Fiyrthgu"},
+          {"label": "T5 mit Midgame Gear: Setup", "t": 1, "by": "Traple", "url": "https://www.youtube.com/watch?v=E_ZKia86DTs"},
           {"label": "T5 einfach erklärt", "t": 190, "by": "Traple", "url": "https://www.youtube.com/watch?v=E_ZKia86DTs"},
-          {"label": "T5-Kämpfe mit Erklärung", "t": 268, "by": "Traple", "url": "https://www.youtube.com/watch?v=E_ZKia86DTs"},
+          {"label": "T5 Kämpfe mit Erklärung", "t": 268, "by": "Traple", "url": "https://www.youtube.com/watch?v=E_ZKia86DTs"},
           {"label": "Wolfhound statt Crimson", "t": 239, "by": "lace", "url": "https://www.youtube.com/watch?v=Xr60lM1D3o8"},
-          {"label": "Neue Slayer-Kette (Best in Slot)", "t": 670, "by": "lace", "url": "https://www.youtube.com/watch?v=Xr60lM1D3o8"},
-          {"label": "T5 in 3 Minuten (Gyro-Trick)", "t": 1, "by": "notchy", "url": "https://www.youtube.com/watch?v=u4Onj-R5VEs"}
+          {"label": "Neue Slayer Kette (Best in Slot)", "t": 670, "by": "lace", "url": "https://www.youtube.com/watch?v=Xr60lM1D3o8"},
+          {"label": "T5 in 3 Minuten (Gyro Trick)", "t": 1, "by": "notchy", "url": "https://www.youtube.com/watch?v=u4Onj-R5VEs"}
         ]
       },
       "abilities": [
         {"name": "Maul", "from": 1, "what": "Schaden um ihn herum jede Sekunde, ab T2 als True Damage (T2 10 … T5 400).", "counter": "Leben und Heilung."},
-        {"name": "Bloodfrenzy", "from": 1, "what": "Stapel durch Treffer und getötete Welpen (Zahl im Namensschild) – je höher, desto schneller und stärker wird er.", "counter": "Während er heult, Rechtsklick mit Pooch oder Shaman Sword – das baut die Stapel ab."},
+        {"name": "Bloodfrenzy", "from": 1, "what": "Stapel durch Treffer und getötete Welpen (Zahl im Namensschild). Je höher, desto schneller und stärker wird er.", "counter": "Während er heult, Rechtsklick mit Pooch oder Shaman Sword, das baut die Stapel ab."},
         {"name": "Ferocious Charge", "from": 1, "what": "Bleibt kurz stehen und springt dich an.", "counter": "Ausweichen."},
         {"name": "Call the Pups", "from": 1, "what": "Bei 50 % Leben ruft er Welpen; jeder gibt ihm 25 % Schadensresistenz (T4: 4 Welpen = immun). Die Welpen treffen hart und sind schwer zu treffen.", "counter": "Mindestens einen Welpen töten (T4 Pflicht). Wolf Repellent tötet einen Welpen per Rechtsklick (8 s Abklingzeit). Im Wasser kämpfen.", "mod": "Phase „Welpen“ in der Zeitanalyse."},
-        {"name": "Howl", "from": 3, "what": "Heult und macht 3 s lang True Damage im Umkreis, der mit Bloodfrenzy wächst.", "counter": "Abstand halten – und den Moment für den Rechtsklick gegen Bloodfrenzy nutzen."},
-        {"name": "The Alpha Council", "from": 5, "what": "Vier Alpha Chiefs: Warrior (hellbraun), Ranger (braun), Explosive (schwarz), Howling (orange-weiß-schwarz). Der Boss fliegt in einen davon. Diesen Chief töten → der Boss kommt heraus und ist verwundbar. Falscher Chief: der Boss nimmt nur noch 20 % Schaden.", "counter": "Den besetzten Chief töten.", "mod": "Grüner Rahmen + „KILL“ am richtigen Chief, Linie dorthin, andere Chiefs ausblendbar."},
+        {"name": "Howl", "from": 3, "what": "Heult und macht 3 s lang True Damage im Umkreis, der mit Bloodfrenzy wächst.", "counter": "Abstand halten und den Moment für den Rechtsklick gegen Bloodfrenzy nutzen."},
+        {"name": "The Alpha Council", "from": 5, "what": "Vier Alpha Chiefs: Warrior (hellbraun), Ranger (braun), Explosive (schwarz), Howling (orange, weiß und schwarz). Der Boss fliegt in einen davon. Diesen Chief töten → der Boss kommt heraus und ist verwundbar. Falscher Chief: der Boss nimmt nur noch 20 % Schaden.", "counter": "Den besetzten Chief töten.", "mod": "Grüner Rahmen + „KILL“ am richtigen Chief, Linie dorthin, andere Chiefs ausblendbar."},
         {"name": "Spectrerush", "from": 5, "what": "Ein normaler getöteter Chief stürmt auf dich zu (2.000 True Damage).", "counter": "Ausweichen."},
-        {"name": "Dematerialization / Polterage", "from": 5, "what": "Ab 66 % fliegt er unsichtbar in einen Chief – erkennbar erst nach 2–6 s am Angriff: Warrior wird schnell und springt dich an, Ranger springt zurück und spuckt dreimal, Explosive teleportiert sich, Howling macht rote Blöcke und Zähne aus dem Boden. Ab 33 % geht er in keinen Chief mehr und stürzt direkt auf dich zu.", "counter": "Auf den Angriff warten, dann diesen Chief töten. Bei falscher Wahl heilen – nach ein paar Sekunden kommt der nächste Wechsel."}
+        {"name": "Dematerialization / Polterage", "from": 5, "what": "Ab 66 % fliegt er unsichtbar in einen Chief, erkennbar erst nach 2–6 s am Angriff: Warrior wird schnell und springt dich an, Ranger springt zurück und spuckt dreimal, Explosive teleportiert sich, Howling macht rote Blöcke und Zähne aus dem Boden. Ab 33 % geht er in keinen Chief mehr und stürzt direkt auf dich zu.", "counter": "Auf den Angriff warten, dann diesen Chief töten. Bei falscher Wahl heilen, nach ein paar Sekunden kommt der nächste Wechsel."}
       ],
       "tiers": [
         {"tier": 1, "hp": "10.000", "cost": "2.000 Coins", "xp": "5", "unlock": "Tarantula T2",
@@ -183,8 +214,8 @@
          ],
          "drops": ["Wolf Tooth"]},
         {"tier": 2, "hp": "500.000", "cost": "7.500 Coins", "xp": "25", "unlock": "Sven T1",
-         "steps": ["Erster Boss mit True Damage – Leben statt Verteidigung.", "2 Welpen bei 50 %."],
-         "gear": {"weapons": ["Shaman Sword (Rechtsklick gegen Bloodfrenzy)", "Zombie Sword oder Ornate Zombie Sword (Heilung)"], "armor": ["Superior Dragon oder andere Rüstung mit viel Leben (Growth)", "Armor of the Pack (Rüstung aus dem Sven-Slayer)"], "extra": ["Dwarf Turtle Shelmet (Pet-Item, gegen Rückstoß)"], "equipment": ["Optional"], "pets": ["Wolf (Epic/Legendary)", "Hound (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion"]},
+         "steps": ["Erster Boss mit True Damage, also Leben statt Verteidigung.", "2 Welpen bei 50 %."],
+         "gear": {"weapons": ["Shaman Sword (Rechtsklick gegen Bloodfrenzy)", "Zombie Sword oder Ornate Zombie Sword (Heilung)"], "armor": ["Superior Dragon oder andere Rüstung mit viel Leben (Growth)", "Armor of the Pack (Rüstung aus dem Sven Slayer)"], "extra": ["Dwarf Turtle Shelmet (Pet Item, gegen Rückstoß)"], "equipment": ["Optional"], "pets": ["Wolf (Epic/Legendary)", "Hound (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion"]},
          "phases": [
            {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Schaden", "what": "True Damage durch Maul.", "todo": "Schaden machen."},
            {"name": "Welpen", "kind": "shield", "weight": 3, "short": "Welpen", "what": "2 Welpen.", "todo": "Welpen töten.", "ta": "PUPS"},
@@ -192,8 +223,8 @@
          ],
          "drops": ["Hamster Wheel", "Spirit Rune"]},
         {"tier": 3, "hp": "2.500.000", "cost": "20.000 Coins", "xp": "100", "unlock": "Sven T2",
-         "steps": ["3 Welpen, Howl macht Flächen-Schaden.", "Solange Welpen leben, regeneriert er nicht und ist langsam – zum Heilen nutzen."],
-         "gear": {"weapons": ["Shaman Sword oder Pooch Sword", "Ornate Zombie Sword (Heilung)"], "armor": ["Mastiff-Rüstung (mit Wolf-Pet)"], "extra": ["Radiant Power Orb (ideal mit Mastiff)", "Dwarf Turtle Shelmet (Pet-Item, gegen Rückstoß)"], "equipment": ["Optional"], "pets": ["Wolf (Legendary)", "Hound (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion"]},
+         "steps": ["3 Welpen, Howl macht Flächenschaden.", "Solange Welpen leben, regeneriert er nicht und ist langsam. Das zum Heilen nutzen."],
+         "gear": {"weapons": ["Shaman Sword oder Pooch Sword", "Ornate Zombie Sword (Heilung)"], "armor": ["Mastiff Rüstung (mit Wolf Pet)"], "extra": ["Radiant Power Orb (ideal mit Mastiff)", "Dwarf Turtle Shelmet (Pet Item, gegen Rückstoß)"], "equipment": ["Optional"], "pets": ["Wolf (Legendary)", "Hound (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion"]},
          "phases": [
            {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Schaden", "what": "Maul + Howl.", "todo": "Schaden machen."},
            {"name": "Welpen", "kind": "shield", "weight": 3, "short": "Welpen", "what": "3 Welpen.", "todo": "Welpen töten.", "ta": "PUPS"},
@@ -201,21 +232,21 @@
          ],
          "drops": ["Furball", "Critical VI", "Red Claw Egg"]},
         {"tier": 4, "hp": "10.000.000", "cost": "50.000 Coins", "xp": "500", "unlock": "Sven T3",
-         "steps": ["Seit dem Update vom Dezember 2026: 10 Mio. Leben.", "Bei 50 %: 4 Welpen = Boss komplett immun, jeder getötete Welpe −25 %. So viele Welpen wie möglich töten!", "Bloodfrenzy steigt durch Treffer und getötete Welpen – beim Heulen mit Pooch/Shaman Sword rechtsklicken.", "Im Wasser kämpfen lässt Welpen ertrinken."],
-         "gear": {"weapons": ["Pooch Sword oder Shaman Sword (Rechtsklick gegen Bloodfrenzy)", "Wolf Repellent (Welpen mit einem Klick)"], "armor": ["Mastiff-Rüstung (dringend empfohlen)"], "extra": ["Dwarf Turtle Shelmet (Pet-Item)", "Wand of Atonement"], "equipment": ["Optional"], "pets": ["Wolf (Legendary)", "Hound (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion", "Galatea's Might + Strength-Boost (Heart of the Forest)"]},
+         "steps": ["Seit dem Update vom Dezember 2026: 10 Mio. Leben.", "Bei 50 %: 4 Welpen = Boss komplett immun, jeder getötete Welpe −25 %. So viele Welpen wie möglich töten!", "Bloodfrenzy steigt durch Treffer und getötete Welpen. Beim Heulen mit Pooch/Shaman Sword rechtsklicken.", "Im Wasser kämpfen lässt Welpen ertrinken."],
+         "gear": {"weapons": ["Pooch Sword oder Shaman Sword (Rechtsklick gegen Bloodfrenzy)", "Wolf Repellent (Welpen mit einem Klick)"], "armor": ["Mastiff Rüstung (dringend empfohlen)"], "extra": ["Dwarf Turtle Shelmet (Pet Item)", "Wand of Atonement"], "equipment": ["Optional"], "pets": ["Wolf (Legendary)", "Hound (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion", "Galatea's Might + Strength Boost (Heart of the Forest)"]},
          "phases": [
            {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Schaden", "what": "Maul + Howl.", "todo": "Schaden machen."},
-           {"name": "Welpen", "kind": "immune", "weight": 3, "short": "Welpen", "what": "4 Welpen – Boss immun, jeder getötete −25 %.", "todo": "Welpen töten (Wolf Repellent), sonst geht nichts.", "ta": "PUPS"},
+           {"name": "Welpen", "kind": "immune", "weight": 3, "short": "Welpen", "what": "4 Welpen: Boss immun, jeder getötete −25 %.", "todo": "Welpen töten (Wolf Repellent), sonst geht nichts.", "ta": "PUPS"},
            {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Fertig machen."}
          ],
          "drops": ["Overflux Capacitor", "Grizzly Salmon", "Couture Rune", "Paragon Shard"]},
         {"tier": 5, "hp": "60.000.000", "cost": "100.000 Coins", "xp": "1.500", "unlock": "Combat 25, Wolf Slayer 7, Sven T4",
-         "steps": ["Packmaster Soul kämpft mit 4 Alpha Chiefs. Er fliegt sichtbar in einen – diesen töten, dann kommt er heraus und du schlägst ihn. Das wiederholt sich, bis er bei 66 % ist.", "Ab 66 % fliegt er unsichtbar in einen Chief: 2–6 s auf den Angriff warten und den richtigen töten. Falscher Chief = nur 20 % Schaden am Boss.", "Ab 33 % geht er in keinen Chief mehr, stürzt auf dich zu und läuft danach weg – dranbleiben, Zähnen aus dem Boden ausweichen, heilen.", "Richtwert: 500k–900k Schaden pro Treffer. Mit Ragnarok in Phase 1 kann man direkt in die nächste Phase springen."],
-         "gear": {"weapons": ["Pooch Sword (mit Butcher)", "Ragnarok (Phase-Skip in Phase 1)", "Florid Zombie Sword oder besser Gloomlock (Heilung)", "Weirder Tuba (mehr Schaden)", "Gyrokinetic Wand", "Wolf Repellent (bei wenig Schaden)"], "armor": ["Wolfhound (Upgrade von Mastiff, nimmt weniger Schaden)", "oder Burning/Fiery Crimson mit Opalen + Warden oder Primordial Helmet", "Budget: Mastiff – geht, aber viel heilen"], "extra": ["Wand of Atonement (immer aktiv)", "Mana-/Overflux oder Plasmaflux"], "equipment": ["Rift Necklace (Best in Slot: neue Slayer-Kette aus Soul of the Omega, optional/teuer)", "Annihilation Cloak (×1,05 Schaden gegen Slayer-Bosse)"], "pets": ["Wolf (Level 100, Resistenz gegen Wölfe)", "Golden Dragon", "Hound (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion", "700–800 Magical Power", "Galatea's Might + Strength-Boost (Heart of the Forest)", "Wolf Ring, Blood Chalice"]},
+         "steps": ["Packmaster Soul kämpft mit 4 Alpha Chiefs. Er fliegt sichtbar in einen. Diesen töten, dann kommt er heraus und du schlägst ihn. Das wiederholt sich, bis er bei 66 % ist.", "Ab 66 % fliegt er unsichtbar in einen Chief: 2–6 s auf den Angriff warten und den richtigen töten. Falscher Chief = nur 20 % Schaden am Boss.", "Ab 33 % geht er in keinen Chief mehr, stürzt auf dich zu und läuft danach weg. Dranbleiben, Zähnen aus dem Boden ausweichen, heilen.", "Richtwert: 500k–900k Schaden pro Treffer. Mit Ragnarok in Phase 1 kann man direkt in die nächste Phase springen."],
+         "gear": {"weapons": ["Pooch Sword (mit Butcher)", "Ragnarok (Phase Skip in Phase 1)", "Florid Zombie Sword oder besser Gloomlock (Heilung)", "Weirder Tuba (mehr Schaden)", "Gyrokinetic Wand", "Wolf Repellent (bei wenig Schaden)"], "armor": ["Wolfhound (Upgrade von Mastiff, nimmt weniger Schaden)", "oder Burning/Fiery Crimson mit Opalen + Warden oder Primordial Helmet", "Budget: Mastiff geht, aber viel heilen"], "extra": ["Wand of Atonement (immer aktiv)", "Mana Flux oder Overflux oder Plasmaflux"], "equipment": ["Rift Necklace (Best in Slot: neue Slayer Kette aus Soul of the Omega, optional/teuer)", "Annihilation Cloak (×1,05 Schaden gegen Slayer Bosse)"], "pets": ["Wolf (Level 100, Resistenz gegen Wölfe)", "Golden Dragon", "Hound (zum schnelleren Spawnen)"], "buffs": ["Booster Cookie und God Potion", "700–800 Magical Power", "Galatea's Might + Strength Boost (Heart of the Forest)", "Wolf Ring, Blood Chalice"]},
          "phases": [
            {"name": "Phase 1: Chiefs", "kind": "shield", "weight": 5, "short": "Chiefs", "what": "Er fliegt sichtbar in einen Chief.", "todo": "Diesen Chief töten, dann den Boss schlagen.", "mod": "„KILL“ + grüner Rahmen am richtigen Chief.", "ta": "CHIEFS"},
            {"name": "Boss draußen", "kind": "damage", "weight": 3, "short": "Schaden", "what": "Boss verwundbar.", "todo": "Vollen Schaden machen (Ragnarok)."},
-           {"name": "Ab 66 %", "kind": "shield", "weight": 4, "short": "Unsichtbar", "what": "Unsichtbar in einen Chief.", "todo": "Auf den Angriff warten, richtigen Chief töten.", "mistake": "Falschen Chief schlagen – Boss nimmt nur 20 % Schaden.", "ta": "CHIEFS"},
+           {"name": "Ab 66 %", "kind": "shield", "weight": 4, "short": "Unsichtbar", "what": "Unsichtbar in einen Chief.", "todo": "Auf den Angriff warten, richtigen Chief töten.", "mistake": "Falschen Chief schlagen, dann nimmt der Boss nur 20 % Schaden.", "ta": "CHIEFS"},
            {"name": "Ab 33 %", "kind": "danger", "weight": 4, "short": "Endkampf", "what": "Kein Chief mehr, er stürzt auf dich zu und läuft weg.", "todo": "Dranbleiben, ausweichen, heilen."}
          ],
          "drops": ["Soul of the Omega", "Plasma Nucleus", "Ever Regenerating Heart", "Packmaster Shard", "Golden Tooth", "Pointy Eye (Critical VII)", "Nature's Spirit (Butcher VII)", "Butcher VI"]}
@@ -225,27 +256,27 @@
       "type": "Voidgloom Seraph",
       "short": "Voidgloom",
       "color": "C77DFF",
-      "about": "Enderman-Slayer im End. Drei Hit-Schilde, ab T2 Beacons, ab T3 Köpfe, in T4 die Laser-Phase.",
+      "about": "Enderman Slayer im End. Drei Hit Schilde, ab T2 Beacons, ab T3 Köpfe, in T4 die Laserphase.",
       "general": [
         "Aspect of the Dragons und Ice Spray Wand wirken nicht, er ist immun gegen Wasser.",
-        "Bester Spawn-Ort für T3/T4 laut SkyKings: oben auf dem Void Sepulture (viel Platz).",
-        "Die Hälfte seines Schadens ist Nahkampf – Abstand halten hilft.",
+        "Bester Spawnort für T3/T4 laut SkyKings: oben auf dem Void Sepulture (viel Platz).",
+        "Die Hälfte seines Schadens ist Nahkampf, Abstand halten hilft.",
         "God Potion und Booster Cookie immer aktiv: mehr Schaden, mehr Combat Wisdom (schnellere Spawns) und Magic Find.",
-        "Hit-Schilde mit Summons knacken: Necromancer Sword oder Summoning Ring mit Tank-Zombies; Reaper Scythe hält 3 statt 2 Summons.",
-        "Siphon (Heilung über Schaden) wirkt nur in der Schaden-Phase – im Hit-Schild machst du kaum Schaden und heilst dich deshalb kaum.",
-        "Attack Speed bis zur Grenze von 82 bringt mehr Treffer: Crochet Tiger Plushy (Pet-Item, +35), Itchy-Power, Tunings.",
-        "Mit viel Leben (z. B. Mastiff) heilen Mana-/Overflux besser als ein Heil-Zauberstab, weil sie Prozente heilen. Power Orb vor dem Boss setzen.",
-        "Soulflow: Voidedge Katana (Soulcry) und das Final-Destination-Set (beim Schleichen) brauchen Soulflow – Soulflow Pile ins Accessory Bag, Lesser Soulflow Engine in einen Minion.",
-        "Nützliche Attribute (Shards): Bruiser (+30 % gegen Ender-Mobs), Zealot (Verteidigung gegen Ender-Mobs), Power Dragon (+30 % gegen Bosse), Barbarian Duke (+25 % Nahkampf), Burning Soul (Attack Speed), Shellwise (kein Rückstoß – du bleibst in Schlagweite), Cinderbat (Magic Find).",
-        "Boss-Drops hängen von Magic Find ab, nicht von Looting. RNG-Meter zuerst auf Null Atom (für die Vorpal Katana), später auf Judgement Core.",
-        "Minibosses töten (Fähigkeit + schleichen) – sie bringen den Boss schneller."
+        "Hit Schilde mit Summons knacken: Necromancer Sword oder Summoning Ring mit Tank Zombies; Reaper Scythe hält 3 statt 2 Summons.",
+        "Siphon (Heilung über Schaden) wirkt nur in der Schadensphase. Im Hit Schild machst du kaum Schaden und heilst dich deshalb kaum.",
+        "Attack Speed bis zur Grenze von 82 bringt mehr Treffer: Crochet Tiger Plushy (Pet Item, +35), Itchy Powerstone, Tunings.",
+        "Mit viel Leben (z. B. Mastiff) heilen Mana Flux oder Overflux besser als ein Heilzauberstab, weil sie Prozente heilen. Power Orb vor dem Boss setzen.",
+        "Soulflow: Voidedge Katana (Soulcry) und das Final Destination Set (beim Schleichen) brauchen Soulflow: Soulflow Pile ins Accessory Bag, Lesser Soulflow Engine in einen Minion.",
+        "Nützliche Attribute (Shards): Bruiser (+30 % gegen Ender Mobs), Zealot (Verteidigung gegen Ender Mobs), Power Dragon (+30 % gegen Bosse), Barbarian Duke (+25 % Nahkampf), Burning Soul (Attack Speed), Shellwise (kein Rückstoß, du bleibst in Schlagweite), Cinderbat (Magic Find).",
+        "Bossdrops hängen von Magic Find ab, nicht von Looting. RNG Meter zuerst auf Null Atom (für die Vorpal Katana), später auf Judgement Core.",
+        "Minibosses töten (Fähigkeit + schleichen), sie bringen den Boss schneller."
       ],
       "source": {
         "author": "Asxent",
         "title": "The ULTIMATE Enderman Slayer Progression Guide (Ironman)",
         "date": "März 2026",
         "url": "https://www.youtube.com/watch?v=380h8rvoW_U",
-        "note": "Viele Ausrüstungs-Tipps stammen aus diesem Ironman-Guide. Auf normalen Profilen kannst du vieles einfach kaufen.",
+        "note": "Viele Ausrüstungstipps stammen aus diesem Ironman Guide. Auf normalen Profilen kannst du vieles einfach kaufen.",
         "chapters": [
           {"label": "Lohnt es sich? Voraussetzungen", "t": 46},
           {"label": "T1 Voidgloom", "t": 127, "tier": 1},
@@ -253,7 +284,7 @@
           {"label": "T3 Voidgloom", "t": 451, "tier": 3},
           {"label": "Soulflow, Attribute, Vorpal", "t": 699},
           {"label": "T4 Voidgloom", "t": 963, "tier": 4},
-          {"label": "T4-Kampf mit Phase-Skip", "t": 1265}
+          {"label": "T4 Kampf mit Phase Skip", "t": 1265}
         ]
       },
       "abilities": [
@@ -261,54 +292,54 @@
         {"name": "Malevolent Hitshield", "from": 1, "what": "Bei 100 %, ⅔ und ⅓ Leben ein Schild aus 15/30/60/100 Treffern (T1–T4). Jeder Treffer zählt 1, egal wie stark. Ab T3 wird der Boss alle 3 s stärker, solange das Schild steht.", "counter": "Schnell schlagen; Pfeile zählen je 1 (Juju/Terminator machen dabei auch Schaden).", "mod": "„SHIELD BREAK · 56 hits“ unter dem Fadenkreuz + Meldung „SHIELD BREAK!“ / „MELEE / DPS!“.", "ta": "SHIELD"},
         {"name": "Yang Glyphs (Beacons)", "from": 2, "what": "Er hält 2 s einen Beacon und wirft ihn. Nicht zerstört = tödlich. Während das Schild steht, wirft er keine.", "counter": "Auf/neben den Beacon stellen und ihn zerstören.", "mod": "Meldung + Markierung des Beacons."},
         {"name": "Nukekubi Fixations (Köpfe)", "from": 3, "what": "Ab ⅓ Leben erscheinen alle 7–8 s Köpfe; jeder macht Schaden, verdoppelt für jeden weiteren Kopf.", "counter": "Köpfe 0,5 s ansehen und wegschlagen, nicht sammeln lassen.", "mod": "Meldung + Markierung der Köpfe."},
-        {"name": "Broken Heart Radiation (Laser)", "from": 4, "what": "Bei 175 Mio., 105 Mio. und 35 Mio. Leben: 8 s sitzen, dann unverwundbar und 12 Laser über 6 s. Treffer = viel Schaden und weniger Heilung.", "counter": "Über die Strahlen springen (Sprung-Boost der God Potion), nicht zu weit weglaufen.", "mod": "„LASER · 5.2 s“ zählt die Restzeit herunter.", "ta": "LASER"}
+        {"name": "Broken Heart Radiation (Laser)", "from": 4, "what": "Bei 175 Mio., 105 Mio. und 35 Mio. Leben: 8 s sitzen, dann unverwundbar und 12 Laser über 6 s. Treffer = viel Schaden und weniger Heilung.", "counter": "Über die Strahlen springen (Sprungboost der God Potion), nicht zu weit weglaufen.", "mod": "„LASER · 5.2 s“ zählt die Restzeit herunter.", "ta": "LASER"}
       ],
       "tiers": [
         {"tier": 1, "hp": "300.000", "cost": "2.000 Coins", "xp": "5", "unlock": "Sven T4",
-         "steps": ["Endermen im End besiegen.", "15 Treffer fürs Schild, dann Schaden – dreimal.", "Mit den Null Spheres die Voidwalker Katana bauen – sie ist der Anfang der Enderman-Waffen."],
-         "gear": {"weapons": ["Pooch Sword (Silky)", "Voidwalker Katana (aus Null Spheres)"], "armor": ["Mastiff-Rüstung (viel Leben) oder Dragon-Rüstung"], "extra": ["Aspect of the End", "Radiant oder Mana-Flux Power Orb"], "equipment": ["volle Ender-Ausrüstung"], "pets": ["Enderman (Crit Damage, passt zu Mastiff; auch zum schnelleren Spawnen)", "sonst beliebig"], "buffs": ["300–400 Magical Power", "God Potion + Booster Cookie"]},
+         "steps": ["Endermen im End besiegen.", "15 Treffer fürs Schild, dann Schaden, das Ganze dreimal.", "Mit den Null Spheres die Voidwalker Katana bauen, sie ist der Anfang der Enderman Waffen."],
+         "gear": {"weapons": ["Pooch Sword (Silky)", "Voidwalker Katana (aus Null Spheres)"], "armor": ["Mastiff Rüstung (viel Leben) oder Dragon Rüstung"], "extra": ["Aspect of the End", "Radiant oder Mana Flux Power Orb"], "equipment": ["volle Ender Ausrüstung"], "pets": ["Enderman (Crit Damage, passt zu Mastiff; auch zum schnelleren Spawnen)", "sonst beliebig"], "buffs": ["300–400 Magical Power", "God Potion + Booster Cookie"]},
          "phases": [
-           {"name": "Schild 1", "kind": "shield", "weight": 2, "short": "15 Treffer", "what": "Hit-Schild.", "todo": "15× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 1", "kind": "shield", "weight": 2, "short": "15 Treffer", "what": "Hit Schild.", "todo": "15× schlagen.", "ta": "SHIELD"},
            {"name": "Schaden", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Normaler Kampf.", "todo": "Schaden machen."},
-           {"name": "Schild 2", "kind": "shield", "weight": 2, "short": "⅔", "what": "Hit-Schild.", "todo": "15× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 2", "kind": "shield", "weight": 2, "short": "⅔", "what": "Hit Schild.", "todo": "15× schlagen.", "ta": "SHIELD"},
            {"name": "Schaden", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Normaler Kampf.", "todo": "Schaden machen."},
-           {"name": "Schild 3", "kind": "shield", "weight": 2, "short": "⅓", "what": "Hit-Schild.", "todo": "15× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 3", "kind": "shield", "weight": 2, "short": "⅓", "what": "Hit Schild.", "todo": "15× schlagen.", "ta": "SHIELD"},
            {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Fertig machen."}
          ],
          "drops": ["Null Sphere"]},
         {"tier": 2, "hp": "12.000.000", "cost": "7.500 Coins", "xp": "25", "unlock": "Voidgloom T1",
-         "steps": ["30 Treffer pro Schild – Summons (Tank-Zombies) treffen das Schild für dich.", "Ab ½ Leben Beacons – sofort hinstellen und zerstören, sonst stirbst du.", "Power Orb vor dem Spawn setzen."],
-         "gear": {"weapons": ["Voidedge Katana", "Necromancer Sword oder Summoning Ring (Tank-Zombies)"], "armor": ["Mastiff-Rüstung oder 3/4 Necron + Tarantula-Helm (ab Enderman Slayer 4: volle Final Destination)"], "extra": ["Mana-/Overflux Power Orb", "Aspect of the End", "Florid Zombie Sword", "Wand of Restoration (nicht mit Mastiff)"], "equipment": ["volle Ender-Ausrüstung"], "pets": ["Enderman (mind. Epic; auch zum schnelleren Spawnen)", "Lion oder Tiger (mind. Epic)"], "buffs": ["400–500 Magical Power", "Crochet Tiger Plushy (Pet-Item, +35 Attack Speed)", "God Potion + Booster Cookie"]},
+         "steps": ["30 Treffer pro Schild. Summons (Tank Zombies) treffen das Schild für dich.", "Ab ½ Leben Beacons: sofort hinstellen und zerstören, sonst stirbst du.", "Power Orb vor dem Spawn setzen."],
+         "gear": {"weapons": ["Voidedge Katana", "Necromancer Sword oder Summoning Ring (Tank Zombies)"], "armor": ["Mastiff Rüstung oder 3/4 Necron + Tarantula Helm (ab Enderman Slayer 4: volle Final Destination)"], "extra": ["Mana Flux oder Overflux Power Orb", "Aspect of the End", "Florid Zombie Sword", "Wand of Restoration (nicht mit Mastiff)"], "equipment": ["volle Ender Ausrüstung"], "pets": ["Enderman (mind. Epic; auch zum schnelleren Spawnen)", "Lion oder Tiger (mind. Epic)"], "buffs": ["400–500 Magical Power", "Crochet Tiger Plushy (Pet Item, +35 Attack Speed)", "God Potion + Booster Cookie"]},
          "phases": [
-           {"name": "Schild 1", "kind": "shield", "weight": 2, "short": "30 Treffer", "what": "Hit-Schild.", "todo": "30× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 1", "kind": "shield", "weight": 2, "short": "30 Treffer", "what": "Hit Schild.", "todo": "30× schlagen.", "ta": "SHIELD"},
            {"name": "Schaden", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf.", "todo": "Schaden machen."},
-           {"name": "Schild 2", "kind": "shield", "weight": 2, "short": "⅔", "what": "Hit-Schild.", "todo": "30× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 2", "kind": "shield", "weight": 2, "short": "⅔", "what": "Hit Schild.", "todo": "30× schlagen.", "ta": "SHIELD"},
            {"name": "Beacons", "kind": "danger", "weight": 4, "short": "Beacons", "what": "Ab ½ wirft er Beacons.", "todo": "Beacons sofort zerstören, dazwischen Schaden."},
-           {"name": "Schild 3", "kind": "shield", "weight": 2, "short": "⅓", "what": "Hit-Schild.", "todo": "30× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 3", "kind": "shield", "weight": 2, "short": "⅓", "what": "Hit Schild.", "todo": "30× schlagen.", "ta": "SHIELD"},
            {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest + Beacons.", "todo": "Fertig machen."}
          ],
          "drops": ["Summoning Eye", "Endersnake Rune", "Twilight Arrow Poison"]},
         {"tier": 3, "hp": "50.000.000", "cost": "20.000 Coins", "xp": "100", "unlock": "Voidgloom T2",
-         "steps": ["60 Treffer pro Schild – solange das Schild steht, wird er stärker. Summons setzen, Abstand halten.", "Ab ⅔ Beacons, ab ⅓ Köpfe alle 7–8 s – Köpfe ansehen, auf Beacons stellen.", "In der Schaden-Phase schleichen und Soulcry benutzen (Final-Destination-Bonus: +200 % Ferocity gegen Endermen).", "Laut SkyKings ca. 300–400k Schaden pro Treffer."],
-         "gear": {"weapons": ["Vorpal Katana (oder Voidedge mit mehr Magic Power)", "Necromancer Sword (Summons)", "Fire Veil Wand (Zusatzschaden)"], "armor": ["volle Final Destination (10k–15k Kills; Last Stand)"], "extra": ["Wand of Restoration oder Atonement", "Aspect of the End", "Florid Zombie Sword", "Overflux (Budget: Manaflux)"], "equipment": ["volles Molten-Set oder Ender-Ausrüstung"], "pets": ["Enderman (Legendary; auch zum schnelleren Spawnen)", "Lion oder Tiger (Legendary)"], "buffs": ["Soulflow im Soulflow Pile", "God Potion + Booster Cookie"]},
+         "steps": ["60 Treffer pro Schild. Solange das Schild steht, wird er stärker. Summons setzen, Abstand halten.", "Ab ⅔ Beacons, ab ⅓ Köpfe alle 7–8 s: Köpfe ansehen, auf Beacons stellen.", "In der Schadensphase schleichen und Soulcry benutzen (Final Destination Bonus: +200 % Ferocity gegen Endermen).", "Laut SkyKings ca. 300–400k Schaden pro Treffer."],
+         "gear": {"weapons": ["Vorpal Katana (oder Voidedge mit mehr Magic Power)", "Necromancer Sword (Summons)", "Fire Veil Wand (Zusatzschaden)"], "armor": ["volle Final Destination (10k–15k Kills; Last Stand)"], "extra": ["Wand of Restoration oder Atonement", "Aspect of the End", "Florid Zombie Sword", "Overflux (Budget: Manaflux)"], "equipment": ["volles Molten Set oder Ender Ausrüstung"], "pets": ["Enderman (Legendary; auch zum schnelleren Spawnen)", "Lion oder Tiger (Legendary)"], "buffs": ["Soulflow im Soulflow Pile", "God Potion + Booster Cookie"]},
          "phases": [
-           {"name": "Schild 1", "kind": "shield", "weight": 2, "short": "60 Treffer", "what": "Hit-Schild.", "todo": "60× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 1", "kind": "shield", "weight": 2, "short": "60 Treffer", "what": "Hit Schild.", "todo": "60× schlagen.", "ta": "SHIELD"},
            {"name": "Schaden", "kind": "damage", "weight": 4, "short": "Schaden", "what": "Kampf.", "todo": "Schaden machen."},
-           {"name": "Schild 2", "kind": "shield", "weight": 2, "short": "⅔", "what": "Hit-Schild.", "todo": "60× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 2", "kind": "shield", "weight": 2, "short": "⅔", "what": "Hit Schild.", "todo": "60× schlagen.", "ta": "SHIELD"},
            {"name": "Beacons", "kind": "danger", "weight": 4, "short": "Beacons", "what": "Beacons fliegen.", "todo": "Sofort zerstören."},
-           {"name": "Schild 3", "kind": "shield", "weight": 2, "short": "⅓", "what": "Hit-Schild.", "todo": "60× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 3", "kind": "shield", "weight": 2, "short": "⅓", "what": "Hit Schild.", "todo": "60× schlagen.", "ta": "SHIELD"},
            {"name": "Köpfe", "kind": "danger", "weight": 4, "short": "Köpfe", "what": "Beacons + Köpfe.", "todo": "Köpfe ansehen und wegschlagen."}
          ],
          "drops": ["Null Atom", "Transmission Tuner", "Hazmat Enderman", "Big Brain III"]},
         {"tier": 4, "hp": "210.000.000", "cost": "50.000 Coins", "xp": "500", "unlock": "Voidgloom T3",
-         "steps": ["100 Treffer pro Schild.", "Laser bei 175 Mio., 105 Mio. und 35 Mio.: über die Strahlen springen.", "Köpfe nicht sammeln lassen (Schaden verdoppelt sich).", "Phase-Skip: mit ca. 2 Mio. Schaden pro Treffer überspringst du die letzte Phase – spart etwa 30 s pro Boss.", "Am Ende kommt eine Todes-Aura, der du nicht ausweichen kannst – vorher voll heilen.", "Laut SkyKings ca. 800k Schaden pro Treffer ohne FD-Fähigkeit."],
-         "gear": {"weapons": ["Terminator (beste Waffe für Hit-Schilde und Phase-Skip; Fatal Tempo)", "Atomsplit Katana", "Necromancer Sword (Summons)", "Fire Veil Wand", "Florid Zombie Sword (oder Scylla/Hyperion)"], "armor": ["volle Final Destination (15k–25k Kills)"], "extra": ["Wand of Atonement", "Aspect of the End/Void", "Overflux oder Plasmaflux", "Vampire Dentist Relic (optional, Heilung)"], "equipment": ["volle Ender-Ausrüstung (doppelte Werte im End) oder Dungeon-Set; Forum: Molten 2/4, Primordial Belt, Manticore Claw"], "pets": ["Golden Dragon (wichtigster Schadens-Sprung, ca. 1 Mrd. in der Bank)", "Ender Dragon (Legendary)", "Enderman (Legendary/Mythic; auch zum schnelleren Spawnen)"], "buffs": ["God Potion (Sprung-Boost für die Laser)", "ca. 1.000 Magical Power", "Ender Artifact (−20 % Schaden von Endermen)", "Bubblegum (Pet-Item: Power Orb hält doppelt so lange)"]},
+         "steps": ["100 Treffer pro Schild.", "Laser bei 175 Mio., 105 Mio. und 35 Mio.: über die Strahlen springen.", "Köpfe nicht sammeln lassen (Schaden verdoppelt sich).", "Phase Skip: mit ca. 2 Mio. Schaden pro Treffer überspringst du die letzte Phase, das spart etwa 30 s pro Boss.", "Am Ende kommt eine Todesaura, der du nicht ausweichen kannst, also vorher voll heilen.", "Laut SkyKings ca. 800k Schaden pro Treffer ohne FD Fähigkeit."],
+         "gear": {"weapons": ["Terminator (beste Waffe für Hit Schilde und Phase Skip; Fatal Tempo)", "Atomsplit Katana", "Necromancer Sword (Summons)", "Fire Veil Wand", "Florid Zombie Sword (oder Scylla/Hyperion)"], "armor": ["volle Final Destination (15k–25k Kills)"], "extra": ["Wand of Atonement", "Aspect of the End/Void", "Overflux oder Plasmaflux", "Vampire Dentist Relic (optional, Heilung)"], "equipment": ["volle Ender Ausrüstung (doppelte Werte im End) oder Dungeon Set; Forum: Molten 2/4, Primordial Belt, Manticore Claw"], "pets": ["Golden Dragon (wichtigster Schadenssprung, ca. 1 Mrd. in der Bank)", "Ender Dragon (Legendary)", "Enderman (Legendary/Mythic; auch zum schnelleren Spawnen)"], "buffs": ["God Potion (Sprungboost für die Laser)", "ca. 1.000 Magical Power", "Ender Artifact (−20 % Schaden von Endermen)", "Bubblegum (Pet Item: Power Orb hält doppelt so lange)"]},
          "phases": [
-           {"name": "Schild 1", "kind": "shield", "weight": 3, "short": "100 Treffer", "what": "Hit-Schild.", "todo": "100× schlagen, Hit-Waffe in der Hand.", "ta": "SHIELD"},
-           {"name": "Laser 1", "kind": "immune", "weight": 3, "short": "Laser", "what": "Bei 175 Mio.: sitzen, dann 12 Strahlen.", "todo": "Über die Strahlen springen, nah bleiben.", "mistake": "Zu weit weglaufen – dort gibt es auch Schaden.", "mod": "„LASER · 5.2 s“.", "ta": "LASER"},
-           {"name": "Schild 2", "kind": "shield", "weight": 3, "short": "⅔", "what": "Hit-Schild + danach Beacons.", "todo": "100× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 1", "kind": "shield", "weight": 3, "short": "100 Treffer", "what": "Hit Schild.", "todo": "100× schlagen, Hit Waffe in der Hand.", "ta": "SHIELD"},
+           {"name": "Laser 1", "kind": "immune", "weight": 3, "short": "Laser", "what": "Bei 175 Mio.: sitzen, dann 12 Strahlen.", "todo": "Über die Strahlen springen, nah bleiben.", "mistake": "Zu weit weglaufen, dort gibt es auch Schaden.", "mod": "„LASER · 5.2 s“.", "ta": "LASER"},
+           {"name": "Schild 2", "kind": "shield", "weight": 3, "short": "⅔", "what": "Hit Schild + danach Beacons.", "todo": "100× schlagen.", "ta": "SHIELD"},
            {"name": "Laser 2", "kind": "immune", "weight": 3, "short": "Laser", "what": "Bei 105 Mio.", "todo": "Springen.", "ta": "LASER"},
-           {"name": "Schild 3", "kind": "shield", "weight": 3, "short": "⅓", "what": "Hit-Schild, danach Köpfe.", "todo": "100× schlagen.", "ta": "SHIELD"},
+           {"name": "Schild 3", "kind": "shield", "weight": 3, "short": "⅓", "what": "Hit Schild, danach Köpfe.", "todo": "100× schlagen.", "ta": "SHIELD"},
            {"name": "Laser 3", "kind": "immune", "weight": 3, "short": "Laser", "what": "Bei 35 Mio.", "todo": "Springen.", "ta": "LASER"},
            {"name": "Finish", "kind": "damage", "weight": 3, "short": "Finish", "what": "Rest mit Köpfen und Beacons.", "todo": "Köpfe weg, fertig machen."}
          ],
@@ -319,17 +350,17 @@
       "type": "Inferno Demonlord",
       "short": "Inferno",
       "color": "FFB547",
-      "about": "Blaze-Slayer auf der Crimson Isle. Ab T2 kann man ihn nur mit dem passenden Dolch treffen (Attunement). Er teilt sich in die Dämonen Quazii und Typhoeus: auf T1/T2 bei 50 %, auf T3/T4 zweimal (66 % und 33 %).",
+      "about": "Blaze Slayer auf der Crimson Isle. Ab T2 kann man ihn nur mit dem passenden Dolch treffen (Attunement). Er teilt sich in die Dämonen Quazii und Typhoeus: auf T1/T2 bei 50 %, auf T3/T4 zweimal (66 % und 33 %).",
       "general": [
-        "Moody Grappleshot (beim Desperate Engineer am Eingang vom Smoldering Tomb): Blazes per Rechtsklick einfangen – sie hören auf zu fliegen, nehmen doppelten Schaden und lassen sich zu einem Cheese-Spot ziehen.",
-        "Cheese-Spots gegen Feuergruben: mit Re-heated Gummy Polar Bear auf den kleinen Säulen im Smoldering Tomb stehen; ohne Gummy auf die zwei erhöhten Stellen am Eingang vom Smoldering Tomb. Den Boss in der Nähe der Säulen spawnen.",
+        "Moody Grappleshot (beim Desperate Engineer am Eingang vom Smoldering Tomb): Blazes per Rechtsklick einfangen. Sie hören auf zu fliegen, nehmen doppelten Schaden und lassen sich zu einem Cheese Spot ziehen.",
+        "Cheese Spots gegen Feuergruben: mit Re-heated Gummy Polar Bear auf den kleinen Säulen im Smoldering Tomb stehen; ohne Gummy auf die zwei erhöhten Stellen am Eingang vom Smoldering Tomb. Den Boss in der Nähe der Säulen spawnen.",
         "Feuergruben spawnen außerdem nicht unter dir, wenn du: in einem Totenkopf stehst (Etherwarp auf den unteren Block), auf einer halben Stufe oder ganz auf der Ecke eines Blocks.",
-        "Hyperion etwa alle 5 Sekunden einmal benutzen: Wither Impact gibt Schadensreduktion und ein Absorptionsschild – gerade auf T4 sehr wichtig.",
+        "Hyperion etwa alle 5 Sekunden einmal benutzen: Wither Impact gibt Schadensreduktion und ein Absorptionsschild, gerade auf T4 sehr wichtig.",
         "Re-heated Gummy Polar Bear: Blazes greifen dich während des Bosses nicht an, dazu Combat Wisdom. Auf Ironman stattdessen auf Infernal Minions warten.",
-        "Vanquished-Equipment-Set: auf der Crimson Isle −10 % Schaden, ×1,1 Schaden und +10 Vitality – früh holen.",
-        "Nützliche Attribute (Shards): Barbarian Duke X (Warrior), Flare (Blazing), Ghost und Tortoise (True Defense), Power Dragon (Boss-Schaden), Spike (Payback).",
-        "Ab Blaze LVL 6: Pyrochaos + Deathripper Dagger (Deathripper heilt), Alert Flare, Blazetekk Ham Radio – danach braucht man Sorrow Chestplate und Withercloak nicht mehr. Ab LVL 7: SOS Flare.",
-        "Vitality auf Crimson-Rüstung und Ausrüstung hilft beim Heilen.",
+        "Vanquished Equipment Set: auf der Crimson Isle −10 % Schaden, ×1,1 Schaden und +10 Vitality, früh holen.",
+        "Nützliche Attribute (Shards): Barbarian Duke X (Warrior), Flare (Blazing), Ghost und Tortoise (True Defense), Power Dragon (Bossschaden), Spike (Payback).",
+        "Ab Blaze LVL 6: Pyrochaos + Deathripper Dagger (Deathripper heilt), Alert Flare, Blazetekk Ham Radio. Danach braucht man Sorrow Chestplate und Withercloak nicht mehr. Ab LVL 7: SOS Flare.",
+        "Vitality auf Crimson Rüstung und Ausrüstung hilft beim Heilen.",
         "Wisp's Ice-Flavored Water, wenn du zu oft stirbst."
       ],
       "source": {
@@ -337,32 +368,32 @@
         "title": "Complete Blaze Slayer Progression Guide 2026",
         "date": "Oktober 2026",
         "url": "https://www.youtube.com/watch?v=bnfPi9AgDfI",
-        "note": "Ausrüstung, Ablauf und Cheese-Spots in diesem Guide stammen aus dem Video. Im Video siehst du alles im echten Kampf.",
+        "note": "Ausrüstung, Ablauf und Cheese Spots in diesem Guide stammen aus dem Video. Im Video siehst du alles im echten Kampf.",
         "chapters": [
           {"label": "T1 Blaze Slayer", "t": 37, "tier": 1},
           {"label": "T2 Blaze Slayer", "t": 185, "tier": 2},
           {"label": "Attribute (Shards)", "t": 428},
           {"label": "T3 Blaze Slayer", "t": 463, "tier": 3},
-          {"label": "Cheese-Spots erklärt", "t": 583},
+          {"label": "Cheese Spots erklärt", "t": 583},
           {"label": "T4 Blaze Slayer", "t": 789, "tier": 4},
-          {"label": "T4-Kampf mit Cheese-Spot", "t": 990},
-          {"label": "T4 ohne Gummy, T2-Dolche", "t": 1104},
+          {"label": "T4 Kampf mit Cheese Spot", "t": 990},
+          {"label": "T4 ohne Gummy, T2 Dolche", "t": 1104},
           {"label": "Ab Blaze LVL 6", "t": 1266}
         ]
       },
       "abilities": [
         {"name": "Immolate", "from": 1, "what": "True Damage jede Sekunde, je weniger Leben er hat, desto mehr.", "counter": "Heilung, Vitality."},
         {"name": "Demonsplit", "from": 1, "what": "Er teilt sich (T1/T2 bei 50 %, T3/T4 bei 66 % und 33 %): erst Quazii, dann Typhoeus besiegen, danach kommt er zurück. Während der Dämonen gibt es kein Immolate.", "counter": "Quazii zuerst, Typhoeus erst wenn er angreifbar ist. Die Dämonen haben auch ein Attunement. Ab T3 beim Spawn der Dämonen Ragnarok benutzen.", "mod": "Eigene Zeile pro Dämon mit Attunement, Dolch und Treffern.", "ta": "DEMONS"},
-        {"name": "Hellion Shield (Attunement)", "from": 2, "what": "99 % weniger Schaden, außer durch Treffer mit dem Dolch im passenden Modus. Nach 8 Treffern wechselt er: Ashen → Spirit → Auric → Crystal.", "counter": "Dolch-Modus immer passend wechseln (Firedust/Kindlebane: Ashen/Auric, Twilight/Mawdredge: Spirit/Crystal).", "mod": "„SPIRIT · 4 Hits“ unter dem Fadenkreuz."},
-        {"name": "Fire Pillars", "from": 2, "what": "Wirft eine Feuersäule mit Countdown – läuft er ab, gibt es One-Shot True Damage. Auf T3/T4 ab 66 %.", "counter": "Kurz bevor der Countdown abläuft Withercloak benutzen und den Treffer tanken – oder die Säule rechtzeitig zerschlagen (8×, Wisp-Pet hilft).", "mod": "Meldung + Markierung der Säule."},
-        {"name": "DDR Apocalypse (Feuergruben)", "from": 3, "what": "Ab 33 % Feuergruben unter dir, nach 1,5 s brennt es – One-Shot-Gefahr (T4: 2.865 True Damage pro Sekunde).", "counter": "Rausgehen oder die Cheese-Spots nutzen."},
+        {"name": "Hellion Shield (Attunement)", "from": 2, "what": "99 % weniger Schaden, außer durch Treffer mit dem Dolch im passenden Modus. Nach 8 Treffern wechselt er: Ashen → Spirit → Auric → Crystal.", "counter": "Dolchmodus immer passend wechseln (Firedust/Kindlebane: Ashen/Auric, Twilight/Mawdredge: Spirit/Crystal).", "mod": "„SPIRIT · 4 Hits“ unter dem Fadenkreuz."},
+        {"name": "Fire Pillars", "from": 2, "what": "Wirft eine Feuersäule mit Countdown. Läuft er ab, gibt es One Shot True Damage. Auf T3/T4 ab 66 %.", "counter": "Kurz bevor der Countdown abläuft Withercloak benutzen und den Treffer tanken oder die Säule rechtzeitig zerschlagen (8×, Wisp Pet hilft).", "mod": "Meldung + Markierung der Säule."},
+        {"name": "DDR Apocalypse (Feuergruben)", "from": 3, "what": "Ab 33 % Feuergruben unter dir, nach 1,5 s brennt es: One Shot Gefahr (T4: 2.865 True Damage pro Sekunde).", "counter": "Rausgehen oder die Cheese Spots nutzen."},
         {"name": "ROFLcopter (Quazii)", "from": 3, "what": "Drehender Strahl, heilt Quazii um 20 % wenn er dich trifft.", "counter": "Ausweichen."},
         {"name": "Trail of Fire (Typhoeus)", "from": 4, "what": "Feuerspur mit 1.350 True Damage.", "counter": "Nicht durchlaufen."}
       ],
       "tiers": [
         {"tier": 1, "hp": "2.500.000", "cost": "10.000 Coins", "xp": "5", "unlock": "Voidgloom T3",
-         "steps": ["Blazes auf der Crimson Isle besiegen.", "Bei 50 % erst Quazii, dann Typhoeus.", "T1 so lange machen, bis Blaze LVL 2 erreicht ist – das schaltet Firedust und Twilight Dagger frei, die du für T2 brauchst."],
-         "gear": {"weapons": ["Beliebige Nahkampfwaffe (Hyperion oder Spirit Sceptre mit Aurora/Storm ist angenehm)"], "armor": ["Fast alles reicht, z. B. Necron"], "extra": ["Moody Grappleshot", "Wand of Atonement (bei Bedarf)"], "equipment": ["Vanquished-Set"], "pets": ["Kampf-Pet beliebig", "Wisp (zum schnelleren Spawnen)"], "buffs": ["mind. 500 Magical Power"]},
+         "steps": ["Blazes auf der Crimson Isle besiegen.", "Bei 50 % erst Quazii, dann Typhoeus.", "T1 so lange machen, bis Blaze LVL 2 erreicht ist, das schaltet Firedust und Twilight Dagger frei, die du für T2 brauchst."],
+         "gear": {"weapons": ["Beliebige Nahkampfwaffe (Hyperion oder Spirit Sceptre mit Aurora/Storm ist angenehm)"], "armor": ["Fast alles reicht, z. B. Necron"], "extra": ["Moody Grappleshot", "Wand of Atonement (bei Bedarf)"], "equipment": ["Vanquished Set"], "pets": ["Kampf Pet beliebig", "Wisp (zum schnelleren Spawnen)"], "buffs": ["mind. 500 Magical Power"]},
          "phases": [
            {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Schaden", "what": "Kampf.", "todo": "Schaden machen."},
            {"name": "Dämonen", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Quazii, dann Typhoeus.", "todo": "Nacheinander besiegen.", "ta": "DEMONS"},
@@ -370,34 +401,34 @@
          ],
          "drops": ["Derelict Ashe"]},
         {"tier": 2, "hp": "10.000.000", "cost": "25.000 Coins", "xp": "25", "unlock": "Inferno T1",
-         "steps": ["Nur noch passende Dolch-Treffer zählen (Attunement).", "Feuersäule: kurz vor Ablauf des Countdowns Withercloak benutzen und den Treffer tanken."],
-         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger"], "armor": ["Burning Crimson + Warden Helmet (Hot ist das Minimum)"], "extra": ["Withercloak (Pflicht für Säulen)", "Moody Grappleshot", "Wand of Atonement", "Overflux Power Orb", "Hyperion (hilft sehr)"], "equipment": ["Vanquished-Set"], "pets": ["Blaze (Level 100)", "Wisp (zum schnelleren Spawnen)"], "buffs": ["Re-heated Gummy Polar Bear", "mind. 800 Magical Power (Strong oder Silky)", "Wisp's Ice-Flavored Water (bei Bedarf)"]},
+         "steps": ["Nur noch passende Dolchtreffer zählen (Attunement).", "Feuersäule: kurz vor Ablauf des Countdowns Withercloak benutzen und den Treffer tanken."],
+         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger"], "armor": ["Burning Crimson + Warden Helmet (Hot ist das Minimum)"], "extra": ["Withercloak (Pflicht für Säulen)", "Moody Grappleshot", "Wand of Atonement", "Overflux Power Orb", "Hyperion (hilft sehr)"], "equipment": ["Vanquished Set"], "pets": ["Blaze (Level 100)", "Wisp (zum schnelleren Spawnen)"], "buffs": ["Re-heated Gummy Polar Bear", "mind. 800 Magical Power (Strong oder Silky)", "Wisp's Ice-Flavored Water (bei Bedarf)"]},
          "phases": [
-           {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Attunement", "what": "Dolch-Modus folgen, Säulen.", "todo": "Modus wechseln, schlagen."},
+           {"name": "Bis 50 %", "kind": "damage", "weight": 5, "short": "Attunement", "what": "Dolchmodus folgen, Säulen.", "todo": "Modus wechseln, schlagen."},
            {"name": "Dämonen", "kind": "shield", "weight": 5, "short": "Dämonen", "what": "Jeder Dämon hat ein eigenes Schild.", "todo": "Modus pro Dämon beachten.", "ta": "DEMONS"},
            {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Rest.", "todo": "Fertig machen."}
          ],
          "drops": ["Kelvin Inverter", "Mana Disintegrator", "Lavatears Rune", "Scorched Books"]},
         {"tier": 3, "hp": "45.000.000", "cost": "60.000 Coins", "xp": "100", "unlock": "Inferno T2",
-         "steps": ["Feuergruben ab 33 % – Cheese-Spots nutzen.", "Beim Spawn der Dämonen Ragnarok benutzen; Quazii heilt sich mit seinem Strahl – ausweichen.", "T3 so lange machen, bis Blaze LVL 4 erreicht ist – erst die Kindlebane- und Mawdredge-Dolche machen T4 machbar."],
-         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger (ab Blaze LVL 4: Kindlebane + Mawdredge)"], "armor": ["Fiery Crimson + Warden Helmet", "Habanero Tactics IV (sehr empfohlen)"], "extra": ["Ragnarok (Dämonen-Phase)", "Withercloak", "Hyperion", "Wand of Atonement", "Overflux oder Warning Flare", "Moody Grappleshot"], "equipment": ["Vanquished-Set"], "pets": ["Blaze", "Golden Dragon (nur mit 700 Mio.+ in der Bank)", "Wisp (zum schnelleren Spawnen)"], "buffs": ["Re-heated Gummy Polar Bear", "mind. 1.200 Magical Power", "Wisp's Ice-Flavored Water (bei Bedarf)"]},
+         "steps": ["Feuergruben ab 33 %: Cheese Spots nutzen.", "Beim Spawn der Dämonen Ragnarok benutzen; Quazii heilt sich mit seinem Strahl, ausweichen.", "T3 so lange machen, bis Blaze LVL 4 erreicht ist. Erst die Kindlebane und Mawdredge Dolche machen T4 machbar."],
+         "gear": {"weapons": ["Firedust Dagger", "Twilight Dagger (ab Blaze LVL 4: Kindlebane + Mawdredge)"], "armor": ["Fiery Crimson + Warden Helmet", "Habanero Tactics IV (sehr empfohlen)"], "extra": ["Ragnarok (Dämonenphase)", "Withercloak", "Hyperion", "Wand of Atonement", "Overflux oder Warning Flare", "Moody Grappleshot"], "equipment": ["Vanquished Set"], "pets": ["Blaze", "Golden Dragon (nur mit 700 Mio.+ in der Bank)", "Wisp (zum schnelleren Spawnen)"], "buffs": ["Re-heated Gummy Polar Bear", "mind. 1.200 Magical Power", "Wisp's Ice-Flavored Water (bei Bedarf)"]},
          "phases": [
-           {"name": "Bis 66 %", "kind": "damage", "weight": 4, "short": "Attunement", "what": "Dolch-Modus folgen.", "todo": "Modus wechseln, schlagen."},
-           {"name": "Dämonen 1", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Quazii-Strahl heilt ihn.", "todo": "Ragnarok, ausweichen, Modus pro Dämon.", "ta": "DEMONS"},
+           {"name": "Bis 66 %", "kind": "damage", "weight": 4, "short": "Attunement", "what": "Dolchmodus folgen.", "todo": "Modus wechseln, schlagen."},
+           {"name": "Dämonen 1", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Quazii Strahl heilt ihn.", "todo": "Ragnarok, ausweichen, Modus pro Dämon.", "ta": "DEMONS"},
            {"name": "Bis 33 %", "kind": "damage", "weight": 4, "short": "Säulen", "what": "Ab jetzt Feuersäulen.", "todo": "Withercloak kurz vor Ablauf."},
            {"name": "Dämonen 2", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Zweite Teilung.", "todo": "Ragnarok, Modus pro Dämon.", "ta": "DEMONS"},
-           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Feuergruben + viel True Damage.", "todo": "Auf dem Cheese-Spot bleiben, Hyperion spammen."}
+           {"name": "Finish", "kind": "damage", "weight": 4, "short": "Finish", "what": "Feuergruben + viel True Damage.", "todo": "Auf dem Cheese Spot bleiben, Hyperion spammen."}
          ],
          "drops": ["Archfiend Dice", "Scorched Power Crystal", "Smoldering VI"]},
         {"tier": 4, "hp": "150.000.000", "cost": "150.000 Coins", "xp": "500", "unlock": "Inferno T3",
-         "steps": ["Wie T3, aber deutlich mehr Leben und True Damage; Typhoeus hinterlässt eine Feuerspur.", "Ab 33 % konzentrieren: bei der letzten Dämonen-Phase auf die Sorrow Chestplate wechseln – danach macht der Boss enorm viel True Damage.", "Hyperion etwa alle 5 Sekunden einmal benutzen; um die 3.000 Leben halten."],
+         "steps": ["Wie T3, aber deutlich mehr Leben und True Damage; Typhoeus hinterlässt eine Feuerspur.", "Ab 33 % konzentrieren: bei der letzten Dämonenphase auf die Sorrow Chestplate wechseln, danach macht der Boss enorm viel True Damage.", "Hyperion etwa alle 5 Sekunden einmal benutzen; um die 3.000 Leben halten."],
          "gear": {"weapons": ["Kindlebane Dagger", "Mawdredge Dagger (Smoldering V)"], "armor": ["Infernal Crimson (Fiery geht, ist aber deutlich schwächer)", "Habanero Tactics IV Minimum, V besser", "Warden Helmet (später Infernal Crimson Helmet oder Crown of Avarice)", "Sorrow Chestplate zum Wechseln"], "extra": ["Hyperion", "Ragnarok", "Withercloak", "Overflux oder Warning Flare", "Wand of Atonement", "Moody Grappleshot"], "equipment": ["Demonslayer Gauntlet (Pflicht)", "Primordial Belt oder Black Belt", "David's Cloak", "Rift Necklace"], "pets": ["Blaze", "Golden Dragon (Level 200, 700 Mio.+ in der Bank)", "Wisp (max.) zum Spawnen"], "buffs": ["Re-heated Gummy Polar Bear", "1.200+ Magical Power (1.500 gut)", "Wisp's Ice-Flavored Water (bei Bedarf)"]},
          "phases": [
-           {"name": "Bis 66 %", "kind": "damage", "weight": 4, "short": "Attunement", "what": "Dolch-Modus folgen.", "todo": "Modus wechseln.", "mod": "Dolch-Anzeige unter dem Fadenkreuz."},
-           {"name": "Dämonen 1", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Quazii-Strahl, Typhoeus-Feuerspur.", "todo": "Ragnarok, ausweichen, Modus pro Dämon.", "ta": "DEMONS"},
+           {"name": "Bis 66 %", "kind": "damage", "weight": 4, "short": "Attunement", "what": "Dolchmodus folgen.", "todo": "Modus wechseln.", "mod": "Dolchanzeige unter dem Fadenkreuz."},
+           {"name": "Dämonen 1", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Quazii Strahl, Typhoeus Feuerspur.", "todo": "Ragnarok, ausweichen, Modus pro Dämon.", "ta": "DEMONS"},
            {"name": "Bis 33 %", "kind": "damage", "weight": 4, "short": "Säulen", "what": "Feuersäulen.", "todo": "Withercloak kurz vor Ablauf."},
            {"name": "Dämonen 2", "kind": "shield", "weight": 4, "short": "Dämonen", "what": "Letzte Teilung.", "todo": "Auf Sorrow Chestplate wechseln, Ragnarok.", "ta": "DEMONS"},
-           {"name": "Finish", "kind": "damage", "weight": 5, "short": "Finish", "what": "Feuergruben + sehr viel True Damage.", "todo": "Cheese-Spot, Hyperion alle 5 s."}
+           {"name": "Finish", "kind": "damage", "weight": 5, "short": "Finish", "what": "Feuergruben + sehr viel True Damage.", "todo": "Cheese Spot, Hyperion alle 5 s."}
          ],
          "drops": ["Wilson's Engineering Plans", "Subzero Inverter", "High Class Archfiend Dice", "Duplex I", "Fiery Burst Rune"]}
       ]
@@ -406,21 +437,21 @@
       "type": "Riftstalker Bloodfiend",
       "short": "Vampire",
       "color": "FF4D5E",
-      "about": "Vampire-Slayer im Rift (Stillgore Château). Gerechnet wird in Herzen und Motes. Zum Spawnen brauchst du einen Globulate Timecharm. Ab 20 % Leben erledigt ihn der Steak Stake sofort.",
+      "about": "Vampire Slayer im Rift (Stillgore Château). Gerechnet wird in Herzen und Motes. Zum Spawnen brauchst du einen Globulate Timecharm. Ab 20 % Leben erledigt ihn der Steak Stake sofort.",
       "general": [
-        "Montezuma-Pet und Enigma Cloak früh aufwerten (Mana-Regeneration).",
-        "Healing Melon nur benutzen, wenn sie voll heilen kann – sonst fehlt Mana.",
+        "Montezuma Pet und Enigma Cloak früh aufwerten (Manaregeneration).",
+        "Healing Melon nur benutzen, wenn sie voll heilen kann, sonst fehlt Mana.",
         "Impel: lieber Rechtsklick (oder beide) als Linksklick, der kommt bei Ping oft nicht an."
       ],
       "abilities": [
         {"name": "Coagulation", "from": 1, "what": "Zieht dir dauernd Herzen ab (T1 0,5 … T5 1,5 pro Sekunde).", "counter": "Healing Melon, Anti-Bite Scarf."},
-        {"name": "Mania", "from": 1, "what": "26 s immun, roter Kreis mit grünem sicheren Ring. Außerhalb des Kreises Schaden pro Sekunde.", "counter": "Im grünen Ring stehen. Ab T4 kommt dabei auch Twinclaws – gegen den Rückstoß anlaufen, nicht springen.", "mod": "Meldung „MANIA!“."},
+        {"name": "Mania", "from": 1, "what": "26 s immun, roter Kreis mit grünem sicheren Ring. Außerhalb des Kreises Schaden pro Sekunde.", "counter": "Im grünen Ring stehen. Ab T4 kommt dabei auch Twinclaws. Gegen den Rückstoß anlaufen, nicht springen.", "mod": "Meldung „MANIA!“."},
         {"name": "Twinclaws", "from": 2, "what": "Alle 7 s zwei Krallen (vorne/hinten), T2 3 … T5 8 Herzen.", "counter": "Holy Ice ca. 0,5–1 s nachdem die Anzeige startet (80 % weniger Schaden für 1,5 s). Seitlich zum Boss laufen.", "mod": "Meldung „TWINCLAWS!“."},
-        {"name": "Stonewrath", "from": 2, "what": "3 Clotgoyles (je −1 Herz solange sie leben), getötet werden sie zu Kadavern. Dann fliegt er hoch, zielt 2 s auf dich und schlägt ein – Kadaver im Einschlag sind weg. Übrige Kadaver belebt er wieder.", "counter": "Clotgoyles töten, aus dem Ziel laufen, Kadaver in die Explosion locken.", "mod": "Rahmen + „CLOTGOYLES!“, „STONEWRATH!“, „MOVE!“."},
-        {"name": "Impel", "from": 3, "what": "Während Mania steht CLICK UP, CLICK DOWN, JUMP oder SNEAK auf dem Bildschirm – in 2–2,5 s ausführen (T5: 20 Herzen Schaden bei Fehler).", "counter": "Sofort ausführen; Klicks mit Rechtsklick."},
-        {"name": "Killer Spring", "from": 3, "what": "Eine Kerzen-Feder landet in der Nähe. In 15 s durch abwechselnd Links- und Rechtsklick zusammendrücken, sonst sterben alle.", "counter": "Sofort hin und abwechselnd klicken.", "mod": "Meldung + Rahmen + Linie zur Feder."},
+        {"name": "Stonewrath", "from": 2, "what": "3 Clotgoyles (je −1 Herz solange sie leben), getötet werden sie zu Kadavern. Dann fliegt er hoch, zielt 2 s auf dich und schlägt ein. Kadaver im Einschlag sind weg. Übrige Kadaver belebt er wieder.", "counter": "Clotgoyles töten, aus dem Ziel laufen, Kadaver in die Explosion locken.", "mod": "Rahmen + „CLOTGOYLES!“, „STONEWRATH!“, „MOVE!“."},
+        {"name": "Impel", "from": 3, "what": "Während Mania steht CLICK UP, CLICK DOWN, JUMP oder SNEAK auf dem Bildschirm, in 2–2,5 s ausführen (T5: 20 Herzen Schaden bei Fehler).", "counter": "Sofort ausführen; Klicks mit Rechtsklick."},
+        {"name": "Killer Spring", "from": 3, "what": "Eine Kerzenfeder landet in der Nähe. In 15 s durch abwechselnd Linksklick und Rechtsklick zusammendrücken, sonst sterben alle.", "counter": "Sofort hin und abwechselnd klicken.", "mod": "Meldung + Rahmen + Linie zur Feder."},
         {"name": "Blood Ichor", "from": 5, "what": "Ein Ichor erscheint, nach 25 s bist du tot. Twinclaws zerstören ihn.", "counter": "Twinclaws auf den Ichor lenken.", "mod": "Meldung + Rahmen + Linie zum Ichor."},
-        {"name": "Steak Stake", "from": 1, "what": "Ab 20 % Leben (T1 125 … T5 600) tötet der Steak Stake ihn sofort – spart etwa ⅕ des Kampfs.", "counter": "Rechtzeitig auf den Stake wechseln.", "mod": "Meldung „STAKE!“."}
+        {"name": "Steak Stake", "from": 1, "what": "Ab 20 % Leben (T1 125 … T5 600) tötet der Steak Stake ihn sofort, das spart etwa ⅕ des Kampfs.", "counter": "Rechtzeitig auf den Stake wechseln.", "mod": "Meldung „STAKE!“."}
       ],
       "tiers": [
         {"tier": 1, "hp": "625", "cost": "2.000 Motes", "xp": "10", "unlock": "Sven T3",
@@ -433,7 +464,7 @@
          ],
          "drops": ["Coven Seal"]},
         {"tier": 2, "hp": "1.100", "cost": "4.000 Motes", "xp": "25", "unlock": "Vampire T1",
-         "steps": ["Twinclaws alle 7 s – Holy Ice.", "Stonewrath: Clotgoyles töten, aus dem Ziel laufen."],
+         "steps": ["Twinclaws alle 7 s: Holy Ice.", "Stonewrath: Clotgoyles töten, aus dem Ziel laufen."],
          "gear": {"weapons": ["Silver-Laced Karambit", "Steak Stake"], "armor": ["[von euch]"], "extra": ["Holy Ice", "Juicy Healing Melon", "Maddox Batphone"], "equipment": ["Anti-Bite Scarf"], "pets": ["Montezuma"], "buffs": []},
          "phases": [
            {"name": "Kampf", "kind": "damage", "weight": 4, "short": "Twinclaws", "what": "Twinclaws alle 7 s.", "todo": "Holy Ice timen."},
@@ -443,7 +474,7 @@
          ],
          "drops": ["Soultwist Rune", "Bubba Blister", "Quantum III"]},
         {"tier": 3, "hp": "1.800", "cost": "5.000 Motes", "xp": "60", "unlock": "Vampire T2",
-         "steps": ["Mania bei 75 % und 40 %, dabei Impel.", "Nach der zweiten Mania Killer Spring – sofort zusammendrücken."],
+         "steps": ["Mania bei 75 % und 40 %, dabei Impel.", "Nach der zweiten Mania Killer Spring, sofort zusammendrücken."],
          "gear": {"weapons": ["Super Sharp 'n Stabby Steak Stake", "Silver-Laced Karambit"], "armor": ["Leggings of the Coven (später Pflicht)"], "extra": ["Holy Ice", "Juicy Healing Melon", "Re-Heated Gummy Polar Bear (optional)"], "equipment": ["Anti-Bite Scarf"], "pets": ["Montezuma"], "buffs": []},
          "phases": [
            {"name": "Kampf", "kind": "damage", "weight": 3, "short": "Schaden", "what": "Twinclaws.", "todo": "Holy Ice."},
@@ -454,7 +485,7 @@
          ],
          "drops": ["Guardian Lucky Block", "Fang-tastic Chocolate Chip"]},
         {"tier": 4, "hp": "2.400", "cost": "7.000 Motes", "xp": "120", "unlock": "Combat 15, Vampire T3",
-         "steps": ["Twinclaws auch während Mania – nicht springen, gegen den Rückstoß laufen.", "Seitlich zum Boss bewegen gegen Twinclaws.", "Bester Tier zum Farmen des Vampiric Timecharm."],
+         "steps": ["Twinclaws auch während Mania, nicht springen, gegen den Rückstoß laufen.", "Seitlich zum Boss bewegen gegen Twinclaws.", "Bester Tier zum Farmen des Vampiric Timecharm."],
          "gear": {"weapons": ["Silver-Twist Karambit", "Super Sharp 'n Stabby Steak Stake"], "armor": ["Leggings of the Coven"], "extra": ["Holy Ice", "Luscious Healing Melon"], "equipment": ["Anti-Bite Scarf (Mythic)"], "pets": ["Montezuma"], "buffs": []},
          "phases": [
            {"name": "Kampf", "kind": "damage", "weight": 3, "short": "Schaden", "what": "Twinclaws.", "todo": "Holy Ice."},
@@ -465,7 +496,7 @@
          ],
          "drops": ["Unfanged Vampire Part", "McGrubber's Burger", "Guardian Lucky Block"]},
         {"tier": 5, "hp": "3.000", "cost": "10.000 Motes", "xp": "150", "unlock": "Combat 25, Vampire T4",
-         "steps": ["Mania bei 80 %, 60 % und 40 % (15 Herzen bei Fehler).", "Impel öfter und 20 Herzen Schaden – sofort reagieren.", "Blood Ichor: mit Twinclaws zerstören, du hast nur wenige Versuche."],
+         "steps": ["Mania bei 80 %, 60 % und 40 % (15 Herzen bei Fehler).", "Impel öfter und 20 Herzen Schaden, sofort reagieren.", "Blood Ichor: mit Twinclaws zerstören, du hast nur wenige Versuche."],
          "gear": {"weapons": ["Silver-Twist Karambit", "Super Sharp 'n Stabby Steak Stake", "Weirder Tuba"], "armor": ["Leggings of the Coven", "Lively Sepulture Chestplate"], "extra": ["Holy Ice", "Luscious Healing Melon"], "equipment": ["Anti-Bite Scarf (Mythic)", "Vampire Dentist Relic"], "pets": ["Montezuma"], "buffs": ["Strength Elixir (+3 Rift Damage)"]},
          "phases": [
            {"name": "Kampf", "kind": "damage", "weight": 3, "short": "Schaden", "what": "Twinclaws + Ichor.", "todo": "Holy Ice, Ichor mit Twinclaws zerstören."},

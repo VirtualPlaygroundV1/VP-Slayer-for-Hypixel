@@ -246,7 +246,7 @@ public final class RngMeter {
 			} else if (diff < 0 && m.hasGoal()) {
 				// Das Item ist über das Meter gedroppt: Hypixel zieht die benötigte XP ab, der Rest bleibt gespeichert
 				if (SlayerOptions.showChat(SlayerOptions.RNG_ALERT)) {
-					SlayerTracker.chat(Component.literal(Lang.t("RNG-Meter: " + m.goalName + " erhalten! ",
+					SlayerTracker.chat(Component.literal(Lang.t("RNG Meter: " + m.goalName + " erhalten! ",
 									"RNG Meter: " + m.goalName + " obtained! "))
 							.withStyle(ChatFormatting.LIGHT_PURPLE)
 							.append(Component.literal(Lang.t("Verbraucht ", "Used ") + Format.separators(old - xp + gainOrZero(m, cat))
@@ -255,7 +255,7 @@ public final class RngMeter {
 				}
 				if (SlayerOptions.showPopup(SlayerOptions.RNG_ALERT)) {
 					io.github.virtualplaygroundv1.hypixelslayer.client.hud.AlertHud.showImportant(
-							Lang.t("RNG-Meter erhalten!", "RNG meter obtained!"), m.goalName,
+							Lang.t("RNG Meter erhalten!", "RNG meter obtained!"), m.goalName,
 							SlayerOptions.alertColor(SlayerOptions.RNG_ALERT_COLOR, io.github.virtualplaygroundv1.hypixelslayer.client.hud.AlertHud.COLOR_COCOON));
 				}
 			}
@@ -342,7 +342,7 @@ public final class RngMeter {
 			}
 		}
 		if (changed) {
-			debug(type + ": Menü-Stand " + m.goalName + " (" + m.goalId + ") " + m.storedXp + "/" + m.goalNeeded);
+			debug(type + ": Menüstand " + m.goalName + " (" + m.goalId + ") " + m.storedXp + "/" + m.goalNeeded);
 			save();
 		}
 	}
@@ -439,7 +439,7 @@ public final class RngMeter {
 		info.chance = chance;
 		info.minTier = minTier;
 		m.drops.put(name, info);
-		debug("Drop-Chance " + name + ": " + chance + " % ab Tier " + minTier);
+		debug("Drop Chance " + name + ": " + chance + " % ab Tier " + minTier);
 		return true;
 	}
 
@@ -491,7 +491,7 @@ public final class RngMeter {
 		Meter m = meters.computeIfAbsent(type, k -> new Meter());
 		String category = !m.lastCategory.isEmpty() ? m.lastCategory : bestCategory(m);
 		lines.add(Component.empty());
-		lines.add(Component.literal(Lang.t("RNG-Planer", "RNG Planner"))
+		lines.add(Component.literal(Lang.t("RNG Planer", "RNG Planner"))
 				.withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
 				.append(Component.literal(category.isEmpty() ? "" : "  (" + category + ")")
 						.withStyle(s -> s.withBold(false).withColor(ChatFormatting.DARK_GRAY))));
@@ -526,7 +526,7 @@ public final class RngMeter {
 				: (p.gainEstimated() ? "≈ " : "") + Format.separators(p.bosses());
 		rows.add(new String[] {Lang.t("Noch: ", "Left: "), p.bosses() == 1 ? bosses : bosses + Lang.t(" Bosse", " bosses")});
 		rows.add(new String[] {Lang.t("Zeit: ", "Time: "), p.seconds() >= 0 ? "≈ " + hoursMinutes(p.seconds()) : "–"});
-		rows.add(new String[] {Lang.t("Spawn-Kosten: ", "Spawn cost: "), p.cost() >= 0 ? Format.fixedShort(p.cost()) : "–"});
+		rows.add(new String[] {Lang.t("Spawnkosten: ", "Spawn cost: "), p.cost() >= 0 ? Format.fixedShort(p.cost()) : "–"});
 		if (price > 0) rows.add(new String[] {Lang.t("Wert: ", "Value: "), Format.fixedShort(price)});
 		return rows;
 	}

@@ -51,16 +51,16 @@ public final class SlayerHud {
 
 	/** Die verschiebbaren Anzeigen. */
 	public enum Element {
-		HUD("hud", "Slayer-HUD", SlayerOptions.HUD),
-		TIMER("timer", "Boss-Timer", SlayerOptions.BOSS_TIMER),
-		PROFIT("profit", "Profit-Tracker", SlayerOptions.PROFIT_ENABLED),
-		RNG("rng", "RNG-Meter", SlayerOptions.RNG_HUD),
+		HUD("hud", "Slayer HUD", SlayerOptions.HUD),
+		TIMER("timer", "Boss Timer", SlayerOptions.BOSS_TIMER),
+		PROFIT("profit", "Profit Tracker", SlayerOptions.PROFIT_ENABLED),
+		RNG("rng", "RNG Meter", SlayerOptions.RNG_HUD),
 		CARRY("carry", "Carrys", SlayerOptions.CARRY_HUD),
-		BOSS("boss", "Boss-Hilfe", SlayerOptions.BH_PHASE_HUD),
-		GOALS("goals", "Session-Ziele", SlayerOptions.GOALS_HUD),
-		GEAR("gear", "Gear-Check", SlayerOptions.GEAR_HUD),
+		BOSS("boss", "Bosshilfe", SlayerOptions.BH_PHASE_HUD),
+		GOALS("goals", "Session Ziele", SlayerOptions.GOALS_HUD),
+		GEAR("gear", "Gear Check", SlayerOptions.GEAR_HUD),
 		/** Bildschirm-Meldungen (AlertHud): immer da, Größe über die Einstellung "Größe" unter Meldungen. */
-		ALERTS("alerts", "Bildschirm-Meldungen", null);
+		ALERTS("alerts", "Bildschirmmeldungen", null);
 
 		public final String id;
 		public final String displayName;
@@ -134,7 +134,7 @@ public final class SlayerHud {
 		}
 	}
 
-	/** Einstellung "Nur in Slayer-Gebieten": außerhalb (z. B. Hub, Insel) keine Anzeigen. */
+	/** Einstellung "Nur in Slayer Gebieten": außerhalb (z. B. Hub, Insel) keine Anzeigen. */
 	public static boolean visibleHere() {
 		return !SlayerConfig.get(SlayerOptions.HUD_AREA_ONLY) || io.github.virtualplaygroundv1.hypixelslayer.client.profit.SlayerQuestApi.inSlayerArea();
 	}
@@ -315,7 +315,7 @@ public final class SlayerHud {
 	private static List<Row> goalRows(boolean preview) {
 		List<Row> rows = new ArrayList<>();
 		if (preview) {
-			rows.add(Row.title(Lang.t("Session-Ziele", "Session Goals") + " · " + Lang.t("Alle Slayer", "All slayers"), Ui.CYAN));
+			rows.add(Row.title(Lang.t("Session Ziele", "Session Goals") + " · " + Lang.t("Alle Slayer", "All slayers"), Ui.CYAN));
 			rows.add(Row.text(Lang.t("Bosse: ", "Bosses: "), "37 / 100 (37 %) · ~1 h 20 min", SlayerOptions.textColor()));
 			rows.add(Row.bar(0.37));
 			rows.add(Row.text("Profit: ", "18.2M / 50M (36 %) · ~1 h 45 min", SlayerOptions.textColor()));
@@ -325,7 +325,7 @@ public final class SlayerHud {
 		List<io.github.virtualplaygroundv1.hypixelslayer.client.slayer.SessionGoals.Goal> goals =
 				io.github.virtualplaygroundv1.hypixelslayer.client.slayer.SessionGoals.goals();
 		if (goals.isEmpty()) return rows;
-		rows.add(Row.title(Lang.t("Session-Ziele", "Session Goals") + " · "
+		rows.add(Row.title(Lang.t("Session Ziele", "Session Goals") + " · "
 				+ io.github.virtualplaygroundv1.hypixelslayer.client.slayer.SessionGoals.scopeName(), Ui.CYAN));
 		for (io.github.virtualplaygroundv1.hypixelslayer.client.slayer.SessionGoals.Goal g : goals) {
 			rows.add(Row.text(g.label(), g.done() ? g.value() + "  ✔" : g.value(), g.done() ? GREEN : SlayerOptions.textColor()));
@@ -413,14 +413,14 @@ public final class SlayerHud {
 		RngMeter.Meter m = RngMeter.current();
 		if (m == null) return rows;
 		if (!m.hasGoal()) {
-			rows.add(Row.title("RNG-Meter", PINK));
-			rows.add(Row.text("", Lang.t("Kein Item gewählt – RNG-Meter bei Maddox öffnen", "No item selected – open the RNG meter at Maddox"), LABEL));
+			rows.add(Row.title("RNG Meter", PINK));
+			rows.add(Row.text("", Lang.t("Kein Item gewählt, RNG Meter bei Maddox öffnen", "No item selected, open the RNG meter at Maddox"), LABEL));
 			return rows;
 		}
 		RngMeter.Plan p = RngMeter.currentPlan();
 		if (p == null) {
 			rows.add(Row.title("RNG: " + m.goalName, PINK));
-			rows.add(Row.text("", Lang.t("RNG-Meter bei Maddox öffnen, um die benötigte XP zu lesen",
+			rows.add(Row.text("", Lang.t("RNG Meter bei Maddox öffnen, um die benötigte XP zu lesen",
 					"Open the RNG meter at Maddox to read the required XP"), LABEL));
 			return rows;
 		}
@@ -460,7 +460,7 @@ public final class SlayerHud {
 		double cur = SlayerTracker.progressCur(), max = SlayerTracker.progressMax();
 
 		if (SlayerConfig.active(SlayerOptions.HUD_TITLE)) {
-			rows.add(Row.title(boss != null ? boss : "Slayer-Quest", bossColor(boss)));
+			rows.add(Row.title(boss != null ? boss : "Slayer Quest", bossColor(boss)));
 		}
 		if (SlayerConfig.active(SlayerOptions.HUD_STATUS) && status != HudStatus.NONE) {
 			rows.add(statusRow(status));

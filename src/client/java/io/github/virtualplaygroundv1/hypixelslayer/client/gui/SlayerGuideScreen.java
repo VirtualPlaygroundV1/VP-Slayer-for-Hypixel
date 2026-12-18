@@ -30,14 +30,14 @@ public class SlayerGuideScreen extends GuideBase {
 
 	@Override
 	String title() {
-		return "Slayer-Guide";
+		return "Slayer Guide";
 	}
 
 	@Override
 	void topButtons(GuiGraphicsExtractor g, int rightX, int py, int mx, int my) {
 		int x = SlayerPageScreen.drawTopButton(g, font, hotspots, "Coach", rightX, py, mx, my,
 				() -> minecraft.gui.setScreen(new GuideCoachScreen(this, type, tier)));
-		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampf-Zeitleiste", "Fight Timeline"), x - 4, py, mx, my,
+		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampfzeitleiste", "Fight Timeline"), x - 4, py, mx, my,
 				() -> minecraft.gui.setScreen(new GuideTimelineScreen(this, type, tier, -1)));
 	}
 
@@ -153,7 +153,7 @@ public class SlayerGuideScreen extends GuideBase {
 		Ui.box(g, x, y, w, h, 4, 0xFF0F1319, Ui.TILE_BORDER);
 		g.fill(x + 1, y + 3, x + 3, y + h - 3, accent);
 		int cy = y + 8;
-		Ui.draw(g, font, Lang.t("VIDEO-GUIDE · QUELLE", "VIDEO GUIDE · SOURCE"), Ui.SMALL, x + 10, cy, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("VIDEO GUIDE · QUELLE", "VIDEO GUIDE · SOURCE"), Ui.SMALL, x + 10, cy, Ui.CYAN);
 		cy += 10;
 		Ui.drawClipped(g, font, src.title, Ui.SEMIBOLD, x + 10, cy, Ui.TEXT, w - 18);
 		cy += 12;
@@ -178,8 +178,8 @@ public class SlayerGuideScreen extends GuideBase {
 		// Werte
 		String[][] kv = {
 				{Lang.t("Leben", "Health"), t.hp},
-				{Lang.t("Spawn-Kosten", "Spawn cost"), t.cost},
-				{"Slayer-XP", t.xp},
+				{Lang.t("Spawnkosten", "Spawn cost"), t.cost},
+				{"Slayer XP", t.xp},
 				{Lang.t("Freischaltung", "Unlock"), t.unlock}};
 		int colW = (w - 12) / 4;
 		for (int i = 0; i < kv.length; i++) {
@@ -226,17 +226,18 @@ public class SlayerGuideScreen extends GuideBase {
 		Guide.Gear gr = t.gear;
 		Object[][] groups = {
 				{Lang.t("Waffen", "Weapons"), gr.weapons}, {Lang.t("Rüstung", "Armor"), gr.armor},
-				{Lang.t("Extra-Items", "Extra items"), gr.extra}, {Lang.t("Ausrüstung", "Equipment"), gr.equipment},
+				{Lang.t("Extra Items", "Extra items"), gr.extra}, {Lang.t("Ausrüstung", "Equipment"), gr.equipment},
 				{"Pets", gr.pets}, {"Buffs", gr.buffs}};
 		int colW = (w - 10) / 2;
 		int leftY = y, rightY = y;
 		for (int i = 0; i < groups.length; i++) {
 			@SuppressWarnings("unchecked") List<String> items = (List<String>) groups[i][1];
+			if (items == null) continue; // "null" in der JSON = Feld bei diesem Tier ganz ausblenden
 			boolean left = leftY <= rightY;
 			int gx = left ? x : x + colW + 10;
 			int gy = left ? leftY : rightY;
 			gy = heading(g, (String) groups[i][0], gx, gy);
-			if (items == null || items.isEmpty()) gy = para(g, Lang.t("– nichts Besonderes", "– nothing special"), Ui.SMALL, gx, gy, colW, Ui.TEXT_DIM);
+			if (items == null || items.isEmpty()) gy = para(g, Lang.t("nichts Besonderes", "nothing special"), Ui.SMALL, gx, gy, colW, Ui.TEXT_DIM);
 			else for (String it : items) gy = bullet(g, it, gx, gy, colW, Ui.TEXT) + 1;
 			gy += 8;
 			if (left) leftY = gy;
@@ -252,7 +253,7 @@ public class SlayerGuideScreen extends GuideBase {
 		phaseBar(g, t.phases, x, y, w, 20, -1, mx, my,
 				i -> minecraft.gui.setScreen(new GuideTimelineScreen(this, type, tier, i)));
 		y += 26;
-		y = para(g, Lang.t("Klick auf eine Phase öffnet sie in der Kampf-Zeitleiste.", "Click a phase to open it in the fight timeline."),
+		y = para(g, Lang.t("Klick auf eine Phase öffnet sie in der Kampfzeitleiste.", "Click a phase to open it in the fight timeline."),
 				Ui.SMALL, x, y, w, Ui.TEXT_DIM) + 6;
 		for (Guide.Phase p : t.phases) {
 			int c = kindColor(p.kind);
@@ -293,7 +294,7 @@ public class SlayerGuideScreen extends GuideBase {
 			}
 			y += (labels.size() + cols - 1) / cols * 18 + 6;
 		}
-		y = heading(g, Lang.t("Phasen-Skips", "Phase skips"), x, y);
+		y = heading(g, Lang.t("Phasen Skips", "Phase skips"), x, y);
 		y = para(g, Lang.t("Noch keine Skips eingetragen. Sie kommen von erfahrenen Spielern und werden mit der Zeitanalyse der Mod nachgemessen.",
 				"No skips yet. They come from experienced players and are measured with the mod's time analysis."), Ui.SMALL, x, y, w, 0xFFE0A85A);
 		return y;
@@ -303,7 +304,7 @@ public class SlayerGuideScreen extends GuideBase {
 		y = heading(g, Lang.t("Besondere Drops in T", "Notable drops in T") + t.tier, x, y);
 		for (String d : t.drops) y = bullet(g, d, x, y, w, Ui.TEXT) + 1;
 		y += 6;
-		return para(g, Lang.t("Genaue Chancen und deinen Fortschritt zeigen der Profit-Tracker und das Glücks-Meter.",
+		return para(g, Lang.t("Genaue Chancen und deinen Fortschritt zeigen der Profit Tracker und das Glücksmeter.",
 				"Exact chances and your progress are in the profit tracker and the luck meter."), Ui.SMALL, x, y, w, Ui.TEXT_DIM);
 	}
 

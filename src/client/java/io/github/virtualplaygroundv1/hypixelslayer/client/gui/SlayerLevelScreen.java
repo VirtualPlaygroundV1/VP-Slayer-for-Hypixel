@@ -26,12 +26,12 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 
 	@Override
 	protected String title() {
-		return Lang.t("Level-Prognose", "Level Forecast");
+		return Lang.t("Level Prognose", "Level Forecast");
 	}
 
 	@Override
 	protected String hint() {
-		return Lang.t("Bosse, Kosten und Zeit bis zum Level-Up", "Bosses, costs and time until level up");
+		return Lang.t("Bosse, Kosten und Zeit bis zum Level Up", "Bosses, costs and time until level up");
 	}
 
 	@Override
@@ -65,8 +65,8 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 		int h = 26 + 10 + STAT_H + (maxed || !known ? 8 : 24);
 		Ui.box(g, x, y, w, h, 5, 0xFF14223A, Ui.TILE_ACTIVE_BORDER);
 
-		String title = !known ? Lang.t("Slayer-Level unbekannt", "Slayer level unknown")
-				: maxed ? "Slayer-Level " + st.level + " (MAX)" : "Slayer-Level " + st.level + " → " + (st.level + 1);
+		String title = !known ? Lang.t("Slayer Level unbekannt", "Slayer level unknown")
+				: maxed ? "Slayer Level " + st.level + " (MAX)" : "Slayer Level " + st.level + " → " + (st.level + 1);
 		Ui.draw(g, font, title, Ui.SEMIBOLD, x + 8, y + 8, Ui.TEXT);
 		String tierLabel = Lang.t("Rechnung mit Tier ", "Calculated with tier ") + SlayerLevels.roman(tier);
 		Ui.draw(g, font, tierLabel, Ui.SMALL, x + w - 8 - Ui.width(font, tierLabel, Ui.SMALL), y + 9, Ui.TEXT_MUTED);
@@ -88,41 +88,41 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 		int sy = y + 36, gap = 6, fw = (w - 16 - gap * 3) / 4;
 		String category = SlayerLevels.category(s, tier);
 		if (!known) {
-			Ui.draw(g, font, Lang.t("Öffne bei Maddox das Slayer-Menü oder schließe eine Quest ab,",
+			Ui.draw(g, font, Lang.t("Öffne bei Maddox das Slayer Menü oder schließe eine Quest ab,",
 					"Open the slayer menu at Maddox or finish a quest"), Ui.SMALL, x + 8, sy + 2, Ui.TEXT_MUTED);
 			Ui.draw(g, font, Lang.t("dann kennt die Mod dein Level.", "so the mod knows your level."), Ui.SMALL, x + 8, sy + 13, Ui.TEXT_MUTED);
-			Ui.draw(g, font, Lang.t("Der Level-Guide unten gilt trotzdem.", "The level guide below works anyway."), Ui.SMALL, x + 8, sy + 24, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("Der Level Guide unten gilt trotzdem.", "The level guide below works anyway."), Ui.SMALL, x + 8, sy + 24, Ui.TEXT_DIM);
 		} else if (maxed) {
 			boolean[] measured = {false};
 			long per = SlayerLevels.xpPerBoss(s, category, measured);
 			double sec = SlayerLevels.secondsPerBoss(category);
 			statBox(g, x + 8, sy, fw, "Level", st.level + " (MAX)", Lang.t("erreicht", "reached"), GREEN);
-			statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Gesamt-XP", "Total XP"), Format.fixedShort(s.xpFor(s.maxLevel())) + "+",
-					Lang.t("für Max-Level", "for max level"), Ui.TEXT);
+			statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Gesamt XP", "Total XP"), Format.fixedShort(s.xpFor(s.maxLevel())) + "+",
+					Lang.t("für Max Level", "for max level"), Ui.TEXT);
 			statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("XP pro Boss", "XP per boss"), per > 0 ? Format.separators(per) : "–",
 					"Tier " + SlayerLevels.roman(tier) + (measured[0] ? Lang.t(" · gemessen", " · measured") : Lang.t(" · Grundwert", " · base")), Ui.TEXT);
 			statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("XP pro Stunde", "XP per hour"),
-					per > 0 && sec > 0 ? Format.fixedShort(per * 3600 / sec) : "–", Lang.t("aus Profit-Tracker", "from profit tracker"), GOLD);
+					per > 0 && sec > 0 ? Format.fixedShort(per * 3600 / sec) : "–", Lang.t("aus Profit Tracker", "from profit tracker"), GOLD);
 		} else {
 			long xp = st.xpToNext >= 0 ? st.xpToNext : s.xpFor(st.level + 1) - s.xpFor(st.level);
 			Plan p = SlayerLevels.plan(s, category, xp);
 			statBox(g, x + 8, sy, fw, Lang.t("Noch XP", "XP left"), Format.separators(xp),
 					st.xpToNext >= 0 ? Lang.t("bis LVL ", "until LVL ") + (st.level + 1) : Lang.t("ganzes Level (Rest unbekannt)", "full level (rest unknown)"), Ui.TEXT);
-			statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Bosse bis Level-Up", "Bosses to level up"),
+			statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Bosse bis Level Up", "Bosses to level up"),
 					p.bosses() >= 0 ? Format.separators(p.bosses()) : "–",
 					p.xpPerBoss() > 0 ? Format.separators(p.xpPerBoss()) + Lang.t(" XP/Boss", " XP/boss") + (p.measured() ? "" : io.github.virtualplaygroundv1.hypixelslayer.client.slayer.MayorInfo.slayerXpBuff() && !s.type().startsWith("Riftstalker") ? Lang.t(" (Grund + Aatrox)", " (base + Aatrox)") : Lang.t(" (Grund)", " (base)")) : "", Ui.CYAN);
 			long cost = SlayerLevels.spawnCost(s, tier);
-			statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("Spawn-Kosten", "Spawn costs"), p.cost() >= 0 ? Format.fixedShort(p.cost()) : "–",
+			statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("Spawnkosten", "Spawn costs"), p.cost() >= 0 ? Format.fixedShort(p.cost()) : "–",
 					cost > 0 ? Format.fixedShort(cost) + currency(s) + Lang.t(" pro Boss", " per boss") : Lang.t("Tier einmal starten", "start tier once"), GOLD);
 			double sec = SlayerLevels.secondsPerBoss(category);
-			statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("Zeit bis Level-Up", "Time to level up"),
+			statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("Zeit bis Level Up", "Time to level up"),
 					p.seconds() > 0 ? RngMeter.hoursMinutes(p.seconds()) : "–",
 					sec > 0 ? "Ø " + SlayerTracker.seconds(sec) + Lang.t(" pro Boss", " per boss") : Lang.t("noch keine Daten", "no data yet"), GREEN);
 
 			// Bis zum Max-Level
 			long toMax = s.xpFor(s.maxLevel()) - st.totalXp(s);
 			Plan pm = SlayerLevels.plan(s, category, toMax);
-			String line = Lang.t("Bis Max-Level (LVL ", "Until max level (LVL ") + s.maxLevel() + "): " + Format.separators(toMax) + " XP"
+			String line = Lang.t("Bis Max Level (LVL ", "Until max level (LVL ") + s.maxLevel() + "): " + Format.separators(toMax) + " XP"
 					+ (pm.bosses() > 0 ? " · " + Format.separators(pm.bosses()) + Lang.t(" Bosse", " bosses") : "")
 					+ (pm.seconds() > 0 ? " · ≈ " + RngMeter.hoursMinutes(pm.seconds()) : "")
 					+ (pm.cost() > 0 ? " · " + Format.fixedShort(pm.cost()) + currency(s) : "");
@@ -138,7 +138,7 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 		y += 13;
 		int[] col = {x + 4, x + w * 30 / 100, x + w * 48 / 100, x + w * 66 / 100, x + w * 83 / 100, x + w - 4};
 		Ui.draw(g, font, "Tier", Ui.SMALL, col[0], y, Ui.TEXT_MUTED);
-		right(g, Lang.t("Grund-XP", "Base XP"), col[1], y, Ui.TEXT_MUTED);
+		right(g, Lang.t("Grund XP", "Base XP"), col[1], y, Ui.TEXT_MUTED);
 		right(g, Lang.t("Deine XP", "Your XP"), col[2], y, Ui.TEXT_MUTED);
 		right(g, Lang.t("Kosten", "Cost"), col[3], y, Ui.TEXT_MUTED);
 		right(g, Lang.t("Zeit/Boss", "Time/boss"), col[4], y, Ui.TEXT_MUTED);
@@ -154,7 +154,7 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 			double sec = SlayerLevels.secondsPerBoss(category);
 			if (hovered(mx, my, x, y - 1, w, ROW)) {
 				Ui.fillRounded(g, x, y - 2, w, ROW, 2, 0xFF161B23);
-				tooltip = category + "\n" + Lang.t("Grund-XP: ", "Base XP: ") + s.bossXp()[t - 1]
+				tooltip = category + "\n" + Lang.t("Grund XP: ", "Base XP: ") + s.bossXp()[t - 1]
 						+ (measured[0] ? "\n" + Lang.t("Deine gemessene XP: ", "Your measured XP: ") + Format.separators(per) : "")
 						+ (cost > 0 ? "\n" + Lang.t("Kosten pro XP: ", "Cost per XP: ") + String.format(Format.locale(), "%.1f", cost / (double) per) + currency(s) : "");
 			}
@@ -172,7 +172,7 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 	// ------------------------------------------------------------------ Level-Guide
 
 	private int levelGuide(GuiGraphicsExtractor g, Slayer s, State st, int x, int y, int w, int mx, int my) {
-		Ui.draw(g, font, Lang.t("Level-Guide: Bosse pro Level", "Level guide: bosses per level"), Ui.SEMIBOLD, x + 2, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("Level Guide: Bosse pro Level", "Level guide: bosses per level"), Ui.SEMIBOLD, x + 2, y, Ui.CYAN);
 		y += 13;
 		int tiers = s.maxTier();
 		int[] col = new int[3 + tiers];
@@ -213,7 +213,7 @@ public class SlayerLevelScreen extends SlayerPageScreen {
 		}
 		y += 4;
 		for (String line : Ui.wrap(font, Lang.t(
-				"Bosse mit Grund-XP ohne Boni, jeweils vom vorherigen Level aus. Mit Boni wie dem Aatrox-Perk brauchst du weniger. "
+				"Bosse mit Grund XP ohne Boni, jeweils vom vorherigen Level aus. Mit Boni wie dem Aatrox Perk brauchst du weniger. "
 						+ "Fahr über eine Zeile für Zeit und Kosten mit deinen Werten und die Bosse ab Level 0.",
 				"Bosses with base XP without boosts, each from the previous level. With boosts like the Aatrox perk you need fewer. "
 						+ "Hover a row for time and costs with your numbers and the bosses from level 0."), Ui.SMALL, w)) {

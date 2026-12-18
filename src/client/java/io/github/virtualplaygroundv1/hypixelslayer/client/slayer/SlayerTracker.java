@@ -177,7 +177,7 @@ public final class SlayerTracker {
 				// Kommt genau SPAWN_ANIMATION nach dem Start von Hypixels Uhr -> Startzeit präzisieren
 				if (state == State.BOSS_ALIVE && sidebarSlayAt > 0 && now - sidebarSlayAt < 3 * SECOND) {
 					spawnTime = clamp(now - SPAWN_ANIMATION, sidebarSlayAt - SECOND, sidebarSlayAt);
-					if (debug()) HypixelSlayer.LOGGER.info("[Kill-Zeit] Start präzisiert: {} vor 'Slay the boss!'",
+					if (debug()) HypixelSlayer.LOGGER.info("[Killzeit] Start präzisiert: {} vor 'Slay the boss!'",
 							String.format(Locale.GERMAN, "%.2f s", (sidebarSlayAt - spawnTime) / (double) SECOND));
 				} else if (state != State.BOSS_ALIVE) {
 					onBossSpawned(now, false); // Seitenleiste verpasst
@@ -225,7 +225,7 @@ public final class SlayerTracker {
 		lastCocoonTime = 0;
 		progressCur = progressMax = -1;
 		if (SlayerConfig.get(SlayerOptions.CHAT_QUEST_START)) {
-			chat(Component.literal(Lang.t("Slayer-Quest gestartet. Viel Erfolg!", "Slayer quest started. Good luck!")).withStyle(ChatFormatting.GRAY));
+			chat(Component.literal(Lang.t("Slayer Quest gestartet. Viel Erfolg!", "Slayer quest started. Good luck!")).withStyle(ChatFormatting.GRAY));
 		}
 	}
 
@@ -266,18 +266,18 @@ public final class SlayerTracker {
 		if (fromSidebar && cocoonQuest && questStartTime > 0 && now - questStartTime < 5 * SECOND) {
 			spawnTime = questStartTime;
 			sidebarSlayAt = 0; // keine spätere Korrektur über die Spawn-Nachricht
-			if (debug()) HypixelSlayer.LOGGER.info("[Kill-Zeit] Boss aus Cocoon: Start = Quest-Start");
+			if (debug()) HypixelSlayer.LOGGER.info("[Killzeit] Boss aus Cocoon: Start = Quest Start");
 		} else if (!cocoonQuest && questStartTime > 0 && spawnTime > questStartTime) {
 			// Dauer der Mob-Phase (für die gesparte Zeit in der Cocoon-Bilanz)
 			double phase = (spawnTime - questStartTime) / (double) SECOND;
 			if (debug()) {
-				HypixelSlayer.LOGGER.info(String.format(Locale.GERMAN, "[ETA] Mob-Phase %.1f s (erwartet %.1f s)", phase, expectedMobPhase()));
+				HypixelSlayer.LOGGER.info(String.format(Locale.GERMAN, "[ETA] Mob Phase %.1f s (erwartet %.1f s)", phase, expectedMobPhase()));
 			}
 			CocoonStats.onMobPhase(bossName, phase);
 		}
-		if (debug()) HypixelSlayer.LOGGER.info("[Kill-Zeit] Boss-Spawn erkannt ({})", fromSidebar ? "Seitenleiste" : "Chat");
+		if (debug()) HypixelSlayer.LOGGER.info("[Killzeit] Boss Spawn erkannt ({})", fromSidebar ? "Seitenleiste" : "Chat");
 
-		String name = bossName != null ? bossName : Lang.t("Dein Slayer-Boss", "Your slayer boss");
+		String name = bossName != null ? bossName : Lang.t("Dein Slayer Boss", "Your slayer boss");
 		if (SlayerConfig.get(SlayerOptions.CHAT_SPAWN)) {
 			chat(Component.literal(name + Lang.t(" ist gespawnt!", " spawned!")).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
 		}
@@ -294,7 +294,7 @@ public final class SlayerTracker {
 		long now = System.nanoTime();
 
 		double seconds = spawnTime > 0 ? Math.max(0, (deathTime - spawnTime) / (double) SECOND) : -1;
-		if (debug()) HypixelSlayer.LOGGER.info("[Kill-Zeit] {} Boss besiegt, Kill-Zeit {} s", rel(now),
+		if (debug()) HypixelSlayer.LOGGER.info("[Killzeit] {} Boss besiegt, Killzeit {} s", rel(now),
 				String.format(Locale.GERMAN, "%.2f", seconds));
 		lastKillSeconds = seconds;
 		lastQuestSeconds = questStartTime > 0 ? Math.max(0, (deathTime - questStartTime) / (double) SECOND) : -1;
@@ -314,7 +314,7 @@ public final class SlayerTracker {
 		}
 
 		if (SlayerConfig.get(SlayerOptions.CHAT_KILL)) {
-			MutableComponent msg = Component.literal((bossName != null ? bossName : "Slayer-Boss") + Lang.t(" besiegt", " killed"))
+			MutableComponent msg = Component.literal((bossName != null ? bossName : "Slayer Boss") + Lang.t(" besiegt", " killed"))
 					.withStyle(ChatFormatting.GREEN);
 			if (seconds >= 0) {
 				msg.append(Component.literal(" in " + seconds(seconds)).withStyle(ChatFormatting.WHITE));
@@ -377,10 +377,10 @@ public final class SlayerTracker {
 		lastCocoonTime = now;
 		pendingMobCocoonTicks = -1; // Die allgemeine "CAUGHT!"-Meldung gehörte zum Boss
 		long saved = CocoonStats.onCocoon(bossName);
-		// Die Cocoon-Bilanz zählt immer, gemeldet wird nur mit "Slayer-Bosse"
+		// Die Cocoon-Bilanz zählt immer, gemeldet wird nur mit "Slayer Bosse"
 		if (!SlayerConfig.get(SlayerOptions.COCOON_BOSSES)) return;
 		if (SlayerConfig.get(SlayerOptions.CHAT_COCOON)) {
-			MutableComponent msg = Component.literal((bossName != null ? bossName : Lang.t("Dein Slayer-Boss", "Your slayer boss")) + " cocooned! ")
+			MutableComponent msg = Component.literal((bossName != null ? bossName : Lang.t("Dein Slayer Boss", "Your slayer boss")) + " cocooned! ")
 					.withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
 					.append(Component.literal(Lang.t("Die nächste Quest startet direkt mit dem Boss.",
 							"The next quest starts directly with the boss.")).withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY)));
@@ -414,7 +414,7 @@ public final class SlayerTracker {
 
 	private static void onQuestFailed() {
 		if (state != State.IDLE && SlayerConfig.get(SlayerOptions.CHAT_KILL)) {
-			chat(Component.literal(Lang.t("Slayer-Quest fehlgeschlagen.", "Slayer quest failed.")).withStyle(ChatFormatting.RED));
+			chat(Component.literal(Lang.t("Slayer Quest fehlgeschlagen.", "Slayer quest failed.")).withStyle(ChatFormatting.RED));
 		}
 		reset();
 	}
@@ -552,7 +552,7 @@ public final class SlayerTracker {
 			if (text.contains("Spawned by") && text.contains(me)) {
 				bossStandId = entity.getId();
 				lastStandDistanceSqr = entity.distanceToSqr(mc.player);
-				if (debug()) HypixelSlayer.LOGGER.info("[Kill-Zeit] {} Boss-Schild gefunden", rel(System.nanoTime()));
+				if (debug()) HypixelSlayer.LOGGER.info("[Killzeit] {} Bossschild gefunden", rel(System.nanoTime()));
 				break;
 			}
 		}
@@ -620,7 +620,7 @@ public final class SlayerTracker {
 				if (entity instanceof ArmorStand && entity.hasCustomName() && entity.getCustomName() != null) {
 					String name = Sidebar.clean(entity.getCustomName().getString());
 					if (name.contains("Spawned by")) {
-						chat(Component.literal("Boss-Schild gefunden: " + name).withStyle(ChatFormatting.GREEN));
+						chat(Component.literal("Bossschild gefunden: " + name).withStyle(ChatFormatting.GREEN));
 					}
 				}
 			}

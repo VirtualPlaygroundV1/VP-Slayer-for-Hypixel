@@ -47,8 +47,8 @@ public class GearGridScreen extends Screen {
 		boolean backHover = Ui.inside(mx, my, px + 6, py + 5, 16, 16);
 		Ui.draw(g, font, "<", Ui.SEMIBOLD, px + 11, py + 9, backHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		hotspots.add(new Ui.Hotspot(px + 6, py + 5, 16, 16, this::onClose));
-		Ui.draw(g, font, Lang.t("Gear-Raster bearbeiten", "Edit Gear Grid"), Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
-		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Listen-Ansicht", "List View"), px + pw - 28, py, mx, my,
+		Ui.draw(g, font, Lang.t("Gear Raster bearbeiten", "Edit Gear Grid"), Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
+		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Listenansicht", "List View"), px + pw - 28, py, mx, my,
 				() -> minecraft.gui.setScreen(new GearListScreen(parent, type)));
 		boolean closeHover = Ui.inside(mx, my, px + pw - 20, py + 5, 14, 16);
 		Ui.draw(g, font, "x", Ui.SEMIBOLD, px + pw - 16, py + 9, closeHover ? Ui.TEXT : Ui.TEXT_MUTED);
@@ -192,7 +192,7 @@ public class GearGridScreen extends Screen {
 		GearUi.button(g, font, hotspots, Lang.t("Aktuelles Inventar übernehmen", "Take current inventory"), px + 12, fy, false, mx, my,
 				() -> GearList.takeCurrentInventory(type));
 		boolean warn = SlayerConfig.get(SlayerOptions.GEAR_WARN);
-		String wl = Lang.t("Warnung beim Quest-Start", "Warning at quest start");
+		String wl = Lang.t("Warnung beim Quest Start", "Warning at quest start");
 		int tx = px + pw - 12 - 22;
 		Ui.toggle(g, tx, fy + 1, warn, Ui.inside(mx, my, tx, fy, 22, 14));
 		Ui.draw(g, font, wl, Ui.SMALL, tx - 6 - Ui.width(font, wl, Ui.SMALL), fy + 4, Ui.TEXT_MUTED);

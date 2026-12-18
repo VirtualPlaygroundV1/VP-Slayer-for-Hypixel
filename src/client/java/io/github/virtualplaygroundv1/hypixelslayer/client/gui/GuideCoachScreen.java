@@ -25,12 +25,12 @@ public class GuideCoachScreen extends GuideBase {
 
 	@Override
 	String title() {
-		return Lang.t("Slayer-Coach", "Slayer Coach");
+		return Lang.t("Slayer Coach", "Slayer Coach");
 	}
 
 	@Override
 	void topButtons(GuiGraphicsExtractor g, int rightX, int py, int mx, int my) {
-		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampf-Zeitleiste", "Fight Timeline"), rightX, py, mx, my,
+		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampfzeitleiste", "Fight Timeline"), rightX, py, mx, my,
 				() -> minecraft.gui.setScreen(new GuideTimelineScreen(parent, type, tier, -1)));
 	}
 
@@ -49,14 +49,14 @@ public class GuideCoachScreen extends GuideBase {
 		}
 		addGear(out, "weapons", Lang.t("Waffen", "Weapons"), t.gear.weapons);
 		addGear(out, "armor", Lang.t("Rüstung", "Armor"), t.gear.armor);
-		addGear(out, "extra", Lang.t("Extra-Items", "Extra items"), t.gear.extra);
+		addGear(out, "extra", Lang.t("Extra Items", "Extra items"), t.gear.extra);
 		addGear(out, "equipment", Lang.t("Ausrüstung", "Equipment"), t.gear.equipment);
 		addGear(out, "pets", "Pets", t.gear.pets);
 		if (GearList.PET_TYPES.contains(type)) {
 			GearList.PetSlots p = GearList.pets(type);
 			boolean set = p.quest != null && p.boss != null;
-			out.add(new Item("petrule", Lang.t("Pet-Regel eingestellt (Quest + Boss)", "Pet rule set (quest + boss)"), null,
-					set ? Lang.t("Gear-Helfer: gesetzt", "Gear helper: set") : null));
+			out.add(new Item("petrule", Lang.t("Pet Regel eingestellt (Quest + Boss)", "Pet rule set (quest + boss)"), null,
+					set ? Lang.t("Gear Helfer: gesetzt", "Gear helper: set") : null));
 		}
 		addGear(out, "buffs", "Buffs", t.gear.buffs.isEmpty() ? List.of(Lang.t("God Potion, Booster Cookie", "God Potion, Booster Cookie")) : t.gear.buffs);
 		return out;
@@ -115,7 +115,7 @@ public class GuideCoachScreen extends GuideBase {
 		Ui.draw(g, font, big, Ui.HEADING, midX + 8, y + 9, pc);
 		int bx = midX + 14 + Ui.width(font, big, Ui.HEADING);
 		Ui.draw(g, font, Lang.t("Bereit für ", "Ready for ") + s.shortName + " T" + tier + "?", Ui.SEMIBOLD, bx, y + 6, Ui.TEXT);
-		Ui.drawClipped(g, font, done + " / " + list.size() + Lang.t(" abgehakt – klick zum Abhaken", " ticked – click to tick"), Ui.SMALL, bx, y + 19, Ui.TEXT_MUTED, midX + midW - bx - 6);
+		Ui.drawClipped(g, font, done + " / " + list.size() + Lang.t(" abgehakt, klick zum Abhaken", " ticked, click to tick"), Ui.SMALL, bx, y + 19, Ui.TEXT_MUTED, midX + midW - bx - 6);
 		g.fill(midX + 1, y + 32, midX + 1 + Math.round((midW - 2) * pct / 100f), y + 33, pc);
 		int cy = y + 40;
 		for (Item it : list) {
@@ -191,8 +191,8 @@ public class GuideCoachScreen extends GuideBase {
 				}
 			}
 			if (tip == null) tip = p == TimeAnalysis.Phase.IDLE
-					? Lang.t("Der Boss war schlagbar, aber sein Leben fiel nicht – dranbleiben, Waffe/Abstand prüfen.",
-					"The boss was hittable but its health didn't drop – stay on it, check weapon/range.")
+					? Lang.t("Der Boss war schlagbar, aber sein Leben fiel nicht. Dranbleiben, Waffe/Abstand prüfen.",
+					"The boss was hittable but its health didn't drop. Stay on it, check weapon/range.")
 					: Lang.t("Gegenüber deinen schnellsten Kills.", "Compared to your fastest kills.");
 			out.add(new String[] {p.label() + String.format(Locale.GERMAN, ": +%.1f s", d), tip});
 		}

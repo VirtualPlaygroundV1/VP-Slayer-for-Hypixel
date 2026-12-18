@@ -23,7 +23,7 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 
 	@Override
 	protected String title() {
-		return Lang.t("Glücks-Meter", "Luck Meter");
+		return Lang.t("Glücksmeter", "Luck Meter");
 	}
 
 	@Override
@@ -43,8 +43,8 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 		String type = selected.type();
 		RngMeter.Meter meter = RngMeter.meter(type);
 		if (meter == null || meter.drops.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Drop-Chancen noch unbekannt.", "Drop chances not known yet."), Ui.REGULAR, x + 2, y, Ui.TEXT_MUTED);
-			Ui.draw(g, font, Lang.t("Öffne einmal das RNG-Meter dieses Slayers bei Maddox.",
+			Ui.draw(g, font, Lang.t("Drop Chancen noch unbekannt.", "Drop chances not known yet."), Ui.REGULAR, x + 2, y, Ui.TEXT_MUTED);
+			Ui.draw(g, font, Lang.t("Öffne einmal das RNG Meter dieses Slayers bei Maddox.",
 					"Open this slayer's RNG meter at Maddox once."), Ui.SMALL, x + 2, y + 13, Ui.TEXT_DIM);
 			return y + 30;
 		}
@@ -71,7 +71,7 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 		statBox(g, x + 8, sy, fw, Lang.t("Bosse", "Bosses"), Format.separators(t != null ? t.totalBosses() : 0),
 				Lang.t("gezählt", "counted"), Ui.TEXT);
 		statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Seltene Drops", "Rare drops"), Format.separators(sumDrops),
-				sumMeter > 0 ? "+" + sumMeter + Lang.t(" vom RNG-Meter", " from RNG meter") : Lang.t("durch Glück", "by luck"), GOLD);
+				sumMeter > 0 ? "+" + sumMeter + Lang.t(" vom RNG Meter", " from RNG meter") : Lang.t("durch Glück", "by luck"), GOLD);
 		statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("Erwartet", "Expected"), decimal(sumExpected),
 				t != null && t.magicFind > 0 ? Lang.t("inkl. Magic Find", "incl. Magic Find") : Lang.t("ohne Magic Find", "no Magic Find"), Ui.TEXT);
 		double luck = sumExpected > 0 ? (sumDrops / sumExpected - 1) * 100 : Double.NaN;
@@ -86,9 +86,9 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 
 		Ui.draw(g, font, "Item", Ui.SMALL, col[0], y, Ui.TEXT_MUTED);
 		header(g, Lang.t("Chance", "Chance"), col[1], y, mx, my, Lang.t(
-				"Grund-Chance pro Boss laut RNG-Meter-Menü\n(ohne Magic Find)", "Base chance per boss from the RNG meter menu\n(without Magic Find)"));
+				"Grundchance pro Boss laut RNG Meter Menü\n(ohne Magic Find)", "Base chance per boss from the RNG meter menu\n(without Magic Find)"));
 		header(g, "Drops", col[2], y, mx, my, Lang.t(
-				"Deine Drops durch Glück\n\"+1\" = zusätzlich vom RNG-Meter garantiert", "Your drops by luck\n\"+1\" = additionally guaranteed by the RNG meter"));
+				"Deine Drops durch Glück\n\"+1\" = zusätzlich vom RNG Meter garantiert", "Your drops by luck\n\"+1\" = additionally guaranteed by the RNG meter"));
 		header(g, Lang.t("Erwartet", "Expected"), col[3], y, mx, my, Lang.t(
 				"So viele Drops wären bei deiner Anzahl Bosse\nim Durchschnitt zu erwarten", "This many drops would be expected on average\nfor your number of bosses"));
 		header(g, Lang.t("Glück", "Luck"), col[4], y, mx, my, Lang.t(
@@ -109,7 +109,7 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 						+ (per > 0 ? Lang.t("Im Schnitt alle ", "On average every ") + Format.separators(Math.round(per)) + Lang.t(" Bosse", " bosses") + "\n" : "")
 						+ Lang.t("So lange ohne Drop zu bleiben: ", "Chance to stay dry this long: ")
 						+ String.format(Format.locale(), "%.1f %%", r.dryChance() * 100)
-						+ (r.meterDrops() > 0 ? "\n" + r.meterDrops() + Lang.t("x vom RNG-Meter (zählt nicht als Glück)", "x from RNG meter (not counted as luck)") : "");
+						+ (r.meterDrops() > 0 ? "\n" + r.meterDrops() + Lang.t("x vom RNG Meter (zählt nicht als Glück)", "x from RNG meter (not counted as luck)") : "");
 			}
 			Ui.drawClipped(g, font, r.name(), Ui.SMALL, col[0], y, Ui.TEXT, col[1] - col[0] - 46);
 			right(g, chance(r.chance()), col[1], y, Ui.TEXT_MUTED);
@@ -155,7 +155,7 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 							+ "0 % = exactly average · +100 % = twice as many · −50 % = half as many · −100 % = none yet although some were "
 							+ "expected · \"–\" = not enough bosses yet."), "t"});
 			blocks.add(new String[] {Lang.t("So wird gerechnet", "How it is calculated"), "h"});
-			blocks.add(new String[] {Lang.t("1. Chance pro Boss = Chance aus dem RNG-Meter × (1 + Magic Find ÷ 100)",
+			blocks.add(new String[] {Lang.t("1. Chance pro Boss = Chance aus dem RNG Meter × (1 + Magic Find ÷ 100)",
 					"1. Chance per boss = chance from the RNG meter × (1 + Magic Find ÷ 100)"), "f"});
 			blocks.add(new String[] {Lang.t("2. Erwartet = passende Bosse × Chance pro Boss", "2. Expected = eligible bosses × chance per boss"), "f"});
 			blocks.add(new String[] {Lang.t("3. Glück = Drops ÷ Erwartet − 1", "3. Luck = drops ÷ expected − 1"), "f"});
@@ -167,13 +167,13 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 			blocks.add(new String[] {Lang.t("Gut zu wissen", "Good to know"), "h"});
 			blocks.add(new String[] {Lang.t("• Ein Drop zählt einmal, egal wie viele Stück („3x Foul Flesh“ = 1 Drop).",
 					"• A drop counts once, no matter how many items (\"3x Foul Flesh\" = 1 drop)."), "t"});
-			blocks.add(new String[] {Lang.t("• Es zählen nur Bosse ab dem Mindest-Tier des Items.",
+			blocks.add(new String[] {Lang.t("• Es zählen nur Bosse ab dem Mindesttier des Items.",
 					"• Only bosses from the item's minimum tier count."), "t"});
-			blocks.add(new String[] {Lang.t("• Drops vom RNG-Meter sind kein Glück: Sie stehen als „+1“ neben den Drops und beenden nur die Pechsträhne.",
+			blocks.add(new String[] {Lang.t("• Drops vom RNG Meter sind kein Glück: Sie stehen als „+1“ neben den Drops und beenden nur die Pechsträhne.",
 					"• RNG meter drops are not luck: they show as \"+1\" next to the drops and only end the dry streak."), "t"});
 			blocks.add(new String[] {Lang.t("• Am Anfang schwankt der Wert stark. Aussagekräftig wird er erst nach einigen hundert Bossen, bei sehr seltenen Items erst nach Tausenden.",
 					"• The value fluctuates a lot at first. It becomes meaningful after a few hundred bosses, for very rare items only after thousands."), "t"});
-			blocks.add(new String[] {Lang.t("• Der Bonus des RNG-Meters auf das gewählte Item ist nicht eingerechnet, dort ist das Glück etwas zu hoch.",
+			blocks.add(new String[] {Lang.t("• Der Bonus des RNG Meters auf das gewählte Item ist nicht eingerechnet, dort ist das Glück etwas zu hoch.",
 					"• The RNG meter's bonus on the selected item is not included, so luck is slightly too high for it."), "t"});
 			blocks.add(new String[] {Lang.t("• Fahr mit der Maus über eine Spaltenüberschrift oder eine Zeile für mehr Details.",
 					"• Hover a column header or a row for more details."), "t"});
@@ -194,7 +194,7 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 		int h = 20 + (open ? contentH + 6 : 0);
 		boolean headHover = hovered(mx, my, x, y, w, 20);
 		Ui.box(g, x, y, w, h, 5, 0xFF101722, headHover ? Ui.TILE_BORDER_HOVER : 0xFF24344C);
-		Ui.draw(g, font, Lang.t("So funktioniert das Glücks-Meter", "How the luck meter works"), Ui.SEMIBOLD, x + 8, y + 6, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("So funktioniert das Glücksmeter", "How the luck meter works"), Ui.SEMIBOLD, x + 8, y + 6, Ui.CYAN);
 		String toggle = open ? Lang.t("zuklappen", "collapse") : Lang.t("aufklappen", "expand");
 		Ui.draw(g, font, toggle, Ui.SMALL, x + w - 8 - Ui.width(font, toggle, Ui.SMALL), y + 7, headHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		if (headHover) addHotspot(g, x, y, w, 20, mx, my, () -> {

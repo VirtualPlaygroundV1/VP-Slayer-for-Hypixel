@@ -166,7 +166,7 @@ public final class Guide {
 				if (d != null && d.slayers != null) return d;
 			}
 		} catch (Exception e) {
-			HypixelSlayer.LOGGER.warn("Slayer-Guide {} konnte nicht geladen werden: {}", file, e.toString());
+			HypixelSlayer.LOGGER.warn("Slayer Guide {} konnte nicht geladen werden: {}", file, e.toString());
 		}
 		return new Data();
 	}
@@ -191,7 +191,7 @@ public final class Guide {
 					Map<String, Set<String>> m = GSON.fromJson(r, new TypeToken<Map<String, Set<String>>>() {}.getType());
 					if (m != null) checks = new LinkedHashMap<>(m);
 				} catch (Exception e) {
-					HypixelSlayer.LOGGER.warn("Guide-Häkchen konnten nicht geladen werden: {}", e.toString());
+					HypixelSlayer.LOGGER.warn("Guide Häkchen konnten nicht geladen werden: {}", e.toString());
 				}
 			}
 		}
@@ -209,7 +209,7 @@ public final class Guide {
 		try (Writer w = Files.newBufferedWriter(FILE)) {
 			GSON.toJson(checks, w);
 		} catch (Exception e) {
-			HypixelSlayer.LOGGER.warn("Guide-Häkchen konnten nicht gespeichert werden: {}", e.toString());
+			HypixelSlayer.LOGGER.warn("Guide Häkchen konnten nicht gespeichert werden: {}", e.toString());
 		}
 	}
 }

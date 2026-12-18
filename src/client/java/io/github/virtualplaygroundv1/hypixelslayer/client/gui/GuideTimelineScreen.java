@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Slayer-Guide, Unterseite B "Kampf-Zeitleiste": der ganze Kampf als Balken von 100 % bis 0 % Leben, farbig nach Phase.
+ * Slayer-Guide, Unterseite B "Kampfzeitleiste": der ganze Kampf als Balken von 100 % bis 0 % Leben, farbig nach Phase.
  * Klick auf eine Phase zeigt Erklärung, Tipps und deine eigene Zeit in dieser Phase (Zeitanalyse).
  */
 public class GuideTimelineScreen extends GuideBase {
@@ -24,7 +24,7 @@ public class GuideTimelineScreen extends GuideBase {
 	@Override
 	String title() {
 		Guide.Slayer s = slayer();
-		return Lang.t("Kampf-Zeitleiste", "Fight Timeline") + (s != null ? " · " + s.shortName : "");
+		return Lang.t("Kampfzeitleiste", "Fight Timeline") + (s != null ? " · " + s.shortName : "");
 	}
 
 	@Override
@@ -91,7 +91,7 @@ public class GuideTimelineScreen extends GuideBase {
 		ry += 68;
 		Ui.box(g, rightX, ry, rightW, top + ph - 8 - ry, 4, 0x1AFFB547, 0x706B4F1E);
 		Ui.draw(g, font, Lang.t("Skips & Tricks", "Skips & tricks"), Ui.SEMIBOLD, rightX + 7, ry + 6, GOLD);
-		para(g, Lang.t("Noch keine eingetragen – sie kommen von erfahrenen Spielern.", "None yet – they come from experienced players."),
+		para(g, Lang.t("Noch keine eingetragen. Sie kommen von erfahrenen Spielern.", "None yet. They come from experienced players."),
 				Ui.SMALL, rightX + 7, ry + 20, rightW - 14, 0xFFE9D7B5);
 	}
 

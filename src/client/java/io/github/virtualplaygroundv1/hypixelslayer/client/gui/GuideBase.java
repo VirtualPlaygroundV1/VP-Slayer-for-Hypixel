@@ -26,7 +26,7 @@ abstract class GuideBase extends Screen {
 	String hoverText;
 
 	GuideBase(Screen parent, String type, int tier) {
-		super(Component.literal("Slayer-Guide"));
+		super(Component.literal("Slayer Guide"));
 		this.parent = parent;
 		this.type = type != null ? type : Guide.data().slayers.isEmpty() ? "Revenant Horror" : Guide.data().slayers.getFirst().type;
 		Guide.Slayer s = slayer();
@@ -62,7 +62,7 @@ abstract class GuideBase extends Screen {
 	static String kindLabel(String kind) {
 		if (kind == null) return "";
 		return switch (kind) {
-			case "damage" -> Lang.t("Schaden-Phase", "Damage phase");
+			case "damage" -> Lang.t("Schadensphase", "Damage phase");
 			case "shield" -> Lang.t("Schild / Mechanik", "Shield / mechanic");
 			case "immune" -> Lang.t("Boss unverwundbar", "Boss invulnerable");
 			case "danger" -> Lang.t("Gefahr", "Danger");

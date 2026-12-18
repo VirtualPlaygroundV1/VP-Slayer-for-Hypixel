@@ -72,7 +72,7 @@ public final class SessionGoals {
 		startedAt = System.currentTimeMillis();
 		bossesDone = profitDone = levelDone = summaryDone = false;
 		lastGoals = "";
-		SlayerTracker.chat(Component.literal(Lang.t("Session-Ziele zurückgesetzt. Die Session beginnt jetzt neu.",
+		SlayerTracker.chat(Component.literal(Lang.t("Session Ziele zurückgesetzt. Die Session beginnt jetzt neu.",
 				"Session goals reset. The session starts over now.")).withStyle(ChatFormatting.YELLOW));
 	}
 
@@ -168,7 +168,7 @@ public final class SessionGoals {
 			long need = s.xpFor(target);
 			String label = short_(s.type()) + " LVL " + target + ": ";
 			if (cur < 0) {
-				out.add(new Goal(label, Lang.t("Level unbekannt – Maddox-Menü öffnen", "level unknown – open Maddox's menu"), 0, false));
+				out.add(new Goal(label, Lang.t("Level unbekannt, Maddox Menü öffnen", "level unknown, open Maddox's menu"), 0, false));
 			} else {
 				long start = startXp.computeIfAbsent(s.type(), k -> cur);
 				boolean done = cur >= need;

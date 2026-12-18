@@ -45,7 +45,7 @@ public final class SellAssistant {
 		BAZAAR_INSTANT("Bazaar Sofortverkauf", "Bazaar instant sell"),
 		BAZAAR_OFFER("Bazaar Verkaufsangebot", "Bazaar sell offer"),
 		AUCTION("Auktionshaus (BIN)", "Auction house (BIN)"),
-		NPC("NPC-Händler", "NPC merchant");
+		NPC("NPC Händler", "NPC merchant");
 
 		private final String de, en;
 
@@ -153,7 +153,7 @@ public final class SellAssistant {
 				.withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
 				.append(Component.literal(Lang.t(" · nach Steuern", " · after taxes")).withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY))));
 		if (opts.isEmpty()) {
-			lines.add(Component.literal(sb ? Lang.t("Soulbound, kein NPC-Preis", "Soulbound, no NPC price")
+			lines.add(Component.literal(sb ? Lang.t("Soulbound, kein NPC Preis", "Soulbound, no NPC price")
 					: SkyblockItems.onBazaar(id) || SkyblockItems.binsLoaded()
 					? Lang.t("Gerade kein Angebot bekannt", "No offer known right now")
 					: Lang.t("Preise werden noch geladen …", "Prices are still loading …")).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));

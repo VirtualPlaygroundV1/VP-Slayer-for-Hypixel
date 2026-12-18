@@ -11,7 +11,7 @@ import io.github.virtualplaygroundv1.hypixelslayer.client.Lang;
 public enum ItemPriceSource {
 	BAZAAR_INSTANT_BUY("BZ Sell Offer", "BZ Sell Offer"),
 	BAZAAR_INSTANT_SELL("BZ Instant Sell", "BZ Instant Sell"),
-	NPC_SELL("NPC-Verkauf", "NPC Sell");
+	NPC_SELL("NPC Verkauf", "NPC Sell");
 
 	private final String de, en;
 

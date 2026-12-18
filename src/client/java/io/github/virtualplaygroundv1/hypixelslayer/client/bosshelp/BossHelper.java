@@ -284,7 +284,7 @@ public final class BossHelper {
 				b.firstSeen = now;
 				bosses.put(entity.getId(), b);
 				update(mc, entity, b, now);
-				debug("Boss-Schild: '" + text + "' (Timer " + b.timer + " s)");
+				debug("Bossschild: '" + text + "' (Timer " + b.timer + " s)");
 			}
 		}
 		assignOwnBossFallback(mc);
@@ -564,12 +564,12 @@ public final class BossHelper {
 		boolean laser = riding || (b.laser && b.lastRideMs < LASER_HOP_MS && now - b.lastRiding < LASER_GAP_MS);
 		if (laser && !b.laser) {
 			b.laserSince = now;
-			debug("Laser-Phase beginnt (Fahrzeug: " + mob.getVehicle().getClass().getSimpleName() + ")");
+			debug("Laserphase beginnt (Fahrzeug: " + mob.getVehicle().getClass().getSimpleName() + ")");
 			// Schlüssel pro Phase: der Boss hat mehrere Laser-Phasen pro Kampf (früher kam nur die erste)
-			if (on(SlayerOptions.EMAN_LASER)) alert(SlayerOptions.EMAN_LASER_POPUP, "laser" + b.plateId + "_" + now, Lang.t("LASER-PHASE", "LASER PHASE"),
-					Lang.t("Boss unverwundbar – ausweichen", "Boss invulnerable – dodge"), SlayerOptions.alertColor(SlayerOptions.EMAN_LASER_COLOR, 0xC77DFF), true);
+			if (on(SlayerOptions.EMAN_LASER)) alert(SlayerOptions.EMAN_LASER_POPUP, "laser" + b.plateId + "_" + now, Lang.t("LASERPHASE", "LASER PHASE"),
+					Lang.t("Boss unverwundbar, ausweichen", "Boss invulnerable, dodge"), SlayerOptions.alertColor(SlayerOptions.EMAN_LASER_COLOR, 0xC77DFF), true);
 		} else if (!laser && b.laser) {
-			debug("Laser-Phase vorbei nach " + (now - b.laserSince) / 1000.0 + " s (erwarteter langer Ritt " + expectedLongRide() / 1000.0 + " s)");
+			debug("Laserphase vorbei nach " + (now - b.laserSince) / 1000.0 + " s (erwarteter langer Ritt " + expectedLongRide() / 1000.0 + " s)");
 			if (on(SlayerOptions.EMAN_LASER) && b.curHp != 0) alert(SlayerOptions.EMAN_LASER_POPUP, "laserend" + b.plateId + "_" + now, Lang.t("LASER VORBEI!", "LASER OVER!"),
 					Lang.t("Jetzt wieder Schaden machen", "Deal damage again"), SlayerOptions.alertColor(SlayerOptions.EMAN_LASER_COLOR, 0x4ADE80), false);
 		}
@@ -607,13 +607,13 @@ public final class BossHelper {
 					Boss nearest = nearestBoss(mc, e, Type.VOIDGLOOM);
 					thrower = nearest != null ? nearest.plateId : -1;
 					beaconThrower.put(e.getId(), thrower);
-					debug("Beacon geworfen von " + (nearest != null ? nearest.owner : "?") + (thrower == b.plateId ? " (eigener Boss)" : " – ignoriert"));
+					debug("Beacon geworfen von " + (nearest != null ? nearest.owner : "?") + (thrower == b.plateId ? " (eigener Boss)" : ", ignoriert"));
 				}
 				if (thrower != b.plateId) continue;
 				flyingBeacons.add(e.getId());
 				ownBeaconPos.put(e.getId(), e.position());
 				ownBeaconSeen.put(e.getId(), now);
-				if (on(SlayerOptions.EMAN_BEACON)) alert(SlayerOptions.EMAN_BEACON_POPUP, "beaconthrow" + e.getId(), "BEACON!", Lang.t("Beacon fliegt – gleich zerstören", "Beacon incoming – break it"), SlayerOptions.alertColor(SlayerOptions.EMAN_BEACON_COLOR, 0xFF2E4D), true);
+				if (on(SlayerOptions.EMAN_BEACON)) alert(SlayerOptions.EMAN_BEACON_POPUP, "beaconthrow" + e.getId(), "BEACON!", Lang.t("Beacon fliegt, gleich zerstören", "Beacon incoming, break it"), SlayerOptions.alertColor(SlayerOptions.EMAN_BEACON_COLOR, 0xFF2E4D), true);
 				continue;
 			}
 			if (headPhase && head.is(Items.PLAYER_HEAD) && Sidebar.entityText(e).isEmpty()) {
@@ -644,7 +644,7 @@ public final class BossHelper {
 				// Nur Beacons, die dort landen, wo zuletzt ein Beacon deines Bosses flog (fremde Beacons ignorieren)
 				if (!beacons.containsKey(pos) && !nearOwnBeacon(pos)) continue;
 				if (beacons.putIfAbsent(pos, now) == null) {
-					debug("Beacon-Block bei " + pos.toShortString());
+					debug("Beacon Block bei " + pos.toShortString());
 					if (on(SlayerOptions.EMAN_BEACON)) alert(SlayerOptions.EMAN_BEACON_POPUP, "beacon" + pos.asLong(), "BEACON!", Lang.t("Sofort zerstören!", "Break it now!"), SlayerOptions.alertColor(SlayerOptions.EMAN_BEACON_COLOR, 0xFF2E4D), true);
 				}
 			}
@@ -874,7 +874,7 @@ public final class BossHelper {
 		if (boom && !b.boom) {
 			debug("Thermonuclear beginnt");
 			if (on(SlayerOptions.REV_THERMO)) alert(SlayerOptions.REV_THERMO_POPUP, "thermo" + b.plateId + "_" + System.currentTimeMillis() / 1000, "THERMONUCLEAR!",
-					Lang.t("Explosion – weg vom Boss!", "Explosion – get away!"), SlayerOptions.alertColor(SlayerOptions.REV_THERMO_COLOR, 0xFF4D5E), true);
+					Lang.t("Explosion! Weg vom Boss!", "Explosion! Get away!"), SlayerOptions.alertColor(SlayerOptions.REV_THERMO_COLOR, 0xFF4D5E), true);
 		}
 		b.boom = boom;
 		// Gemessen 2026-12-09 (Rev T4): Timer-Schild "ENRAGED 02:13" – nur beim Wechsel melden, nicht alle 10 s erneut
@@ -891,7 +891,7 @@ public final class BossHelper {
 			if (SlayerConfig.active(SlayerOptions.REV_ENRAGE_WARN)) alert(SlayerOptions.REV_ENRAGE_WARN_POPUP, "mad" + b.plateId + "_" + System.currentTimeMillis(),
 					Lang.t("ENRAGE GLEICH!", "ENRAGE SOON!"), Lang.t("Boss macht gleich mehr Schaden", "Boss will deal more damage soon"), SlayerOptions.alertColor(SlayerOptions.REV_ENRAGE_WARN_COLOR, 0xFFB547), true);
 		} else if (!mad && b.mad) {
-			debug("Mad vorbei" + (enraged ? " – Enrage" : ""));
+			debug("Mad vorbei" + (enraged ? ", Enrage" : ""));
 		}
 		b.mad = mad;
 		// TNT: Hypixel nutzt einen Rüstungsständer mit TNT auf dem Kopf (Explosive Assault)
@@ -975,11 +975,11 @@ public final class BossHelper {
 		}
 		boolean prot = pct > 0 || b.stack.contains("Protected") || pups > 0;
 		if (prot && !b.protectedPhase) {
-			debug("Welpen-Phase beginnt (" + pups + " Welpen)");
+			debug("Welpenphase beginnt (" + pups + " Welpen)");
 			if (on(SlayerOptions.SVEN_PUPS)) alert(SlayerOptions.SVEN_PUPS_POPUP, "pups" + b.plateId + "_" + System.currentTimeMillis() / 1000, Lang.t("WELPEN!", "PUPS!"),
-					Lang.t("Welpen töten – Boss geschützt", "Kill the pups – boss protected"), SlayerOptions.alertColor(SlayerOptions.SVEN_PUPS_COLOR, 0xFFB547), true);
+					Lang.t("Welpen töten, Boss geschützt", "Kill the pups, boss protected"), SlayerOptions.alertColor(SlayerOptions.SVEN_PUPS_COLOR, 0xFFB547), true);
 		} else if (!prot && b.protectedPhase) {
-			debug("Welpen-Phase vorbei");
+			debug("Welpenphase vorbei");
 			if (on(SlayerOptions.SVEN_PUPS)) alert(SlayerOptions.SVEN_PUPS_POPUP, "pupsend" + b.plateId + "_" + System.currentTimeMillis() / 1000, Lang.t("WELPEN WEG!", "PUPS GONE!"),
 					Lang.t("Jetzt wieder Schaden machen", "Deal damage again"), SlayerOptions.alertColor(SlayerOptions.SVEN_PUPS_COLOR, 0x4ADE80), false);
 		}
@@ -1025,7 +1025,7 @@ public final class BossHelper {
 			debug(wrong ? "Falscher Chief getötet: Spectrerush, Boss " + pct + " % geschützt" : "Richtiger Chief: Boss verwundbar");
 			if (on(SlayerOptions.SVEN_POSSESSED) && isOwn(b)) {
 				if (wrong) alert(SlayerOptions.SVEN_POSSESSED_POPUP, "wrong" + b.plateId + "_" + now / 3000, Lang.t("FALSCHER CHIEF!", "WRONG CHIEF!"),
-						Lang.t("Spectrerush – Boss " + pct + " % geschützt", "Spectrerush – boss " + pct + "% protected"), SlayerOptions.alertColor(SlayerOptions.SVEN_POSSESSED_COLOR, 0xFF4D5E), true);
+						Lang.t("Spectrerush: Boss " + pct + " % geschützt", "Spectrerush: boss " + pct + "% protected"), SlayerOptions.alertColor(SlayerOptions.SVEN_POSSESSED_COLOR, 0xFF4D5E), true);
 				else alert(SlayerOptions.SVEN_POSSESSED_POPUP, "vuln" + b.plateId + "_" + now / 3000, Lang.t("VERWUNDBAR!", "VULNERABLE!"),
 						Lang.t("Jetzt Schaden auf den Boss", "Damage the boss now"), SlayerOptions.alertColor(SlayerOptions.SVEN_POSSESSED_COLOR, 0x4ADE80), true);
 			}
@@ -1338,13 +1338,13 @@ public final class BossHelper {
 		if (ichorNow && !b.ichorUp) {
 			debug("Blood Ichor erschienen (" + ichors.size() + "), Schild: " + b.stack);
 			if (on(SlayerOptions.VAMP_ICHOR)) alert(SlayerOptions.VAMP_ICHOR_POPUP, "ichor" + b.plateId + "_" + t, "ICHOR!",
-					Lang.t("Ichor ist da – Linie folgen", "Ichor spawned – follow the line"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFF4D5E), true);
+					Lang.t("Ichor ist da, Linie folgen", "Ichor spawned, follow the line"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFF4D5E), true);
 		}
 		b.ichorUp = ichorNow;
 		if (springNow && !b.springUp) {
 			debug("Killer Spring erschienen (" + springs.size() + "), Schild: " + b.stack);
 			if (on(SlayerOptions.VAMP_SPRING)) alert(SlayerOptions.VAMP_SPRING_POPUP, "spring" + b.plateId + "_" + t, "KILLER SPRING!",
-					Lang.t("Spring zerstören – Linie folgen", "Destroy the spring – follow the line"), SlayerOptions.alertColor(SlayerOptions.VAMP_SPRING_COLOR, 0xFFB547), true);
+					Lang.t("Spring zerstören, Linie folgen", "Destroy the spring, follow the line"), SlayerOptions.alertColor(SlayerOptions.VAMP_SPRING_COLOR, 0xFFB547), true);
 		}
 		b.springUp = springNow;
 		// Heilen-Warnung: nur im eigenen Kampf. Im Rift steht das Leben nicht in der Aktionsleiste (Test 2026-12-16: leer),
@@ -1378,7 +1378,7 @@ public final class BossHelper {
 		if (stake && on(SlayerOptions.VAMP_STAKE)) alert(SlayerOptions.VAMP_STAKE_POPUP, "stake" + b.plateId, "STAKE!", Lang.t("Mit dem Steak Stake erledigen", "Finish it with the Steak Stake"), SlayerOptions.alertColor(SlayerOptions.VAMP_STAKE_COLOR, 0xFF4D5E), true);
 		if (up.contains("MANIA")) {
 			if (t - b.maniaSeen > 2_000 && on(SlayerOptions.VAMP_ICHOR))
-				alert(SlayerOptions.VAMP_ICHOR_POPUP, "mania" + b.plateId + "_" + t, "MANIA!", Lang.t("Boss im Rausch – aufpassen", "Boss in mania – careful"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFFB547), true);
+				alert(SlayerOptions.VAMP_ICHOR_POPUP, "mania" + b.plateId + "_" + t, "MANIA!", Lang.t("Boss im Rausch, aufpassen", "Boss in mania, careful"), SlayerOptions.alertColor(SlayerOptions.VAMP_ICHOR_COLOR, 0xFFB547), true);
 			b.maniaSeen = t;
 		}
 	}
@@ -1410,7 +1410,7 @@ public final class BossHelper {
 		if (clotNow && !b.clotUp) {
 			debug("Clotgoyles erschienen (" + clotgoyles.size() + "), Schild: " + b.stack);
 			if (own) alert(SlayerOptions.VAMP_STONEWRATH_POPUP, "clot" + b.plateId + "_" + t, "CLOTGOYLES!",
-					Lang.t("Alle töten – jeder kostet dich ❤", "Kill them all – each drains your ❤"),
+					Lang.t("Alle töten, jeder kostet dich ❤", "Kill them all, each drains your ❤"),
 					SlayerOptions.alertColor(SlayerOptions.VAMP_STONEWRATH_COLOR, 0xC77DFF), true);
 		}
 		b.clotUp = clotNow;
@@ -1436,7 +1436,7 @@ public final class BossHelper {
 		boolean ground = b.stoneGroundY != Double.POSITIVE_INFINITY;
 		if (SlayerConfig.get(SlayerOptions.DEBUG) && mob != null && ground && t - b.lastHeightLog >= 250) {
 			b.lastHeightLog = t;
-			debug("Stonewrath: Boss-Höhe " + String.format(Locale.ROOT, "%+.1f", mob.getY() - b.stoneGroundY)
+			debug("Stonewrath: Bosshöhe " + String.format(Locale.ROOT, "%+.1f", mob.getY() - b.stoneGroundY)
 					+ (b.countdownEnd > 0 ? " (" + (t - b.countdownEnd) + " ms nach Countdown)" : " (Countdown)"));
 		}
 		if (up.contains("STONEWRATH")) return;
@@ -1455,7 +1455,7 @@ public final class BossHelper {
 		if (b.flyStart > 0 && !b.lockAlerted && t - b.flyStart >= 2_000) {
 			b.lockAlerted = true;
 			if (own) alert(SlayerOptions.VAMP_STONEWRATH_POPUP, "lock" + b.plateId + "_" + t, Lang.t("RAUS!", "MOVE!"),
-					Lang.t("Ziel steht fest – raus aus der Explosion", "Target locked – get out of the blast"),
+					Lang.t("Ziel steht fest, raus aus der Explosion", "Target locked, get out of the blast"),
 					SlayerOptions.alertColor(SlayerOptions.VAMP_STONEWRATH_COLOR, 0xB0B0B0), true);
 		}
 		// Höhe noch etwas weiter loggen (Explosion/Landung), dann Phase beenden
@@ -1497,7 +1497,7 @@ public final class BossHelper {
 		if (recentAlerts.containsKey(key)) return;
 		recentAlerts.put(key, System.currentTimeMillis());
 		alertAlways(title, sub, color);
-		if (urgent) debug("Meldung: " + title + " – " + sub);
+		if (urgent) debug("Meldung: " + title + ": " + sub);
 	}
 
 	private static void alertAlways(String title, String sub, int color) {
@@ -1530,7 +1530,7 @@ public final class BossHelper {
 				String phaseLine = null;
 				int phaseColor = 0;
 				if (b.laser && on(SlayerOptions.EMAN_LASER)) {
-					phaseLine = Lang.t("LASER-PHASE · ", "LASER PHASE · ") + laserLeftText(b, now, "%.1f s");
+					phaseLine = Lang.t("LASERPHASE · ", "LASER PHASE · ") + laserLeftText(b, now, "%.1f s");
 					phaseColor = 0xFFC77DFF;
 				} else if (b.laser) {
 					phaseLine = null;
@@ -1574,7 +1574,7 @@ public final class BossHelper {
 				colors.add(0xFFFFB547);
 			}
 			if (b.type == Type.REVENANT && on(SlayerOptions.REV_THERMO) && b.boom) {
-				texts.add(Lang.t("BOOM! – WEG VOM BOSS", "BOOM! – GET AWAY"));
+				texts.add(Lang.t("BOOM! WEG VOM BOSS", "BOOM! GET AWAY"));
 				colors.add(0xFFFF4D5E);
 			}
 			if (b.type == Type.REVENANT && on(SlayerOptions.REV_TNT)) {
@@ -1606,7 +1606,7 @@ public final class BossHelper {
 				colors.add(0xFFFF8A00);
 			}
 			if (b.type == Type.VAMPIRE && on(SlayerOptions.VAMP_TWINCLAWS) && b.stack.toUpperCase(Locale.ROOT).contains("TWINCLAWS")) {
-				texts.add("TWINCLAWS – HOLY ICE");
+				texts.add("TWINCLAWS: HOLY ICE");
 				colors.add(0xFF5EEAD4);
 			}
 		}
@@ -2040,6 +2040,6 @@ public final class BossHelper {
 		}
 		if (!near.isEmpty()) debug("  In der Nähe: " + String.join(" | ", near));
 		if (!beacons.isEmpty()) debug("  Beacons: " + beacons.keySet());
-		if (!eggBlocks.isEmpty()) debug("  Ei-Blöcke: " + eggBlocks);
+		if (!eggBlocks.isEmpty()) debug("  Eiblöcke: " + eggBlocks);
 	}
 }

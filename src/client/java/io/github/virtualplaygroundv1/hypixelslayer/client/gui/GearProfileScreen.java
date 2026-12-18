@@ -76,7 +76,7 @@ public class GearProfileScreen extends Screen {
 			boolean backHover = Ui.inside(mx, my, px + 6, py + 4, 16, 16);
 			Ui.draw(g, font, "<", Ui.SEMIBOLD, px + 11, py + 8, backHover ? Ui.TEXT : Ui.TEXT_MUTED);
 			hotspots.add(new Ui.Hotspot(px + 6, py + 4, 16, 16, this::onClose));
-			Ui.drawCentered(g, font, Lang.t("Der Gear-Helfer braucht eine laufende Welt (Hypixel).", "The gear helper needs a running world (Hypixel)."),
+			Ui.drawCentered(g, font, Lang.t("Der Gear Helfer braucht eine laufende Welt (Hypixel).", "The gear helper needs a running world (Hypixel)."),
 					Ui.REGULAR, px + pw / 2, py + ph / 2 - 4, Ui.TEXT_MUTED, false);
 			return;
 		}
@@ -188,7 +188,7 @@ public class GearProfileScreen extends Screen {
 				boolean hover = GearUi.slot(g, font, sx, sy, ItemStack.EMPTY, GearUi.NONE, false, mx, my);
 				if (eq.isEmpty()) {
 					Ui.drawCentered(g, font, "?", Ui.SMALL, sx + 9, sy + 5, Ui.TEXT_DIM, false);
-					if (hover) hoverText = Lang.t("Ausrüstung unbekannt.\nÖffne einmal das Ausrüstungs-Menü (/equipment).",
+					if (hover) hoverText = Lang.t("Ausrüstung unbekannt.\nÖffne einmal das Ausrüstungsmenü (/equipment).",
 							"Equipment unknown.\nOpen the equipment menu once (/equipment).");
 				}
 				continue;
@@ -260,7 +260,7 @@ public class GearProfileScreen extends Screen {
 	// ------------------------------------------------------------------ Reihe 2
 
 	private void levels(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
-		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Slayer-Level", "Slayer Levels"), null);
+		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Slayer Level", "Slayer Levels"), null);
 		for (SlayerLevels.Slayer s : SlayerLevels.SLAYERS) {
 			SlayerLevels.State st = SlayerLevels.state(s.type());
 			boolean sel = s.type().equals(type);
@@ -294,7 +294,7 @@ public class GearProfileScreen extends Screen {
 		List<GearList.Entry> list = GearList.list(type);
 		int have = GearList.Check.presentCount(type);
 		String shortName = type.split(" ")[0];
-		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Gear-Liste · ", "Gear list · ") + shortName,
+		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Gear Liste · ", "Gear list · ") + shortName,
 				list.isEmpty() ? null : have + " / " + list.size());
 		if (list.isEmpty()) {
 			List<String> lines = Ui.wrap(font, Lang.t("Noch keine Liste für diesen Slayer. Leg sie unter \"Liste bearbeiten\" an.",
@@ -433,7 +433,7 @@ public class GearProfileScreen extends Screen {
 
 	private void actions(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
 		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Öffnen", "Open"), null);
-		String[] labels = {Lang.t("Kill-Zeiten", "Kill times"), Lang.t("Historie", "History"), Lang.t("Einstellungen", "Settings")};
+		String[] labels = {Lang.t("Killzeiten", "Kill times"), Lang.t("Historie", "History"), Lang.t("Einstellungen", "Settings")};
 		Runnable[] acts = {
 				() -> minecraft.gui.setScreen(new SlayerKillStatsScreen(this)),
 				() -> minecraft.gui.setScreen(new SlayerHistoryScreen(this)),

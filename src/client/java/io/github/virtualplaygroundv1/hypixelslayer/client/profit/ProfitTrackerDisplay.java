@@ -105,7 +105,7 @@ public final class ProfitTrackerDisplay {
 
 		Line title = new Line();
 		title.style = Ui.SEMIBOLD;
-		title.cells.add(Cell.of(category + " Profit-Tracker", SlayerHud.bossColor(category)));
+		title.cells.add(Cell.of(category + " Profit Tracker", SlayerHud.bossColor(category)));
 		if (vamp) title.cells.add(Cell.of(motes ? " (Motes)" : " (Coins)", motes ? AQUA : GOLD));
 		lines.add(title);
 		lines.add(separator());
@@ -135,11 +135,11 @@ public final class ProfitTrackerDisplay {
 		// ---------- Spawn-Kosten und Bosse
 		long spawnCost = data.slayerSpawnCost;
 		Line cost = new Line();
-		cost.cells.add(Cell.of(Lang.t("Spawn-Kosten: ", "Slayer Spawn Costs: "), GRAY));
+		cost.cells.add(Cell.of(Lang.t("Spawnkosten: ", "Slayer Spawn Costs: "), GRAY));
 		cost.cells.add(Cell.of(Format.fixedShort(spawnCost) + (vamp ? " Motes" : ""), RED));
 		String paid = Format.fixedShort(spawnCost) + (vamp ? " Motes" : "");
 		cost.tooltip = new ArrayList<>(Lang.german()
-				? List.of("§7Du hast insgesamt §c" + paid + " §7bezahlt,", "§7um die Slayer-Quests zu starten.")
+				? List.of("§7Du hast insgesamt §c" + paid + " §7bezahlt,", "§7um die Slayer Quests zu starten.")
 				: List.of("§7You paid §c" + paid + " §7in total", "§7for starting the slayer quests."));
 		if (vamp && !motes) cost.tooltip.add(Lang.t("§7Werden nicht vom Profit in Coins abgezogen.", "§7Not subtracted from the profit in coins."));
 		lines.add(cost);
@@ -163,12 +163,12 @@ public final class ProfitTrackerDisplay {
 				bank.cells.add(Cell.of(showSession ? Lang.t("Bank (Session): ", "Bank (session): ") : Lang.t("Bank (heute): ", "Bank (today): "), GRAY));
 				bank.cells.add(Cell.of(Format.fixedShort(used) + (limit > 0 ? " / " + Format.fixedShort(limit) : ""),
 						frac >= 1 ? RED : frac >= 0.8 ? GOLD : GREEN));
-				bank.tooltip = List.of(Lang.t("§fBank-Wächter", "§fBank guard"), "",
+				bank.tooltip = List.of(Lang.t("§fBankwächter", "§fBank guard"), "",
 						Lang.t("§7Diese Session: §e", "§7This session: §e") + Format.fixedShort(session)
 								+ (sessionLimit > 0 ? " §7/ " + Format.fixedShort(sessionLimit) : "") + " §7(" + BankGuard.sessionQuests() + " Quests)",
 						Lang.t("§7Heute: §e", "§7Today: §e") + Format.fixedShort(todayCoins) + (dayLimit > 0 ? " §7/ " + Format.fixedShort(dayLimit) : ""),
 						Lang.t("§7Letzte 7 Tage: §e", "§7Last 7 days: §e") + Format.fixedShort(BankGuard.lastDays(7, null)),
-						"", Lang.t("§7Nur Abbuchungen von Auto-Slayer von der Bank.", "§7Only auto-slayer withdrawals from the bank."));
+						"", Lang.t("§7Nur Abbuchungen von Auto Slayer von der Bank.", "§7Only auto slayer withdrawals from the bank."));
 				lines.add(bank);
 			}
 		}
@@ -186,7 +186,7 @@ public final class ProfitTrackerDisplay {
 			usedLine.tooltip = List.of("§f" + SkyblockItems.displayName(id), "",
 					Lang.t("§7Verbraucht: §e", "§7Used: §e") + Format.separators(used),
 					Lang.t("§7Preis pro Stück: §6", "§7Price each: §6") + Format.fixedShort(pricePer) + " §7(" + priceSource.sellName() + ")",
-					Lang.t("§7Wird wie die Spawn-Kosten vom Profit abgezogen.", "§7Subtracted from the profit like the spawn costs."));
+					Lang.t("§7Wird wie die Spawnkosten vom Profit abgezogen.", "§7Subtracted from the profit like the spawn costs."));
 			lines.add(usedLine);
 			profit -= loss;
 		}
@@ -220,7 +220,7 @@ public final class ProfitTrackerDisplay {
 			List<String> tips = new ArrayList<>();
 			int afk = SlayerConfig.getInt(SlayerOptions.PROFIT_AFK_TIMEOUT);
 			tips.add(Lang.t("§7Aktive Zeit: §b", "§7Active time: §b") + Format.time(duration));
-			tips.add(Lang.t("§7Pausiert automatisch nach " + afk + " s ohne Änderung (AFK-Timer).",
+			tips.add(Lang.t("§7Pausiert automatisch nach " + afk + " s ohne Änderung (AFK Timer).",
 					"§7Pauses automatically after " + afk + " s without changes (AFK timeout)."));
 			uptime.tooltip = tips;
 			lines.add(uptime);
@@ -233,7 +233,7 @@ public final class ProfitTrackerDisplay {
 				Line reset = new Line();
 				reset.cells.add(Cell.of(Lang.t("Session beenden!", "End session!"), RED));
 				reset.tooltip = Lang.german()
-						? List.of("§cBeendet die aktuelle Session", "§cdes " + category + " Profit-Trackers", "§cund speichert sie in der Profit-Historie.")
+						? List.of("§cBeendet die aktuelle Session", "§cdes " + category + " Profit Trackers", "§cund speichert sie in der Profit Historie.")
 						: List.of("§cEnds the current session", "§cof the " + category + " Profit Tracker", "§cand saves it to the profit history.");
 				reset.click = (b, c, s) -> {
 					if (b == 0) SlayerProfitTracker.resetSession();
@@ -246,7 +246,7 @@ public final class ProfitTrackerDisplay {
 						paused ? GREEN : RED));
 				String col = paused ? "§a" : "§c";
 				pause.tooltip = Lang.german()
-						? List.of(col + (paused ? "Setzt" : "Pausiert") + " die aktuelle Session", col + "des " + category + " Profit-Trackers" + (paused ? " fort." : "."))
+						? List.of(col + (paused ? "Setzt" : "Pausiert") + " die aktuelle Session", col + "des " + category + " Profit Trackers" + (paused ? " fort." : "."))
 						: List.of(col + "This will " + (paused ? "resume" : "pause") + " your", col + "current session of", col + category + " Profit Tracker");
 				pause.click = (b, c, s) -> {
 					if (b != 0) return;
@@ -265,7 +265,7 @@ public final class ProfitTrackerDisplay {
 		long displayAmount = coin ? item.timesGained : item.totalAmount;
 		boolean hidden = item.hidden;
 		boolean newDrop = System.currentTimeMillis() - item.lastTimeUpdated < RECENT_DROP && SlayerConfig.get(SlayerOptions.PROFIT_RECENT_DROPS);
-		String name = coin ? Lang.t("Mob-Kill-Coins", "Mob Kill Coins") : SkyblockItems.displayName(id);
+		String name = coin ? Lang.t("Mob Kill Coins", "Mob Kill Coins") : SkyblockItems.displayName(id);
 
 		Line line = new Line();
 		line.itemRow = true;
@@ -359,7 +359,7 @@ public final class ProfitTrackerDisplay {
 		profitLine.tooltip = tips;
 		profitLine.click = (b, c, shift) -> {
 			if (b != 0) return;
-			String line = category + " Profit-Tracker: " + text;
+			String line = category + " Profit Tracker: " + text;
 			StringBuilder full = new StringBuilder(line);
 			for (int i = 0; i < Math.min(2, stats.size()); i++) full.append("\n ").append(stats.get(i).replaceAll("§.", ""));
 			copy(shift ? full.toString() : line, "Profit");
@@ -385,7 +385,7 @@ public final class ProfitTrackerDisplay {
 					Lang.t("§eShift + Klick: mit Statistik kopieren!", "§eShift Click to include stats in this tooltip!"));
 			ph.click = (b, c, shift) -> {
 				if (b != 0) return;
-				String line = category + " Profit-Tracker: " + perHourText;
+				String line = category + " Profit Tracker: " + perHourText;
 				copy(shift ? line + "\nUptime: " + Format.time(snap.duration()) : line, Lang.t("Profit pro Stunde", "profit per hour"));
 			};
 			lines.add(ph);
@@ -399,7 +399,7 @@ public final class ProfitTrackerDisplay {
 		line.cells.add(Cell.of("[" + current + "]", AQUA));
 		line.tooltip = Lang.german()
 				? List.of("§eKlicken zum Wechseln!", "§bRechtsklick: zurück", "§8Mausrad geht auch!")
-				: List.of("§eClick to switch " + label + "!", "§bRight-click to go backwards!", "§8You can also mouse scroll!");
+				: List.of("§eClick to switch " + label + "!", "§bRight click to go backwards!", "§8You can also mouse scroll!");
 		line.click = (b, c, s) -> select.accept(Math.floorMod(index + (b == 1 ? -1 : 1), count));
 		line.scroll = dir -> select.accept(Math.floorMod(index + (dir > 0 ? -1 : 1), count));
 		return line;
