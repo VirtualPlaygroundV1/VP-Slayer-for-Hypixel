@@ -58,7 +58,8 @@ public class GuideCoachScreen extends GuideBase {
 			out.add(new Item("petrule", Lang.t("Pet Regel eingestellt (Quest + Boss)", "Pet rule set (quest + boss)"), null,
 					set ? Lang.t("Gear Helfer: gesetzt", "Gear helper: set") : null));
 		}
-		addGear(out, "buffs", "Buffs", t.gear.buffs.isEmpty() ? List.of(Lang.t("God Potion, Booster Cookie", "God Potion, Booster Cookie")) : t.gear.buffs);
+		// null = im Guide bewusst ausgeblendet (z. B. Vampire T1 bis T4), dann auch im Coach keine Buffs
+		addGear(out, "buffs", "Buffs", t.gear.buffs == null ? null : t.gear.buffs.isEmpty() ? List.of(Lang.t("God Potion, Booster Cookie", "God Potion, Booster Cookie")) : t.gear.buffs);
 		return out;
 	}
 
