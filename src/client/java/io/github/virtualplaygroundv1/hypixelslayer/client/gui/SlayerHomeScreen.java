@@ -26,7 +26,7 @@ public class SlayerHomeScreen extends Screen {
 	}
 
 	public SlayerHomeScreen(Screen parent) {
-		super(Component.literal("Hypixel Slayer"));
+		super(Component.literal("VP Slayer for Hypixel"));
 		this.parent = parent;
 	}
 
@@ -74,7 +74,7 @@ public class SlayerHomeScreen extends Screen {
 		int textMax = px + pw - 24 - tx;
 		// Hinweis: Die große Titelschrift wird oberhalb ihrer y-Position gezeichnet, daher der größere Abstand.
 		Ui.drawSpaced(g, font, "HYPIXEL SKYBLOCK · SLAYER", Ui.SEMIBOLD, tx, py + 9, Ui.CYAN, 1);
-		Ui.drawClipped(g, font, "Hypixel Slayer", Ui.TITLE, tx, py + 29, Ui.TEXT, textMax);
+		Ui.drawClipped(g, font, "VP Slayer for Hypixel", Ui.TITLE, tx, py + 29, Ui.TEXT, textMax);
 		Ui.drawClipped(g, font, Lang.t("Tracker, Overlays und Hilfen für deine Slayer Quests.", "Trackers, overlays and helpers for your slayer quests."),
 				Ui.REGULAR, tx, py + 43, 0xFFC9D1DB, textMax);
 
@@ -153,7 +153,7 @@ public class SlayerHomeScreen extends Screen {
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerSellScreen(this)));
 
 		// Fußzeile
-		String footer = "Hypixel Slayer " + HypixelSlayerClient.version() + " · Fabric";
+		String footer = "VP Slayer for Hypixel " + HypixelSlayerClient.version() + " · Fabric";
 		Ui.draw(g, font, footer, Ui.SMALL, px + (pw - Ui.width(font, footer, Ui.SMALL)) / 2, py + ph - 14, Ui.TEXT_DIM);
 	}
 

@@ -1,12 +1,12 @@
-<img src="docs/icon.png" alt="Hypixel Slayer icon" width="96" align="right">
+<img src="docs/icon.png" alt="VP Slayer for Hypixel icon" width="96" align="right">
 
-# Hypixel Slayer
+# VP Slayer for Hypixel
 
 **An all-in-one companion for Slayer on Hypixel SkyBlock.** It helps you during the boss fight, tracks every kill and every
 coin, and keeps a full history of your grinding. Everything is set up in an in-game GUI, so you never need a command.
 The mod is available in English and German.
 
-![Home screen of Hypixel Slayer](docs/screenshots/home.png)
+![Home screen of VP Slayer for Hypixel](docs/screenshots/home.png)
 
 ## Highlights
 
@@ -100,13 +100,13 @@ not at all, every popup has its own text colour, and every sound the mod plays h
 ## Download
 
 - **[Modrinth](https://modrinth.com/mod/hypixel-slayer)** (recommended): the Modrinth app installs updates for you.
-- **[GitHub Releases](https://github.com/VirtualPlaygroundV1/HypixelSlayer/releases)**: the same jar file to download
+- **[GitHub Releases](https://github.com/VirtualPlaygroundV1/VP-Slayer-for-Hypixel/releases)**: the same jar file to download
   yourself. Put it in your `mods` folder together with Fabric API.
 
 | Minecraft | Version |
 |---|---|
-| 26.2 | [1.0.1](https://github.com/VirtualPlaygroundV1/HypixelSlayer/releases/tag/v1.0.1) |
-| 26.3 | [1.0.2-beta](https://github.com/VirtualPlaygroundV1/HypixelSlayer/releases/tag/v1.0.2-beta) (same features, beta for the new Minecraft version) |
+| 26.2 | [1.0.1](https://github.com/VirtualPlaygroundV1/VP-Slayer-for-Hypixel/releases/tag/v1.0.1) |
+| 26.3 | [1.0.2-beta](https://github.com/VirtualPlaygroundV1/VP-Slayer-for-Hypixel/releases/tag/v1.0.2-beta) (same features, beta for the new Minecraft version) |
 
 ## Requirements
 
@@ -120,9 +120,9 @@ not at all, every popup has its own text colour, and every sound the mod plays h
 
 Pick whichever way you like:
 - type `/slayer` in chat
-- press a key of your choice: set it under *Options → Controls → Key Binds → Hypixel Slayer → Open menu*
+- press a key of your choice: set it under *Options → Controls → Key Binds → VP Slayer for Hypixel → Open menu*
   (no key is set by default, so it never clashes with other mods)
-- with Mod Menu: *Mods → Hypixel Slayer → Configure*
+- with Mod Menu: *Mods → VP Slayer for Hypixel → Configure*
 
 ## Online services
 
@@ -145,7 +145,7 @@ add `modrinth_mods_dir=<path to your mods folder>` to your own `~/.gradle/gradle
 
 ## License
 
-Hypixel Slayer is licensed under the **GNU Lesser General Public License v2.1** (see [LICENSE](LICENSE)).
+VP Slayer for Hypixel is licensed under the **GNU Lesser General Public License v2.1** (see [LICENSE](LICENSE)).
 
 ## Credits and third-party code
 

@@ -58,7 +58,7 @@ public class SlayerHistoryScreen extends Screen {
 	private int maxScroll = 0;
 
 	public SlayerHistoryScreen(Screen parent) {
-		super(Component.literal("Hypixel Slayer"));
+		super(Component.literal("VP Slayer for Hypixel"));
 		this.parent = parent;
 		// Mit dem aktuell gespielten Slayer starten
 		String current = SlayerProfitTracker.category();

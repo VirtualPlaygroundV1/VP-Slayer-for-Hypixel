@@ -75,7 +75,7 @@ public class SlayerCarryScreen extends Screen {
 	private long confirmUntil = 0;
 
 	public SlayerCarryScreen(Screen parent) {
-		super(Component.literal("Hypixel Slayer"));
+		super(Component.literal("VP Slayer for Hypixel"));
 		this.parent = parent;
 	}
 
