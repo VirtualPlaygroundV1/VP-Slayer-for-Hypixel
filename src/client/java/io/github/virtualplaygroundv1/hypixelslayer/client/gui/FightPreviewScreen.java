@@ -1,6 +1,10 @@
 package io.github.virtualplaygroundv1.hypixelslayer.client.gui;
 
 import io.github.virtualplaygroundv1.hypixelslayer.client.Lang;
+import io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightScripts.Fight;
+import io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightScripts.Kind;
+import io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightScripts.Mark;
+import io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightScripts.Seg;
 import io.github.virtualplaygroundv1.hypixelslayer.client.guide.Guide;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
@@ -13,73 +17,31 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
- * PROTOTYP "Kampfvorschau": ein Slayer Kampf als animierte Nachstellung im Menü (zuerst nur Voidgloom T4).
- * Der Boss ist ein Enderman Modell, das nur zum Zeichnen auf dem Client erzeugt wird (nie in der Welt, kein Paket an den Server).
- * Effekte (Hit Schild, Laser, Beacons, Köpfe) werden als 2D Grafik darüber gezeichnet. Unten eine Zeitleiste mit Abspielen,
- * Pause, Tempo und Springen per Klick; rechts die passenden Texte aus dem Guide.
+ * PROTOTYP "Kampfvorschau": ein Slayer Kampf als animierte Nachstellung im Menü (Kino). Bosse und Effekte nach den
+ * Drehbüchern in {@link FightScripts}. Die Modelle werden nur zum Zeichnen auf dem Client erzeugt (nie in der Welt).
+ * Unten Zeitleiste mit Abspielen, Pause, Tempo und Springen; rechts die Texte aus dem Guide; Knopf "In der Welt ansehen".
  */
 public class FightPreviewScreen extends GuideBase {
-	private static final int PINK = 0xFFFF6FD8, LASER = 0xFFE040FB, BEACON_CYAN = 0xFF6FF3FF, HP_RED = 0xFFFF4D5E;
-
-	/** Ablauftyp eines Abschnitts. */
-	enum Kind { SPAWN, SHIELD, DAMAGE, LASER, BEACON, HEADS, FINISH }
-
-	/** Ein Abschnitt des Drehbuchs. */
-	record Seg(Kind kind, float dur, int guidePhase, String phaseKind, String nameDe, String nameEn,
-			   String textDe, String textEn, float hpFrom, float hpTo, int hits) {
-		String name() { return Lang.t(nameDe, nameEn); }
-		String text() { return Lang.t(textDe, textEn); }
-	}
-
-	/** Drehbuch Voidgloom Seraph IV (210 Mio. Leben). Zeiten sind verkürzt, die Reihenfolge stimmt. */
-	static final List<Seg> VOID_T4 = List.of(
-			new Seg(Kind.SPAWN, 2.5f, 0, "damage", "Boss erscheint", "Boss spawns",
-					"Der Voidgloom Seraph erscheint mit 210 Mio. Leben.", "The Voidgloom Seraph spawns with 210M health.", 210, 210, 0),
-			new Seg(Kind.SHIELD, 6f, 0, "shield", "Hit Schild 1", "Hit shield 1",
-					"Sofort ein Hit Schild: 100 Treffer, egal wie stark. Schnell schlagen, Terminator oder Hit Waffe in der Hand.",
-					"Right away a hit shield: 100 hits, no matter how strong. Hit fast, Terminator or hit weapon in hand.", 210, 210, 100),
-			new Seg(Kind.DAMAGE, 4f, 0, "damage", "Schaden", "Damage",
-					"Schild weg: jetzt zählt Schaden. Bis 175 Mio. vollen Schaden machen.", "Shield is down: now damage counts. Full damage until 175M.", 210, 175, 0),
-			new Seg(Kind.LASER, 9f, 1, "immune", "Laser 1", "Laser 1",
-					"Bei 175 Mio. setzt er sich (in echt 8 s, hier verkürzt), dann ist er unverwundbar und schießt 12 Laser über 6 s. Über die Strahlen springen und nah bleiben.",
-					"At 175M it sits down (8 s in game, shortened here), then it's invulnerable and fires 12 lasers over 6 s. Jump over the beams and stay close.", 175, 175, 0),
-			new Seg(Kind.DAMAGE, 3.5f, 2, "damage", "Schaden", "Damage",
-					"Nach dem Laser wieder Schaden machen, bis ⅔ Leben (140 Mio.).", "After the laser deal damage again until ⅔ health (140M).", 175, 140, 0),
-			new Seg(Kind.SHIELD, 5f, 2, "shield", "Hit Schild 2", "Hit shield 2",
-					"Bei ⅔ wieder 100 Treffer. Während das Schild steht, wirft er keine Beacons.", "At ⅔ again 100 hits. While the shield is up it throws no beacons.", 140, 140, 100),
-			new Seg(Kind.BEACON, 7f, 2, "danger", "Beacon", "Beacon",
-					"Er hält 2 s einen Beacon und wirft ihn. Sofort hinlaufen und zerstören, sonst ist er tödlich.",
-					"It holds a beacon for 2 s and throws it. Run there right away and break it, otherwise it's deadly.", 140, 105, 0),
-			new Seg(Kind.LASER, 8f, 3, "immune", "Laser 2", "Laser 2",
-					"Bei 105 Mio. der zweite Laser. Wieder springen.", "At 105M the second laser. Jump again.", 105, 105, 0),
-			new Seg(Kind.DAMAGE, 3.5f, 4, "damage", "Schaden", "Damage",
-					"Schaden bis ⅓ Leben (70 Mio.).", "Damage until ⅓ health (70M).", 105, 70, 0),
-			new Seg(Kind.SHIELD, 5f, 4, "shield", "Hit Schild 3", "Hit shield 3",
-					"Das letzte Hit Schild bei ⅓.", "The last hit shield at ⅓.", 70, 70, 100),
-			new Seg(Kind.HEADS, 7f, 4, "danger", "Köpfe", "Heads",
-					"Ab ⅓ kommen alle 7 bis 8 s Köpfe. Jeden kurz ansehen und wegschlagen, nicht sammeln lassen: der Schaden verdoppelt sich mit jedem Kopf.",
-					"From ⅓ heads come every 7 to 8 s. Look at each one briefly and hit it away, don't let them stack: the damage doubles with every head.", 70, 35, 0),
-			new Seg(Kind.LASER, 8f, 5, "immune", "Laser 3", "Laser 3",
-					"Bei 35 Mio. der letzte Laser.", "At 35M the last laser.", 35, 35, 0),
-			new Seg(Kind.FINISH, 6f, 6, "damage", "Finish", "Finish",
-					"Rest Leben runter. Am Ende kommt eine Todesaura, der du nicht ausweichen kannst, also vorher voll heilen.",
-					"Take off the rest. At the end comes a death aura you can't dodge, so heal up fully before.", 35, 0, 0));
+	private static final int PINK = 0xFFFF6FD8, LASER = 0xFFE040FB, BEACON_CYAN = 0xFF6FF3FF, HP_RED = 0xFFFF4D5E,
+			BOOM = 0xFFFF8A3D, WEB = 0xFFE8E8E8, EGG = 0xFFB9C46A;
+	/** Vorschau Modelle im Menü: eigene negative IDs (die Boss Markierung fragt die ID ab). */
+	private static final int GUI_ID = -424_200;
 
 	private float time = 0f, speed = 1f;
 	private boolean playing = true, draggingBar = false;
 	private long lastNanos = 0L;
-	private Entity boss;
+	private final Map<String, Entity> models = new HashMap<>();
 	private int barX, barY, barW, barH;
 
 	public FightPreviewScreen(Screen parent, String type, int tier) {
@@ -88,14 +50,8 @@ public class FightPreviewScreen extends GuideBase {
 		FightPreviewWorld.stop(false);
 	}
 
-	private List<Seg> script() {
-		return "Voidgloom Seraph".equals(type) && tier == 4 ? VOID_T4 : null;
-	}
-
-	private float total(List<Seg> s) {
-		float t = 0;
-		for (Seg g : s) t += g.dur();
-		return t;
+	private Fight fight() {
+		return FightScripts.find(type, tier);
 	}
 
 	@Override
@@ -113,6 +69,7 @@ public class FightPreviewScreen extends GuideBase {
 	@Override
 	void onSlayerChanged() {
 		time = 0;
+		playing = true;
 	}
 
 	// ------------------------------------------------------------------ Aufbau
@@ -125,29 +82,33 @@ public class FightPreviewScreen extends GuideBase {
 		y += 22;
 		Ui.draw(g, font, Lang.t("Stufe", "Tier"), Ui.SMALL, x, y + 3, Ui.TEXT_MUTED);
 		int tw = tierPills(g, x + 32, y, mx, my);
-		String proto = Lang.t("PROTOTYP · nachgestellt, Zeiten verkürzt", "PROTOTYPE · re-enacted, times shortened");
-		Ui.draw(g, font, proto, Ui.SMALL, x + 32 + tw + 10, y + 3, GOLD);
+		Ui.draw(g, font, Lang.t("PROTOTYP · nachgestellt, Zeiten verkürzt", "PROTOTYPE · re-enacted, times shortened"), Ui.SMALL, x + 32 + tw + 10, y + 3, GOLD);
 		y += 22;
 
-		List<Seg> script = script();
-		if (script == null) {
-			y = para(g, Lang.t("Für diesen Slayer und diese Stufe gibt es noch keine Kampfvorschau. Der Prototyp zeigt Voidgloom T4.",
-					"There is no fight preview for this slayer and tier yet. The prototype shows Voidgloom T4."), Ui.REGULAR, x, y + 6, w, Ui.TEXT_MUTED);
-			int bw = Ui.width(font, Lang.t("Voidgloom T4 ansehen", "Watch Voidgloom T4"), Ui.SMALL) + 16;
-			boolean hover = Ui.inside(mx, my, x, y + 8, bw, 16);
-			Ui.box(g, x, y + 8, bw, 16, 4, hover ? Ui.TILE_ACTIVE_HOVER : Ui.TILE_ACTIVE, Ui.BLUE_BORDER);
-			Ui.drawCentered(g, font, Lang.t("Voidgloom T4 ansehen", "Watch Voidgloom T4"), Ui.SMALL, x + bw / 2, y + 12, Ui.TEXT, false);
-			hotspots.add(new Ui.Hotspot(x, y + 8, bw, 16, () -> {
-				type = "Voidgloom Seraph";
-				tier = 4;
-				time = 0;
-				playing = true;
-			}));
-			if (hover) g.requestCursor(CursorTypes.POINTING_HAND);
+		Fight f = fight();
+		if (f == null) {
+			y = para(g, Lang.t("Für diesen Slayer und diese Stufe gibt es noch keine Kampfvorschau. Verfügbar sind:",
+					"There is no fight preview for this slayer and tier yet. Available:"), Ui.REGULAR, x, y + 6, w, Ui.TEXT_MUTED);
+			int bx = x;
+			for (Fight a : FightScripts.ALL) {
+				String l = a.label();
+				int bw = Ui.width(font, l, Ui.SMALL) + 16;
+				boolean hover = Ui.inside(mx, my, bx, y + 8, bw, 16);
+				Ui.box(g, bx, y + 8, bw, 16, 4, hover ? Ui.TILE_ACTIVE_HOVER : Ui.TILE_ACTIVE, Ui.BLUE_BORDER);
+				Ui.drawCentered(g, font, l, Ui.SMALL, bx + bw / 2, y + 12, Ui.TEXT, false);
+				hotspots.add(new Ui.Hotspot(bx, y + 8, bw, 16, () -> {
+					type = a.type();
+					tier = a.tier();
+					time = 0;
+					playing = true;
+				}));
+				if (hover) g.requestCursor(CursorTypes.POINTING_HAND);
+				bx += bw + 6;
+			}
 			return;
 		}
 
-		float total = total(script);
+		float total = f.total();
 		if (time > total) {
 			time = total;
 			playing = false;
@@ -157,22 +118,13 @@ public class FightPreviewScreen extends GuideBase {
 		int sceneW = (w - 10) * 62 / 100;
 		int infoX = x + sceneW + 10, infoW = w - sceneW - 10;
 
-		// Aktueller Abschnitt
-		int idx = 0;
-		float start = 0;
-		for (int i = 0; i < script.size(); i++) {
-			if (time < start + script.get(i).dur() || i == script.size() - 1) {
-				idx = i;
-				break;
-			}
-			start += script.get(i).dur();
-		}
-		Seg seg = script.get(idx);
-		float u = Math.max(0f, Math.min(1f, (time - start) / seg.dur()));
+		int idx = f.indexAt(time);
+		Seg seg = f.segs().get(idx);
+		float u = Math.max(0f, Math.min(1f, (time - f.startOf(idx)) / seg.dur()));
 
-		scene(g, x, y, sceneW, sceneH, seg, u, mx, my);
-		info(g, infoX, y, infoW, sceneH, seg, u);
-		controls(g, x, y + sceneH + 8, w, controlsH - 8, script, total, idx, mx, my);
+		scene(g, f, x, y, sceneW, sceneH, seg, u, time >= total);
+		info(g, infoX, y, infoW, sceneH, seg);
+		controls(g, f, x, y + sceneH + 8, w, controlsH - 8, idx, mx, my);
 	}
 
 	private void advanceClock() {
@@ -183,174 +135,492 @@ public class FightPreviewScreen extends GuideBase {
 
 	// ------------------------------------------------------------------ Szene
 
-	private void scene(GuiGraphicsExtractor g, int x, int y, int w, int h, Seg seg, float u, int mx, int my) {
+	/** Zustand eines Frames: wo stehen Boss und Spieler, welche Pose. */
+	private static final class Frame {
+		int bossX, bossY, playerX, playerY;
+		float playerLift, playerHeadYaw;
+		boolean sits, creepy, bossHidden;
+		float deathTime;
+		String bossName;
+		// Sven: vier Alpha Chiefs
+		final int[] chiefX = new int[4], chiefY = new int[4];
+		final float[] chiefDeath = new float[4];
+		int possessed = -1, killTarget = -1, wrong = -1;
+	}
+
+	private void chiefHome(int i, Fight f, int cx, int floorY, int rx, int ry, Frame fr) {
+		float[][] off = {{-0.08f, -0.55f}, {0.8f, -0.35f}, {0.62f, 0.45f}, {0.3f, -0.85f}};
+		float[] o = off[i];
+		if (i == 2) {
+			float tp = FightScripts.teleportAt(f);
+			if (tp >= 0 && time >= tp) o = new float[] {0.02f, 0.62f};
+		}
+		fr.chiefX[i] = cx + (int) (o[0] * rx);
+		fr.chiefY[i] = floorY + (int) (o[1] * ry);
+		fr.chiefDeath[i] = FightScripts.chiefDeath(f, time, i);
+	}
+
+	private void drawChiefs(GuiGraphicsExtractor g, Frame fr, int scale, float anim) {
+		Integer[] order = {0, 1, 2, 3};
+		java.util.Arrays.sort(order, (a, b) -> Integer.compare(fr.chiefY[a], fr.chiefY[b]));
+		int s = Math.max(14, (int) (scale * 0.85f));
+		for (int i : order) {
+			float death = fr.chiefDeath[i];
+			drawModel(g, "wolf", GUI_ID - 30 - i, fr.chiefX[i], fr.chiefY[i], s, 180f + (fr.chiefX[i] > fr.playerX ? 55f : -55f), 0f, anim, st -> {
+				if (st instanceof net.minecraft.client.renderer.entity.state.WolfRenderState w) {
+					w.texture = FightScripts.wolfTexture(FightScripts.CHIEF_TEX[i]);
+					w.isAngry = true;
+				}
+				if (st instanceof LivingEntityRenderState l) l.deathTime = Math.max(0, death);
+			});
+			int top = fr.chiefY[i] - (int) (s * 1.1f);
+			if (death < 0) Ui.drawCentered(g, font, FightScripts.CHIEF_NAME[i], Ui.SMALL, fr.chiefX[i], top - 10, FightScripts.CHIEF_COLOR[i], true);
+			if (fr.possessed == i && death < 0) ellipseRing(g, fr.chiefX[i], fr.chiefY[i] - s / 2, s + 4, s / 2 + 6, 0xC0B46CFF);
+			if (fr.killTarget == i && death < 0) {
+				GearUi.outline(g, fr.chiefX[i] - s, top - 2, s * 2, (int) (s * 1.2f) + 4, GREEN);
+				Ui.drawCentered(g, font, "KILL", Ui.SEMIBOLD, fr.chiefX[i], top - 22, GREEN, true);
+			}
+			if (fr.wrong == i && death < 0) GearUi.outline(g, fr.chiefX[i] - s, top - 2, s * 2, (int) (s * 1.2f) + 4, HP_RED);
+		}
+	}
+
+	private void scene(GuiGraphicsExtractor g, Fight f, int x, int y, int w, int h, Seg seg, float u, boolean ended) {
 		Ui.box(g, x, y, w, h, 4, 0xFF07080C, Ui.PANEL_BORDER);
 		g.enableScissor(x + 1, y + 1, x + w - 1, y + h - 1);
-		// Sterne im Hintergrund (das End)
+		boolean end = f.type().equals("Voidgloom Seraph");
 		for (int i = 0; i < 40; i++) {
 			int sx = x + 4 + (int) ((i * 97L) % (w - 8)), sy = y + 4 + (int) ((i * 53L) % (h / 2));
-			g.fill(sx, sy, sx + 1, sy + 1, (i % 3 == 0) ? 0xFF8A7CC0 : 0xFF3A3560);
+			g.fill(sx, sy, sx + 1, sy + 1, end ? ((i % 3 == 0) ? 0xFF8A7CC0 : 0xFF3A3560) : ((i % 3 == 0) ? 0xFF6E7A8A : 0xFF2A313B));
 		}
 		int cx = x + w / 2, floorY = y + h - 34;
 		int rx = w / 2 - 18, ry = Math.max(14, rx / 4);
-		ellipse(g, cx, floorY, rx + 3, ry + 2, 0xFF2A2140);
-		ellipse(g, cx, floorY, rx, ry, 0xFF161126);
-		ellipse(g, cx, floorY, rx * 2 / 3, ry * 2 / 3, 0xFF1C1530);
+		boolean tara = f.type().startsWith("Tarantula");
+		int rim = end ? 0xFF2A2140 : tara ? 0xFF24301E : 0xFF2B2620;
+		int floor = end ? 0xFF161126 : tara ? 0xFF141A10 : 0xFF181512;
+		ellipse(g, cx, floorY, rx + 3, ry + 2, rim);
+		ellipse(g, cx, floorY, rx, ry, floor);
+		float blocks = rx / 9f; // Pixel pro Block in der Breite
+		int base = Math.max(18, Math.min(30, h / 6));
+		int scale = (int) (base * f.guiScale());
 
+		Frame fr = new Frame();
+		fr.bossX = cx + rx / 4;
+		fr.bossY = floorY - 4;
+		fr.playerX = cx - rx / 2;
+		fr.playerY = floorY + 6;
+		fr.bossName = f.bossName();
 		float anim = time * 20f;
-		int bossX = cx + rx / 4, bossY = floorY - 4;
-		int playerX = cx - rx / 2, playerY = floorY + 6;
-		float playerLift = 0f;
-		boolean bossSits = false, creepy = false;
-		float deathTime = 0f, bossLift = 0f;
-		int scale = Math.max(18, Math.min(30, h / 6));
 
-		switch (seg.kind()) {
-			case SPAWN -> {
-				// Lila Teilchen ziehen sich zusammen, dann steht der Boss da
-				for (int i = 0; i < 24; i++) {
-					double a = i * Math.PI * 2 / 24 + time;
-					float r = (1 - u) * 60 + 6;
-					int px = bossX + (int) (Math.cos(a) * r), py = bossY - 40 + (int) (Math.sin(a) * r * 0.6);
-					g.fill(px, py, px + 2, py + 2, 0xFFB46CFF);
-				}
-			}
-			case SHIELD -> {
-				creepy = true;
-				// "+1" Treffer über dem Boss
-				int pop = (int) (time * 12) % 6;
-				Ui.drawCentered(g, font, "+1", Ui.SMALL, bossX - 10 + pop * 4, bossY - 3 * scale - 6 - pop * 3, PINK, true);
-				// Spieler schlägt: kleiner Schritt nach vorne
-				playerX += (int) (Math.abs(Math.sin(time * 9)) * 6);
-			}
-			case DAMAGE -> {
-				creepy = true;
-				damageNumbers(g, bossX, bossY - 3 * scale, false);
-				playerX += (int) (Math.abs(Math.sin(time * 7)) * 6);
-			}
-			case LASER -> {
-				bossSits = true;
-				float sitPart = 0.3f;
-				if (u >= sitPart) {
-					float lu = (u - sitPart) / (1 - sitPart);
-					double base = lu * Math.PI * 2 * 1.5;
-					int len = rx + 10;
-					for (int b = 0; b < 4; b++) {
-						double a = base + b * Math.PI / 2;
-						beam(g, bossX, bossY - 6, a, len, ry / (float) rx, LASER);
-					}
-					// Spieler springt, wenn ein Strahl vorbeikommt
-					double pa = Math.atan2((playerY - bossY) / (ry / (double) rx), playerX - bossX);
-					double diff = 10;
-					for (int b = 0; b < 4; b++) {
-						double a = base + b * Math.PI / 2;
-						double d = Math.abs(Math.atan2(Math.sin(a - pa), Math.cos(a - pa)));
-						diff = Math.min(diff, d);
-					}
-					if (diff < 0.55) playerLift = (float) ((0.55 - diff) / 0.55) * 18f;
-					float left = 6f * (1 - lu);
-					Ui.drawCentered(g, font, String.format(Locale.ROOT, "LASER · %.1f s", left), Ui.SEMIBOLD, cx, y + 26, LASER, true);
-				} else {
-					float left = 8f * (1 - u / sitPart);
-					Ui.drawCentered(g, font, String.format(Locale.ROOT, Lang.t("sitzt · %.1f s", "sitting · %.1f s"), left), Ui.SEMIBOLD, cx, y + 26, LASER, true);
-				}
-				Ui.drawCentered(g, font, Lang.t("UNVERWUNDBAR", "INVULNERABLE"), Ui.SMALL, bossX, bossY - 3 * scale - 16, LASER, true);
-			}
-			case BEACON -> {
-				creepy = true;
-				int tx = cx - rx / 3, ty = floorY + ry / 2;
-				if (u < 0.28f) {
-					// Er hält den Beacon über dem Kopf
-					item(g, new ItemStack(Items.BEACON), bossX - 8, bossY - 3 * scale - 22, 1f);
-					Ui.drawCentered(g, font, Lang.t("hält Beacon", "holding beacon"), Ui.SMALL, bossX, bossY - 3 * scale - 32, BEACON_CYAN, true);
-				} else if (u < 0.42f) {
-					float k = (u - 0.28f) / 0.14f;
-					int bx = (int) (bossX + (tx - bossX) * k), by = (int) (bossY - 3 * scale - 22 + (ty - (bossY - 3 * scale - 22)) * k - Math.sin(k * Math.PI) * 30);
-					item(g, new ItemStack(Items.BEACON), bx - 8, by - 8, 1f);
-				} else if (u < 0.82f) {
-					// Beacon steht, Lichtstrahl nach oben, Spieler läuft hin und zerstört ihn
-					g.fill(tx - 1, y + 2, tx + 1, ty - 8, 0x806FF3FF);
-					item(g, new ItemStack(Items.BEACON), tx - 8, ty - 14, 1f);
-					float k = Math.min(1f, (u - 0.42f) / 0.15f);
-					playerX = (int) (playerX + (tx - 14 - playerX) * k);
-					playerY = (int) (playerY + (ty + 2 - playerY) * k);
-					int hits = (int) Math.max(0, 5 - (u - 0.57f) / 0.25f * 5);
-					if (u > 0.57f) Ui.drawCentered(g, font, Lang.t("zerstören · ", "break · ") + hits, Ui.SMALL, tx, ty - 26, BEACON_CYAN, true);
-				} else {
-					for (int i = 0; i < 10; i++) {
-						double a = i * Math.PI / 5;
-						float r = (u - 0.82f) / 0.18f * 22;
-						g.fill(tx + (int) (Math.cos(a) * r), ty - 6 + (int) (Math.sin(a) * r * 0.6), tx + (int) (Math.cos(a) * r) + 2, ty - 4 + (int) (Math.sin(a) * r * 0.6), BEACON_CYAN);
-					}
-					playerX = tx - 14;
-					playerY = ty + 2;
-					damageNumbers(g, bossX, bossY - 3 * scale, true);
-				}
-			}
-			case HEADS -> {
-				creepy = true;
-				damageNumbers(g, bossX, bossY - 3 * scale, true);
-				// Drei Köpfe schweben, einer nach dem anderen wird weggeschlagen
-				for (int i = 0; i < 3; i++) {
-					float gone = 0.25f + i * 0.22f;
-					if (u > gone) continue;
-					double a = i * 2.1 + time * 0.8;
-					int hx = cx - rx / 3 + (int) (Math.cos(a) * 34), hy = floorY - 70 + (int) (Math.sin(a * 1.3) * 10);
-					item(g, FightPreviewWorld.nukekubiHead(), hx - 8, hy - 8, 1f);
-					if (u > gone - 0.08f) GearUi.outline(g, hx - 10, hy - 10, 20, 20, 0xFFFFD000);
-				}
-				int left = 0;
-				for (int i = 0; i < 3; i++) if (u <= 0.25f + i * 0.22f) left++;
-				Ui.drawCentered(g, font, Lang.t("Köpfe: ", "Heads: ") + left, Ui.SEMIBOLD, cx, y + 26, 0xFFFFD000, true);
-			}
-			case FINISH -> {
-				creepy = true;
-				if (u < 0.6f) damageNumbers(g, bossX, bossY - 3 * scale, false);
-				if (u > 0.55f && u < 0.8f) {
-					float k = (u - 0.55f) / 0.25f;
-					ellipseRing(g, bossX, bossY, (int) (k * rx), (int) (k * rx * ry / (float) rx), 0xC0B46CFF);
-					Ui.drawCentered(g, font, Lang.t("TODESAURA", "DEATH AURA"), Ui.SEMIBOLD, cx, y + 26, 0xFFB46CFF, true);
-				}
-				if (u >= 0.8f) {
-					deathTime = Math.min(20f, (u - 0.8f) / 0.12f * 20f);
-					Ui.drawCentered(g, font, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), Ui.SEMIBOLD, cx, y + 26, GREEN, true);
-				}
-			}
-		}
+		boolean sven = f.entity().equals("wolf");
+		if (sven) for (int i = 0; i < 4; i++) chiefHome(i, f, cx, floorY, rx, ry, fr);
+		if (ended) fr.deathTime = 20f;
+		else effects(g, f, seg, u, fr, x, y, cx, floorY, rx, ry, blocks, scale);
 
-		// Hit Schild um den Boss
-		if (seg.kind() == Kind.SHIELD) {
-			int hitsLeft = Math.max(0, Math.round(seg.hits() * (1 - u)));
-			int pulse = (int) (Math.sin(time * 6) * 2);
-			ellipseRing(g, bossX, bossY - scale, 26 + pulse, 44 + pulse, 0xA0FF6FD8);
-			Ui.drawCentered(g, font, Lang.t("HIT SCHILD · ", "HIT SHIELD · ") + hitsLeft, Ui.SEMIBOLD, cx, y + 26, PINK, true);
-		}
+		if (sven) drawChiefs(g, fr, scale, anim);
+		if (!fr.bossHidden) drawBoss(g, f, fr, scale, anim);
+		drawPlayer(g, fr.playerX, (int) (fr.playerY - fr.playerLift), base, anim, fr.playerHeadYaw);
 
-		// Boss und Spieler zeichnen (Spieler weiter vorne = später)
-		if (seg.kind() != Kind.SPAWN || u > 0.55f) {
-			drawBoss(g, bossX, (int) (bossY - bossLift), scale, bossSits, creepy, deathTime, anim);
-		}
-		drawPlayer(g, playerX, (int) (playerY - playerLift), scale, anim, seg.kind() == Kind.HEADS ? (float) Math.sin(time * 2) * 30f : 0f);
-
-		// Lebensleiste oben
-		float hp = seg.hpFrom() + (seg.hpTo() - seg.hpFrom()) * u;
-		hpBar(g, x + 10, y + 8, w - 20, hp, seg.kind() == Kind.SHIELD || seg.kind() == Kind.LASER);
+		float hp = ended ? 0 : seg.hpFrom() + (seg.hpTo() - seg.hpFrom()) * u;
+		float max = seg.hpMax() > 0 ? seg.hpMax() : f.maxHp();
+		boolean prot = seg.kind() == Kind.SHIELD || seg.kind() == Kind.LASER || seg.kind() == Kind.THERMO || seg.kind() == Kind.EGGS;
+		hpBar(g, f, fr.bossName, x + 10, y + 8, w - 20, hp, max, prot, seg.hpMax() > 0);
 		g.disableScissor();
 	}
 
-	private void hpBar(GuiGraphicsExtractor g, int x, int y, int w, float hpMillions, boolean protectedNow) {
-		String name = "Voidgloom Seraph IV";
-		Ui.draw(g, font, name, Ui.SMALL, x, y, 0xFFC77DFF);
-		String hp = hpMillions <= 0 ? "0" : String.format(Locale.ROOT, "%.0fM", hpMillions);
-		Ui.draw(g, font, hp, Ui.SMALL, x + w - Ui.width(font, hp, Ui.SMALL), y, protectedNow ? PINK : HP_RED);
+	private void effects(GuiGraphicsExtractor g, Fight f, Seg seg, float u, Frame fr, int x, int y,
+						 int cx, int floorY, int rx, int ry, float blocks, int scale) {
+		int top = fr.bossY - 3 * scale;
+		switch (seg.kind()) {
+			case SPAWN -> {
+				for (int i = 0; i < 24; i++) {
+					double a = i * Math.PI * 2 / 24 + time;
+					float r = (1 - u) * 60 + 6;
+					int px = fr.bossX + (int) (Math.cos(a) * r), py = fr.bossY - 40 + (int) (Math.sin(a) * r * 0.6);
+					g.fill(px, py, px + 2, py + 2, f.type().equals("Voidgloom Seraph") ? 0xFFB46CFF : 0xFF7A8A99);
+				}
+				fr.bossHidden = u < 0.55f;
+			}
+			case SHIELD -> {
+				fr.creepy = true;
+				int pop = (int) (time * 12) % 6;
+				Ui.drawCentered(g, font, "+1", Ui.SMALL, fr.bossX - 10 + pop * 4, top - 6 - pop * 3, PINK, true);
+				fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 6);
+				int hitsLeft = Math.max(0, Math.round(seg.hits() * (1 - u)));
+				int pulse = (int) (Math.sin(time * 6) * 2);
+				ellipseRing(g, fr.bossX, fr.bossY - scale, 26 + pulse, 44 + pulse, 0xA0FF6FD8);
+				caption(g, Lang.t("HIT SCHILD · ", "HIT SHIELD · ") + hitsLeft, cx, y, PINK);
+			}
+			case DAMAGE -> {
+				fr.creepy = true;
+				damageNumbers(g, fr.bossX, top, false);
+				fr.playerX += (int) (Math.abs(Math.sin(time * 7)) * 6);
+			}
+			case LASER -> laser(g, u, fr, cx, y, rx, ry, top);
+			case BEACON -> beacon(g, u, fr, cx, floorY, rx, ry, top);
+			case HEADS -> heads(g, u, fr, cx, y, floorY, rx, top);
+			case FINISH -> {
+				fr.creepy = true;
+				if (u < 0.6f) damageNumbers(g, fr.bossX, top, false);
+				if (f.deathAura() && u > 0.55f && u < 0.8f) {
+					float k = (u - 0.55f) / 0.25f;
+					ellipseRing(g, fr.bossX, fr.bossY, (int) (k * rx), (int) (k * ry), 0xC0B46CFF);
+					caption(g, Lang.t("TODESAURA", "DEATH AURA"), cx, y, 0xFFB46CFF);
+				}
+				if (u >= 0.8f) {
+					fr.deathTime = Math.min(20f, (u - 0.8f) / 0.12f * 20f);
+					caption(g, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), cx, y, GREEN);
+				}
+			}
+			case TNT, TNT_DOUBLE -> tnt(g, seg, u, fr, cx, y, rx, ry, blocks, top);
+			case THERMO -> thermo(g, u, fr, cx, y, rx, ry, blocks, top);
+			case BATS -> bats(g, u, fr, cx, y, scale, top);
+			case EGGS -> eggs(g, seg, u, fr, cx, y, rx, top, scale);
+			case BROOD -> brood(g, u, fr, x, cx, y, top, scale);
+			case CHIEF -> chief(g, seg, u, fr, cx, y);
+			case RUSH -> rush(g, seg, u, fr, cx, y, top);
+			case INVIS -> invis(g, seg, u, fr, cx, y);
+			case FINAL -> finalFight(g, u, fr, cx, y, rx, top);
+		}
+	}
+
+	/** Sven Phase 1: Boss fliegt sichtbar in Chief i, Spieler tötet ihn, Boss kommt heraus. */
+	private void chief(GuiGraphicsExtractor g, Seg seg, float u, Frame fr, int cx, int y) {
+		int i = seg.hits();
+		int tx = fr.chiefX[i], ty = fr.chiefY[i];
+		int homeX = fr.playerX, homeY = fr.playerY, bossHomeX = fr.bossX, bossHomeY = fr.bossY;
+		String name = FightScripts.CHIEF_NAME[i];
+		if (u < 0.25f) {
+			float k = u / 0.25f;
+			fr.bossX = (int) (bossHomeX + (tx - bossHomeX) * k);
+			fr.bossY = (int) (bossHomeY + (ty - bossHomeY) * k);
+			beam(g, bossHomeX, bossHomeY - 20, Math.atan2(ty - bossHomeY, tx - bossHomeX), (int) (Math.hypot(tx - bossHomeX, ty - bossHomeY) * k), 1f, 0xFFB46CFF);
+			caption(g, Lang.t("fliegt in den ", "flies into the ") + name, cx, y, 0xFFB46CFF);
+		} else if (u < 0.75f) {
+			fr.bossHidden = true;
+			fr.possessed = i;
+			fr.killTarget = i;
+			float k = Math.min(1f, (u - 0.25f) / 0.15f);
+			fr.playerX = (int) (homeX + (tx - 26 - homeX) * k);
+			fr.playerY = (int) (homeY + (ty + 4 - homeY) * k);
+			if (k >= 1f) fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 5);
+			caption(g, Lang.t("Chief töten: ", "Kill the chief: ") + name, cx, y, GREEN);
+		} else {
+			if (u < 0.8f) burst(g, tx, ty - 14, (u - 0.75f) / 0.05f * 24, 0xFFB46CFF);
+			float back = Math.max(0f, (u - 0.85f) / 0.15f);
+			fr.bossX = (int) (tx + (bossHomeX - tx) * back);
+			fr.bossY = (int) (ty + (bossHomeY - ty) * back);
+			fr.playerX = (int) (tx - 26 + (homeX - (tx - 26)) * back);
+			fr.playerY = (int) (ty + 4 + (homeY - (ty + 4)) * back);
+			caption(g, Lang.t("Boss kommt heraus", "Boss comes out"), cx, y, GREEN);
+		}
+	}
+
+	/** Sven: Schaden am Boss, dazwischen Spectrerush eines getöteten Chiefs. */
+	private void rush(GuiGraphicsExtractor g, Seg seg, float u, Frame fr, int cx, int y, int top) {
+		damageNumbers(g, fr.bossX, top, false);
+		fr.playerX += (int) (Math.abs(Math.sin(time * 7)) * 6);
+		if (u > 0.4f && u < 0.72f) {
+			int i = seg.hits();
+			float k = (u - 0.4f) / 0.32f;
+			int sx = fr.chiefX[i], sy = fr.chiefY[i];
+			int ex = fr.playerX - 40, ey = fr.playerY + 6;
+			fr.chiefX[i] = (int) (sx + (ex - sx) * k);
+			fr.chiefY[i] = (int) (sy + (ey - sy) * k);
+			fr.chiefDeath[i] = -1f;
+			fr.playerY += (int) (Math.sin(Math.min(1f, k * 1.6f) * Math.PI) * 10);
+			caption(g, Lang.t("SPECTRERUSH · seitlich ausweichen", "SPECTRERUSH · dodge sideways"), cx, y, HP_RED);
+		} else {
+			caption(g, Lang.t("VOLLER SCHADEN", "FULL DAMAGE"), cx, y, GREEN);
+		}
+	}
+
+	/** Sven ab 66 %: unsichtbar, erst falscher Chief, dann verrät sich der Explosive durch Teleport. */
+	private void invis(GuiGraphicsExtractor g, Seg seg, float u, Frame fr, int cx, int y) {
+		int target = seg.hits(), wrong = 3;
+		int homeX = fr.playerX, homeY = fr.playerY;
+		fr.bossHidden = u < 0.8f;
+		if (u < 0.22f) {
+			caption(g, String.format(Locale.ROOT, Lang.t("Welcher Chief? · %.1f s warten", "Which chief? · wait %.1f s"), 4f * (1 - u / 0.22f)), cx, y, 0xFFB46CFF);
+		} else if (u < 0.4f) {
+			float k = Math.min(1f, (u - 0.22f) / 0.08f);
+			fr.playerX = (int) (homeX + (fr.chiefX[wrong] - 24 - homeX) * k);
+			fr.playerY = (int) (homeY + (fr.chiefY[wrong] + 4 - homeY) * k);
+			fr.wrong = wrong;
+			caption(g, Lang.t("FALSCHER CHIEF · nur 20 % Schaden", "WRONG CHIEF · only 20% damage"), cx, y, HP_RED);
+		} else if (u < 0.8f) {
+			if (u < 0.48f) burst(g, fr.chiefX[target], fr.chiefY[target] - 12, (u - 0.4f) / 0.08f * 26, 0xFFB46CFF);
+			fr.killTarget = target;
+			fr.possessed = target;
+			float k = Math.min(1f, (u - 0.48f) / 0.1f);
+			int fromX = fr.chiefX[wrong] - 24, fromY = fr.chiefY[wrong] + 4;
+			fr.playerX = u < 0.48f ? fromX : (int) (fromX + (fr.chiefX[target] - 26 - fromX) * k);
+			fr.playerY = u < 0.48f ? fromY : (int) (fromY + (fr.chiefY[target] + 4 - fromY) * k);
+			caption(g, Lang.t("TELEPORT · das ist der Explosive", "TELEPORT · it's the Explosive"), cx, y, GREEN);
+		} else {
+			float back = Math.max(0f, (u - 0.88f) / 0.12f);
+			int tx = fr.chiefX[target], ty = fr.chiefY[target];
+			int bossHomeX = fr.bossX, bossHomeY = fr.bossY;
+			fr.bossX = (int) (tx + (bossHomeX - tx) * back);
+			fr.bossY = (int) (ty + (bossHomeY - ty) * back);
+			fr.playerX = (int) (tx - 26 + (homeX - (tx - 26)) * back);
+			fr.playerY = (int) (ty + 4 + (homeY - (ty + 4)) * back);
+			caption(g, Lang.t("Boss kommt heraus", "Boss comes out"), cx, y, GREEN);
+		}
+	}
+
+	/** Sven ab 33 %: stürzt auf dich zu, läuft weg, Zähne aus dem Boden, dann fällt er. */
+	private void finalFight(GuiGraphicsExtractor g, float u, Frame fr, int cx, int y, int rx, int top) {
+		int bossHomeX = fr.bossX, homeX = fr.playerX;
+		if (u < 0.18f) {
+			float k = u / 0.18f;
+			fr.bossX = (int) (bossHomeX + (fr.playerX + 24 - bossHomeX) * k);
+			caption(g, Lang.t("STÜRZT AUF DICH ZU", "DIVES AT YOU"), cx, y, HP_RED);
+		} else if (u < 0.5f) {
+			float k = (u - 0.18f) / 0.32f;
+			int far = cx + (int) (rx * 0.8f);
+			fr.bossX = (int) (fr.playerX + 24 + (far - (fr.playerX + 24)) * Math.min(1f, k * 1.5f));
+			fr.playerX = (int) (homeX + (far - 30 - homeX) * k);
+			for (int i = 0; i < 4; i++) {
+				int fx = fr.playerX - 14 + i * 9 + (int) (Math.sin(time * 5 + i) * 3), fy = fr.playerY + 2;
+				g.fill(fx, fy - 8, fx + 2, fy, 0xFFF0F0F0);
+				g.fill(fx - 3, fy - 1, fx + 5, fy, 0xFFFF4D5E);
+			}
+			caption(g, Lang.t("ZÄHNE AUS DEM BODEN · dranbleiben, heilen", "FANGS FROM THE GROUND · stay on it, heal"), cx, y, HP_RED);
+		} else {
+			int far = cx + (int) (rx * 0.8f);
+			fr.bossX = far;
+			fr.playerX = far - 30 + (int) (Math.abs(Math.sin(time * 7)) * 5);
+			if (u < 0.85f) damageNumbers(g, fr.bossX, top, false);
+			if (u >= 0.85f) {
+				fr.deathTime = Math.min(20f, (u - 0.85f) / 0.1f * 20f);
+				caption(g, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), cx, y, GREEN);
+			} else {
+				caption(g, Lang.t("VOLLER SCHADEN", "FULL DAMAGE"), cx, y, GREEN);
+			}
+		}
+	}
+
+	private void laser(GuiGraphicsExtractor g, float u, Frame fr, int cx, int y, int rx, int ry, int top) {
+		fr.sits = true;
+		float sitPart = 0.3f;
+		if (u >= sitPart) {
+			float lu = (u - sitPart) / (1 - sitPart);
+			double base = lu * Math.PI * 2 * 1.5;
+			for (int b = 0; b < 4; b++) beam(g, fr.bossX, fr.bossY - 6, base + b * Math.PI / 2, rx + 10, ry / (float) rx, LASER);
+			double pa = Math.atan2((fr.playerY - fr.bossY) / (ry / (double) rx), fr.playerX - fr.bossX), diff = 10;
+			for (int b = 0; b < 4; b++) {
+				double a = base + b * Math.PI / 2;
+				diff = Math.min(diff, Math.abs(Math.atan2(Math.sin(a - pa), Math.cos(a - pa))));
+			}
+			if (diff < 0.55) fr.playerLift = (float) ((0.55 - diff) / 0.55) * 18f;
+			caption(g, String.format(Locale.ROOT, "LASER · %.1f s", 6f * (1 - lu)), cx, y, LASER);
+		} else {
+			caption(g, String.format(Locale.ROOT, Lang.t("sitzt · %.1f s", "sitting · %.1f s"), 8f * (1 - u / sitPart)), cx, y, LASER);
+		}
+		Ui.drawCentered(g, font, Lang.t("UNVERWUNDBAR", "INVULNERABLE"), Ui.SMALL, fr.bossX, top - 16, LASER, true);
+	}
+
+	private void beacon(GuiGraphicsExtractor g, float u, Frame fr, int cx, int floorY, int rx, int ry, int top) {
+		fr.creepy = true;
+		int tx = cx - rx / 3, ty = floorY + ry / 2;
+		if (u < 0.28f) {
+			item(g, new ItemStack(Items.BEACON), fr.bossX - 8, top - 22, 1f);
+			Ui.drawCentered(g, font, Lang.t("hält Beacon", "holding beacon"), Ui.SMALL, fr.bossX, top - 32, BEACON_CYAN, true);
+		} else if (u < 0.42f) {
+			float k = (u - 0.28f) / 0.14f;
+			int bx = (int) (fr.bossX + (tx - fr.bossX) * k), by = (int) (top - 22 + (ty - (top - 22)) * k - Math.sin(k * Math.PI) * 30);
+			item(g, new ItemStack(Items.BEACON), bx - 8, by - 8, 1f);
+		} else if (u < 0.82f) {
+			g.fill(tx - 1, top - 60, tx + 1, ty - 8, 0x806FF3FF);
+			item(g, new ItemStack(Items.BEACON), tx - 8, ty - 14, 1f);
+			float k = Math.min(1f, (u - 0.42f) / 0.15f);
+			fr.playerX = (int) (fr.playerX + (tx - 14 - fr.playerX) * k);
+			fr.playerY = (int) (fr.playerY + (ty + 2 - fr.playerY) * k);
+			if (u > 0.57f) {
+				int hits = (int) Math.max(0, 5 - (u - 0.57f) / 0.25f * 5);
+				Ui.drawCentered(g, font, Lang.t("zerstören · ", "break · ") + hits, Ui.SMALL, tx, ty - 26, BEACON_CYAN, true);
+			}
+		} else {
+			burst(g, tx, ty - 6, (u - 0.82f) / 0.18f * 22, BEACON_CYAN);
+			fr.playerX = tx - 14;
+			fr.playerY = ty + 2;
+			damageNumbers(g, fr.bossX, top, true);
+		}
+	}
+
+	private void heads(GuiGraphicsExtractor g, float u, Frame fr, int cx, int y, int floorY, int rx, int top) {
+		fr.creepy = true;
+		damageNumbers(g, fr.bossX, top, true);
+		int left = 0;
+		for (int i = 0; i < 3; i++) {
+			float gone = 0.25f + i * 0.22f;
+			if (u > gone) continue;
+			left++;
+			double a = i * 2.1 + time * 0.8;
+			int hx = cx - rx / 3 + (int) (Math.cos(a) * 34), hy = floorY - 70 + (int) (Math.sin(a * 1.3) * 10);
+			item(g, FightPreviewWorld.nukekubiHead(), hx - 8, hy - 8, 1f);
+			if (u > gone - 0.08f) GearUi.outline(g, hx - 10, hy - 10, 20, 20, 0xFFFFD000);
+		}
+		fr.playerHeadYaw = (float) Math.sin(time * 2) * 30f;
+		caption(g, Lang.t("Köpfe: ", "Heads: ") + left, cx, y, 0xFFFFD000);
+	}
+
+	/** Revenant: der Spieler läuft rückwärts im Kreis um den Boss, TNT landet dort, wo er gerade war. */
+	private void tnt(GuiGraphicsExtractor g, Seg seg, float u, Frame fr, int cx, int y, int rx, int ry, float blocks, int top) {
+		fr.creepy = true;
+		boolean dbl = seg.kind() == Kind.TNT_DOUBLE;
+		float every = dbl ? 0.5f : 1f, flight = 0.8f;
+		boolean mistake = !dbl && seg.hpFrom() >= 9.9f && u > 0.72f && u < 0.88f;
+		float stopAt = time - (u - 0.72f) * seg.dur();
+		float orbit = mistake ? stopAt : time;
+		int r = (int) (3.2f * blocks);
+		double ang = Math.PI * 0.8 + orbit * 0.9;
+		fr.playerX = fr.bossX + (int) (Math.cos(ang) * r);
+		fr.playerY = fr.bossY + 8 + (int) (Math.sin(ang) * r * ry / (float) rx);
+		damageNumbers(g, fr.bossX, top, dbl);
+		for (int k = 0; k < 3; k++) {
+			float drop = (float) Math.floor(time / every) * every - k * every;
+			float age = time - drop;
+			if (age < 0 || age > flight + 0.35f) continue;
+			double a0 = Math.PI * 0.8 + (mistake ? stopAt : drop) * 0.9;
+			int tx = fr.bossX + (int) (Math.cos(a0) * r), ty = fr.bossY + 8 + (int) (Math.sin(a0) * r * ry / (float) rx);
+			int rad = (int) (1.4f * blocks);
+			ellipseRing(g, tx, ty, rad, Math.max(3, rad * ry / rx), 0xC0FF4D5E);
+			if (age < flight) {
+				float q = age / flight;
+				int ix = (int) (fr.bossX + (tx - fr.bossX) * q), iy = (int) (top + (ty - top) * q - Math.sin(q * Math.PI) * 25);
+				item(g, new ItemStack(Items.TNT), ix - 6, iy - 6, 0.75f);
+			} else {
+				burst(g, tx, ty - 4, (age - flight) / 0.35f * 18, BOOM);
+			}
+		}
+		if (mistake) {
+			Ui.drawCentered(g, font, Lang.t("FEHLER: stehen geblieben", "MISTAKE: stood still"), Ui.SMALL, fr.playerX, fr.playerY - 62, HP_RED, true);
+			if (u > 0.8f) Ui.drawCentered(g, font, Lang.t("+500.000 geheilt", "+500,000 healed"), Ui.SEMIBOLD, fr.bossX, top - 16, GREEN, true);
+		}
+		caption(g, dbl ? Lang.t("DOPPELT TNT", "DOUBLE TNT") : Lang.t("RÜCKWÄRTS LAUFEN", "WALK BACKWARDS"), cx, y, dbl ? HP_RED : BOOM);
+	}
+
+	/** Revenant Thermonuclear: Bedrock breitet sich aus, Spieler läuft raus, Blitz, Spieler kommt zurück. */
+	private void thermo(GuiGraphicsExtractor g, float u, Frame fr, int cx, int y, int rx, int ry, float blocks, int top) {
+		float grow = Math.min(1f, u / 0.6f);
+		int r7 = (int) (7 * blocks), r7y = Math.max(3, r7 * ry / rx);
+		ellipse(g, fr.bossX, fr.bossY + 8, (int) (r7 * grow), (int) (r7y * grow), 0xFF2E2E33);
+		ellipseRing(g, fr.bossX, fr.bossY + 8, r7, r7y, 0x90FF4D5E);
+		int outX = Math.max(fr.bossX - (int) (8.5f * blocks), cx - rx + 8);
+		int homeX = fr.playerX;
+		if (u < 0.35f) fr.playerX = (int) (homeX + (outX - homeX) * Math.min(1f, u / 0.25f));
+		else if (u < 0.85f) fr.playerX = outX;
+		else fr.playerX = (int) (outX + (homeX - outX) * ((u - 0.85f) / 0.15f));
+		if (u < 0.75f) {
+			caption(g, String.format(Locale.ROOT, "BOOM! · %.1f s", 5f * (1 - u / 0.75f)), cx, y, BOOM);
+			Ui.drawCentered(g, font, "Boom!", Ui.SEMIBOLD, fr.bossX, top - 14, BOOM, true);
+		} else if (u < 0.85f) {
+			for (int i = 0; i < 6; i++) {
+				double a = i * 1.05 + time;
+				int lx = fr.bossX + (int) (Math.cos(a) * r7 * 0.7), ly = fr.bossY + 8 + (int) (Math.sin(a) * r7y * 0.7);
+				g.fill(lx, y + 20, lx + 2, ly, 0xFFFFF59D);
+			}
+			ellipseRing(g, fr.bossX, fr.bossY + 8, r7, r7y, 0xFFFFF59D);
+			caption(g, Lang.t("BLITZ", "LIGHTNING"), cx, y, 0xFFFFF59D);
+		} else {
+			caption(g, Lang.t("zurück zum Boss", "back to the boss"), cx, y, GREEN);
+		}
+		Ui.drawCentered(g, font, Lang.t("7 Blöcke", "7 blocks"), Ui.SMALL, fr.bossX - r7 + 22, fr.bossY + 8 + r7y - 2, HP_RED, true);
+	}
+
+	/** Tarantula: Fledermäuse um den Spieler, einmal Backstab. */
+	private void bats(GuiGraphicsExtractor g, float u, Frame fr, int cx, int y, int scale, int top) {
+		damageNumbers(g, fr.bossX, top, false);
+		fr.playerX += (int) (Math.abs(Math.sin(time * 7)) * 6);
+		boolean backstab = u > 0.55f && u < 0.72f;
+		if (backstab) {
+			fr.bossX = fr.playerX - 34;
+			caption(g, "BACKSTAB", cx, y, HP_RED);
+			Ui.drawCentered(g, font, Lang.t("springt hinter dich", "leaps behind you"), Ui.SMALL, fr.bossX, top - 6, HP_RED, true);
+		} else {
+			caption(g, Lang.t("FLEDERMÄUSE WEGMACHEN", "CLEAR THE BATS"), cx, y, 0xFFC9A0FF);
+		}
+		int alive = u < 0.4f ? 3 : u < 0.5f ? 2 : u < 0.9f ? 1 : 0;
+		for (int i = 0; i < alive; i++) {
+			double a = time * 2.2 + i * 2.1;
+			int bx = fr.playerX + (int) (Math.cos(a) * 26), by = fr.playerY - 50 + (int) (Math.sin(a * 1.7) * 10);
+			drawModel(g, "bat", GUI_ID - 10 - i, bx, by, Math.max(10, scale / 2), 180f + (float) Math.toDegrees(a), 0f, time * 20f, null);
+		}
+	}
+
+	/** Tarantula Eiersäcke: Boss springt zurück, Netz, 4 Säcke, Spieler schießt drei Pfeile pro Sack. */
+	private void eggs(GuiGraphicsExtractor g, Seg seg, float u, Frame fr, int cx, int y, int rx, int top, int scale) {
+		fr.bossX += (int) (Math.min(1f, u / 0.12f) * rx / 5f);
+		int webTop = top - 4;
+		for (int i = 0; i < 7; i++) {
+			double a = Math.PI + i * Math.PI / 6;
+			beam(g, fr.bossX, fr.bossY - scale, a, 40, 1f, (WEB & 0x00FFFFFF) | 0xA0000000);
+		}
+		int sacs = seg.hits();
+		float per = 0.8f / sacs;
+		int done = 0;
+		for (int i = 0; i < sacs; i++) {
+			int sx = fr.bossX - 36 + i * 24, sy = webTop - 26 - (i % 2) * 6;
+			float startShot = 0.15f + i * per;
+			if (u > startShot + per) {
+				done++;
+				continue;
+			}
+			item(g, new ItemStack(Items.SNIFFER_EGG), sx - 8, sy - 8, 1f);
+			if (u > startShot) {
+				int shots = 3 - (int) ((u - startShot) / per * 3);
+				int ax = fr.playerX + 6, ay = fr.playerY - 30;
+				double ang = Math.atan2(sy - ay, sx - ax);
+				int len = (int) Math.hypot(sx - ax, sy - ay);
+				float k = ((u - startShot) / per * 3) % 1f;
+				beam(g, ax, ay, ang, (int) (len * k), 1f, 0xFFDDDDDD);
+				Ui.drawCentered(g, font, String.valueOf(Math.max(1, shots)), Ui.SMALL, sx, sy - 16, EGG, true);
+				GearUi.outline(g, sx - 10, sy - 10, 20, 20, 0xFFFFD000);
+			}
+		}
+		caption(g, Lang.t("EIERSÄCKE · ", "EGG SACS · ") + (sacs - done) + Lang.t(" · Teleport gesperrt", " · no teleport"), cx, y, EGG);
+	}
+
+	/** Tarantula: Broodmother kommt dazu, beide verschmelzen zur Conjoined Brood, dann der zweite Kampf. */
+	private void brood(GuiGraphicsExtractor g, float u, Frame fr, int x, int cx, int y, int top, int scale) {
+		if (u < 0.3f) {
+			float k = u / 0.3f;
+			int mx = (int) (x + 10 + (fr.bossX - 20 - (x + 10)) * k);
+			drawModel(g, "cave_spider", GUI_ID - 20, mx, fr.bossY, scale, 180f + 70f, 0f, time * 20f, null);
+			caption(g, Lang.t("BROODMOTHER KOMMT", "BROODMOTHER COMES"), cx, y, HP_RED);
+			fr.bossName = "Tarantula Broodfather V";
+		} else if (u < 0.38f) {
+			burst(g, fr.bossX, fr.bossY - 10, (u - 0.3f) / 0.08f * 40, HP_RED);
+			fr.bossName = "Conjoined Brood";
+		} else {
+			fr.bossName = "Conjoined Brood";
+			if (u < 0.9f) damageNumbers(g, fr.bossX, top, false);
+			fr.playerX += (int) (Math.abs(Math.sin(time * 7)) * 6);
+			caption(g, Lang.t("CONJOINED BROOD · doppelte Werte", "CONJOINED BROOD · double stats"), cx, y, HP_RED);
+			if (u >= 0.9f) {
+				fr.deathTime = Math.min(20f, (u - 0.9f) / 0.08f * 20f);
+				caption(g, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), cx, y + 12, GREEN);
+			}
+		}
+	}
+
+	private void caption(GuiGraphicsExtractor g, String s, int cx, int y, int color) {
+		Ui.drawCentered(g, font, s, Ui.SEMIBOLD, cx, y + 26, color, true);
+	}
+
+	private void hpBar(GuiGraphicsExtractor g, Fight f, String name, int x, int y, int w, float hp, float max, boolean prot, boolean second) {
+		Ui.draw(g, font, name, Ui.SMALL, x, y, kindColor("immune"));
+		String v = hp <= 0 ? "0" : hp >= 10 ? String.format(Locale.ROOT, "%.0fM", hp) : String.format(Locale.ROOT, "%.1fM", hp);
+		Ui.draw(g, font, v, Ui.SMALL, x + w - Ui.width(font, v, Ui.SMALL), y, prot ? PINK : HP_RED);
 		int by = y + 10;
 		g.fill(x, by, x + w, by + 4, 0xFF2A0F16);
-		int fw = (int) (w * Math.max(0, hpMillions) / 210f);
-		g.fill(x, by, x + fw, by + 4, protectedNow ? PINK : HP_RED);
-		// Marken bei 175, 140, 105, 70, 35 Mio.
-		for (int m : new int[] {175, 140, 105, 70, 35}) {
-			int mx = x + (int) (w * m / 210f);
-			g.fill(mx, by - 1, mx + 1, by + 5, m % 70 == 0 ? GOLD : LASER);
+		g.fill(x, by, x + (int) (w * Math.max(0, Math.min(hp, max)) / max), by + 4, prot ? PINK : HP_RED);
+		if (!second) {
+			for (Mark m : f.marks()) {
+				int mx = x + (int) (w * m.hp() / max);
+				g.fill(mx, by - 1, mx + 1, by + 5, m.color());
+			}
 		}
 	}
 
@@ -359,13 +629,22 @@ public class FightPreviewScreen extends GuideBase {
 		for (int i = 0; i < 3; i++) {
 			int k = n - i;
 			float age = (time * (slow ? 3 : 5)) - k;
-			int dx = (int) ((k * 37) % 30) - 15;
-			String v = String.format(Locale.ROOT, "%d,%03d,%03d", 1 + (k % 3), (k * 137) % 1000, (k * 71) % 1000);
+			int dx = Math.floorMod(k * 37, 30) - 15;
+			String v = String.format(Locale.ROOT, "%d,%03d,%03d", 1 + Math.floorMod(k, 3), Math.floorMod(k * 137, 1000), Math.floorMod(k * 71, 1000));
 			Ui.drawCentered(g, font, v, Ui.SMALL, x + dx, y - (int) (age * 14) - i * 2, 0xFFFFD166, true);
 		}
 	}
 
+	private void burst(GuiGraphicsExtractor g, int x, int y, float r, int color) {
+		for (int i = 0; i < 10; i++) {
+			double a = i * Math.PI / 5;
+			int px = x + (int) (Math.cos(a) * r), py = y + (int) (Math.sin(a) * r * 0.6);
+			g.fill(px, py, px + 2, py + 2, color);
+		}
+	}
+
 	private void beam(GuiGraphicsExtractor g, int x, int y, double angle, int len, float flatten, int color) {
+		if (len <= 0) return;
 		g.pose().pushMatrix();
 		g.pose().translate(x, y);
 		g.pose().scale(1f, flatten);
@@ -376,6 +655,7 @@ public class FightPreviewScreen extends GuideBase {
 	}
 
 	private void ellipse(GuiGraphicsExtractor g, int cx, int cy, int rx, int ry, int color) {
+		if (rx < 1 || ry < 1) return;
 		for (int dy = -ry; dy <= ry; dy++) {
 			double f = 1 - (dy * dy) / (double) (ry * ry);
 			int hw = (int) (rx * Math.sqrt(Math.max(0, f)));
@@ -385,9 +665,8 @@ public class FightPreviewScreen extends GuideBase {
 
 	private void ellipseRing(GuiGraphicsExtractor g, int cx, int cy, int rx, int ry, int color) {
 		if (rx < 2 || ry < 2) return;
-		int steps = 64;
-		for (int i = 0; i < steps; i++) {
-			double a = i * Math.PI * 2 / steps;
+		for (int i = 0; i < 64; i++) {
+			double a = i * Math.PI * 2 / 64;
 			int px = cx + (int) (Math.cos(a) * rx), py = cy + (int) (Math.sin(a) * ry);
 			g.fill(px, py, px + 2, py + 2, color);
 		}
@@ -403,14 +682,8 @@ public class FightPreviewScreen extends GuideBase {
 
 	// ------------------------------------------------------------------ Modelle
 
-	private Entity boss() {
-		if (boss == null && minecraft.level != null) {
-			EntityType<?> t = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("enderman"));
-			boss = t.create(minecraft.level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
-			// Eigene negative ID: Code, der Mobs nach ID nachschlägt (z. B. die Boss Markierung), braucht eine ID. Der Server vergibt nur positive.
-			if (boss != null) boss.setId(-424_242);
-		}
-		return boss;
+	private Entity model(String id, int entityId) {
+		return models.computeIfAbsent(id + entityId, k -> FightScripts.create(id, minecraft.level, entityId));
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
@@ -420,23 +693,36 @@ public class FightPreviewScreen extends GuideBase {
 		st.shadowPieces.clear();
 		st.outlineColor = 0;
 		st.lightCoords = 0xF000F0;
+		st.nameTag = null;
 		return st;
 	}
 
-	private void drawBoss(GuiGraphicsExtractor g, int footX, int footY, int scale, boolean sits, boolean creepy, float deathTime, float anim) {
-		Entity e = boss();
+	private void drawBoss(GuiGraphicsExtractor g, Fight f, Frame fr, int scale, float anim) {
+		drawModel(g, f.entity(), GUI_ID, fr.bossX, fr.bossY, scale, 180f + 35f, -10f, anim, st -> {
+			if (st instanceof LivingEntityRenderState l) l.deathTime = fr.deathTime;
+			if (st instanceof HumanoidRenderState hs) hs.isPassenger = fr.sits;
+			if (st instanceof EndermanRenderState es) es.isCreepy = fr.creepy;
+			if (st instanceof net.minecraft.client.renderer.entity.state.WolfRenderState w) {
+				w.texture = FightScripts.wolfTexture(FightScripts.BOSS_WOLF_TEX);
+				w.isAngry = true;
+			}
+		});
+	}
+
+	private void drawModel(GuiGraphicsExtractor g, String id, int entityId, int footX, int footY, int scale, float bodyRot, float headYaw,
+						   float anim, java.util.function.Consumer<EntityRenderState> tweak) {
+		Entity e = model(id, entityId);
 		if (e == null) return;
 		EntityRenderState st = state(e);
 		if (st instanceof LivingEntityRenderState l) {
-			l.bodyRot = 180f + 35f;
-			l.yRot = -10f;
+			l.bodyRot = bodyRot;
+			l.yRot = headYaw;
 			l.xRot = 0f;
 			l.ageInTicks = anim;
-			l.deathTime = deathTime;
+			l.deathTime = 0f;
 			fixScale(l);
 		}
-		if (st instanceof HumanoidRenderState hs) hs.isPassenger = sits;
-		if (st instanceof EndermanRenderState es) es.isCreepy = creepy;
+		if (tweak != null) tweak.accept(st);
 		drawEntity(g, st, footX, footY, scale);
 	}
 
@@ -465,7 +751,7 @@ public class FightPreviewScreen extends GuideBase {
 	/** Zeichnet ein Modell so, dass seine Füße bei (footX, footY) stehen. */
 	private static void drawEntity(GuiGraphicsExtractor g, EntityRenderState st, int footX, int footY, int scale) {
 		float h = st.boundingBoxHeight;
-		int hw = (int) (scale * 1.6f), hh = (int) (scale * h);
+		int hw = (int) (scale * Math.max(1.6f, st.boundingBoxWidth)), hh = (int) (scale * h);
 		int x0 = footX - hw, x1 = footX + hw, y0 = footY - hh - 4, y1 = footY + 4;
 		Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI);
 		Quaternionf cam = new Quaternionf().rotateX(-8f * (float) Math.PI / 180f);
@@ -475,7 +761,7 @@ public class FightPreviewScreen extends GuideBase {
 
 	// ------------------------------------------------------------------ Text rechts
 
-	private void info(GuiGraphicsExtractor g, int x, int y, int w, int h, Seg seg, float u) {
+	private void info(GuiGraphicsExtractor g, int x, int y, int w, int h, Seg seg) {
 		int c = kindColor(seg.phaseKind());
 		Ui.box(g, x, y, w, h, 4, (c & 0x00FFFFFF) | 0x14000000, (c & 0x00FFFFFF) | 0x70000000);
 		int cy = y + 7;
@@ -495,8 +781,8 @@ public class FightPreviewScreen extends GuideBase {
 
 	// ------------------------------------------------------------------ Steuerung
 
-	private void controls(GuiGraphicsExtractor g, int x, int y, int w, int h, List<Seg> script, float total, int current, int mx, int my) {
-		// Knöpfe: Neustart, Abspielen/Pause, Tempo
+	private void controls(GuiGraphicsExtractor g, Fight f, int x, int y, int w, int h, int current, int mx, int my) {
+		float total = f.total();
 		int bx = x;
 		bx = button(g, bx, y, Lang.t("Neustart", "Restart"), mx, my, () -> {
 			time = 0;
@@ -519,29 +805,29 @@ public class FightPreviewScreen extends GuideBase {
 			if (hover) g.requestCursor(CursorTypes.POINTING_HAND);
 			bx += bw + 3;
 		}
-		// Umschalten auf Weg A: Menü zu, derselbe Kampf vor dir in der Welt
-		bx = button(g, bx + 6, y, Lang.t("In der Welt ansehen", "Watch in the world"), mx, my, () -> {
-			FightPreviewWorld.start(script, time >= total ? 0 : time);
+		// Umschalten auf die Vorschau in der Welt: Menü zu, derselbe Kampf vor dir
+		button(g, bx + 6, y, Lang.t("In der Welt ansehen", "Watch in the world"), mx, my, () -> {
+			FightPreviewWorld.start(f, time >= total ? 0 : time);
 			minecraft.gui.setScreen(null);
 		});
 		String clock = String.format(Locale.ROOT, "%d:%02d / %d:%02d", (int) time / 60, (int) time % 60, (int) total / 60, (int) total % 60);
 		Ui.draw(g, font, clock, Ui.SMALL, x + w - Ui.width(font, clock, Ui.SMALL), y + 3, Ui.TEXT_MUTED);
 
-		// Zeitleiste mit farbigen Abschnitten
 		barX = x;
 		barY = y + 18;
 		barW = w;
 		barH = 12;
 		float start = 0;
-		for (int i = 0; i < script.size(); i++) {
-			Seg s = script.get(i);
+		List<Seg> segs = f.segs();
+		for (int i = 0; i < segs.size(); i++) {
+			Seg s = segs.get(i);
 			int sx = barX + (int) (barW * start / total), ex = barX + (int) (barW * (start + s.dur()) / total) - 1;
 			int c = kindColor(s.phaseKind());
 			g.fill(sx, barY, ex, barY + barH, (c & 0x00FFFFFF) | (i == current ? 0x70000000 : 0x30000000));
 			if (ex - sx > 26) Ui.drawClipped(g, font, s.name(), Ui.SMALL, sx + 3, barY + 2, i == current ? Ui.TEXT : c, ex - sx - 4);
 			start += s.dur();
 		}
-		int head = barX + (int) (barW * time / total);
+		int head = barX + (int) (barW * Math.min(time, total) / total);
 		g.fill(head - 1, barY - 2, head + 1, barY + barH + 2, Ui.TEXT);
 		if (Ui.inside(mx, my, barX, barY, barW, barH)) g.requestCursor(CursorTypes.POINTING_HAND);
 	}
@@ -557,15 +843,15 @@ public class FightPreviewScreen extends GuideBase {
 	}
 
 	private void seek(double mouseX) {
-		List<Seg> s = script();
-		if (s == null || barW <= 0) return;
+		Fight f = fight();
+		if (f == null || barW <= 0) return;
 		float k = (float) Math.max(0, Math.min(1, (mouseX - barX) / barW));
-		time = k * total(s);
+		time = k * f.total();
 	}
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && script() != null
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && fight() != null
 				&& Ui.inside((int) event.x(), (int) event.y(), barX, barY - 2, barW, barH + 4)) {
 			draggingBar = true;
 			seek(event.x());
