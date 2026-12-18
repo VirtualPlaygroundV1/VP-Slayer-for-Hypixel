@@ -37,8 +37,11 @@ public class SlayerGuideScreen extends GuideBase {
 	void topButtons(GuiGraphicsExtractor g, int rightX, int py, int mx, int my) {
 		int x = SlayerPageScreen.drawTopButton(g, font, hotspots, "Coach", rightX, py, mx, my,
 				() -> minecraft.gui.setScreen(new GuideCoachScreen(this, type, tier)));
-		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampfzeitleiste", "Fight Timeline"), x - 4, py, mx, my,
+		x = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampfzeitleiste", "Fight Timeline"), x - 4, py, mx, my,
 				() -> minecraft.gui.setScreen(new GuideTimelineScreen(this, type, tier, -1)));
+		// PROTOTYP: animierte Kampfvorschau
+		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampfvorschau", "Fight Preview"), x - 4, py, mx, my,
+				() -> minecraft.gui.setScreen(new FightPreviewScreen(this, type, tier)));
 	}
 
 	@Override

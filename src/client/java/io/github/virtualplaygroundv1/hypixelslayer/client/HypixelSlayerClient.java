@@ -187,6 +187,13 @@ public class HypixelSlayerClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents.END_EXTRACTION.register(
 				io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.BossHelper::render);
 
+		// PROTOTYP Kampfvorschau in der Welt (Weg A): Effekte, Texte oben, Ticks (Aufräumen, Shift zum Beenden)
+		net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents.END_EXTRACTION.register(
+				io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightPreviewWorld::render);
+		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("hypixelslayer", "fight_preview"),
+				io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightPreviewWorld::hud);
+		ClientTickEvents.END_CLIENT_TICK.register(client -> io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightPreviewWorld.tick());
+
 		// Taste zum Öffnen des Menüs: ab Werk nicht belegt, frei wählbar unter Optionen → Steuerung (Kategorie "VP Slayer for Hypixel")
 		KeyMapping.Category keyCategory = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("hypixelslayer", "main"));
 		KeyMapping openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hypixelslayer.open_menu",
