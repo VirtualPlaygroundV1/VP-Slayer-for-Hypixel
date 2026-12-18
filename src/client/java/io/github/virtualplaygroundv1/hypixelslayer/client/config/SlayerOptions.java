@@ -1018,18 +1018,6 @@ public final class SlayerOptions {
 	public static final Option VAMP_STONEWRATH_POPUP = popupToggle(VAMP_STONEWRATH, "vamp_stonewrath_popup");
 	public static final Option VAMP_STONEWRATH_COLOR = colorChoice(VAMP_STONEWRATH_POPUP, "vamp_stonewrath_color");
 
-	/** VORÜBERGEHEND (Test Vampire-Fixes 2026-12-16): neue/geänderte Einstellungen bekommen einen gelben Rahmen. Nach dem Test entfernen. */
-	public static final java.util.Set<Option> TEST_MARKED = java.util.Set.of(
-			PROFIT_VAMP_UNIT, ALERT_DURATION,
-			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_HEAL, VAMP_HEAL_HEARTS, VAMP_HEAL_COLOR,
-			VAMP_SPRING, VAMP_SPRING_POPUP, VAMP_SPRING_COLOR, VAMP_SPRING_LINE, HUD_MAYOR,
-			VAMP_STONEWRATH, VAMP_STONEWRATH_LINE, VAMP_STONEWRATH_POPUP, VAMP_STONEWRATH_COLOR);
-
-	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED. */
-	public static boolean testMarked(Option o) {
-		return TEST_MARKED.contains(o);
-	}
-
 	public static final List<Option> ALL = build();
 
 	private static List<Option> build() {
