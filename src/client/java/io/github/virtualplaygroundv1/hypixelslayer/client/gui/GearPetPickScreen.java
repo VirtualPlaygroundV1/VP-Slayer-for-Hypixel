@@ -34,15 +34,15 @@ public class GearPetPickScreen extends Screen {
 		this.boss = boss;
 	}
 
-	/** Name des Slots, z. B. "Quest-Pet". */
+	/** Name des Slots, z. B. "Quest Pet". */
 	static String slotName(boolean boss) {
-		return boss ? Lang.t("Boss-Pet", "Boss pet") : Lang.t("Quest-Pet", "Quest pet");
+		return boss ? Lang.t("Boss Pet", "Boss pet") : Lang.t("Quest Pet", "Quest pet");
 	}
 
 	/** Erklärung des Slots (wann die Pet-Regel greift). */
 	static String slotHint(boolean boss) {
-		return boss ? Lang.t("Pet-Regel beim Boss-Spawn (z. B. Golden Dragon)", "Pet rule at boss spawn (e.g. Golden Dragon)")
-				: Lang.t("Pet-Regel beim Quest-Start (z. B. Ghoul)", "Pet rule at quest start (e.g. Ghoul)");
+		return boss ? Lang.t("Pet Regel beim Boss Spawn (z. B. Golden Dragon)", "Pet rule at boss spawn (e.g. Golden Dragon)")
+				: Lang.t("Pet Regel beim Quest Start (z. B. Ghoul)", "Pet rule at quest start (e.g. Ghoul)");
 	}
 
 	@Override
@@ -76,7 +76,7 @@ public class GearPetPickScreen extends Screen {
 		int gridTop = y, visibleRows = 6;
 		String hoverName = null;
 		if (names.isEmpty()) {
-			List<String> lines = Ui.wrap(font, Lang.t("Noch keine Pets bekannt. Öffne einmal dein Pet-Menü (/pets) und blättere alle Seiten durch, "
+			List<String> lines = Ui.wrap(font, Lang.t("Noch keine Pets bekannt. Öffne einmal dein Pet Menü (/pets) und blättere alle Seiten durch, "
 					+ "dann stehen deine Pets hier.", "No pets known yet. Open your pet menu (/pets) once and flip through all pages, "
 					+ "then your pets show up here."), Ui.SMALL, pw - 20);
 			for (String l : lines) {

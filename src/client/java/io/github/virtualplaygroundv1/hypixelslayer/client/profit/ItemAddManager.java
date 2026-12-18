@@ -214,7 +214,7 @@ public final class ItemAddManager {
 			String name = m.group("item").trim();
 			String id = SkyblockItems.fromItemName(name);
 			if (id == null) {
-				SlayerQuestApi.debug("Unbekanntes Sack-Item: '" + name + "'");
+				SlayerQuestApi.debug("Unbekanntes Sack Item: '" + name + "'");
 				continue;
 			}
 			SkyblockItems.rememberName(id, name);

@@ -3,7 +3,7 @@
 	"id": "hypixelslayer",
 	"version": "${version}",
 	"name": "Hypixel Slayer",
-	"description": "All-in-one Slayer companion for Hypixel SkyBlock: boss helpers for every slayer (including Sven T5), kill times with personal bests, profit tracker with session history, cocoon balance, luck meter and carry tracker. Fully configurable in-game, in English and German.",
+	"description": "All in one Slayer companion for Hypixel SkyBlock: boss helpers for every slayer (including Sven T5), kill times with personal bests, profit tracker with session history, cocoon balance, luck meter and carry tracker. Fully configurable in game, in English and German.",
 	"authors": [
 		"Akemis"
 	],

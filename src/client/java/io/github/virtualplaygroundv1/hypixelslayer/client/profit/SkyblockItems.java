@@ -357,7 +357,7 @@ public final class SkyblockItems {
 			}
 			bazaarOverrides = overrides;
 		} catch (Exception e) {
-			HypixelSlayer.LOGGER.warn("NEU-Bazaar-Zuordnung konnte nicht geladen werden: {}", e.toString());
+			HypixelSlayer.LOGGER.warn("NEU Bazaar Zuordnung konnte nicht geladen werden: {}", e.toString());
 		}
 		try {
 			Map<String, List<String>> map = new HashMap<>();
@@ -369,7 +369,7 @@ public final class SkyblockItems {
 			}
 			slayerItems = map;
 		} catch (Exception e) {
-			HypixelSlayer.LOGGER.warn("Slayer-Item-Liste (SkyHanni-Repo) konnte nicht geladen werden: {}", e.toString());
+			HypixelSlayer.LOGGER.warn("Slayer Item Liste (SkyHanni-Repo) konnte nicht geladen werden: {}", e.toString());
 		}
 		try {
 			Map<String, Double> npc = new HashMap<>();
@@ -394,7 +394,7 @@ public final class SkyblockItems {
 			apiNames = names;
 			idsByName = ids;
 		} catch (Exception e) {
-			HypixelSlayer.LOGGER.warn("Hypixel-Item-Liste konnte nicht geladen werden: {}", e.toString());
+			HypixelSlayer.LOGGER.warn("Hypixel Item Liste konnte nicht geladen werden: {}", e.toString());
 		}
 		loadBazaar();
 	}
@@ -416,11 +416,11 @@ public final class SkyblockItems {
 			boolean first = bazaar.isEmpty();
 			bazaar = map;
 			if (first) {
-				HypixelSlayer.LOGGER.info("Profit-Tracker: {} Bazaar-Preise, {} NPC-Preise, Whitelist für {} Slayer geladen",
+				HypixelSlayer.LOGGER.info("Profit Tracker: {} Bazaar Preise, {} NPC Preise, Whitelist für {} Slayer geladen",
 						map.size(), npcPrices.size(), slayerItems.size());
 			}
 		} catch (Exception e) {
-			HypixelSlayer.LOGGER.warn("Bazaar-Preise konnten nicht geladen werden: {}", e.toString());
+			HypixelSlayer.LOGGER.warn("Bazaar Preise konnten nicht geladen werden: {}", e.toString());
 		}
 	}
 
@@ -435,7 +435,7 @@ public final class SkyblockItems {
 			for (Map.Entry<String, JsonElement> e : get(LOWEST_BIN).getAsJsonObject().entrySet()) {
 				map.put(e.getKey(), e.getValue().getAsLong());
 			}
-			if (lowestBins.isEmpty()) HypixelSlayer.LOGGER.info("Profit-Tracker: {} Auktionshaus-Preise (niedrigster BIN) geladen", map.size());
+			if (lowestBins.isEmpty()) HypixelSlayer.LOGGER.info("Profit Tracker: {} Auktionshauspreise (niedrigster BIN) geladen", map.size());
 			lowestBins = map;
 		} catch (Exception e) {
 			HypixelSlayer.LOGGER.warn("Niedrigste BINs konnten nicht geladen werden: {}", e.toString());

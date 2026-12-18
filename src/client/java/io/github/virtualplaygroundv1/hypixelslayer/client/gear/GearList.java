@@ -536,7 +536,7 @@ public final class GearList {
 				data = d;
 			}
 		} catch (Exception e) {
-			HypixelSlayer.LOGGER.warn("Gear-Liste konnte nicht geladen werden: {}", e.toString());
+			HypixelSlayer.LOGGER.warn("Gear Liste konnte nicht geladen werden: {}", e.toString());
 		}
 	}
 
@@ -544,7 +544,7 @@ public final class GearList {
 		try (Writer w = Files.newBufferedWriter(FILE)) {
 			GSON.toJson(data, w);
 		} catch (Exception e) {
-			HypixelSlayer.LOGGER.warn("Gear-Liste konnte nicht gespeichert werden: {}", e.toString());
+			HypixelSlayer.LOGGER.warn("Gear Liste konnte nicht gespeichert werden: {}", e.toString());
 		}
 	}
 }

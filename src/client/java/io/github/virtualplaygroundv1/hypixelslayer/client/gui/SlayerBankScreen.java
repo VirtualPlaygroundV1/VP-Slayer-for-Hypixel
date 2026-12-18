@@ -27,12 +27,12 @@ public class SlayerBankScreen extends SlayerPageScreen {
 
 	@Override
 	protected String title() {
-		return Lang.t("Bank-Wächter", "Bank Guard");
+		return Lang.t("Bankwächter", "Bank Guard");
 	}
 
 	@Override
 	protected String hint() {
-		return Lang.t("Was Auto-Slayer von der Bank abbucht", "What auto-slayer takes from your bank");
+		return Lang.t("Was Auto Slayer von der Bank abbucht", "What auto slayer takes from your bank");
 	}
 
 	@Override
@@ -50,8 +50,8 @@ public class SlayerBankScreen extends SlayerPageScreen {
 	@Override
 	protected int content(GuiGraphicsExtractor g, int x, int y, int w, int mx, int my) {
 		if (!BankGuard.enabled()) {
-			Ui.draw(g, font, Lang.t("Der Bank-Wächter ist ausgeschaltet.", "The bank guard is turned off."), Ui.REGULAR, x + 2, y, Ui.TEXT_MUTED);
-			Ui.draw(g, font, Lang.t("Einschalten unter Einstellungen → Profit-Tracker → Bank-Wächter.",
+			Ui.draw(g, font, Lang.t("Der Bankwächter ist ausgeschaltet.", "The bank guard is turned off."), Ui.REGULAR, x + 2, y, Ui.TEXT_MUTED);
+			Ui.draw(g, font, Lang.t("Einschalten unter Einstellungen → Profit Tracker → Bankwächter.",
 					"Turn it on in Settings → Profit Tracker → Bank Guard."), Ui.SMALL, x + 2, y + 13, Ui.TEXT_DIM);
 			return y + 30;
 		}
@@ -60,10 +60,10 @@ public class SlayerBankScreen extends SlayerPageScreen {
 		y = lastDays(g, x, y, w, mx, my);
 		y += 6;
 		for (String line : Ui.wrap(font, Lang.t(
-				"Gezählt werden nur Abbuchungen von Auto-Slayer von der Bank (\"Took … coins from your bank for auto-slayer\"). "
-						+ "Die Mod kann Auto-Slayer nicht selbst abschalten, sie warnt nur. Limits stellst du unter Einstellungen ein.",
+				"Gezählt werden nur Abbuchungen von Auto Slayer von der Bank (\"Took … coins from your bank for auto-slayer\"). "
+						+ "Die Mod kann Auto Slayer nicht selbst abschalten, sie warnt nur. Limits stellst du unter Einstellungen ein.",
 				"Only auto-slayer withdrawals from the bank are counted (\"Took … coins from your bank for auto-slayer\"). "
-						+ "The mod cannot turn off auto-slayer itself, it only warns. Set the limits in the settings."), Ui.SMALL, w)) {
+						+ "The mod cannot turn off auto slayer itself, it only warns. Set the limits in the settings."), Ui.SMALL, w)) {
 			Ui.draw(g, font, line, Ui.SMALL, x, y, Ui.TEXT_DIM);
 			y += 10;
 		}
@@ -95,7 +95,7 @@ public class SlayerBankScreen extends SlayerPageScreen {
 				Format.separators(BankGuard.allTimeQuests(null)) + " Quests", GOLD);
 
 		int by = sy + STAT_H + 8;
-		limitBar(g, Lang.t("Session-Limit", "Session limit"), session, sLimit, x + 8, by, w - 16);
+		limitBar(g, Lang.t("Session Limit", "Session limit"), session, sLimit, x + 8, by, w - 16);
 		limitBar(g, Lang.t("Tageslimit", "Daily limit"), today, dLimit, x + 8, by + 16, w - 16);
 		return y + h;
 	}

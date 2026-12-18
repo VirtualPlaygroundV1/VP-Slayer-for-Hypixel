@@ -108,7 +108,7 @@ public final class MayorInfo {
 			pathfinder = pf;
 			checkChange();
 			if (SlayerConfig.get(SlayerOptions.DEBUG)) {
-				HypixelSlayer.LOGGER.info("[Mayor] {} → Slayer-Perks: {}", mayor != null ? name(mayor) : "?", who == null ? "keine" : hudText());
+				HypixelSlayer.LOGGER.info("[Mayor] {} → Slayer Perks: {}", mayor != null ? name(mayor) : "?", who == null ? "keine" : hudText());
 			}
 		} catch (Exception e) {
 			HypixelSlayer.LOGGER.warn("Mayor konnte nicht geladen werden: {}", e.toString());
@@ -148,9 +148,9 @@ public final class MayorInfo {
 		pendingAlert = null;
 		if (!SlayerConfig.get(SlayerOptions.MAYOR_ALERT)) return;
 		if (alert.isEmpty()) {
-			AlertHud.show(Lang.t("Aatrox-Perks vorbei", "Aatrox perks ended"), Lang.t("Keine Slayer-Boni mehr", "No more slayer boosts"),
+			AlertHud.show(Lang.t("Aatrox Perks vorbei", "Aatrox perks ended"), Lang.t("Keine Slayer Boni mehr", "No more slayer boosts"),
 					SlayerOptions.alertColor(SlayerOptions.MAYOR_COLOR, AlertHud.COLOR_SPAWN_SOON));
-			SlayerTracker.chat(Component.literal(Lang.t("Die Slayer-Perks von Aatrox sind vorbei.", "Aatrox's slayer perks have ended."))
+			SlayerTracker.chat(Component.literal(Lang.t("Die Slayer Perks von Aatrox sind vorbei.", "Aatrox's slayer perks have ended."))
 					.withStyle(ChatFormatting.GOLD));
 		} else {
 			String text = hudText();

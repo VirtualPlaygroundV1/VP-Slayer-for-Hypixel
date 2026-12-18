@@ -21,8 +21,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Pet-Prüfung des Gear-Helfers. Pro Slayer gibt es zwei Pet-Slots: das Quest-Pet (Pet-Regel "beim Quest-Start", z. B. Ghoul)
- * und das Boss-Pet (Pet-Regel "beim Boss-Spawn", z. B. Golden Dragon). Kurz nach Quest-Start bzw. Boss-Spawn wird geprüft,
+ * Pet-Prüfung des Gear-Helfers. Pro Slayer gibt es zwei Pet-Slots: das Quest-Pet (Pet-Regel "beim Quest Start", z. B. Ghoul)
+ * und das Boss-Pet (Pet-Regel "beim Boss Spawn", z. B. Golden Dragon). Kurz nach Quest-Start bzw. Boss-Spawn wird geprüft,
  * ob das richtige Pet draußen ist. Hypixel meldet eine Pet-Regel im Chat: "Autopet equipped your [Lvl 100] Ghoul! VIEW RULE".
  */
 public final class PetTracker {
@@ -62,7 +62,7 @@ public final class PetTracker {
 			setChatPet(name, Integer.parseInt(m.group(1)));
 			autopetPet = name;
 			autopetAt = System.currentTimeMillis();
-			debug("Pet-Regel: " + name);
+			debug("Pet Regel: " + name);
 			return;
 		}
 		m = SUMMON.matcher(text);
@@ -171,16 +171,16 @@ public final class PetTracker {
 		boolean ruleFired = autopetAt >= eventAt - 6_000 && autopetAt != usedAutopet;
 		if (ruleFired) usedAutopet = autopetAt;
 		String active = ruleFired ? autopetPet : current();
-		debug((bossPhase ? "Boss" : "Quest") + "-Pet: erwartet " + expected + ", aktiv " + active + (ruleFired ? " (Pet-Regel)" : ""));
+		debug((bossPhase ? "Boss" : "Quest") + "-Pet: erwartet " + expected + ", aktiv " + active + (ruleFired ? " (Pet Regel)" : ""));
 		if (same(active, expected)) return;
 		if (active == null && !ruleFired && tabPet() == null && chatAt == 0) return; // Pet nicht bekannt: lieber nichts melden
-		String phase = bossPhase ? Lang.t("Boss-Spawn", "boss spawn") : Lang.t("Quest-Start", "quest start");
+		String phase = bossPhase ? Lang.t("Boss Spawn", "boss spawn") : Lang.t("Quest Start", "quest start");
 		String sub = Lang.t("Kein \"" + expected + "\" aktiv", "No \"" + expected + "\" active");
 		String chat = ruleFired
-				? Lang.t("Falsches Pet in Pet-Regel (" + phase + "): kein \"" + expected + "\" aktiv, ausgerüstet wurde " + active + ".",
+				? Lang.t("Falsches Pet in Pet Regel (" + phase + "): kein \"" + expected + "\" aktiv, ausgerüstet wurde " + active + ".",
 						"Wrong pet in pet rule (" + phase + "): no \"" + expected + "\" active, it equipped " + active + ".")
 				: Lang.t("Falsches Pet beim " + phase + ": kein \"" + expected + "\" aktiv"
-								+ (active != null ? " (draußen: " + active + ")" : "") + ". Prüfe deine Pet-Regel.",
+								+ (active != null ? " (draußen: " + active + ")" : "") + ". Prüfe deine Pet Regel.",
 						"Wrong pet at " + phase + ": no \"" + expected + "\" active" + (active != null ? " (out: " + active + ")" : "")
 								+ ". Check your pet rule.");
 		if (SlayerConfig.active(SlayerOptions.GEAR_PET_WARN_POPUP)) {

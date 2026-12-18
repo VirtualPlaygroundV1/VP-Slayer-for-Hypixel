@@ -39,7 +39,7 @@ public class GearPickScreen extends Screen {
 		int px = (width - pw) / 2, py = (height - ph) / 2;
 		Ui.box(g, px, py, pw, ph, 6, Ui.PANEL, Ui.BLUE_BORDER);
 		Ui.draw(g, font, Lang.t("Item hinzufügen · ", "Add item · ") + type, Ui.SEMIBOLD, px + 10, py + 9, Ui.CYAN);
-		Ui.drawClipped(g, font, Lang.t("Klick ein Item aus deinem Inventar an. Erkannt wird die SkyBlock-ID, Reforge und Enchants sind egal.",
+		Ui.drawClipped(g, font, Lang.t("Klick ein Item aus deinem Inventar an. Erkannt wird die SkyBlock ID, Reforge und Enchants sind egal.",
 				"Click an item from your inventory. It is recognized by its SkyBlock ID; reforge and enchants don't matter."),
 				Ui.SMALL, px + 10, py + 22, Ui.TEXT_MUTED, pw - 20);
 

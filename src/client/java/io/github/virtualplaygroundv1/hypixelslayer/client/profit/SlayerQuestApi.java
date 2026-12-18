@@ -142,7 +142,7 @@ public final class SlayerQuestApi {
 		// Quest läuft, aber kein Gebiet erkannt: Seitenleiste ins Log (höchstens alle 30 s)
 		if (area.isEmpty() && hasActiveQuest() && System.currentTimeMillis() - lastSidebarDump > 30_000) {
 			lastSidebarDump = System.currentTimeMillis();
-			debug("Kein Slayer-Gebiet erkannt. Seitenleiste: " + String.join(" | ", lines));
+			debug("Kein Slayer Gebiet erkannt. Seitenleiste: " + String.join(" | ", lines));
 		}
 		currentAreaType = typeForArea(area);
 	}

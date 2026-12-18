@@ -44,7 +44,7 @@ public class SlayerKillStatsScreen extends Screen {
 	/** Kategorie, deren "Zurücksetzen" einmal geklickt wurde, und bis wann die Bestätigung gilt. */
 	private String confirmReset = null;
 	private long confirmUntil = 0;
-	/** Reiter "Zeitanalyse" statt "Kill-Zeiten". */
+	/** Reiter "Zeitanalyse" statt "Killzeiten". */
 	private boolean analysis = false;
 
 	public SlayerKillStatsScreen(Screen parent) {
@@ -71,7 +71,7 @@ public class SlayerKillStatsScreen extends Screen {
 		boolean backHover = Ui.inside(mx, my, px + 6, py + 5, 16, 16);
 		Ui.draw(g, font, "<", Ui.SEMIBOLD, px + 11, py + 9, backHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		addHotspot(g, px + 6, py + 5, 16, 16, mx, my, this::onClose);
-		String title = Lang.t("Kill-Zeiten", "Kill Times");
+		String title = Lang.t("Killzeiten", "Kill Times");
 		Ui.draw(g, font, title, Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
 		String hint = Lang.t("Bestzeit, Durchschnitt und die letzten " + KillStats.RECENT + " Kills",
 				"Personal best, average and the last " + KillStats.RECENT + " kills");
@@ -117,7 +117,7 @@ public class SlayerKillStatsScreen extends Screen {
 		Ui.draw(g, font, selected.type(), Ui.HEADING, cx, y + 3, SlayerHud.bossColor(selected.type()));
 		// Umschalter: Kill-Zeiten | Zeitanalyse
 		int tabX = cx + cw;
-		String[] tabs = {Lang.t("Zeitanalyse", "Time Analysis"), Lang.t("Kill-Zeiten", "Kill Times")};
+		String[] tabs = {Lang.t("Zeitanalyse", "Time Analysis"), Lang.t("Killzeiten", "Kill Times")};
 		for (int i = 0; i < tabs.length; i++) {
 			boolean isAnalysis = i == 0;
 			int tw = Ui.width(font, tabs[i], Ui.SMALL) + 14;
@@ -144,8 +144,8 @@ public class SlayerKillStatsScreen extends Screen {
 		} else {
 			List<Map.Entry<String, Stats>> tiers = KillStats.forType(selected.type());
 			if (tiers.isEmpty()) {
-				Ui.draw(g, font, Lang.t("Noch keine Kill-Zeiten.", "No kill times yet."), Ui.REGULAR, cx + 2, y, Ui.TEXT_MUTED);
-				Ui.draw(g, font, Lang.t("Jeder Boss mit gemessener Kill-Zeit wird hier gespeichert.",
+				Ui.draw(g, font, Lang.t("Noch keine Killzeiten.", "No kill times yet."), Ui.REGULAR, cx + 2, y, Ui.TEXT_MUTED);
+				Ui.draw(g, font, Lang.t("Jeder Boss mit gemessener Killzeit wird hier gespeichert.",
 						"Every boss with a measured kill time is saved here."), Ui.SMALL, cx + 2, y + 13, Ui.TEXT_DIM);
 				y += 30;
 			}
@@ -385,8 +385,8 @@ public class SlayerKillStatsScreen extends Screen {
 					+ " (+" + SlayerTracker.seconds(all.get(worst) - top10.get(worst)) + Lang.t(" pro Kill)", " per kill)");
 			vc = GOLD;
 		} else {
-			verdict = Lang.t("Deine Kills sind gleichmäßig – kaum Unterschied zu deinen schnellsten.",
-					"Your kills are consistent – hardly any difference to your fastest.");
+			verdict = Lang.t("Deine Kills sind gleichmäßig, kaum Unterschied zu deinen schnellsten.",
+					"Your kills are consistent, hardly any difference to your fastest.");
 			vc = GREEN;
 		}
 		Ui.drawClipped(g, font, verdict, Ui.SMALL, x + 8, sy + 11, vc, w - 16);
@@ -401,9 +401,9 @@ public class SlayerKillStatsScreen extends Screen {
 					"No damage: the boss can be hit, but its health has not dropped for over 1.5 s (walking, switching weapons, missing …).");
 			case GONE -> Lang.t("Boss weg: dein Boss war nicht zu sehen (z. B. Phasenwechsel oder zu weit weg).",
 					"Boss gone: your boss could not be seen (e.g. phase change or too far away).");
-			case OTHER -> Lang.t("Sonstiges: Rest der Kill-Zeit, der keiner Phase zugeordnet werden konnte.",
+			case OTHER -> Lang.t("Sonstiges: Rest der Killzeit, der keiner Phase zugeordnet werden konnte.",
 					"Other: rest of the kill time that could not be assigned to a phase.");
-			default -> p.label() + Lang.t(": Boss geschützt (Hypixel-Mechanik).", ": boss protected (Hypixel mechanic).");
+			default -> p.label() + Lang.t(": Boss geschützt (Hypixel Mechanik).", ": boss protected (Hypixel mechanic).");
 		};
 	}
 

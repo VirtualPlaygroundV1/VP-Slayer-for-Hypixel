@@ -198,7 +198,7 @@ public final class SlayerLevels {
 		boolean debug = SlayerConfig.get(SlayerOptions.DEBUG) && dumped != screen;
 		if (debug) {
 			dumped = screen;
-			debug("Boss-Menü '" + s.type() + "':");
+			debug("Bossmenü '" + s.type() + "':");
 		}
 		for (Slot slot : screen.getMenu().slots) {
 			if (slot.container == mc.player.getInventory()) continue;
@@ -261,7 +261,7 @@ public final class SlayerLevels {
 		st.xpToNext = toNext;
 		if (have >= 0) st.lastTotal = have;
 		st.updatedAt = System.currentTimeMillis();
-		debug(s.type() + ": LVL " + level + (toNext >= 0 ? ", " + have + " XP, noch " + toNext : "") + " (Boss-Menü)");
+		debug(s.type() + ": LVL " + level + (toNext >= 0 ? ", " + have + " XP, noch " + toNext : "") + " (Bossmenü)");
 		return true;
 	}
 

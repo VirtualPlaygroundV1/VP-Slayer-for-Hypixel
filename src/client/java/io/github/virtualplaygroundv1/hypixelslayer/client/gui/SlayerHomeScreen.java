@@ -75,7 +75,7 @@ public class SlayerHomeScreen extends Screen {
 		// Hinweis: Die große Titelschrift wird oberhalb ihrer y-Position gezeichnet, daher der größere Abstand.
 		Ui.drawSpaced(g, font, "HYPIXEL SKYBLOCK · SLAYER", Ui.SEMIBOLD, tx, py + 9, Ui.CYAN, 1);
 		Ui.drawClipped(g, font, "Hypixel Slayer", Ui.TITLE, tx, py + 29, Ui.TEXT, textMax);
-		Ui.drawClipped(g, font, Lang.t("Tracker, Overlays und Hilfen für deine Slayer-Quests.", "Trackers, overlays and helpers for your slayer quests."),
+		Ui.drawClipped(g, font, Lang.t("Tracker, Overlays und Hilfen für deine Slayer Quests.", "Trackers, overlays and helpers for your slayer quests."),
 				Ui.REGULAR, tx, py + 43, 0xFFC9D1DB, textMax);
 
 		int pillY = py + 55;
@@ -105,48 +105,48 @@ public class SlayerHomeScreen extends Screen {
 
 		y += tileH + gap;
 		int third2 = (aw - gap * 2) / 3;
-		tile(g, x0, y, third2, tileH, Items.GOLD_INGOT, Lang.t("Profit-Tracker", "Profit Tracker"),
+		tile(g, x0, y, third2, tileH, Items.GOLD_INGOT, Lang.t("Profit Tracker", "Profit Tracker"),
 				Lang.t("Drops, Kosten, Profit/h", "Drops, costs, profit/h"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, "Profit")));
 		tile(g, x0 + (third2 + gap) * 2, y, aw - (third2 + gap) * 2, tileH, Items.DIAMOND_SWORD, Lang.t("Carrys", "Carries"),
 				Lang.t("Kunden und Einnahmen", "Customers and earnings"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerCarryScreen(this)));
-		tile(g, x0 + third2 + gap, y, third2, tileH, Items.WRITABLE_BOOK, Lang.t("Profit-Historie", "Profit History"),
+		tile(g, x0 + third2 + gap, y, third2, tileH, Items.WRITABLE_BOOK, Lang.t("Profit Historie", "Profit History"),
 				Lang.t("Letzte 10 Sessions", "Last 10 sessions"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerHistoryScreen(this)));
 
 		y += tileH + gap;
 		int third = (aw - gap * 2) / 3;
-		tile(g, x0, y, third, tileH, Items.CLOCK, Lang.t("Kill-Zeiten", "Kill Times"),
+		tile(g, x0, y, third, tileH, Items.CLOCK, Lang.t("Killzeiten", "Kill Times"),
 				Lang.t("Bestzeit, Ø, Median", "Best, average, median"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerKillStatsScreen(this)));
-		tile(g, x0 + third + gap, y, third, tileH, Items.COBWEB, Lang.t("Cocoon-Bilanz", "Cocoon Balance"),
+		tile(g, x0 + third + gap, y, third, tileH, Items.COBWEB, Lang.t("Cocoon Bilanz", "Cocoon Balance"),
 				Lang.t("Gesparte Coins und Zeit", "Saved coins and time"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerCocoonScreen(this)));
-		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.RABBIT_FOOT, Lang.t("Glücks-Meter", "Luck Meter"),
+		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.RABBIT_FOOT, Lang.t("Glücksmeter", "Luck Meter"),
 				Lang.t("Erwartete gegen echte Drops", "Expected vs. actual drops"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerLuckScreen(this)));
 
 		// Reihe 4: Boss-Hilfe (daneben ist Platz für zwei weitere Kacheln)
 		y += tileH + gap;
-		tile(g, x0, y, third, tileH, Items.ENDER_EYE, Lang.t("Boss-Hilfe", "Boss Helper"),
+		tile(g, x0, y, third, tileH, Items.ENDER_EYE, Lang.t("Bosshilfe", "Boss Helper"),
 				Lang.t("Phasen, Hitbox, Warnungen", "Phases, hitbox, warnings"),
-				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, "Boss-Hilfen")));
-		tile(g, x0 + third + gap, y, third, tileH, Items.DIAMOND_CHESTPLATE, Lang.t("Slayer-Gear-Helfer", "Slayer Gear Helper"),
-				Lang.t("Profil und Ausrüstungs-Check", "Profile and gear check"), false, null, mx, my,
+				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, "Bosshilfen")));
+		tile(g, x0 + third + gap, y, third, tileH, Items.DIAMOND_CHESTPLATE, Lang.t("Slayer Gear Helfer", "Slayer Gear Helper"),
+				Lang.t("Profil und Ausrüstungscheck", "Profile and gear check"), false, null, mx, my,
 				() -> minecraft.gui.setScreen(new GearProfileScreen(this)));
 		// Slayer-Guide (Hauptseite A, Unterseiten Zeitleiste und Coach)
-		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.KNOWLEDGE_BOOK, Lang.t("Slayer-Guides", "Slayer Guides"),
+		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.KNOWLEDGE_BOOK, Lang.t("Slayer Guides", "Slayer Guides"),
 				Lang.t("Taktik, Ausrüstung, Coach", "Tactics, gear, coach"), false, null, mx, my,
 				() -> minecraft.gui.setScreen(new SlayerGuideScreen(this)));
 
 		// Reihe 5: Level-Prognose, Bank-Wächter, Verkaufen
 		y += tileH + gap;
-		tile(g, x0, y, third, tileH, Items.EXPERIENCE_BOTTLE, Lang.t("Level-Prognose", "Level Forecast"),
-				Lang.t("Bosse bis zum Level-Up", "Bosses to level up"),
+		tile(g, x0, y, third, tileH, Items.EXPERIENCE_BOTTLE, Lang.t("Level Prognose", "Level Forecast"),
+				Lang.t("Bosse bis zum Level Up", "Bosses to level up"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerLevelScreen(this)));
-		tile(g, x0 + third + gap, y, third, tileH, Items.CHEST, Lang.t("Bank-Wächter", "Bank Guard"),
-				Lang.t("Auto-Slayer und Limits", "Auto-slayer and limits"),
+		tile(g, x0 + third + gap, y, third, tileH, Items.CHEST, Lang.t("Bankwächter", "Bank Guard"),
+				Lang.t("Auto Slayer und Limits", "Auto slayer and limits"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerBankScreen(this)));
 		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.EMERALD, Lang.t("Verkaufen", "Selling"),
 				Lang.t("Bester Verkaufsweg", "Best way to sell"),

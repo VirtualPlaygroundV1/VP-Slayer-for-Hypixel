@@ -76,7 +76,7 @@ public class SlayerHudEditorScreen extends Screen {
 			} else {
 				Ui.drawCentered(g, font, Lang.t("Overlays verschieben", "Move Overlays"), Ui.SEMIBOLD, width / 2, cy - 14, Ui.TEXT, true);
 				Ui.drawCentered(g, font, Lang.t("Ziehen: verschieben  ·  Mausrad: Größe  ·  Rechtsklick: zurücksetzen  ·  Esc: fertig",
-								"Drag: move  ·  Scroll: size  ·  Right-click: reset  ·  Esc: done"),
+								"Drag: move  ·  Scroll: size  ·  Right click: reset  ·  Esc: done"),
 						Ui.SMALL, width / 2, cy, Ui.TEXT_MUTED, true);
 			}
 		}

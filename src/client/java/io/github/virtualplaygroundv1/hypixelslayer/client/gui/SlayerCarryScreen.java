@@ -416,7 +416,7 @@ public class SlayerCarryScreen extends Screen {
 		SlayerPageScreen.drawStatBox(g, font, x + fw + gap, y, fw, Lang.t("Bezahlt", "Paid"), Format.fixedShort(c.paid) + " / " + Format.fixedShort(c.totalCost()),
 				c.open() > 0 ? Lang.t("offen ", "open ") + Format.fixedShort(c.open()) : Lang.t("alles bezahlt", "fully paid"), payColor);
 		double avg = c.avgKill();
-		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 2, y, fw, Lang.t("Ø Kill-Zeit", "Ø kill time"), avg > 0 ? SlayerTracker.seconds(avg) : "–",
+		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 2, y, fw, Lang.t("Ø Killzeit", "Ø kill time"), avg > 0 ? SlayerTracker.seconds(avg) : "–",
 				c.killTimes.isEmpty() ? Lang.t("noch kein Boss", "no boss yet") : Lang.t("letzter ", "last ") + SlayerTracker.seconds(c.killTimes.getLast()), Ui.TEXT);
 		double rest = c.remainingSeconds();
 		double interval = c.avgInterval();
@@ -502,7 +502,7 @@ public class SlayerCarryScreen extends Screen {
 		y += 16;
 
 		// ---------- Party-Chat
-		Ui.draw(g, font, Lang.t("In den Party-Chat senden", "Send to party chat"), Ui.SEMIBOLD, x, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("In den Partychat senden", "Send to party chat"), Ui.SEMIBOLD, x, y, Ui.CYAN);
 		y += 13;
 		bx = x;
 		bx += partyButton(g, Lang.t("Fortschritt", "Progress"), CarryManager.progressMessage(c), bx, y, mx, my) + 6;
@@ -536,7 +536,7 @@ public class SlayerCarryScreen extends Screen {
 
 	private int partyButton(GuiGraphicsExtractor g, String label, String message, int x, int y, int mx, int my) {
 		int w = button(g, label, x, y, 0, true, false, mx, my, () -> CarryManager.sendParty(message));
-		if (hovered(mx, my, x, y, w, 16)) tooltip = Lang.t("Sendet in den Party-Chat:\n", "Sends to party chat:\n") + message;
+		if (hovered(mx, my, x, y, w, 16)) tooltip = Lang.t("Sendet in den Partychat:\n", "Sends to party chat:\n") + message;
 		return w;
 	}
 
@@ -580,7 +580,7 @@ public class SlayerCarryScreen extends Screen {
 		}, mx, my);
 		Ui.draw(g, font, Lang.t("% Rabatt (0 = aus)", "% discount (0 = off)"), Ui.SMALL, x + 136, y + 4, Ui.TEXT_MUTED);
 		y += 24;
-		return paragraph(g, Lang.t("Warnungen und das Carry-HUD stellst du oben unter \"Einstellungen\" ein.",
+		return paragraph(g, Lang.t("Warnungen und das Carry HUD stellst du oben unter \"Einstellungen\" ein.",
 				"Warnings and the carry HUD can be set up under \"Settings\" at the top."), x, y, w);
 	}
 
@@ -601,7 +601,7 @@ public class SlayerCarryScreen extends Screen {
 				CarryManager.history().size() + Lang.t(" Aufträge", " orders"), GOLD);
 		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 3, y, fw, Lang.t("Coins pro Stunde", "Coins per hour"),
 				allMillis > 60_000 ? Format.fixedShort(total / (allMillis / 3_600_000.0)) : "–",
-				allMillis > 0 ? RngMeter.hoursMinutes(allMillis / 1000.0) + Lang.t(" Carry-Zeit", " carry time") : Lang.t("beim Carryen", "while carrying"), GOLD);
+				allMillis > 0 ? RngMeter.hoursMinutes(allMillis / 1000.0) + Lang.t(" Carry Zeit", " carry time") : Lang.t("beim Carryen", "while carrying"), GOLD);
 		y += SlayerPageScreen.STAT_H + 10;
 
 		// Stammkunden

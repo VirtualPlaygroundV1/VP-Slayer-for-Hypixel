@@ -181,6 +181,11 @@ public final class SlayerProfitTracker {
 	}
 
 	public static String trackerName() {
+		return category + " Profit Tracker";
+	}
+
+	/** Interner Speicher-Schlüssel für die Anzeige-Art (Gesamt/Session). Bleibt bewusst mit Bindestrich, damit gespeicherte Einstellungen gültig bleiben. */
+	private static String modeKey() {
 		return category + " Profit-Tracker";
 	}
 
@@ -203,11 +208,11 @@ public final class SlayerProfitTracker {
 	}
 
 	public static DisplayMode displayMode() {
-		return saved.displayModes.getOrDefault(trackerName(), DisplayMode.TOTAL);
+		return saved.displayModes.getOrDefault(modeKey(), DisplayMode.TOTAL);
 	}
 
 	public static void setDisplayMode(DisplayMode mode) {
-		saved.displayModes.put(trackerName(), mode);
+		saved.displayModes.put(modeKey(), mode);
 		dirty = true;
 	}
 
@@ -396,14 +401,14 @@ public final class SlayerProfitTracker {
 		if (!isEnabled()) return;
 		if (cause == PurseApi.Cause.GAIN_MOB_KILL && SlayerQuestApi.isInCorrectArea) {
 			if (coins >= 100_000) {
-				SlayerQuestApi.debug("Mob-Kill-Coins zu hoch, ignoriert: " + coins);
+				SlayerQuestApi.debug("Mob Kill Coins zu hoch, ignoriert: " + coins);
 				return;
 			}
 			tryAddItem(SkyblockItems.COIN, (int) coins, false);
 		}
 		if (cause == PurseApi.Cause.LOSE_SLAYER_QUEST_STARTED && !SlayerOptions.isVampire(category)) {
 			if (coins < -350_000 || coins > 0) {
-				SlayerQuestApi.debug("Falsche Spawn-Kosten, ignoriert: " + coins);
+				SlayerQuestApi.debug("Falsche Spawnkosten, ignoriert: " + coins);
 				return;
 			}
 			// Fallen im selben Moment Mob-Coins an, ist der Purse-Abzug etwas zu klein (z. B. 45.274 statt 45.600):
@@ -423,19 +428,19 @@ public final class SlayerProfitTracker {
 	public static void onMotesSpawnCost(double motes) {
 		if (!isEnabled() || !SlayerOptions.isVampire(category)) return;
 		if (motes <= 0 || motes > 100_000) {
-			SlayerQuestApi.debug("Falsche Spawn-Kosten (Motes), ignoriert: " + motes);
+			SlayerQuestApi.debug("Falsche Spawnkosten (Motes), ignoriert: " + motes);
 			return;
 		}
 		long cost = Math.round(motes);
 		if (!category.isEmpty()) saved.exactCosts.put(category, cost);
-		SlayerQuestApi.debug("Spawn-Kosten (Motes): " + cost);
+		SlayerQuestApi.debug("Spawnkosten (Motes): " + cost);
 		modify(d -> d.slayerSpawnCost -= cost);
 	}
 
 	private static void addSlayerCosts(double price) {
 		if (price >= 0) return; // Spawn-Kosten können nicht positiv sein
 		if (SlayerOptions.isVampire(category)) return; // Vampire kostet Motes, siehe onMotesSpawnCost
-		SlayerQuestApi.debug("Spawn-Kosten: " + price);
+		SlayerQuestApi.debug("Spawnkosten: " + price);
 		modify(d -> d.slayerSpawnCost += (long) price);
 	}
 
@@ -455,7 +460,7 @@ public final class SlayerProfitTracker {
 
 	private static void tryAddItem(String id, int amount, boolean command) {
 		if (!isAllowedItem(id) && !SkyblockItems.COIN.equals(id)) {
-			SlayerQuestApi.debug("Nicht-Slayer-Item ignoriert: '" + id + "' '" + category + "'");
+			SlayerQuestApi.debug("Nicht Slayer Item ignoriert: '" + id + "' '" + category + "'");
 			return;
 		}
 		if (total() == null) return;
@@ -551,7 +556,7 @@ public final class SlayerProfitTracker {
 		archiveSession(category);
 		save();
 		SlayerTracker.chat(Component.literal(Lang.t(
-				"Session des " + trackerName() + " beendet und in der Profit-Historie gespeichert!",
+				"Session des " + trackerName() + " beendet und in der Profit Historie gespeichert!",
 				"Session of the " + trackerName() + " ended and saved to the profit history!")).withStyle(ChatFormatting.YELLOW));
 	}
 
@@ -561,10 +566,10 @@ public final class SlayerProfitTracker {
 
 	public static void resetCommand() {
 		if (category.isEmpty()) {
-			SlayerTracker.chat(Component.literal(Lang.t("Keine aktuellen Slayer-Daten gefunden! ", "No current slayer data found! "))
+			SlayerTracker.chat(Component.literal(Lang.t("Keine aktuellen Slayer Daten gefunden! ", "No current slayer data found! "))
 					.withStyle(ChatFormatting.RED)
 					.append(Component.literal(Lang.t(
-							"Geh in ein Slayer-Gebiet und starte den Slayer-Typ, dessen Daten du zurücksetzen willst.",
+							"Geh in ein Slayer Gebiet und starte den Slayer Typ, dessen Daten du zurücksetzen willst.",
 							"Go to a slayer area and start the specific slayer type you want to reset the data of."))
 							.withStyle(ChatFormatting.YELLOW)));
 			return;

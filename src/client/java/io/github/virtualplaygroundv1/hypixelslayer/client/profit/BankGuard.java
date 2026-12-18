@@ -154,7 +154,7 @@ public final class BankGuard {
 		d.coins.merge(cat, coins, Long::sum);
 		d.quests.merge(cat, 1L, Long::sum);
 		while (saved.days.size() > KEEP_DAYS) saved.days.pollFirstEntry();
-		SlayerQuestApi.debug("Bank-Wächter: -" + coins + " (" + cat + "), Session " + sessionCoins + ", heute " + d.total());
+		SlayerQuestApi.debug("Bankwächter: -" + coins + " (" + cat + "), Session " + sessionCoins + ", heute " + d.total());
 		checkLimits(coins, d.total());
 		save();
 	}
@@ -170,20 +170,20 @@ public final class BankGuard {
 			boolean first = (overSession && !warned100Session) || (overDay && !today.equals(saved.warned100Day));
 			if (overSession) warned100Session = true;
 			if (overDay) saved.warned100Day = today;
-			String which = overSession ? Lang.t("Session-Limit", "session limit") : Lang.t("Tageslimit", "daily limit");
+			String which = overSession ? Lang.t("Session Limit", "session limit") : Lang.t("Tageslimit", "daily limit");
 			long used = overSession ? sessionCoins : todayTotal;
 			long limit = overSession ? sLimit : dLimit;
 			if (SlayerOptions.showChat(SlayerOptions.BANK_ALERT_LIMIT)) {
-				SlayerTracker.chat(Component.literal(Lang.t(first ? "Bank-Limit erreicht! " : "Auto-Slayer bucht weiter ab! ",
-								first ? "Bank limit reached! " : "Auto-slayer keeps withdrawing! "))
+				SlayerTracker.chat(Component.literal(Lang.t(first ? "Banklimit erreicht! " : "Auto Slayer bucht weiter ab! ",
+								first ? "Bank limit reached! " : "Auto slayer keeps withdrawing! "))
 						.withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
 						.append(Component.literal(Format.fixedShort(used) + " / " + Format.fixedShort(limit) + " (" + which + "). "
-										+ Lang.t("Schalte Auto-Slayer bei Maddox aus, wenn du aufhören willst.",
-										"Turn off auto-slayer at Maddox if you want to stop."))
+										+ Lang.t("Schalte Auto Slayer bei Maddox aus, wenn du aufhören willst.",
+										"Turn off auto slayer at Maddox if you want to stop."))
 								.withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY))));
 			}
 			if (SlayerOptions.showPopup(SlayerOptions.BANK_ALERT_LIMIT)) {
-				AlertHud.showImportant(Lang.t("Bank-Limit erreicht!", "Bank limit reached!"),
+				AlertHud.showImportant(Lang.t("Banklimit erreicht!", "Bank limit reached!"),
 						Format.fixedShort(used) + " / " + Format.fixedShort(limit) + Lang.t(" von der Bank", " from the bank"), SlayerOptions.alertColor(SlayerOptions.BANK_ALERT_LIMIT_COLOR, AlertHud.COLOR_SPAWN));
 			}
 			if (SlayerConfig.active(SlayerOptions.BANK_WARN_SOUND)) {
@@ -199,14 +199,14 @@ public final class BankGuard {
 			if (near80Day) saved.warned80Day = today;
 			long used = near80Session ? sessionCoins : todayTotal;
 			long limit = near80Session ? sLimit : dLimit;
-			String which = near80Session ? Lang.t("Session-Limit", "session limit") : Lang.t("Tageslimit", "daily limit");
+			String which = near80Session ? Lang.t("Session Limit", "session limit") : Lang.t("Tageslimit", "daily limit");
 			if (SlayerOptions.showChat(SlayerOptions.BANK_ALERT_80)) {
-				SlayerTracker.chat(Component.literal(Lang.t("Bank-Wächter: 80 % vom " + which + " erreicht (",
+				SlayerTracker.chat(Component.literal(Lang.t("Bankwächter: 80 % vom " + which + " erreicht (",
 								"Bank guard: 80 % of the " + which + " reached (") + Format.fixedShort(used) + " / " + Format.fixedShort(limit) + ").")
 						.withStyle(ChatFormatting.GOLD));
 			}
 			if (SlayerOptions.showPopup(SlayerOptions.BANK_ALERT_80)) {
-				AlertHud.show(Lang.t("80 % vom Bank-Limit!", "80 % of bank limit!"),
+				AlertHud.show(Lang.t("80 % vom Banklimit!", "80 % of bank limit!"),
 						Format.fixedShort(used) + " / " + Format.fixedShort(limit), SlayerOptions.alertColor(SlayerOptions.BANK_ALERT_80_COLOR, AlertHud.COLOR_SPAWN_SOON));
 			}
 			if (SlayerConfig.active(SlayerOptions.BANK_WARN_SOUND)) {

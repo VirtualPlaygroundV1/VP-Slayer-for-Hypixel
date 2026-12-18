@@ -25,7 +25,7 @@ public class SlayerCocoonScreen extends SlayerPageScreen {
 
 	@Override
 	protected String title() {
-		return Lang.t("Cocoon-Bilanz", "Cocoon Balance");
+		return Lang.t("Cocoon Bilanz", "Cocoon Balance");
 	}
 
 	@Override
@@ -77,10 +77,10 @@ public class SlayerCocoonScreen extends SlayerPageScreen {
 		statBox(g, x + 8, sy, fw, Lang.t("Gespart: Coins", "Saved: coins"), Format.fixedShort(coins),
 				Format.separators(coins) + " Coins", GOLD);
 		statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Gespart: Zeit", "Saved: time"),
-				seconds > 0 ? RngMeter.hoursMinutes(seconds) : "–", Lang.t("ohne Mob-Phasen", "no mob phases"), GREEN);
+				seconds > 0 ? RngMeter.hoursMinutes(seconds) : "–", Lang.t("ohne Mob Phasen", "no mob phases"), GREEN);
 		statBox(g, x + 8 + (fw + gap) * 2, sy, fw, "Cocoons", Format.separators(cocoons),
 				Lang.t("von ", "of ") + Format.separators(bosses) + Lang.t(" Bossen", " bosses"), VIOLET);
-		statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("Cocoon-Rate", "Cocoon rate"),
+		statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("Cocoon Rate", "Cocoon rate"),
 				String.format(Format.locale(), "%.1f %%", bosses > 0 ? cocoons * 100.0 / bosses : 0), Lang.t("alle Tiers", "all tiers"), Ui.TEXT);
 		Ui.drawClipped(g, font, Lang.t("Alle Slayer zusammen: ", "All slayers combined: ") + Format.separators(allCoins)
 				+ Lang.t(" Coins gespart", " coins saved"), Ui.SMALL, x + 8, y + h - 16, Ui.TEXT_MUTED, w - 16);
@@ -98,7 +98,7 @@ public class SlayerCocoonScreen extends SlayerPageScreen {
 
 		int sy = y + 26, gap = 6, fw = (w - 16 - gap * 3) / 4;
 		statBox(g, x + 8, sy, fw, "Cocoons", Format.separators(s.cocoons), Lang.t("ausgelöst", "triggered"), VIOLET);
-		statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Cocoon-Rate", "Cocoon rate"),
+		statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Cocoon Rate", "Cocoon rate"),
 				String.format(Format.locale(), "%.1f %%", s.rate() * 100),
 				s.cocoons > 0 ? everyNth(Math.round(s.bosses / (double) s.cocoons))
 						: "–", Ui.TEXT);
@@ -107,13 +107,13 @@ public class SlayerCocoonScreen extends SlayerPageScreen {
 				perQuest > 0 ? (s.cocoons - s.unpricedCocoons) + " × " + Format.fixedShort(perQuest) : "–", GOLD);
 		double sec = s.savedSeconds();
 		statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("Gespart: Zeit", "Saved: time"),
-				sec > 0 ? RngMeter.hoursMinutes(sec) : "–", Lang.t("ohne Mob-Phase", "no mob phase"), GREEN);
+				sec > 0 ? RngMeter.hoursMinutes(sec) : "–", Lang.t("ohne Mob Phase", "no mob phase"), GREEN);
 
 		// Fußzeile: Grundlage der Rechnung
 		long cost = SlayerProfitTracker.exactCost(category);
 		double mob = s.averageMobPhase();
-		String basis = Lang.t("Spawn-Kosten pro Quest: ", "Spawn cost per quest: ") + (cost > 0 ? Format.fixedShort(cost) : "–")
-				+ "  ·  " + Lang.t("Ø Mob-Phase: ", "Ø mob phase: ") + (mob > 0 ? SlayerTracker.seconds(mob) : "–");
+		String basis = Lang.t("Spawnkosten pro Quest: ", "Spawn cost per quest: ") + (cost > 0 ? Format.fixedShort(cost) : "–")
+				+ "  ·  " + Lang.t("Ø Mob Phase: ", "Ø mob phase: ") + (mob > 0 ? SlayerTracker.seconds(mob) : "–");
 		if (s.unpricedCocoons > 0) basis += "  ·  " + s.unpricedCocoons + Lang.t(" ohne bekannten Preis", " without known price");
 		Ui.drawClipped(g, font, basis, Ui.SMALL, x + 8, y + h - 16, Ui.TEXT_DIM, w - 16);
 		return y + h;

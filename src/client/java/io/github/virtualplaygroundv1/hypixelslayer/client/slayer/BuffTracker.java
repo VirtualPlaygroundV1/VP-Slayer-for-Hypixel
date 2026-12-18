@@ -77,7 +77,7 @@ public final class BuffTracker {
 
 	private static void saveLearned() {
 		try (var out = java.nio.file.Files.newOutputStream(FILE)) {
-			learned.store(out, "Hypixel Slayer: gelernte Buff-Dauern in ms");
+			learned.store(out, "Hypixel Slayer: gelernte Buff Dauern in ms");
 		} catch (Exception ignored) {}
 	}
 
@@ -271,7 +271,7 @@ public final class BuffTracker {
 		if (SlayerConfig.get(SlayerOptions.SOUND_BUFF)) {
 			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BELL, 0.8f));
 		}
-		if (debug()) HypixelSlayer.LOGGER.info("[Buffs] Meldung: {} – {}", title, sub);
+		if (debug()) HypixelSlayer.LOGGER.info("[Buffs] Meldung: {}: {}", title, sub);
 	}
 
 	/** Debug: Fußtext der Tab-Liste ins Log, höchstens einmal pro Minute (damit die Zeilen nachgemessen werden können). */
@@ -281,7 +281,7 @@ public final class BuffTracker {
 		if (f.equals(lastLoggedFooter)) return;
 		lastFooterLog = now;
 		lastLoggedFooter = f;
-		HypixelSlayer.LOGGER.info("[Buffs] Tab-Fußtext: {}", f);
+		HypixelSlayer.LOGGER.info("[Buffs] Tab Fußtext: {}", f);
 	}
 
 	private static boolean debug() {

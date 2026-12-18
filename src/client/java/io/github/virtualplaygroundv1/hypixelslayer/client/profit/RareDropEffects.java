@@ -93,7 +93,7 @@ public final class RareDropEffects {
 			String name = dye.group("dye");
 			String id = "DYE_" + name.substring(0, name.length() - " Dye".length()).trim().toUpperCase(java.util.Locale.ROOT).replace(' ', '_');
 			if (!DYES.contains(id)) return;
-			SlayerQuestApi.debug("Dye-Drop: " + name + " (" + id + ")");
+			SlayerQuestApi.debug("Dye Drop: " + name + " (" + id + ")");
 			trigger(id, name, "RARE DYE");
 			return;
 		}
@@ -102,7 +102,7 @@ public final class RareDropEffects {
 			String name = pet.group("pet").trim();
 			String id = PETS.get(name);
 			if (id == null) return;
-			SlayerQuestApi.debug("Pet-Drop: " + name);
+			SlayerQuestApi.debug("Pet Drop: " + name);
 			trigger(id, name, "PET DROP");
 			return;
 		}
@@ -185,7 +185,7 @@ public final class RareDropEffects {
 			// Item ging in die Sacks oder ist nicht im Inventar: Ersatz-Symbol
 			stack = new ItemStack(Items.NETHER_STAR);
 		}
-		SlayerQuestApi.debug("Drop-Animation: " + pendingName + (pendingTicks >= 40 ? " (Ersatz-Symbol)" : ""));
+		SlayerQuestApi.debug("Drop Animation: " + pendingName + (pendingTicks >= 40 ? " (Ersatzsymbol)" : ""));
 		DropAnimation.play(SlayerConfig.choice(SlayerOptions.RARE_DROP_STYLE), stack, pendingKind, pendingName, pendingValue, color);
 		pendingId = null;
 		pendingName = null;

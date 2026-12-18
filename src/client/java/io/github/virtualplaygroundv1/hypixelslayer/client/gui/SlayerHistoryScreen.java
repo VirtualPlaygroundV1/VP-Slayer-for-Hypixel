@@ -81,7 +81,7 @@ public class SlayerHistoryScreen extends Screen {
 		boolean backHover = Ui.inside(mx, my, px + 6, py + 5, 16, 16);
 		Ui.draw(g, font, "<", Ui.SEMIBOLD, px + 11, py + 9, backHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		addHotspot(g, px + 6, py + 5, 16, 16, mx, my, this::onClose);
-		String title = Lang.t("Profit-Historie", "Profit History");
+		String title = Lang.t("Profit Historie", "Profit History");
 		Ui.draw(g, font, title, Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
 		String hint = Lang.t("Letzte ", "Last ") + SlayerProfitTracker.MAX_HISTORY + Lang.t(" Sessions pro Slayer · Preise: ", " sessions per slayer · Prices: ")
 				+ SlayerProfitTracker.priceSource().sellName();
@@ -186,7 +186,7 @@ public class SlayerHistoryScreen extends Screen {
 
 		// Zeile 2: Kennzahlen
 		String stats = Format.separators(d.slayerCompletedCount) + Lang.t(" Bosse · Uptime ", " bosses · uptime ") + Format.time(d.getTotalUptime())
-				+ Lang.t(" · Spawn-Kosten ", " · spawn costs ") + Format.fixedShort(d.slayerSpawnCost)
+				+ Lang.t(" · Spawnkosten ", " · spawn costs ") + Format.fixedShort(d.slayerSpawnCost)
 				+ (io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerOptions.isVampire(s.category) ? " Motes" : "");
 		Ui.drawClipped(g, font, stats, Ui.SMALL, x + 8, y + 21, Ui.TEXT_MUTED, w - 16);
 
@@ -218,7 +218,7 @@ public class SlayerHistoryScreen extends Screen {
 						Format.fixedShort(SlayerProfitTracker.itemValue(e.getKey(), e.getValue().totalAmount, src, s.category)), GOLD);
 				ly += 10;
 			}
-			row(g, x, w, ly, "", Lang.t("Spawn-Kosten", "Spawn costs"), Format.fixedShort(d.slayerSpawnCost), RED);
+			row(g, x, w, ly, "", Lang.t("Spawnkosten", "Spawn costs"), Format.fixedShort(d.slayerSpawnCost), RED);
 			ly += 10;
 			for (Map.Entry<String, Long> e : d.usedItems.entrySet()) {
 				String name = UsedItemTracker.ITEMS.getOrDefault(e.getKey(), SkyblockItems.displayName(e.getKey()));
@@ -244,7 +244,7 @@ public class SlayerHistoryScreen extends Screen {
 	}
 
 	private static String itemName(String id) {
-		return SkyblockItems.COIN.equals(id) ? Lang.t("Mob-Kill-Coins", "Mob Kill Coins") : SkyblockItems.displayName(id);
+		return SkyblockItems.COIN.equals(id) ? Lang.t("Mob Kill Coins", "Mob Kill Coins") : SkyblockItems.displayName(id);
 	}
 
 	/** z. B. "Heute, 20:14 – 20:51" bzw. "02.12.2026, 20:14 – 20:51". */

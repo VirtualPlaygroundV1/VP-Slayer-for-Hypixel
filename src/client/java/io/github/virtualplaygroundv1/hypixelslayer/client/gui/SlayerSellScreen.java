@@ -33,7 +33,7 @@ public class SlayerSellScreen extends SlayerPageScreen {
 
 	@Override
 	protected String hint() {
-		return Lang.t("Slayer-Drops im Inventar, bester Verkaufsweg", "Slayer drops in your inventory, best way to sell");
+		return Lang.t("Slayer Drops im Inventar, bester Verkaufsweg", "Slayer drops in your inventory, best way to sell");
 	}
 
 	@Override
@@ -100,7 +100,7 @@ public class SlayerSellScreen extends SlayerPageScreen {
 		y += 6;
 		for (String line : Ui.wrap(font, Lang.t(
 				"Werte nach Steuern: Bazaar 1,25 %, Auktionshaus 1–2,5 % Einstellgebühr plus 1 % beim Abholen über 1M. "
-						+ "Bazaar-Items haben nur Bazaar-Wege, alle anderen nur das Auktionshaus. NPC nur, wenn der Händler das Item kauft. "
+						+ "Bazaar Items haben nur Bazaar Wege, alle anderen nur das Auktionshaus. NPC nur, wenn der Händler das Item kauft. "
 						+ "Items in den Sacks werden nicht mitgezählt.",
 				"Values after taxes: bazaar 1.25 %, auction house 1–2.5 % listing fee plus 1 % on claiming above 1M. "
 						+ "Bazaar items only have bazaar options, all others only the auction house. NPC only if the merchant buys the item. "

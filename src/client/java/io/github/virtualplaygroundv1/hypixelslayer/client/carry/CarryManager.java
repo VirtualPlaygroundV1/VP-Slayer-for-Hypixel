@@ -480,7 +480,7 @@ public final class CarryManager {
 			tracked.put(entity.getId(), t);
 			readBossPlate(mc, entity, t);
 			readTimer(mc, entity, t);
-			debug("Boss-Schild gefunden: '" + text + "' (Timer " + t.timer + " s)");
+			debug("Bossschild gefunden: '" + text + "' (Timer " + t.timer + " s)");
 			if (!t.ownerChecked) checkOwner(mc, entity, t, nowMs);
 			// Schon tot gesehen (z. B. gerade erst in Sichtweite gekommen): nicht zählen, nur LOOT SHARE
 			if (t.curHp == 0) t.counted = true;
@@ -528,7 +528,7 @@ public final class CarryManager {
 			// Timer-Schild kommt evtl. einen Moment später; nach 2 s aufgeben
 			if (nowMs - t.firstSeen > 2000) {
 				t.ownerChecked = true;
-				debug("Boss ohne Timer-Schild: Besitzer unbekannt, zählt nur über LOOT SHARE");
+				debug("Boss ohne Timer Schild: Besitzer unbekannt, zählt nur über LOOT SHARE");
 			}
 			return;
 		}
@@ -614,7 +614,7 @@ public final class CarryManager {
 			if (name.isEmpty()) continue;
 			String type = typeOf(name);
 			if (type == null) continue;
-			if (t.type == null) debug("Boss-Schild: '" + name + "'");
+			if (t.type == null) debug("Bossschild: '" + name + "'");
 			t.type = type;
 			Matcher m = HP.matcher(name);
 			long hp = -1;
@@ -705,7 +705,7 @@ public final class CarryManager {
 		}
 		if (t != null) {
 			t.owner = owner;
-			debug("LOOT SHARE → Boss-Schild " + t.type + " (" + t.maxHp + " HP max, " + t.curHp + " HP zuletzt)");
+			debug("LOOT SHARE → Bossschild " + t.type + " (" + t.maxHp + " HP max, " + t.curHp + " HP zuletzt)");
 		}
 		if (t != null) {
 			ended.remove(t);
@@ -717,7 +717,7 @@ public final class CarryManager {
 			t.owner = owner;
 			t.firstSeen = 0;
 			t.endAt = System.currentTimeMillis();
-			debug("LOOT SHARE von " + owner + " ohne gefundenes Boss-Schild");
+			debug("LOOT SHARE von " + owner + " ohne gefundenes Bossschild");
 		}
 		t.lootConfirmed = true;
 		count(t, "LOOT SHARE");
@@ -841,7 +841,7 @@ public final class CarryManager {
 				String name = part.replaceAll("\\[[^\\]]+]", "").trim();
 				if (PLAYER_NAME.matcher(name).matches()) party.add(name);
 			}
-			debug("Party-Liste → " + party);
+			debug("Partyliste → " + party);
 		}
 	}
 

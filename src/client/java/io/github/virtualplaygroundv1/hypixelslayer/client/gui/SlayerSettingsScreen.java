@@ -63,7 +63,7 @@ public class SlayerSettingsScreen extends Screen {
 		this.parent = parent;
 	}
 
-	/** Öffnet direkt eine bestimmte Kategorie, z. B. "Profit-Tracker". */
+	/** Öffnet direkt eine bestimmte Kategorie, z. B. "Profit Tracker". */
 	public SlayerSettingsScreen(Screen parent, String category) {
 		this(parent);
 		if (SlayerConfig.CATEGORIES.contains(category)) this.category = category;
@@ -180,44 +180,44 @@ public class SlayerSettingsScreen extends Screen {
 		// Knöpfe oben in einzelnen Kategorien
 		String open = Lang.t("Öffnen", "Open");
 		if (search.isBlank() && category.equals("Allgemein")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Minecraft-Sprache", "Minecraft Language"),
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Minecraft Sprache", "Minecraft Language"),
 					Lang.t("Öffnet die Spracheinstellungen von Minecraft.", "Opens Minecraft's language settings."), open, false,
 					() -> minecraft.gui.setScreen(new LanguageSelectScreen(this, minecraft.options, minecraft.getLanguageManager())));
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("HUD")) {
 			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Overlays verschieben", "Move Overlays"),
-					Lang.t("Position und Größe von HUD, Boss-Timer, Profit-Tracker und Meldungen ändern.",
+					Lang.t("Position und Größe von HUD, Boss Timer, Profit Tracker und Meldungen ändern.",
 							"Change position and size of HUD, boss timer, profit tracker and alerts."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("Meldungen")) {
 			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Meldungen verschieben", "Move Alerts"),
-					Lang.t("Position und Größe der Bildschirm-Meldungen ändern (Mausrad = Größe).",
-							"Change position and size of the on-screen alerts (mouse wheel = size)."), open, false,
+					Lang.t("Position und Größe der Bildschirmmeldungen ändern (Mausrad = Größe).",
+							"Change position and size of the on screen alerts (mouse wheel = size)."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("Profit")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Profit-Historie", "Profit History"),
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Profit Historie", "Profit History"),
 					Lang.t("Die letzten 10 Sessions pro Slayer ansehen.",
 							"View the last 10 sessions per slayer."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHistoryScreen(this)));
 			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Verkaufen", "Selling"),
-					Lang.t("Slayer-Drops im Inventar mit bestem Verkaufsweg und Gesamtwert.",
+					Lang.t("Slayer Drops im Inventar mit bestem Verkaufsweg und Gesamtwert.",
 							"Slayer drops in your inventory with the best way to sell and total value."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerSellScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Bank-Wächter", "Bank Guard"),
-					Lang.t("Was Auto-Slayer von der Bank abbucht, Limits und die letzten 14 Tage.",
-							"What auto-slayer takes from your bank, limits and the last 14 days."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Bankwächter", "Bank Guard"),
+					Lang.t("Was Auto Slayer von der Bank abbucht, Limits und die letzten 14 Tage.",
+							"What auto slayer takes from your bank, limits and the last 14 days."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerBankScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Profit-Tracker verschieben", "Move Profit Tracker"),
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Profit Tracker verschieben", "Move Profit Tracker"),
 					Lang.t("Position und Größe auf dem Bildschirm ändern.",
 							"Change position and size on screen."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
 			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Gesamt zurücksetzen", "Reset Total"),
-					Lang.t("Aktuellen Slayer-Typ zurücksetzen, mit Bestätigung im Chat.",
+					Lang.t("Aktuellen Slayer Typ zurücksetzen, mit Bestätigung im Chat.",
 							"Reset the current slayer type, confirmed in chat."),
 					Lang.t("Zurücksetzen", "Reset"), true,
 					() -> {
@@ -228,34 +228,34 @@ public class SlayerSettingsScreen extends Screen {
 		}
 
 		if (search.isBlank() && category.equals("Carrys")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Carry-Tracker öffnen", "Open Carry Tracker"),
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Carry Tracker öffnen", "Open Carry Tracker"),
 					Lang.t("Kunden, Aufträge, Zahlungen, Preisliste und Einnahmen.",
 							"Customers, orders, payments, price list and earnings."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerCarryScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Carry-HUD verschieben", "Move Carry HUD"),
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Carry HUD verschieben", "Move Carry HUD"),
 					Lang.t("Position und Größe auf dem Bildschirm ändern.", "Change position and size on screen."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("Statistik")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Kill-Zeit-Statistik", "Kill Time Statistics"),
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Killzeit Statistik", "Kill Time Statistics"),
 					Lang.t("Bestzeit, Durchschnitt, Median und die letzten 50 Kills pro Tier.",
 							"Personal best, average, median and the last 50 kills per tier."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerKillStatsScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Cocoon-Bilanz", "Cocoon Balance"),
-					Lang.t("Cocoon-Rate und was dir der Primordial Belt an Coins und Zeit spart.",
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Cocoon Bilanz", "Cocoon Balance"),
+					Lang.t("Cocoon Rate und was dir der Primordial Belt an Coins und Zeit spart.",
 							"Cocoon rate and how many coins and how much time the Primordial Belt saves you."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerCocoonScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Glücks-Meter", "Luck Meter"),
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Glücksmeter", "Luck Meter"),
 					Lang.t("Erwartete gegen echte Drops und Pechsträhnen pro Item.",
 							"Expected vs. actual drops and dry streaks per item."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerLuckScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Level-Prognose", "Level Forecast"),
-					Lang.t("Bosse, Kosten und Zeit bis zum nächsten Slayer-Level und Level-Guide.",
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Level Prognose", "Level Forecast"),
+					Lang.t("Bosse, Kosten und Zeit bis zum nächsten Slayer Level und Level Guide.",
 							"Bosses, costs and time until the next slayer level and level guide."), open, false,
 					() -> minecraft.gui.setScreen(new SlayerLevelScreen(this)));
 			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Ziele zurücksetzen", "Reset Goals"),
-					Lang.t("Startet die Session für die Session-Ziele neu (Bosse, Profit und Zeit wieder ab 0).",
+					Lang.t("Startet die Session für die Session Ziele neu (Bosse, Profit und Zeit wieder ab 0).",
 							"Starts the session for the session goals over (bosses, profit and time from 0 again)."),
 					Lang.t("Zurücksetzen", "Reset"), true,
 					io.github.virtualplaygroundv1.hypixelslayer.client.slayer.SessionGoals::reset);

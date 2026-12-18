@@ -119,7 +119,7 @@ public final class LuckStats {
 		}
 		item.eligibleAtLastDrop = t.eligible(info.minTier);
 		item.lastDropAt = System.currentTimeMillis();
-		SlayerQuestApi.debugPublic("Glücks-Meter: " + name + (mf != null ? " (Glück, " + mf + " MF)" : " (RNG-Meter)"));
+		SlayerQuestApi.debugPublic("Glücksmeter: " + name + (mf != null ? " (Glück, " + mf + " MF)" : " (RNG Meter)"));
 		save();
 	}
 

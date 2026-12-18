@@ -110,7 +110,7 @@ public class HypixelSlayerClient implements ClientModInitializer {
 							return 1;
 						}))
 						.then(ClientCommands.literal("boss").executes(ctx -> {
-							pendingScreen = () -> new SlayerSettingsScreen(new SlayerHomeScreen(), "Boss-Hilfen");
+							pendingScreen = () -> new SlayerSettingsScreen(new SlayerHomeScreen(), "Bosshilfen");
 							return 1;
 						}))
 						.then(ClientCommands.literal("sell").executes(ctx -> {

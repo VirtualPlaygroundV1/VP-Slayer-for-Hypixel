@@ -150,7 +150,7 @@ public final class Ui {
 	}
 
 	/**
-	 * Umschalter mit zwei beschrifteten Hälften (z. B. "Mod-Schrift | Texturepaket").
+	 * Umschalter mit zwei beschrifteten Hälften (z. B. "Mod Schrift | Texturepaket").
 	 * @return die Gesamtbreite
 	 */
 	public static int segmentWidth(Font font, String left, String right) {
