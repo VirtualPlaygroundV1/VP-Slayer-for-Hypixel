@@ -69,7 +69,7 @@ public class GuideTimelineScreen extends GuideBase {
 		}
 		y += 16;
 
-		// Links: ausgewählte Phase, rechts: deine Zeit + Skips
+		// Links: ausgewählte Phase, rechts: deine Zeit
 		Guide.Phase p = t.phases.get(selected);
 		int leftW = (w - 10) * 3 / 5, rightX = x + leftW + 10, rightW = w - leftW - 10;
 		int boxH = top + ph - 8 - y;
@@ -85,14 +85,9 @@ public class GuideTimelineScreen extends GuideBase {
 		labeled(g, Lang.t("Mod hilft:", "Mod helps:"), p.mod, x + 8, cy, leftW - 16, Ui.CYAN, Ui.TEXT);
 
 		int ry = y;
-		Ui.box(g, rightX, ry, rightW, 62, 4, 0xFF0F1319, Ui.TILE_BORDER);
+		Ui.box(g, rightX, ry, rightW, boxH, 4, 0xFF0F1319, Ui.TILE_BORDER);
 		Ui.draw(g, font, Lang.t("Deine Zeit in dieser Phase", "Your time in this phase"), Ui.SEMIBOLD, rightX + 7, ry + 6, Ui.CYAN);
 		para(g, myTime(p), Ui.SMALL, rightX + 7, ry + 20, rightW - 14, Ui.TEXT);
-		ry += 68;
-		Ui.box(g, rightX, ry, rightW, top + ph - 8 - ry, 4, 0x1AFFB547, 0x706B4F1E);
-		Ui.draw(g, font, Lang.t("Skips & Tricks", "Skips & tricks"), Ui.SEMIBOLD, rightX + 7, ry + 6, GOLD);
-		para(g, Lang.t("Noch keine eingetragen. Sie kommen von erfahrenen Spielern.", "None yet. They come from experienced players."),
-				Ui.SMALL, rightX + 7, ry + 20, rightW - 14, 0xFFE9D7B5);
 	}
 
 	/** Deine durchschnittliche Zeit in der Phase gegen deine 3 schnellsten Kills (aus der Zeitanalyse). */
