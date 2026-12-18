@@ -28,5 +28,7 @@ public abstract class EntityRendererMixin {
 			living.isInvisibleToPlayer = false;
 			((MarkedState) state).hypixelslayer$setFillColor(0);
 		}
+		// PROTOTYP Kampfvorschau in der Welt: Pose des Vorschau Bosses
+		io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightPreviewWorld.adjust(entity, state);
 	}
 }
