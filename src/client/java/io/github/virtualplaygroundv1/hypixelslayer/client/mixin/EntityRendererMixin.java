@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Markierte Mobs (eigener Boss, Mini-Bosse, Chiefs): Leucht-Umriss in ihrer Farbe und/oder Farbe für die Füllung merken.
@@ -30,5 +31,15 @@ public abstract class EntityRendererMixin {
 		}
 		// PROTOTYP Kampfvorschau in der Welt: Pose des Vorschau Bosses
 		io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightPreviewWorld.adjust(entity, state);
+	}
+
+	/**
+	 * Kampfvorschau: erst wenn der Zustand ganz fertig ist (auch die Teile der Unterklassen wie Wolfsfell, Enderman Mund,
+	 * Umfallen), die Pose und das Aussehen der Vorschau Darsteller setzen. Vorher würden die Renderer es wieder überschreiben.
+	 */
+	@Inject(method = "createRenderState(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;",
+			at = @At("RETURN"))
+	private void hypixelslayer$previewPose(Entity entity, float partialTick, CallbackInfoReturnable<EntityRenderState> cir) {
+		io.github.virtualplaygroundv1.hypixelslayer.client.gui.FightPreviewWorld.adjust(entity, cir.getReturnValue());
 	}
 }
