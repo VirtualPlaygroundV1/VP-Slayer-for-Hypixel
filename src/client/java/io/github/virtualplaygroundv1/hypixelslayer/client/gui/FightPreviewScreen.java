@@ -580,7 +580,7 @@ public class FightPreviewScreen extends GuideBase {
 				done++;
 				continue;
 			}
-			item(g, new ItemStack(Items.SNIFFER_EGG), sx - 8, sy - 8, 1f);
+			item(g, FightScripts.eggSac(), sx - 10, sy - 10, 1.25f);
 			if (u > startShot) {
 				int shots = 3 - (int) ((u - startShot) / per * 3);
 				int ax = fr.playerX + 6, ay = fr.playerY - 30;
@@ -934,7 +934,9 @@ public class FightPreviewScreen extends GuideBase {
 	private static void drawEntity(GuiGraphicsExtractor g, EntityRenderState st, int footX, int footY, int scale) {
 		float h = st.boundingBoxHeight;
 		int hw = (int) (scale * Math.max(1.6f, st.boundingBoxWidth)), hh = (int) (scale * h);
-		int x0 = footX - hw, x1 = footX + hw, y0 = footY - hh - 4, y1 = footY + 4;
+		// Rand oben und unten gleich groß (die Mitte bleibt, also auch die Füße): sonst schneidet der Rahmen Köpfe, Helme und Waffen ab
+		int pad = (int) (scale * 0.9f) + 8;
+		int x0 = footX - hw - pad / 2, x1 = footX + hw + pad / 2, y0 = footY - hh - 4 - pad, y1 = footY + 4 + pad;
 		Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI);
 		Quaternionf cam = new Quaternionf().rotateX(-8f * (float) Math.PI / 180f);
 		rot.mul(cam);
