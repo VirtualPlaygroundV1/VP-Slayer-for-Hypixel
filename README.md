@@ -10,20 +10,48 @@ The mod is available in English and German.
 
 ## Highlights
 
+### Slayer guides with fight timeline and coach
+A guide for every slayer and every tier (T1 to T5), in English and German: health, spawn cost, XP and requirements,
+the gear to bring, every phase of the fight with what to do and the most common mistake, tips, abilities and drops.
+The content is compiled from current YouTube guides and the Hypixel SkyBlock Wiki. Video sources come with chapter
+buttons that open the video right at the matching moment.
+- **Fight timeline:** all phases of a tier as one bar, with your own average time per phase from the time analysis
+- **Coach:** tick off what you already have and see per tier how ready you are
+
+| Slayer guide | Fight timeline | Coach |
+|---|---|---|
+| ![Slayer guide](docs/screenshots/slayer-guide.png) | ![Fight timeline](docs/screenshots/fight-timeline.png) | ![Coach](docs/screenshots/slayer-coach.png) |
+
+### Fight preview (prototype)
+Watch a whole boss fight re-enacted before you spawn it: Revenant T5, Tarantula T5, Sven T5, Voidgloom T4 and Inferno
+T4. Play it as a film in the menu (pause, speed, jump to any phase) or in the world right in front of you, visible
+only to you. Bosses, companions and your max tier slayer weapons look like on Hypixel, and every mechanic is shown:
+hit shields, lasers, beacons, TNT, egg sacs, possessed chiefs, attunement switches, demons, fire pillars and more.
+
+### Slayer gear helper
+A profile page with your player model, armor, equipment, pet, session stats and slayer levels. Keep a gear list per
+slayer (required or optional, with amounts) and the mod warns you at quest start when something is missing, including
+the wrong pet from your pet rules.
+
+| Gear helper | Gear list |
+|---|---|
+| ![Gear helper](docs/screenshots/gear-helper.png) | ![Gear list](docs/screenshots/gear-list.png) |
+
 ### Boss helpers for every slayer
 The mod watches the fight and tells you what to do next: a marked target, a clear alert in the middle of the screen,
-a line below your crosshair that always shows the current phase, and a phase display in the HUD.
+a line below your crosshair that always shows the current phase, and a phase display in the HUD. Markings, frames
+and lines only show while you can actually see the target, never through blocks.
 - **Sven Packmaster T5:** marks the Alpha Chief the boss is possessing in green (the others in red), can draw a line
   to the right chief and hide the other chiefs, warns you when you kill the wrong one and tells you when the boss is
   vulnerable. In T1–T4 it highlights the pups and shows how much they protect the boss.
 - **Voidgloom Seraph:** "SHIELD BREAK · 56 hits", "MELEE / DPS" or "LASER PHASE · 5.2 s" below your crosshair (the
   laser countdown adapts to server lag), plus your own beacons and skulls.
-- **Inferno Demonlord:** "SPIRIT · Deathripper Dagger · 4 hits": the matching dagger from your inventory, whether it
-  is in the wrong mode and the hits until the next switch, also for the demons Quazii and Typhoeus.
+- **Inferno Demonlord:** "SPIRIT · 4 hits" below your crosshair and an alert with the matching dagger from your
+  inventory (and a hint when it is in the wrong mode), also for the demons Quazii and Typhoeus, plus fire pillars.
 - **Tarantula Broodfather:** your own eggs, highlighted with a frame and counted
 - **Revenant Horror:** Thermonuclear, TNT, Enrage and an early warning a few seconds before it enrages
-- **Riftstalker Bloodfiend (Beta):** Twinclaws, Steak Stake, Ichor and Mania. Not tested in game yet, so feedback is
-  very welcome.
+- **Riftstalker Bloodfiend (Beta):** Twinclaws, Steak Stake, Ichor and Mania, Killer Spring, Stonewrath and a heal
+  warning. Spawn costs and drops in Motes. Not fully tested in game yet, so feedback is very welcome.
 - **Mob marking:** your boss and slayer minibosses get a green outline, a filled colour or both.
 - **Boss and miniboss sounds:** mute the sounds of each boss and miniboss separately, including what they summon.
 - Works for your party members' and carry customers' bosses too.
@@ -33,6 +61,8 @@ Every boss fight is split into phases: damage, **no damage** (the boss can be hi
 and the phases in which the boss is protected (hit shield, laser, pups, chiefs, eggs, demons, thermonuclear). The
 "Time Analysis" tab on the kill times page compares your last 50 kills with your 10 fastest and shows where you lose
 the most time, plus your damage per second. An optional chat line after every kill shows the split right away.
+
+![Time analysis](docs/screenshots/time-analysis.png)
 
 ### Kill times and personal bests
 Every boss kill is timed, from spawn to death. For each slayer and tier you get your personal best, average, median and
@@ -82,12 +112,14 @@ For players who sell carries: customers, orders, prices per tier, payments and r
 - **Bank guard:** watches how much Auto-Slayer takes from your bank per session, day and week, and warns you at a limit
   you set
 - **Price drop warning:** a chat message when the price of a slayer drop in your inventory falls sharply
-- **Rare drop effects:** an animation with the item and its value for rare slayer drops
+- **Rare drop animations:** four styles to choose from, with the item, its rarity and its value
 - **CSV export:** all of your statistics as spreadsheets
 
 ### Settings your way
 Every setting is in the in-game GUI. Sections can be collapsed, every alert can be shown in chat, as a popup, both or
-not at all, every popup has its own text colour, and every sound the mod plays has a ▶ button to listen to it first.
+not at all, every popup has its own text colour (with a colour picker), and every sound the mod plays has a ▶ button to
+listen to it first. Popups can be moved and resized, up to three show at once, and the HUD can be limited to slayer
+areas.
 
 | Level forecast | Selling |
 |---|---|
@@ -105,12 +137,14 @@ not at all, every popup has its own text colour, and every sound the mod plays h
 
 | Minecraft | Version |
 |---|---|
-| 26.2 | [1.0.1](https://github.com/VirtualPlaygroundV1/VP-Slayer-for-Hypixel/releases/tag/v1.0.1) |
-| 26.3 | [1.0.2-beta](https://github.com/VirtualPlaygroundV1/VP-Slayer-for-Hypixel/releases/tag/v1.0.2-beta) (same features, beta for the new Minecraft version) |
+| 26.2 | 1.0.3+26.2 |
+| 26.3 | 1.0.3+26.3 |
+
+Both versions have the same features. 1.0.3 is the first full release, all versions before were betas.
 
 ## Requirements
 
-- Minecraft 26.2 (or 26.3 with the beta)
+- Minecraft 26.2 or 26.3
 - [Fabric Loader](https://fabricmc.net/) 0.20.1 or newer
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 - Java 25
@@ -158,7 +192,7 @@ VP Slayer for Hypixel is licensed under the **GNU Lesser General Public License 
 - **[Skyblocker](https://github.com/SkyblockerMod/Skyblocker)** (LGPL-3.0): the original list of rare drop items (since
   extended). The rare drop animations and all code are our own.
 - **[SkyHanni-REPO](https://github.com/SkyHanniStudios/SkyHanni-REPO)** (MIT): the list of slayer items, downloaded at
-  runtime.
+  runtime, and the Nukekubi skull texture (`constants/Skulls.json`) used in the fight preview.
 - **[NotEnoughUpdates-REPO](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO)** (MIT): bazaar name mapping,
   downloaded at runtime, and the slayer XP tables.
 - **[Inter](https://github.com/rsms/inter)** font (SIL Open Font License 1.1, see
