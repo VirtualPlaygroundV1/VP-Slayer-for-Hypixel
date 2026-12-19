@@ -733,7 +733,7 @@ public final class FightPreviewWorld {
 					case DEMONS -> {
 						boolean last = seg.hits() == 1;
 						hidden = u < 0.9f;
-						int d = FightScripts.demonAt(u);
+						int slot = FightScripts.demonSlot(u), d = slot < 0 ? -1 : FightScripts.demonOf(seg, slot);
 						if (u < 0.12f) {
 							burst(c.add(0, 1, 0), u / 0.12f * 3f, BOOM);
 							text(last ? Lang.t("LETZTE TEILUNG · Sorrow Chestplate, Ragnarok", "LAST SPLIT · Sorrow Chestplate, Ragnarok")
@@ -742,7 +742,7 @@ public final class FightPreviewWorld {
 							burst(c.add(0, 1, 0), (u - 0.9f) / 0.1f * 2.5f, BOOM);
 							text(Lang.t("Boss kommt zurück", "Boss comes back"), c.add(0, 4.4, 0), GREEN, 1.4f);
 						} else {
-							demonDeathW[d] = FightScripts.demonDeath(u, d);
+							demonDeathW[d] = FightScripts.demonDeath(u, slot);
 							boolean alive = demonDeathW[d] < 0;
 							Vec3 dp = c;
 							if (d == 0) {
@@ -759,7 +759,7 @@ public final class FightPreviewWorld {
 								}
 								text(Lang.t("QUAZII · Strahl ausweichen, er heilt ihn", "QUAZII · dodge the beam, it heals him"), c.add(0, 4.4, 0), BOOM, 1.4f);
 							} else {
-								float local = (u - 0.5f) / 0.4f;
+								float local = (u - FightScripts.slotStart(slot)) / 0.4f;
 								dp = c.add(side.scale(Math.sin(local * Math.PI * 2) * 2.6));
 								for (int k = 1; k <= 12; k++) {
 									float lt = Math.max(0f, local - k * 0.025f);
@@ -774,7 +774,7 @@ public final class FightPreviewWorld {
 								swing = true;
 								damageNumbers(dp, false);
 								int att = FightScripts.DEMON_ATT[d];
-								text(FightScripts.DEMON_NAME[d] + " · " + FightScripts.ATT[att], dp.add(0, 3.0, 0), FightScripts.ATT_COLOR[att], 1.2f);
+								text(FightScripts.DEMON_NAME[d] + " · " + FightScripts.ATT[att] + " · " + FightScripts.demonHits(u, slot) + (FightScripts.demonHits(u, slot) == 1 ? " Hit" : " Hits"), dp.add(0, 3.0, 0), FightScripts.ATT_COLOR[att], 1.2f);
 							}
 						}
 					}
