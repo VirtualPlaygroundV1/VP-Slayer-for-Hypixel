@@ -22,7 +22,7 @@ final class FightScripts {
 	private FightScripts() {}
 
 	/** Art eines Abschnitts, bestimmt die Effekte. */
-	enum Kind { SPAWN, SHIELD, DAMAGE, LASER, BEACON, HEADS, FINISH, TNT, TNT_DOUBLE, THERMO, BATS, EGGS, BROOD, CHIEF, RUSH, INVIS, FINAL }
+	enum Kind { SPAWN, SHIELD, DAMAGE, LASER, BEACON, HEADS, FINISH, TNT, TNT_DOUBLE, THERMO, BATS, EGGS, BROOD, CHIEF, RUSH, INVIS, FINAL, ATTUNE, DEMONS, PILLAR, PITS }
 
 	/** Ein Abschnitt des Drehbuchs. hpMax = 0: Leben des Bosses aus dem Kampf. */
 	record Seg(Kind kind, float dur, int guidePhase, String phaseKind, String nameDe, String nameEn,
@@ -188,6 +188,50 @@ final class FightScripts {
 							"Ab 33 % geht er in keinen Chief mehr. Er stürzt auf dich zu und läuft danach weg: dranbleiben, den Zähnen aus dem Boden ausweichen und heilen.",
 							"From 33% it no longer enters a chief. It dives at you and then runs away: stay on it, dodge the fangs from the ground and heal.", 20, 0, 0)));
 
+	// ------------------------------------------------------------------ Inferno Demonlord IV
+
+	/** Attunements in der Reihenfolge des Bosses, mit Farben wie in der Bosshilfe. */
+	static final String[] ATT = {"ASHEN", "SPIRIT", "AURIC", "CRYSTAL"};
+	static final int[] ATT_COLOR = {0xFF9AA4B2, 0xFFFFFFFF, 0xFFFFD84D, 0xFF5EEAD4};
+	/** Dämonen: Name, Mob, Attunement (Index in ATT). */
+	static final String[] DEMON_NAME = {"Quazii", "Typhoeus"};
+	static final String[] DEMON_MOB = {"wither_skeleton", "zombified_piglin"};
+	static final int[] DEMON_ATT = {1, 2};
+
+	static final Fight INFERNO_T4 = new Fight("Inferno Demonlord", 4, "Inferno T4", "Inferno Demonlord IV", "blaze", 150, 1.15f, false,
+			List.of(new Mark(100, GOLD), new Mark(50, GOLD)),
+			List.of(
+					new Seg(Kind.SPAWN, 2.5f, 0, "damage", "Boss erscheint", "Boss spawns",
+							"Der Inferno Demonlord erscheint mit 150 Mio. Leben. Sein Hellion Shield lässt nur Treffer mit dem Dolch im passenden Modus durch, alles andere macht 99 % weniger Schaden.",
+							"The Inferno Demonlord spawns with 150M health. Its Hellion Shield only lets hits with the dagger in the right mode through, everything else deals 99% less damage.", 150, 150, 0),
+					new Seg(Kind.ATTUNE, 12f, 0, "damage", "Attunement", "Attunement",
+							"Nach 8 Treffern wechselt er das Attunement: Ashen, Spirit, Auric, Crystal. Jedes Mal den Dolchmodus wechseln (Firedust Reihe: Ashen und Auric, Twilight Reihe: Spirit und Crystal). Immolate macht dabei jede Sekunde True Damage, deshalb Hyperion etwa alle 5 s benutzen.",
+							"After 8 hits it changes its attunement: Ashen, Spirit, Auric, Crystal. Switch your dagger mode every time (Firedust line: Ashen and Auric, Twilight line: Spirit and Crystal). Immolate deals true damage every second, so use Hyperion about every 5 s.", 150, 100, 8),
+					new Seg(Kind.DEMONS, 13f, 1, "shield", "Dämonen 1", "Demons 1",
+							"Bei ⅔ teilt er sich: erst Quazii, dann Typhoeus, jeder mit eigenem Attunement. Beim Spawn Ragnarok benutzen. Quazii dreht einen Strahl (ROFLcopter), der ihn um 20 % heilt, wenn er dich trifft: ausweichen. Typhoeus hinterlässt eine Feuerspur mit 1.350 True Damage: nicht durchlaufen. Danach kommt der Boss zurück.",
+							"At ⅔ it splits: first Quazii, then Typhoeus, each with its own attunement. Use Ragnarok when they spawn. Quazii spins a beam (ROFLcopter) that heals it by 20% if it hits you: dodge it. Typhoeus leaves a trail of fire with 1,350 true damage: don't walk through it. Then the boss comes back.", 100, 100, 0),
+					new Seg(Kind.PILLAR, 10f, 2, "danger", "Feuersäule", "Fire pillar",
+							"Ab jetzt wirft er Feuersäulen mit Countdown. Läuft er ab, gibt es One Shot True Damage. Die Säule mit 8 Treffern zerschlagen oder kurz vor Ablauf Withercloak benutzen und den Treffer tanken.",
+							"From now on it throws fire pillars with a countdown. When it runs out you take one shot true damage. Break the pillar with 8 hits, or use Withercloak just before it runs out and tank the hit.", 100, 50, 8),
+					new Seg(Kind.DEMONS, 11f, 3, "shield", "Dämonen 2", "Demons 2",
+							"Bei ⅓ die letzte Teilung. Jetzt auf die Sorrow Chestplate wechseln und wieder Ragnarok benutzen. Gleich danach wird es gefährlich.",
+							"At ⅓ the last split. Switch to the Sorrow Chestplate now and use Ragnarok again. Right after this it gets dangerous.", 50, 50, 1),
+					new Seg(Kind.PITS, 12f, 4, "danger", "Feuergruben", "Fire pits",
+							"Ab ⅓ erscheinen Feuergruben unter dir, nach 1,5 s brennen sie (2.865 True Damage pro Sekunde). Auf einem Cheese Spot stehen, zum Beispiel mit Re-heated Gummy Polar Bear auf den kleinen Säulen im Smoldering Tomb, dann spawnen sie nicht unter dir. Hyperion alle 5 s benutzen und um die 3.000 Leben halten.",
+							"From ⅓ fire pits appear under you and start burning after 1.5 s (2,865 true damage per second). Stand on a cheese spot, for example with a Re-heated Gummy Polar Bear on the small pillars in the Smoldering Tomb, then they don't spawn under you. Use Hyperion every 5 s and stay around 3,000 health.", 50, 0, 0)));
+
+	/** Inferno: welcher Dämon (0 Quazii, 1 Typhoeus, -1 keiner) zum Anteil u im Dämonen Abschnitt. */
+	static int demonAt(float u) {
+		if (u < 0.12f || u >= 0.9f) return -1;
+		return u < 0.5f ? 0 : 1;
+	}
+
+	/** Inferno: Todesanimation (0 bis 20) des Dämons d zum Anteil u, -1 = lebt. */
+	static float demonDeath(float u, int d) {
+		float dieAt = d == 0 ? 0.44f : 0.84f;
+		return u >= dieAt ? Math.min(20f, (u - dieAt) / 0.06f * 20f) : -1f;
+	}
+
 	/** Todesanimation (0 bis 20) des Chiefs i zur Zeit t, -1 = lebt noch. */
 	static float chiefDeath(Fight f, float t, int i) {
 		float start = 0;
@@ -215,7 +259,7 @@ final class FightScripts {
 		return Identifier.withDefaultNamespace("textures/entity/wolf/" + name + ".png");
 	}
 
-	static final List<Fight> ALL = List.of(VOID_T4, REV_T5, TARA_T5, SVEN_T5);
+	static final List<Fight> ALL = List.of(VOID_T4, REV_T5, TARA_T5, SVEN_T5, INFERNO_T4);
 
 	static Fight find(String type, int tier) {
 		for (Fight f : ALL) if (f.type().equals(type) && f.tier() == tier) return f;
@@ -236,6 +280,9 @@ final class FightScripts {
 			l.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.DIAMOND_BOOTS));
 			l.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_SWORD));
 		}
+		// Inferno Dämonen: Quazii mit Steinschwert, Typhoeus mit Goldschwert
+		if ("wither_skeleton".equals(id) && e instanceof LivingEntity l) l.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.STONE_SWORD));
+		if ("zombified_piglin".equals(id) && e instanceof LivingEntity l) l.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_SWORD));
 		return e;
 	}
 }
