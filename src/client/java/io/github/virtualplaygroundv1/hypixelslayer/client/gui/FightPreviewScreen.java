@@ -702,9 +702,14 @@ public class FightPreviewScreen extends GuideBase {
 			return;
 		}
 		if (u < 0.72f) {
-			int hgt = 46, flick = (int) (Math.sin(time * 20) * 2);
-			g.fill(tx - 5, ty - hgt, tx + 5, ty, 0xC0FF8A3D);
-			g.fill(tx - 3, ty - hgt - 4 + flick, tx + 3, ty, 0xFFFFD166);
+			// Feuersäule wie im Spiel: 4 Blöcke Terrakotta (unten braun, rot, orange, oben gelb) mit Flammen
+			int bs = 18, hgt = 4 * bs;
+			for (int i = 0; i < 4; i++) item(g, new ItemStack(FightScripts.PILLAR_BLOCKS[i]), tx - bs / 2, ty - (i + 1) * bs, bs / 16f);
+			for (int k = 0; k < 6; k++) {
+				int fx = tx + (k % 2 == 0 ? -bs / 2 - 2 : bs / 2), fh = 6 + (int) (Math.abs(Math.sin(time * 14 + k)) * 8);
+				int fy = ty - (k / 2) * 14 - 2;
+				g.fill(fx, fy - fh, fx + 2, fy, k % 3 == 0 ? 0xFFFFD166 : BOOM);
+			}
 			int secs = (int) Math.ceil(7 * (1 - (u - 0.15f) / 0.85f));
 			float k = Math.min(1f, (u - 0.15f) / 0.12f);
 			fr.playerX = (int) (homeX + (tx - 18 - homeX) * k);

@@ -197,6 +197,9 @@ final class FightScripts {
 	static final String[] DEMON_NAME = {"Quazii", "Typhoeus"};
 	static final String[] DEMON_MOB = {"wither_skeleton", "zombified_piglin"};
 	static final int[] DEMON_ATT = {1, 0};
+	/** Feuersäule wie im Spiel (aus dem Video gemessen): 4 Blöcke Terrakotta, von unten nach oben braun, rot, orange, gelb. */
+	static final net.minecraft.world.item.Item[] PILLAR_BLOCKS = java.util.stream.Stream.of("brown_terracotta", "red_terracotta", "orange_terracotta", "yellow_terracotta")
+			.map(id -> BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(id))).toArray(net.minecraft.world.item.Item[]::new);
 
 	static final Fight INFERNO_T4 = new Fight("Inferno Demonlord", 4, "Inferno T4", "Inferno Demonlord IV", "blaze", 150, 1.15f, false,
 			List.of(new Mark(100, GOLD), new Mark(50, GOLD)),
