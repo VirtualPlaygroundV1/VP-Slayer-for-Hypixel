@@ -151,6 +151,8 @@ public class FightPreviewScreen extends GuideBase {
 		float demonDeath = -1f;
 		// Tarantula: Conjoined Brood (Grumm und Dinnerbone stehen auf dem Kopf)
 		boolean flipped;
+		// Voidgloom: Tank Zombies am Boss
+		boolean tanks;
 	}
 
 	private void chiefHome(int i, Fight f, int cx, int floorY, int rx, int ry, Frame fr) {
@@ -222,11 +224,16 @@ public class FightPreviewScreen extends GuideBase {
 		else {
 			effects(g, f, seg, u, fr, x, y, cx, floorY, rx, ry, blocks, scale);
 			attunementOverlay(g, f, fr, scale);
+			weaponExtras(g, f, seg, u, fr, cx, y, scale);
 		}
 
 		if (sven) drawChiefs(g, fr, scale, anim);
 		if (!fr.bossHidden) drawBoss(g, f, fr, scale, anim);
 		if (fr.demon >= 0) drawDemon(g, fr, scale, anim);
+		if (fr.tanks) {
+			int ts = Math.max(14, (int) (base * 0.95f));
+			for (int i = 0; i < 2; i++) drawModel(g, "tank_zombie", GUI_ID - 70 - i, fr.bossX + (i == 0 ? -34 : 30), fr.bossY + 10, ts, 180f + (i == 0 ? 60f : -20f), 0f, anim, null);
+		}
 		drawPlayer(g, fr.playerX, (int) (fr.playerY - fr.playerLift), base, anim, fr.playerHeadYaw);
 
 		float hp = ended ? 0 : seg.hpFrom() + (seg.hpTo() - seg.hpFrom()) * u;
@@ -908,9 +915,70 @@ public class FightPreviewScreen extends GuideBase {
 		drawEntity(g, st, footX, footY, scale);
 	}
 
+	/** Spieler Darsteller im Film (dein Skin und deine Rüstung) und die Waffe, die er gerade hält. */
+	private FightPreviewWorld.Actor cinemaActor;
+	private FightWeapons.Weapon cinemaWeapon, cinemaApplied;
+
+	/** Waffe je Phase, Overflux Orb, Heilen, Voidgloom Tank Zombies und Pfeile, Dolch mit Modus. */
+	private void weaponExtras(GuiGraphicsExtractor g, Fight f, Seg seg, float u, Frame fr, int cx, int y, int scale) {
+		cinemaWeapon = FightWeapons.at(f, seg, u, time);
+		int idx = f.indexAt(time);
+		int ox = fr.playerX - 34, oy = fr.playerY - 74;
+		if (idx > 0) {
+			int bob = (int) (Math.sin(time * 2) * 2);
+			ellipseRing(g, ox, fr.playerY + 4, 16, 5, 0x80FFD166);
+			item(g, FightWeapons.stack(FightWeapons.Weapon.ORB), ox - 8, oy + bob, 1f);
+		} else if (u > 0.5f) {
+			Ui.drawCentered(g, font, Lang.t("Overflux Power Orb setzen", "place Overflux Power Orb"), Ui.SMALL, fr.playerX, fr.playerY - 66, 0xFFFFD166, true);
+		}
+		if (FightWeapons.healing(f, seg, u)) {
+			Ui.drawCentered(g, font, Lang.t("+❤ Florid Zombie Sword · heilen", "+❤ Florid Zombie Sword · heal"), Ui.SMALL, fr.playerX, fr.playerY - 66, GREEN, true);
+			for (int i = 0; i < 6; i++) {
+				int px = fr.playerX - 12 + i * 5, py = fr.playerY - 10 - (int) ((time * 30 + i * 9) % 40);
+				g.fill(px, py, px + 2, py + 2, GREEN);
+			}
+		}
+		if (seg.kind() == Kind.SHIELD && f.type().startsWith("Voidgloom")) {
+			float tu = FightWeapons.tankUntil();
+			fr.tanks = u > tu * 0.5f;
+			if (u < tu) {
+				Ui.drawCentered(g, font, Lang.t("Reaper Scythe · Tank Zombies rufen", "Reaper Scythe · summon Tank Zombies"), Ui.SMALL, fr.playerX, fr.playerY - 66, 0xFF7CFC9A, true);
+			} else {
+				int ex = fr.playerX + 6, ey = fr.playerY - 34, tx = fr.bossX, ty = fr.bossY - scale * 2;
+				for (int k = 0; k < 3; k++) {
+					float q = (time * 3 + k / 3f) % 1f;
+					int ax = (int) (ex + (tx - ex) * q), ay = (int) (ey + (ty + (k - 1) * 6 - ey) * q);
+					beam(g, ax, ay, Math.atan2(ty - ey, tx - ex), 10, 1f, 0xFFE8E8E8);
+				}
+				Ui.drawCentered(g, font, "Terminator", Ui.SMALL, fr.playerX, fr.playerY - 66, 0xFFFFD166, true);
+			}
+		}
+		if (cinemaWeapon == FightWeapons.Weapon.PYROCHAOS || cinemaWeapon == FightWeapons.Weapon.DEATHRIPPER) {
+			int mode = -1;
+			int ds = seg.kind() == Kind.DEMONS ? FightScripts.demonSlot(u) : -1;
+			if (ds >= 0) mode = FightScripts.DEMON_ATT[FightScripts.demonOf(seg, ds)];
+			else {
+				int[] ba = FightScripts.bossAttunement(f, time);
+				if (ba != null) mode = ba[0];
+			}
+			if (mode >= 0) {
+				String dn = cinemaWeapon == FightWeapons.Weapon.PYROCHAOS ? "Pyrochaos" : "Deathripper";
+				Ui.drawCentered(g, font, dn + " · " + FightScripts.ATT[mode], Ui.SMALL, fr.playerX, fr.playerY - 78, FightScripts.ATT_COLOR[mode], true);
+			}
+		}
+	}
+
 	private void drawPlayer(GuiGraphicsExtractor g, int footX, int footY, int scale, float anim, float headYaw) {
-		if (minecraft.player == null) return;
-		EntityRenderState st = state(minecraft.player);
+		if (minecraft.player == null || minecraft.level == null) return;
+		if (cinemaActor == null || cinemaActor.level() != minecraft.level) {
+			cinemaActor = FightPreviewWorld.newActor(minecraft.level, GUI_ID - 60);
+			cinemaApplied = null;
+		}
+		if (cinemaWeapon != null && cinemaWeapon != cinemaApplied) {
+			cinemaActor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, FightWeapons.stack(cinemaWeapon));
+			cinemaApplied = cinemaWeapon;
+		}
+		EntityRenderState st = state(cinemaActor);
 		if (st instanceof LivingEntityRenderState l) {
 			l.bodyRot = 180f - 40f;
 			l.yRot = headYaw;
