@@ -390,7 +390,7 @@ public final class FightPreviewWorld {
 			if (tanks[i] == null) continue;
 			Vec3 p = tankPos[i] != null ? tankPos[i] : hiddenPos();
 			move(tanks[i], p, yawTo(p, bossPos != null ? bossPos : center));
-			if (tankPos[i] != null && ticks % 6 == i * 3 && tanks[i] instanceof net.minecraft.world.entity.LivingEntity le) le.swing(InteractionHand.MAIN_HAND);
+			if (tankPos[i] != null && ticks % 6 == i * 3 && tanks[i] instanceof net.minecraft.world.entity.LivingEntity le) le.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 		}
 		if (time >= total + 2f) stop(true);
 	}
