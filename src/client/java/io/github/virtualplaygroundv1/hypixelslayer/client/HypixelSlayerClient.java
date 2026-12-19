@@ -201,6 +201,7 @@ public class HypixelSlayerClient implements ClientModInitializer {
 
 		// Geräusche stummgeschalteter Bosse und Mini-Bosse (Sounds → Boss-Geräusche)
 		ClientTickEvents.END_CLIENT_TICK.register(client -> io.github.virtualplaygroundv1.hypixelslayer.client.slayer.MobSoundMuter.tick());
+		ClientTickEvents.END_CLIENT_TICK.register(client -> io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.WeaponLog.tick());
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (openMenuKey.consumeClick()) {
