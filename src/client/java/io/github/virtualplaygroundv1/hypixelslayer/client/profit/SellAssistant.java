@@ -55,7 +55,7 @@ public final class SellAssistant {
 		}
 
 		public String displayName() {
-			return Lang.t(de, en);
+			return Lang.t("hypixelslayer.sell_assistant.place." + name().toLowerCase(java.util.Locale.ROOT));
 		}
 	}
 
@@ -149,14 +149,14 @@ public final class SellAssistant {
 		boolean sb = isSoulbound(stack);
 		List<Option> opts = options(id, amount, sb);
 		lines.add(Component.empty());
-		lines.add(Component.literal(Lang.t("Verkaufen", "Selling") + (amount > 1 ? " (" + amount + "x)" : ""))
+		lines.add(Component.literal(Lang.t("hypixelslayer.home.selling") + (amount > 1 ? " (" + amount + "x)" : ""))
 				.withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-				.append(Component.literal(Lang.t(" · nach Steuern", " · after taxes")).withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY))));
+				.append(Component.literal(Lang.t("hypixelslayer.sell_assistant.after_taxes")).withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY))));
 		if (opts.isEmpty()) {
-			lines.add(Component.literal(sb ? Lang.t("Soulbound, kein NPC Preis", "Soulbound, no NPC price")
+			lines.add(Component.literal(sb ? Lang.t("hypixelslayer.sell_assistant.soulbound_no_npc_price")
 					: SkyblockItems.onBazaar(id) || SkyblockItems.binsLoaded()
-					? Lang.t("Gerade kein Angebot bekannt", "No offer known right now")
-					: Lang.t("Preise werden noch geladen …", "Prices are still loading …")).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
+					? Lang.t("hypixelslayer.sell_assistant.no_offer_known_right_now")
+					: Lang.t("hypixelslayer.sell_assistant.prices_are_still_loading")).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
 			return;
 		}
 		for (int i = 0; i < opts.size(); i++) {
@@ -168,7 +168,7 @@ public final class SellAssistant {
 					.append(Component.literal(Format.fixedShort(o.net()) + " Coins").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
 			lines.add(line);
 		}
-		if (sb) lines.add(Component.literal(Lang.t("Soulbound: nur an den NPC", "Soulbound: NPC only")).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
+		if (sb) lines.add(Component.literal(Lang.t("hypixelslayer.sell.soulbound_npc_only")).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
 	}
 
 	// ------------------------------------------------------------------ Preiswarnung
@@ -200,10 +200,10 @@ public final class SellAssistant {
 			if (max > 0 && price < max * (1 - WARN_DROP) && (last == null || now - last > warnWindow())) {
 				warnedAt.put(h.id(), now);
 				double pct = (1 - price / max) * 100;
-				SlayerTracker.chat(Component.literal(Lang.t("Preisabfall: ", "Price drop: ")).withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
+				SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.sell_assistant.price_drop")).withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
 						.append(Component.literal(h.name() + String.format(Format.locale(), " −%.0f %% ", pct)).withStyle(s -> s.withBold(false).withColor(ChatFormatting.WHITE)))
 						.append(Component.literal("(" + Format.fixedShort(max) + " → " + Format.fixedShort(price) + ", " + best.place().displayName() + "). "
-								+ Lang.t("Du hast " + h.amount() + "x im Inventar.", "You have " + h.amount() + "x in your inventory."))
+								+ Lang.f("hypixelslayer.sell_assistant.you_have_x_in_your", h.amount()))
 								.withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY))));
 			}
 		}

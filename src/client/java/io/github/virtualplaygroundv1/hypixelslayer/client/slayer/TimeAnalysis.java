@@ -63,7 +63,7 @@ public final class TimeAnalysis {
 		}
 
 		public String label() {
-			return Lang.t(de, en);
+			return Lang.t("hypixelslayer.time_analysis.phase." + name().toLowerCase(java.util.Locale.ROOT));
 		}
 
 		/** Phasen, in denen der Boss nicht angreifbar ist (Hypixel-Mechanik, nicht dein Fehler). */
@@ -195,7 +195,7 @@ public final class TimeAnalysis {
 	}
 
 	private static void chat(Fight f, List<Fight> before) {
-		MutableComponent msg = Component.literal(Lang.t("Zeitanalyse: ", "Time analysis: ")).withStyle(ChatFormatting.AQUA);
+		MutableComponent msg = Component.literal(Lang.t("hypixelslayer.time_analysis.time_analysis")).withStyle(ChatFormatting.AQUA);
 		List<String> parts = new ArrayList<>();
 		if (SlayerConfig.active(SlayerOptions.TA_CHAT_PHASES)) {
 			for (Phase p : Phase.values()) {
@@ -208,7 +208,7 @@ public final class TimeAnalysis {
 			parts.add(Phase.IDLE.label() + " " + SlayerTracker.seconds(f.get(Phase.IDLE)));
 		}
 		if (SlayerConfig.active(SlayerOptions.TA_CHAT_DPS) && f.dps() > 0) {
-			parts.add(Format.fixedShort(f.dps()) + Lang.t("/s Schaden", "/s damage"));
+			parts.add(Format.fixedShort(f.dps()) + Lang.t("hypixelslayer.time_analysis.s_damage"));
 		}
 		msg.append(Component.literal(String.join(" · ", parts)).withStyle(ChatFormatting.WHITE));
 		if (SlayerConfig.active(SlayerOptions.TA_CHAT_COMPARE)) {
@@ -225,9 +225,8 @@ public final class TimeAnalysis {
 					}
 				}
 				String sign = diff >= 0 ? "+" : "−";
-				String text = Lang.t("  (ggü. deinen schnellsten " + Math.min(TOP, before.size()) + ": ",
-						"  (vs. your fastest " + Math.min(TOP, before.size()) + ": ") + sign + SlayerTracker.seconds(Math.abs(diff))
-						+ (worst != null && diff > 0 ? Lang.t(", vor allem ", ", mostly ") + worst.label() + " +" + SlayerTracker.seconds(worstDiff) : "") + ")";
+				String text = Lang.f("hypixelslayer.time_analysis.vs_your_fastest", Math.min(TOP, before.size())) + sign + SlayerTracker.seconds(Math.abs(diff))
+						+ (worst != null && diff > 0 ? Lang.t("hypixelslayer.time_analysis.mostly") + worst.label() + " +" + SlayerTracker.seconds(worstDiff) : "") + ")";
 				msg.append(Component.literal(text).withStyle(diff > 0 ? ChatFormatting.GRAY : ChatFormatting.GREEN));
 			}
 		}

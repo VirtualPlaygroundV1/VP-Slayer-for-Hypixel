@@ -72,8 +72,7 @@ public final class SessionGoals {
 		startedAt = System.currentTimeMillis();
 		bossesDone = profitDone = levelDone = summaryDone = false;
 		lastGoals = "";
-		SlayerTracker.chat(Component.literal(Lang.t("Session Ziele zurückgesetzt. Die Session beginnt jetzt neu.",
-				"Session goals reset. The session starts over now.")).withStyle(ChatFormatting.YELLOW));
+		SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.session_goals.session_goals_reset_the_session")).withStyle(ChatFormatting.YELLOW));
 	}
 
 	// ------------------------------------------------------------------ Werte
@@ -125,7 +124,7 @@ public final class SessionGoals {
 	/** Für das HUD: Name der Zählung, z. B. "Alle Slayer" oder "Revenant Horror V". */
 	public static String scopeName() {
 		int scope = SlayerConfig.choice(SlayerOptions.GOAL_SCOPE);
-		if (scope <= 0) return Lang.t("Alle Slayer", "All slayers");
+		if (scope <= 0) return Lang.t("hypixelslayer.bank.all_slayers");
 		int tier = SlayerConfig.choice(SlayerOptions.GOAL_TIER);
 		return SLAYERS[scope - 1] + (tier > 0 ? " " + SlayerLevels.roman(tier) : "");
 	}
@@ -148,7 +147,7 @@ public final class SessionGoals {
 			long n = bosses();
 			boolean done = n >= bossGoal;
 			String eta = done ? "" : eta(active, n, bossGoal - n);
-			out.add(new Goal(Lang.t("Bosse: ", "Bosses: "), n + " / " + bossGoal + percent(n, bossGoal) + eta, n / (double) bossGoal, done));
+			out.add(new Goal(Lang.t("hypixelslayer.hud.bosses"), n + " / " + bossGoal + percent(n, bossGoal) + eta, n / (double) bossGoal, done));
 		}
 
 		int profitGoal = SlayerConfig.getInt(SlayerOptions.GOAL_PROFIT);
@@ -168,7 +167,7 @@ public final class SessionGoals {
 			long need = s.xpFor(target);
 			String label = short_(s.type()) + " LVL " + target + ": ";
 			if (cur < 0) {
-				out.add(new Goal(label, Lang.t("Level unbekannt, Maddox Menü öffnen", "level unknown, open Maddox's menu"), 0, false));
+				out.add(new Goal(label, Lang.t("hypixelslayer.session_goals.level_unknown_open_maddox_s"), 0, false));
 			} else {
 				long start = startXp.computeIfAbsent(s.type(), k -> cur);
 				boolean done = cur >= need;
@@ -177,7 +176,7 @@ public final class SessionGoals {
 					String category = SlayerLevels.category(s, SlayerLevels.overviewTier(s));
 					SlayerLevels.Plan plan = SlayerLevels.plan(s, category, need - cur);
 					if (plan.bosses() > 0) {
-						value += Lang.t(" · noch ~", " · ~") + plan.bosses() + Lang.t(" Bosse", " bosses left");
+						value += Lang.t("hypixelslayer.session_goals.text") + plan.bosses() + Lang.t("hypixelslayer.session_goals.bosses_left");
 						long[] sa = slayerActive(s.type());
 						double secPer = sa[1] > 0 ? sa[0] / 1000.0 / sa[1] : SlayerLevels.secondsPerBoss(category);
 						if (secPer > 0) value += " (" + duration((long) (secPer * plan.bosses() * 1000)) + ")";
@@ -254,21 +253,21 @@ public final class SessionGoals {
 		String time = Format.time(System.currentTimeMillis() - startedAt);
 		if (bossNow && !bossesDone) {
 			bossesDone = true;
-			reachedAlert(bossGoal + Lang.t(" Bosse in ", " bosses in ") + time);
+			reachedAlert(bossGoal + Lang.t("hypixelslayer.session_goals.bosses_in") + time);
 		}
 		if (profitNow && !profitDone) {
 			profitDone = true;
-			reachedAlert(Format.fixedShort(profitGoal * 1_000_000.0) + Lang.t(" Profit in ", " profit in ") + time);
+			reachedAlert(Format.fixedShort(profitGoal * 1_000_000.0) + Lang.t("hypixelslayer.session_goals.profit_in") + time);
 		}
 		if (levelNow && !levelDone && s != null) {
 			levelDone = true;
-			reachedAlert(short_(s.type()) + " LVL " + Math.min(levelGoal, s.maxLevel()) + Lang.t(" erreicht", " reached"));
+			reachedAlert(short_(s.type()) + " LVL " + Math.min(levelGoal, s.maxLevel()) + Lang.t("hypixelslayer.session_goals.reached"));
 		}
 		if (set > 0 && reached == set && !summaryDone) {
 			summaryDone = true;
 			if (SlayerConfig.get(SlayerOptions.GOAL_SUMMARY)) {
-				SlayerTracker.chat(Component.literal(Lang.t("Session: ", "Session: ") + bosses() + Lang.t(" Bosse · ", " bosses · ")
-						+ Format.fixedShort(profit()) + " Profit · " + time + Lang.t(" · alle Ziele erreicht!", " · all goals reached!"))
+				SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.session_goals.session") + bosses() + Lang.t("hypixelslayer.session_goals.bosses")
+						+ Format.fixedShort(profit()) + " Profit · " + time + Lang.t("hypixelslayer.session_goals.all_goals_reached"))
 						.withStyle(ChatFormatting.GREEN));
 			}
 		}
@@ -276,11 +275,11 @@ public final class SessionGoals {
 
 	private static void reachedAlert(String sub) {
 		if (SlayerOptions.showPopup(SlayerOptions.TITLE_GOAL)) {
-			AlertHud.showImportant(Lang.t("Ziel erreicht!", "Goal reached!"), sub,
+			AlertHud.showImportant(Lang.t("hypixelslayer.session_goals.goal_reached"), sub,
 					SlayerOptions.alertColor(SlayerOptions.TITLE_GOAL_COLOR, AlertHud.COLOR_KILL));
 		}
 		if (SlayerOptions.showChat(SlayerOptions.TITLE_GOAL)) {
-			SlayerTracker.chat(Component.literal(Lang.t("Ziel erreicht: ", "Goal reached: ") + sub).withStyle(ChatFormatting.GREEN));
+			SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.session_goals.goal_reached_2") + sub).withStyle(ChatFormatting.GREEN));
 		}
 		if (SlayerConfig.get(SlayerOptions.SOUND_GOAL)) {
 			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.5f));

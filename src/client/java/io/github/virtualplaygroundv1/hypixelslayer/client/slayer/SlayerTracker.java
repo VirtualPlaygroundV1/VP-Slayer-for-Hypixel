@@ -225,18 +225,18 @@ public final class SlayerTracker {
 		lastCocoonTime = 0;
 		progressCur = progressMax = -1;
 		if (SlayerConfig.get(SlayerOptions.CHAT_QUEST_START)) {
-			chat(Component.literal(Lang.t("Slayer Quest gestartet. Viel Erfolg!", "Slayer quest started. Good luck!")).withStyle(ChatFormatting.GRAY));
+			chat(Component.literal(Lang.t("hypixelslayer.tracker.slayer_quest_started_good_luck")).withStyle(ChatFormatting.GRAY));
 		}
 	}
 
 	private static void onSpawnSoon() {
 		spawnSoonShown = true;
 		if (SlayerConfig.get(SlayerOptions.CHAT_SPAWN_SOON)) {
-			chat(Component.literal(Lang.t((bossName != null ? bossName : "Der Boss") + " spawnt gleich!",
-					(bossName != null ? bossName : "The boss") + " is spawning soon!")).withStyle(ChatFormatting.YELLOW));
+			chat(Component.literal(bossName != null ? Lang.f("hypixelslayer.slayer_tracker.boss_spawning_soon_named", bossName)
+					: Lang.t("hypixelslayer.slayer_tracker.boss_spawning_soon")).withStyle(ChatFormatting.YELLOW));
 		}
 		if (SlayerConfig.get(SlayerOptions.TITLE_SPAWN_SOON)) {
-			AlertHud.show(Lang.t("Boss spawnt gleich!", "Boss spawning soon!"), bossName,
+			AlertHud.show(Lang.t("hypixelslayer.alert_hud.boss_spawning_soon"), bossName,
 					SlayerOptions.alertColor(SlayerOptions.TITLE_SPAWN_SOON_COLOR, AlertHud.COLOR_SPAWN_SOON));
 		}
 		if (SlayerConfig.get(SlayerOptions.SOUND_SPAWN_SOON)) sound(true, 1.0f);
@@ -277,12 +277,12 @@ public final class SlayerTracker {
 		}
 		if (debug()) HypixelSlayer.LOGGER.info("[Killzeit] Boss Spawn erkannt ({})", fromSidebar ? "Seitenleiste" : "Chat");
 
-		String name = bossName != null ? bossName : Lang.t("Dein Slayer Boss", "Your slayer boss");
+		String name = bossName != null ? bossName : Lang.t("hypixelslayer.tracker.your_slayer_boss");
 		if (SlayerConfig.get(SlayerOptions.CHAT_SPAWN)) {
-			chat(Component.literal(name + Lang.t(" ist gespawnt!", " spawned!")).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+			chat(Component.literal(name + Lang.t("hypixelslayer.tracker.spawned")).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
 		}
 		if (SlayerConfig.get(SlayerOptions.TITLE_SPAWN)) {
-			AlertHud.show(Lang.t("Boss gespawnt!", "Boss spawned!"), bossName, SlayerOptions.alertColor(SlayerOptions.TITLE_SPAWN_COLOR, AlertHud.COLOR_SPAWN));
+			AlertHud.show(Lang.t("hypixelslayer.alert_hud.boss_spawned"), bossName, SlayerOptions.alertColor(SlayerOptions.TITLE_SPAWN_COLOR, AlertHud.COLOR_SPAWN));
 		}
 		if (SlayerConfig.get(SlayerOptions.SOUND_SPAWN)) sound(true, 1.6f);
 	}
@@ -314,7 +314,7 @@ public final class SlayerTracker {
 		}
 
 		if (SlayerConfig.get(SlayerOptions.CHAT_KILL)) {
-			MutableComponent msg = Component.literal((bossName != null ? bossName : "Slayer Boss") + Lang.t(" besiegt", " killed"))
+			MutableComponent msg = Component.literal((bossName != null ? bossName : "Slayer Boss") + Lang.t("hypixelslayer.tracker.killed"))
 					.withStyle(ChatFormatting.GREEN);
 			if (seconds >= 0) {
 				msg.append(Component.literal(" in " + seconds(seconds)).withStyle(ChatFormatting.WHITE));
@@ -342,7 +342,7 @@ public final class SlayerTracker {
 				String time = String.format(Lang.german() ? Locale.GERMAN : Locale.US, "%.1f s", seconds);
 				sub = sub.isEmpty() ? time : sub + "  ·  " + time;
 			}
-			AlertHud.show(Lang.t("Boss besiegt!", "Boss killed!"), sub, SlayerOptions.alertColor(SlayerOptions.TITLE_KILL_COLOR, AlertHud.COLOR_KILL));
+			AlertHud.show(Lang.t("hypixelslayer.hypixel_slayer_client.boss_killed"), sub, SlayerOptions.alertColor(SlayerOptions.TITLE_KILL_COLOR, AlertHud.COLOR_KILL));
 		}
 		// Bei einer neuen Bestzeit mit eigenem Ton und nach einem Cocoon keinen zweiten Ton
 		boolean pbSound = stats != null && stats.personalBest() && SlayerConfig.active(SlayerOptions.KILL_PB_SOUND);
@@ -353,14 +353,14 @@ public final class SlayerTracker {
 	private static void onPersonalBest(double seconds, double previous, boolean cocooned) {
 		String diff = "−" + seconds(previous - seconds);
 		if (SlayerConfig.active(SlayerOptions.KILL_PB_CHAT)) {
-			chat(Component.literal(Lang.t("Neue Bestzeit! ", "New personal best! ")).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+			chat(Component.literal(Lang.t("hypixelslayer.tracker.new_personal_best")).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
 					.append(Component.literal(bossName + ": " + seconds(seconds)).withStyle(s -> s.withBold(false).withColor(ChatFormatting.WHITE)))
-					.append(Component.literal(" (" + diff + Lang.t(", vorher ", ", was ") + seconds(previous) + ")")
+					.append(Component.literal(" (" + diff + Lang.t("hypixelslayer.tracker.was") + seconds(previous) + ")")
 							.withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY))));
 		}
 		// Bei einem Cocoon steht dort schon die Cocoon-Meldung
 		if (!cocooned && SlayerConfig.active(SlayerOptions.KILL_PB_TITLE)) {
-			AlertHud.showImportant(Lang.t("Neue Bestzeit!", "New personal best!"), bossName + "  ·  " + seconds(seconds) + "  (" + diff + ")",
+			AlertHud.showImportant(Lang.t("hypixelslayer.tracker.new_personal_best_2"), bossName + "  ·  " + seconds(seconds) + "  (" + diff + ")",
 					SlayerOptions.alertColor(SlayerOptions.KILL_PB_TITLE_COLOR, AlertHud.COLOR_SPAWN_SOON));
 		}
 		if (SlayerConfig.active(SlayerOptions.KILL_PB_SOUND)) {
@@ -380,14 +380,13 @@ public final class SlayerTracker {
 		// Die Cocoon-Bilanz zählt immer, gemeldet wird nur mit "Slayer Bosse"
 		if (!SlayerConfig.get(SlayerOptions.COCOON_BOSSES)) return;
 		if (SlayerConfig.get(SlayerOptions.CHAT_COCOON)) {
-			MutableComponent msg = Component.literal((bossName != null ? bossName : Lang.t("Dein Slayer Boss", "Your slayer boss")) + " cocooned! ")
+			MutableComponent msg = Component.literal((bossName != null ? bossName : Lang.t("hypixelslayer.tracker.your_slayer_boss")) + " cocooned! ")
 					.withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
-					.append(Component.literal(Lang.t("Die nächste Quest startet direkt mit dem Boss.",
-							"The next quest starts directly with the boss.")).withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY)));
+					.append(Component.literal(Lang.t("hypixelslayer.tracker.the_next_quest_starts_directly")).withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY)));
 			CocoonStats.Stats cs = CocoonStats.get(bossName);
 			if (saved > 0 && cs != null) {
-				msg.append(Component.literal(Lang.t(" Gespart: ", " Saved: ") + io.github.virtualplaygroundv1.hypixelslayer.client.profit.Format.fixedShort(saved)
-								+ Lang.t(" (insgesamt ", " (total ") + io.github.virtualplaygroundv1.hypixelslayer.client.profit.Format.fixedShort(cs.savedCoins) + ")")
+				msg.append(Component.literal(Lang.t("hypixelslayer.tracker.saved") + io.github.virtualplaygroundv1.hypixelslayer.client.profit.Format.fixedShort(saved)
+								+ Lang.t("hypixelslayer.tracker.total") + io.github.virtualplaygroundv1.hypixelslayer.client.profit.Format.fixedShort(cs.savedCoins) + ")")
 						.withStyle(s -> s.withBold(false).withColor(ChatFormatting.GOLD)));
 			}
 			chat(msg);
@@ -414,7 +413,7 @@ public final class SlayerTracker {
 
 	private static void onQuestFailed() {
 		if (state != State.IDLE && SlayerConfig.get(SlayerOptions.CHAT_KILL)) {
-			chat(Component.literal(Lang.t("Slayer Quest fehlgeschlagen.", "Slayer quest failed.")).withStyle(ChatFormatting.RED));
+			chat(Component.literal(Lang.t("hypixelslayer.tracker.slayer_quest_failed")).withStyle(ChatFormatting.RED));
 		}
 		reset();
 	}

@@ -28,12 +28,12 @@ public class SlayerSellScreen extends SlayerPageScreen {
 
 	@Override
 	protected String title() {
-		return Lang.t("Verkaufen", "Selling");
+		return Lang.t("hypixelslayer.home.selling");
 	}
 
 	@Override
 	protected String hint() {
-		return Lang.t("Slayer Drops im Inventar, bester Verkaufsweg", "Slayer drops in your inventory, best way to sell");
+		return Lang.t("hypixelslayer.sell.slayer_drops_in_your_inventory");
 	}
 
 	@Override
@@ -58,7 +58,7 @@ public class SlayerSellScreen extends SlayerPageScreen {
 			n++;
 			if (h.best() != null) sum += h.best().net();
 		}
-		return n == 0 ? Lang.t("keine Drops", "no drops") : Format.fixedShort(sum) + " · " + n + (n == 1 ? " Item" : " Items");
+		return n == 0 ? Lang.t("hypixelslayer.sell.no_drops") : Format.fixedShort(sum) + " · " + n + (n == 1 ? " Item" : " Items");
 	}
 
 	@Override
@@ -67,13 +67,13 @@ public class SlayerSellScreen extends SlayerPageScreen {
 		y = overview(g, all, x, y, w) + 10;
 
 		// ---------- Tabelle für den gewählten Slayer
-		Ui.draw(g, font, Lang.t("Drops dieses Slayers", "Drops of this slayer"), Ui.SEMIBOLD, x + 2, y, SlayerHud.bossColor(selected.type()));
+		Ui.draw(g, font, Lang.t("hypixelslayer.sell.drops_of_this_slayer"), Ui.SEMIBOLD, x + 2, y, SlayerHud.bossColor(selected.type()));
 		y += 13;
 		int[] col = {x + 4, x + w * 52 / 100, x + w * 80 / 100, x + w - 4};
 		Ui.draw(g, font, "Item", Ui.SMALL, col[0], y, Ui.TEXT_MUTED);
-		right(g, Lang.t("Menge", "Amount"), col[1], y, Ui.TEXT_MUTED);
-		Ui.draw(g, font, Lang.t("Bester Weg", "Best way"), Ui.SMALL, col[1] + 10, y, Ui.TEXT_MUTED);
-		right(g, Lang.t("Wert", "Value"), col[3], y, Ui.TEXT_MUTED);
+		right(g, Lang.t("hypixelslayer.csv_export.amount"), col[1], y, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.sell.best_way"), Ui.SMALL, col[1] + 10, y, Ui.TEXT_MUTED);
+		right(g, Lang.t("hypixelslayer.csv_export.value"), col[3], y, Ui.TEXT_MUTED);
 		y += 11;
 		g.fill(x, y, x + w, y + 1, Ui.PANEL_BORDER);
 		y += 3;
@@ -88,23 +88,17 @@ public class SlayerSellScreen extends SlayerPageScreen {
 			}
 			Ui.drawClipped(g, font, h.name() + (h.soulbound() ? " (Soulbound)" : ""), Ui.SMALL, col[0], y, Ui.TEXT, col[1] - col[0] - 34);
 			right(g, Format.separators(h.amount()) + "x", col[1], y, Ui.TEXT_MUTED);
-			Ui.drawClipped(g, font, best != null ? shortPlace(best.place()) : Lang.t("kein Angebot", "no offer"), Ui.SMALL, col[1] + 10, y,
+			Ui.drawClipped(g, font, best != null ? shortPlace(best.place()) : Lang.t("hypixelslayer.sell.no_offer"), Ui.SMALL, col[1] + 10, y,
 					best != null ? Ui.TEXT : Ui.TEXT_DIM, col[3] - col[1] - 64);
 			right(g, best != null ? Format.fixedShort(best.net()) : "–", col[3], y, best != null ? GOLD : Ui.TEXT_DIM);
 			y += ROW;
 		}
 		if (shown == 0) {
-			Ui.draw(g, font, Lang.t("Keine Drops dieses Slayers im Inventar.", "No drops of this slayer in your inventory."), Ui.SMALL, x + 4, y, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.sell.no_drops_of_this_slayer"), Ui.SMALL, x + 4, y, Ui.TEXT_DIM);
 			y += ROW;
 		}
 		y += 6;
-		for (String line : Ui.wrap(font, Lang.t(
-				"Werte nach Steuern: Bazaar 1,25 %, Auktionshaus 1–2,5 % Einstellgebühr plus 1 % beim Abholen über 1M. "
-						+ "Bazaar Items haben nur Bazaar Wege, alle anderen nur das Auktionshaus. NPC nur, wenn der Händler das Item kauft. "
-						+ "Items in den Sacks werden nicht mitgezählt.",
-				"Values after taxes: bazaar 1.25 %, auction house 1–2.5 % listing fee plus 1 % on claiming above 1M. "
-						+ "Bazaar items only have bazaar options, all others only the auction house. NPC only if the merchant buys the item. "
-						+ "Items in your sacks are not counted."), Ui.SMALL, w)) {
+		for (String line : Ui.wrap(font, Lang.t("hypixelslayer.sell.values_after_taxes_bazaar_1"), Ui.SMALL, w)) {
 			Ui.draw(g, font, line, Ui.SMALL, x, y, Ui.TEXT_DIM);
 			y += 10;
 		}
@@ -125,37 +119,37 @@ public class SlayerSellScreen extends SlayerPageScreen {
 		}
 		int h = 26 + STAT_H + 8;
 		Ui.box(g, x, y, w, h, 5, 0xFF14223A, Ui.TILE_ACTIVE_BORDER);
-		Ui.draw(g, font, Lang.t("Wenn du alles jetzt verkaufst", "If you sell everything now"), Ui.SEMIBOLD, x + 8, y + 8, Ui.TEXT);
+		Ui.draw(g, font, Lang.t("hypixelslayer.sell.if_you_sell_everything_now"), Ui.SEMIBOLD, x + 8, y + 8, Ui.TEXT);
 		int sy = y + 26, gap = 6, fw = (w - 16 - gap * 3) / 4;
-		statBox(g, x + 8, sy, fw, Lang.t("Gesamtwert", "Total value"), Format.fixedShort(total), items + Lang.t(" Items, alle Slayer", " items, all slayers"), GOLD);
+		statBox(g, x + 8, sy, fw, Lang.t("hypixelslayer.sell.total_value"), Format.fixedShort(total), items + Lang.t("hypixelslayer.sell.items_all_slayers"), GOLD);
 		statBox(g, x + 8 + (fw + gap), sy, fw, "Bazaar", Format.fixedShort(byPlace.getOrDefault(Place.BAZAAR_INSTANT, 0.0)
-				+ byPlace.getOrDefault(Place.BAZAAR_OFFER, 0.0)), Lang.t("Sofort + Angebot", "instant + offer"), Ui.TEXT);
-		statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("Auktionshaus", "Auction house"), Format.fixedShort(byPlace.getOrDefault(Place.AUCTION, 0.0)),
+				+ byPlace.getOrDefault(Place.BAZAAR_OFFER, 0.0)), Lang.t("hypixelslayer.sell.instant_offer"), Ui.TEXT);
+		statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("hypixelslayer.sell.auction_house"), Format.fixedShort(byPlace.getOrDefault(Place.AUCTION, 0.0)),
 				"BIN", Ui.TEXT);
 		statBox(g, x + 8 + (fw + gap) * 3, sy, fw, "NPC", Format.fixedShort(byPlace.getOrDefault(Place.NPC, 0.0)),
-				Lang.t("Händler", "merchant"), Ui.TEXT);
+				Lang.t("hypixelslayer.sell.merchant"), Ui.TEXT);
 		return y + h;
 	}
 
 	private String tooltipFor(Held h) {
 		StringBuilder sb = new StringBuilder(h.amount() + "x " + h.name());
 		if (h.options().isEmpty()) {
-			sb.append("\n").append(Lang.t("Gerade kein Verkaufsweg mit Preis bekannt", "No selling option with a price known right now"));
+			sb.append("\n").append(Lang.t("hypixelslayer.sell.no_selling_option_with_a"));
 		}
 		for (int i = 0; i < h.options().size(); i++) {
 			Option o = h.options().get(i);
 			sb.append("\n").append(i == 0 ? "» " : "   ").append(o.place().displayName()).append(": ").append(Format.fixedShort(o.net()));
-			if (o.gross() != o.net()) sb.append(Lang.t(" (vor Steuern ", " (before taxes ")).append(Format.fixedShort(o.gross())).append(")");
+			if (o.gross() != o.net()) sb.append(Lang.t("hypixelslayer.sell.before_taxes")).append(Format.fixedShort(o.gross())).append(")");
 		}
-		if (h.soulbound()) sb.append("\n").append(Lang.t("Soulbound: nur an den NPC", "Soulbound: NPC only"));
+		if (h.soulbound()) sb.append("\n").append(Lang.t("hypixelslayer.sell.soulbound_npc_only"));
 		return sb.toString();
 	}
 
 	private static String shortPlace(Place p) {
 		return switch (p) {
-			case BAZAAR_INSTANT -> Lang.t("Bazaar sofort", "Bazaar instant");
-			case BAZAAR_OFFER -> Lang.t("Bazaar Angebot", "Bazaar offer");
-			case AUCTION -> Lang.t("Auktionshaus", "Auction house");
+			case BAZAAR_INSTANT -> Lang.t("hypixelslayer.sell.bazaar_instant");
+			case BAZAAR_OFFER -> Lang.t("hypixelslayer.sell.bazaar_offer");
+			case AUCTION -> Lang.t("hypixelslayer.sell.auction_house");
 			case NPC -> "NPC";
 		};
 	}

@@ -88,20 +88,29 @@ public final class SlayerConfig {
 					nameEn, descriptionEn, offEn, onEn, min, max, defaultNumber, choices, choicesEn);
 		}
 
+		// Texte aus den Sprachdateien (hypixelslayer.option.<key>.name/.desc/.off/.on/.choice.<i>);
+		// die Texte hier im Code sind nur noch die Rückfallebene, falls ein Schlüssel fehlt.
+
+		private String text(String part, String de, String en) {
+			String k = "hypixelslayer.option." + key + "." + part;
+			if (Lang.has(k)) return Lang.t(k);
+			return Lang.german() || en == null ? de : en;
+		}
+
 		public String displayName() {
-			return Lang.german() || nameEn == null ? name : nameEn;
+			return text("name", name, nameEn);
 		}
 
 		public String displayDescription() {
-			return Lang.german() || descriptionEn == null ? description : descriptionEn;
+			return text("desc", description, descriptionEn);
 		}
 
 		public String displayOff() {
-			return Lang.german() || offLabelEn == null ? offLabel : offLabelEn;
+			return text("off", offLabel, offLabelEn);
 		}
 
 		public String displayOn() {
-			return Lang.german() || onLabelEn == null ? onLabel : onLabelEn;
+			return text("on", onLabel, onLabelEn);
 		}
 
 		public boolean isNumber() {
@@ -114,8 +123,8 @@ public final class SlayerConfig {
 
 		/** Beschriftung der Möglichkeit i in der Spielsprache. */
 		public String displayChoice(int i) {
-			List<String> list = Lang.german() || choicesEn == null ? choices : choicesEn;
-			return list.get(Math.max(0, Math.min(list.size() - 1, i)));
+			int c = Math.max(0, Math.min(choices.size() - 1, i));
+			return text("choice." + c, choices.get(c), choicesEn != null ? choicesEn.get(c) : null);
 		}
 
 		public boolean isChoice() {

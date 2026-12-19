@@ -170,21 +170,19 @@ public final class BankGuard {
 			boolean first = (overSession && !warned100Session) || (overDay && !today.equals(saved.warned100Day));
 			if (overSession) warned100Session = true;
 			if (overDay) saved.warned100Day = today;
-			String which = overSession ? Lang.t("Session Limit", "session limit") : Lang.t("Tageslimit", "daily limit");
+			String which = overSession ? Lang.t("hypixelslayer.bank_guard.session_limit") : Lang.t("hypixelslayer.bank_guard.daily_limit");
 			long used = overSession ? sessionCoins : todayTotal;
 			long limit = overSession ? sLimit : dLimit;
 			if (SlayerOptions.showChat(SlayerOptions.BANK_ALERT_LIMIT)) {
-				SlayerTracker.chat(Component.literal(Lang.t(first ? "Banklimit erreicht! " : "Auto Slayer bucht weiter ab! ",
-								first ? "Bank limit reached! " : "Auto slayer keeps withdrawing! "))
+				SlayerTracker.chat(Component.literal(Lang.t(first ? "hypixelslayer.bank_guard.limit_reached_title" : "hypixelslayer.bank_guard.keeps_withdrawing_title"))
 						.withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
 						.append(Component.literal(Format.fixedShort(used) + " / " + Format.fixedShort(limit) + " (" + which + "). "
-										+ Lang.t("Schalte Auto Slayer bei Maddox aus, wenn du aufhören willst.",
-										"Turn off auto slayer at Maddox if you want to stop."))
+										+ Lang.t("hypixelslayer.bank_guard.turn_off_auto_slayer_at"))
 								.withStyle(s -> s.withBold(false).withColor(ChatFormatting.GRAY))));
 			}
 			if (SlayerOptions.showPopup(SlayerOptions.BANK_ALERT_LIMIT)) {
-				AlertHud.showImportant(Lang.t("Banklimit erreicht!", "Bank limit reached!"),
-						Format.fixedShort(used) + " / " + Format.fixedShort(limit) + Lang.t(" von der Bank", " from the bank"), SlayerOptions.alertColor(SlayerOptions.BANK_ALERT_LIMIT_COLOR, AlertHud.COLOR_SPAWN));
+				AlertHud.showImportant(Lang.t("hypixelslayer.bank_guard.bank_limit_reached"),
+						Format.fixedShort(used) + " / " + Format.fixedShort(limit) + Lang.t("hypixelslayer.bank_guard.from_the_bank"), SlayerOptions.alertColor(SlayerOptions.BANK_ALERT_LIMIT_COLOR, AlertHud.COLOR_SPAWN));
 			}
 			if (SlayerConfig.active(SlayerOptions.BANK_WARN_SOUND)) {
 				Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS, 0.6f));
@@ -199,14 +197,13 @@ public final class BankGuard {
 			if (near80Day) saved.warned80Day = today;
 			long used = near80Session ? sessionCoins : todayTotal;
 			long limit = near80Session ? sLimit : dLimit;
-			String which = near80Session ? Lang.t("Session Limit", "session limit") : Lang.t("Tageslimit", "daily limit");
+			String which = near80Session ? Lang.t("hypixelslayer.bank_guard.session_limit") : Lang.t("hypixelslayer.bank_guard.daily_limit");
 			if (SlayerOptions.showChat(SlayerOptions.BANK_ALERT_80)) {
-				SlayerTracker.chat(Component.literal(Lang.t("Bankwächter: 80 % vom " + which + " erreicht (",
-								"Bank guard: 80 % of the " + which + " reached (") + Format.fixedShort(used) + " / " + Format.fixedShort(limit) + ").")
+				SlayerTracker.chat(Component.literal(Lang.f("hypixelslayer.bank_guard.bank_guard_80_of_the", which) + Format.fixedShort(used) + " / " + Format.fixedShort(limit) + ").")
 						.withStyle(ChatFormatting.GOLD));
 			}
 			if (SlayerOptions.showPopup(SlayerOptions.BANK_ALERT_80)) {
-				AlertHud.show(Lang.t("80 % vom Banklimit!", "80 % of bank limit!"),
+				AlertHud.show(Lang.t("hypixelslayer.bank_guard.80_of_bank_limit"),
 						Format.fixedShort(used) + " / " + Format.fixedShort(limit), SlayerOptions.alertColor(SlayerOptions.BANK_ALERT_80_COLOR, AlertHud.COLOR_SPAWN_SOON));
 			}
 			if (SlayerConfig.active(SlayerOptions.BANK_WARN_SOUND)) {

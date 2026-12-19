@@ -101,14 +101,14 @@ public class SlayerCarryScreen extends Screen {
 		boolean backHover = Ui.inside(mx, my, px + 6, py + 5, 16, 16);
 		Ui.draw(g, font, "<", Ui.SEMIBOLD, px + 11, py + 9, backHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		hot(g, px + 6, py + 5, 16, 16, mx, my, this::onClose);
-		String title = Lang.t("Carrys", "Carries");
+		String title = Lang.t("hypixelslayer.carry.carries");
 		Ui.draw(g, font, title, Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
-		int bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Einstellungen", "Settings"), px + pw - 28, py, mx, my,
+		int bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.gear_profile.settings"), px + pw - 28, py, mx, my,
 				() -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, "Carrys")));
-		bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Als CSV exportieren", "Export as CSV"), bx - 5, py, mx, my,
+		bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.carry.export_as_csv"), bx - 5, py, mx, my,
 				io.github.virtualplaygroundv1.hypixelslayer.client.export.CsvExport::exportAll);
 		int hintX = px + 28 + Ui.width(font, title, Ui.SEMIBOLD) + 10;
-		Ui.drawClipped(g, font, Lang.t("Kunden, Aufträge, Zahlungen und Einnahmen", "Customers, orders, payments and earnings"),
+		Ui.drawClipped(g, font, Lang.t("hypixelslayer.carry.customers_orders_payments_and_earnings"),
 				Ui.SMALL, hintX, py + 10, Ui.TEXT_DIM, bx - 8 - hintX);
 		boolean closeHover = Ui.inside(mx, my, px + pw - 20, py + 5, 14, 16);
 		Ui.draw(g, font, "x", Ui.SEMIBOLD, px + pw - 16, py + 9, closeHover ? Ui.TEXT : Ui.TEXT_MUTED);
@@ -153,8 +153,8 @@ public class SlayerCarryScreen extends Screen {
 		g.fill(px + 1, py + TOP_BAR + 1, px + SIDEBAR, py + ph - 3, Ui.SIDEBAR);
 		g.fill(px + SIDEBAR, py + TOP_BAR + 1, px + SIDEBAR + 1, py + ph - 1, Ui.PANEL_BORDER);
 		int sy = py + TOP_BAR + 6;
-		sy = navEntry(g, px, sy, mx, my, Items.COMPASS, Lang.t("Übersicht", "Overview"), openSummary(), page == Page.OVERVIEW, () -> go(Page.OVERVIEW, null));
-		sy = navEntry(g, px, sy, mx, my, Items.WRITABLE_BOOK, Lang.t("+ Neuer Kunde", "+ New customer"), Lang.t("Auftrag anlegen", "create order"),
+		sy = navEntry(g, px, sy, mx, my, Items.COMPASS, Lang.t("hypixelslayer.carry.overview"), openSummary(), page == Page.OVERVIEW, () -> go(Page.OVERVIEW, null));
+		sy = navEntry(g, px, sy, mx, my, Items.WRITABLE_BOOK, Lang.t("hypixelslayer.carry.new_customer"), Lang.t("hypixelslayer.carry.create_order"),
 				page == Page.NEW, () -> go(Page.NEW, null));
 		g.fill(px + 8, sy, px + SIDEBAR - 8, sy + 1, Ui.PANEL_BORDER);
 		sy += 5;
@@ -163,7 +163,7 @@ public class SlayerCarryScreen extends Screen {
 		for (int i = 0; i < list.size(); i++) {
 			Customer c = list.get(i);
 			if (sy + 22 > customersBottom) {
-				Ui.draw(g, font, "+" + (list.size() - i) + Lang.t(" weitere (Übersicht)", " more (overview)"), Ui.SMALL, px + 10, sy + 4, Ui.TEXT_DIM);
+				Ui.draw(g, font, "+" + (list.size() - i) + Lang.t("hypixelslayer.carry.more_overview"), Ui.SMALL, px + 10, sy + 4, Ui.TEXT_DIM);
 				sy += 14;
 				break;
 			}
@@ -173,20 +173,20 @@ public class SlayerCarryScreen extends Screen {
 			else if (hover) Ui.fillRounded(g, px + 5, sy, SIDEBAR - 10, 22, 3, 0xFF161B23);
 			Ui.fillRounded(g, px + 10, sy + 8, 6, 6, 3, presenceColor(CarryManager.presence(c.name)));
 			Ui.drawClipped(g, font, c.name, Ui.REGULAR, px + 21, sy + 3, sel || hover ? Ui.TEXT : Ui.TEXT_MUTED, SIDEBAR - 30);
-			String info = c.done() + "/" + c.requested() + (c.open() > 0 ? Lang.t(" · offen ", " · open ") + Format.fixedShort(c.open()) : Lang.t(" · bezahlt", " · paid"));
+			String info = c.done() + "/" + c.requested() + (c.open() > 0 ? Lang.t("hypixelslayer.carry.open") + Format.fixedShort(c.open()) : Lang.t("hypixelslayer.carry_manager.paid"));
 			Ui.drawClipped(g, font, info, Ui.SMALL, px + 21, sy + 13, c.open() > 0 && c.doneValue() > c.paid ? RED : Ui.TEXT_DIM, SIDEBAR - 30);
 			final String name = c.name;
 			hot(g, px + 5, sy, SIDEBAR - 10, 22, mx, my, () -> go(Page.CUSTOMER, name));
 			sy += 24;
 		}
 		if (list.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Keine laufenden Carrys", "No running carries"), Ui.SMALL, px + 10, sy + 2, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.carry.no_running_carries"), Ui.SMALL, px + 10, sy + 2, Ui.TEXT_DIM);
 		}
 		int by = py + ph - 56;
 		g.fill(px + 8, by - 4, px + SIDEBAR - 8, by - 3, Ui.PANEL_BORDER);
-		by = navEntry(g, px, by, mx, my, Items.GOLD_INGOT, Lang.t("Preisliste", "Price list"), Lang.t("Preise und Rabatt", "prices and discount"),
+		by = navEntry(g, px, by, mx, my, Items.GOLD_INGOT, Lang.t("hypixelslayer.carry.price_list"), Lang.t("hypixelslayer.carry.prices_and_discount"),
 				page == Page.PRICES, () -> go(Page.PRICES, null));
-		navEntry(g, px, by, mx, my, Items.CLOCK, Lang.t("Historie", "History"), Lang.t("Einnahmen, Stammkunden", "earnings, regulars"),
+		navEntry(g, px, by, mx, my, Items.CLOCK, Lang.t("hypixelslayer.gear_profile.history"), Lang.t("hypixelslayer.carry.earnings_regulars"),
 				page == Page.HISTORY, () -> go(Page.HISTORY, null));
 	}
 
@@ -204,7 +204,7 @@ public class SlayerCarryScreen extends Screen {
 
 	private String openSummary() {
 		int n = CarryManager.customers().size();
-		return n == 0 ? Lang.t("nichts offen", "nothing open") : n + Lang.t(" laufend", " running");
+		return n == 0 ? Lang.t("hypixelslayer.carry.nothing_open") : n + Lang.t("hypixelslayer.carry.running");
 	}
 
 	private void go(Page p, String customer) {
@@ -219,7 +219,7 @@ public class SlayerCarryScreen extends Screen {
 	// ------------------------------------------------------------------ Übersicht
 
 	private int overview(GuiGraphicsExtractor g, int x, int y, int w, int mx, int my) {
-		heading(g, Lang.t("Übersicht", "Overview"), x, y);
+		heading(g, Lang.t("hypixelslayer.carry.overview"), x, y);
 		y += 22;
 		long open = 0;
 		int bossesLeft = 0;
@@ -231,22 +231,22 @@ public class SlayerCarryScreen extends Screen {
 		long week = CarryManager.earnedSince(LocalDate.now().minusDays(6).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli());
 		long weekMillis = CarryManager.carryMillisSince(LocalDate.now().minusDays(6));
 		int gap = 6, fw = (w - gap * 3) / 4;
-		SlayerPageScreen.drawStatBox(g, font, x, y, fw, Lang.t("Laufende Carrys", "Running carries"), String.valueOf(CarryManager.customers().size()),
-				bossesLeft + Lang.t(" Bosse offen", " bosses left"), Ui.TEXT);
-		SlayerPageScreen.drawStatBox(g, font, x + fw + gap, y, fw, Lang.t("Noch offen", "Still open"), Format.fixedShort(open), "Coins", open > 0 ? GOLD : GREEN);
-		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 2, y, fw, Lang.t("Heute verdient", "Earned today"),
-				Format.fixedShort(CarryManager.earnedSince(dayStart)), Lang.t("bezahlt", "paid"), GREEN);
-		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 3, y, fw, Lang.t("Coins pro Stunde", "Coins per hour"),
-				weekMillis > 60_000 ? Format.fixedShort(week / (weekMillis / 3_600_000.0)) : "–", Lang.t("beim Carryen, 7 Tage", "while carrying, 7 days"), GOLD);
+		SlayerPageScreen.drawStatBox(g, font, x, y, fw, Lang.t("hypixelslayer.carry.running_carries"), String.valueOf(CarryManager.customers().size()),
+				bossesLeft + Lang.t("hypixelslayer.carry.bosses_left"), Ui.TEXT);
+		SlayerPageScreen.drawStatBox(g, font, x + fw + gap, y, fw, Lang.t("hypixelslayer.carry.still_open"), Format.fixedShort(open), "Coins", open > 0 ? GOLD : GREEN);
+		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 2, y, fw, Lang.t("hypixelslayer.carry.earned_today"),
+				Format.fixedShort(CarryManager.earnedSince(dayStart)), Lang.t("hypixelslayer.carry.paid"), GREEN);
+		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 3, y, fw, Lang.t("hypixelslayer.carry.coins_per_hour"),
+				weekMillis > 60_000 ? Format.fixedShort(week / (weekMillis / 3_600_000.0)) : "–", Lang.t("hypixelslayer.carry.while_carrying_7_days"), GOLD);
 		y += SlayerPageScreen.STAT_H + 10;
 
 		if (CarryManager.customers().isEmpty()) {
-			Ui.draw(g, font, Lang.t("Noch keine laufenden Carrys.", "No running carries yet."), Ui.REGULAR, x, y, Ui.TEXT_MUTED);
+			Ui.draw(g, font, Lang.t("hypixelslayer.carry.no_running_carries_yet"), Ui.REGULAR, x, y, Ui.TEXT_MUTED);
 			y += 16;
-			button(g, Lang.t("+ Ersten Kunden anlegen", "+ Create first customer"), x, y, 0, true, false, mx, my, () -> go(Page.NEW, null));
+			button(g, Lang.t("hypixelslayer.carry.create_first_customer"), x, y, 0, true, false, mx, my, () -> go(Page.NEW, null));
 			y += 24;
 		} else {
-			Ui.draw(g, font, Lang.t("Laufende Carrys", "Running carries"), Ui.SEMIBOLD, x, y, Ui.CYAN);
+			Ui.draw(g, font, Lang.t("hypixelslayer.carry.running_carries"), Ui.SEMIBOLD, x, y, Ui.CYAN);
 			y += 13;
 			for (Customer c : CarryManager.customers()) {
 				boolean hover = hovered(mx, my, x, y, w, 24);
@@ -260,10 +260,10 @@ public class SlayerCarryScreen extends Screen {
 					orders.append(o.done).append("/").append(o.requested).append(" ").append(CarryManager.shortCategory(o.category));
 				}
 				Ui.drawClipped(g, font, orders.toString(), Ui.SMALL, x + 18, y + 14, Ui.TEXT_MUTED, w / 2);
-				String money = c.open() > 0 ? Lang.t("offen ", "open ") + Format.fixedShort(c.open()) : Lang.t("bezahlt", "paid");
+				String money = c.open() > 0 ? Lang.t("hypixelslayer.carry.open_2") + Format.fixedShort(c.open()) : Lang.t("hypixelslayer.carry.paid");
 				int moneyColor = c.doneValue() > c.paid ? RED : c.open() > 0 ? GOLD : GREEN;
 				Ui.draw(g, font, money, Ui.SEMIBOLD, x + w - 8 - Ui.width(font, money, Ui.SEMIBOLD), y + 4, moneyColor);
-				String since = c.lastBossAt > 0 ? Lang.t("letzter Boss vor ", "last boss ") + ago(c.lastBossAt) + Lang.t("", " ago") : Lang.t("noch kein Boss", "no boss yet");
+				String since = c.lastBossAt > 0 ? Lang.t("hypixelslayer.carry.last_boss") + ago(c.lastBossAt) + Lang.t("hypixelslayer.carry.ago") : Lang.t("hypixelslayer.carry.no_boss_yet");
 				Ui.draw(g, font, since, Ui.SMALL, x + w - 8 - Ui.width(font, since, Ui.SMALL), y + 14, Ui.TEXT_DIM);
 				final String name = c.name;
 				if (hover) hot(g, x, y, w, 24, mx, my, () -> go(Page.CUSTOMER, name));
@@ -271,32 +271,24 @@ public class SlayerCarryScreen extends Screen {
 			}
 		}
 		y += 6;
-		return paragraph(g, Lang.t(
-				"So funktioniert es: Lege einen Kunden mit seinem Auftrag an. Spawnt der Kunde einen Boss direkt neben sich und stirbt der "
-						+ "Boss, zählt er automatisch (ist der Kunde in deiner Party, zählen nur seine Bosse, fremde nie). Zusätzlich zählt jede "
-						+ "\"LOOT SHARE\"-Meldung, nichts doppelt. Das Tier erkennt die Mod am Namensschild des Bosses. Bezahlt der Kunde per Handel, wird die Zahlung "
-						+ "automatisch eingetragen. Grüner Punkt = in deiner Nähe, gelb = in der Lobby, grau = nicht da.",
-				"How it works: create a customer with their order. When the customer spawns a boss right next to them and it dies, it is "
-						+ "counted automatically (if the customer is in your party, only their bosses count, never strangers'). Every \"LOOT SHARE\" "
-						+ "message counts as well, never twice. The mod detects the tier from the boss nameplate. If the customer pays by trade, the payment is added "
-						+ "automatically. Green dot = near you, yellow = in the lobby, grey = not here."), x, y, w);
+		return paragraph(g, Lang.t("hypixelslayer.carry.how_it_works_create_a"), x, y, w);
 	}
 
 	// ------------------------------------------------------------------ Neuer Kunde
 
 	private int newCustomer(GuiGraphicsExtractor g, int x, int y, int w, int mx, int my) {
-		heading(g, Lang.t("Neuer Kunde", "New customer"), x, y);
+		heading(g, Lang.t("hypixelslayer.carry.new_customer_2"), x, y);
 		y += 24;
-		Ui.draw(g, font, Lang.t("Name des Spielers", "Player name"), Ui.SEMIBOLD, x, y, Ui.TEXT);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.player_name"), Ui.SEMIBOLD, x, y, Ui.TEXT);
 		y += 12;
-		field(g, "newName", x, y, 150, newName, Lang.t("Name eintippen …", "type name …"), "name", v -> newName = v, mx, my);
+		field(g, "newName", x, y, 150, newName, Lang.t("hypixelslayer.carry.type_name"), "name", v -> newName = v, mx, my);
 		y += 22;
 
-		Ui.draw(g, font, Lang.t("Oder aus deiner Lobby wählen", "Or pick from your lobby"), Ui.SMALL, x, y, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.or_pick_from_your_lobby"), Ui.SMALL, x, y, Ui.TEXT_MUTED);
 		y += 12;
 		List<String> players = CarryManager.lobbyPlayers();
 		if (players.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Keine anderen Spieler gefunden.", "No other players found."), Ui.SMALL, x, y, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.carry.no_other_players_found"), Ui.SMALL, x, y, Ui.TEXT_DIM);
 			y += 14;
 		} else {
 			int cx = x;
@@ -325,13 +317,13 @@ public class SlayerCarryScreen extends Screen {
 		}
 
 		y += 6;
-		Ui.draw(g, font, Lang.t("Auftrag", "Order"), Ui.SEMIBOLD, x, y, Ui.TEXT);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.order"), Ui.SEMIBOLD, x, y, Ui.TEXT);
 		y += 13;
 		y = orderBuilder(g, x, y, w, mx, my);
 		y += 8;
 		// Auch einen noch nicht bestätigten Namen im Eingabefeld berücksichtigen
 		boolean valid = current("newName", newName).matches("[A-Za-z0-9_]{3,16}");
-		button(g, Lang.t("Kunde anlegen", "Create customer"), x, y, 0, valid, false, mx, my, () -> {
+		button(g, Lang.t("hypixelslayer.carry.create_customer"), x, y, 0, valid, false, mx, my, () -> {
 			if (!newName.matches("[A-Za-z0-9_]{3,16}")) return;
 			Customer c = CarryManager.addCustomer(newName);
 			CarryManager.addOrder(c, category(), amount);
@@ -340,7 +332,7 @@ public class SlayerCarryScreen extends Screen {
 			go(Page.CUSTOMER, name);
 		});
 		if (!valid) {
-			Ui.draw(g, font, Lang.t("Erst einen gültigen Spielernamen eingeben (3–16 Zeichen).", "Enter a valid player name first (3–16 characters)."),
+			Ui.draw(g, font, Lang.t("hypixelslayer.carry.enter_a_valid_player_name"),
 					Ui.SMALL, x + 110, y + 5, Ui.TEXT_DIM);
 		}
 		return y + 26;
@@ -365,7 +357,7 @@ public class SlayerCarryScreen extends Screen {
 			} catch (NumberFormatException ignored) {}
 		}, mx, my);
 		smallButton(g, "+", ax + 52, y, 14, mx, my, () -> amount = Math.min(999, amount + (shift() ? 10 : 1)));
-		Ui.draw(g, font, Lang.t("Bosse", "bosses"), Ui.SMALL, ax + 70, y + 4, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.bosses"), Ui.SMALL, ax + 70, y + 4, Ui.TEXT_MUTED);
 		y += 19;
 
 		String cat = category();
@@ -374,11 +366,11 @@ public class SlayerCarryScreen extends Screen {
 		String preview;
 		int color = Ui.TEXT_MUTED;
 		if (base <= 0) {
-			preview = Lang.t("Für " + cat + " ist noch kein Preis festgelegt (Preisliste links).", "No price set for " + cat + " yet (price list on the left).");
+			preview = Lang.f("hypixelslayer.carry.no_price_set_for_yet", cat);
 			color = Ui.TEXT_DIM;
 		} else {
 			preview = amount + " × " + Format.fixedShort(per) + " = " + Format.fixedShort(per * (double) amount) + " Coins"
-					+ (per < base ? Lang.t("  (−" + CarryManager.bulkPercent() + " % Mengenrabatt)", "  (−" + CarryManager.bulkPercent() + " % bulk discount)") : "");
+					+ (per < base ? Lang.f("hypixelslayer.carry.bulk_discount", CarryManager.bulkPercent()) : "");
 			color = GOLD;
 		}
 		Ui.drawClipped(g, font, preview, Ui.SMALL, x, y, color, w);
@@ -397,62 +389,61 @@ public class SlayerCarryScreen extends Screen {
 		Ui.draw(g, font, c.name, Ui.HEADING, x, y + 3, Ui.TEXT);
 		int nx = x + Ui.width(font, c.name, Ui.HEADING) + 8;
 		String chip = switch (pr) {
-			case NEARBY -> Lang.t("in deiner Nähe", "near you");
-			case LOBBY -> Lang.t("in der Lobby", "in the lobby");
-			case OFFLINE -> Lang.t("nicht da", "not here");
+			case NEARBY -> Lang.t("hypixelslayer.carry.near_you");
+			case LOBBY -> Lang.t("hypixelslayer.carry.in_the_lobby");
+			case OFFLINE -> Lang.t("hypixelslayer.carry.not_here");
 		};
 		int chipW = Ui.width(font, chip, Ui.SMALL) + 16;
 		Ui.box(g, nx, y + 1, chipW, 13, 4, 0xFF151A22, Ui.TILE_BORDER);
 		Ui.fillRounded(g, nx + 5, y + 5, 5, 5, 2, presenceColor(pr));
 		Ui.draw(g, font, chip, Ui.SMALL, nx + 13, y + 4, Ui.TEXT_MUTED);
-		String since = c.lastBossAt > 0 ? Lang.t("letzter Boss vor ", "last boss ") + ago(c.lastBossAt) + Lang.t("", " ago") : Lang.t("noch kein Boss", "no boss yet");
+		String since = c.lastBossAt > 0 ? Lang.t("hypixelslayer.carry.last_boss") + ago(c.lastBossAt) + Lang.t("hypixelslayer.carry.ago") : Lang.t("hypixelslayer.carry.no_boss_yet");
 		Ui.draw(g, font, since, Ui.SMALL, x + w - Ui.width(font, since, Ui.SMALL), y + 4, Ui.TEXT_DIM);
 		y += 24;
 
 		int gap = 6, fw = (w - gap * 3) / 4;
-		SlayerPageScreen.drawStatBox(g, font, x, y, fw, Lang.t("Fortschritt", "Progress"), c.done() + " / " + c.requested(),
-				Lang.t("Bosse erledigt", "bosses done"), c.allDone() ? GREEN : Ui.TEXT);
+		SlayerPageScreen.drawStatBox(g, font, x, y, fw, Lang.t("hypixelslayer.carry.progress"), c.done() + " / " + c.requested(),
+				Lang.t("hypixelslayer.carry.bosses_done"), c.allDone() ? GREEN : Ui.TEXT);
 		int payColor = c.paid >= c.totalCost() ? GREEN : c.paid >= c.doneValue() ? GOLD : RED;
-		SlayerPageScreen.drawStatBox(g, font, x + fw + gap, y, fw, Lang.t("Bezahlt", "Paid"), Format.fixedShort(c.paid) + " / " + Format.fixedShort(c.totalCost()),
-				c.open() > 0 ? Lang.t("offen ", "open ") + Format.fixedShort(c.open()) : Lang.t("alles bezahlt", "fully paid"), payColor);
+		SlayerPageScreen.drawStatBox(g, font, x + fw + gap, y, fw, Lang.t("hypixelslayer.carry.paid_2"), Format.fixedShort(c.paid) + " / " + Format.fixedShort(c.totalCost()),
+				c.open() > 0 ? Lang.t("hypixelslayer.carry.open_2") + Format.fixedShort(c.open()) : Lang.t("hypixelslayer.carry.fully_paid"), payColor);
 		double avg = c.avgKill();
-		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 2, y, fw, Lang.t("Ø Killzeit", "Ø kill time"), avg > 0 ? SlayerTracker.seconds(avg) : "–",
-				c.killTimes.isEmpty() ? Lang.t("noch kein Boss", "no boss yet") : Lang.t("letzter ", "last ") + SlayerTracker.seconds(c.killTimes.getLast()), Ui.TEXT);
+		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 2, y, fw, Lang.t("hypixelslayer.carry.kill_time"), avg > 0 ? SlayerTracker.seconds(avg) : "–",
+				c.killTimes.isEmpty() ? Lang.t("hypixelslayer.carry.no_boss_yet") : Lang.t("hypixelslayer.carry.last") + SlayerTracker.seconds(c.killTimes.getLast()), Ui.TEXT);
 		double rest = c.remainingSeconds();
 		double interval = c.avgInterval();
-		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 3, y, fw, Lang.t("Restzeit", "Time left"),
-				rest == 0 ? Lang.t("fertig", "done") : rest > 0 ? "≈ " + RngMeter.hoursMinutes(rest) : "–",
-				interval > 0 ? "Ø " + SlayerTracker.seconds(interval) + Lang.t(" pro Boss", " per boss") : Lang.t("ab 2 Bossen", "after 2 bosses"), GREEN);
+		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 3, y, fw, Lang.t("hypixelslayer.carry.time_left"),
+				rest == 0 ? Lang.t("hypixelslayer.carry.done") : rest > 0 ? "≈ " + RngMeter.hoursMinutes(rest) : "–",
+				interval > 0 ? "Ø " + SlayerTracker.seconds(interval) + Lang.t("hypixelslayer.carry.per_boss") : Lang.t("hypixelslayer.carry.after_2_bosses"), GREEN);
 		y += SlayerPageScreen.STAT_H + 6;
 		if (c.wrongTier > 0) {
-			Ui.draw(g, font, c.wrongTier + Lang.t(" Boss(e) mit falschem Tier gespawnt, nicht gezählt.", " boss(es) spawned with the wrong tier, not counted."),
+			Ui.draw(g, font, c.wrongTier + Lang.t("hypixelslayer.carry.boss_es_spawned_with_the"),
 					Ui.SMALL, x, y, RED);
 			y += 12;
 		}
 		long unpaid = c.doneValue() - c.paid;
 		if (unpaid > 0) {
-			Ui.draw(g, font, Lang.t("Erledigte Bosse im Wert von " + Format.fixedShort(unpaid) + " sind noch nicht bezahlt.",
-					"Finished bosses worth " + Format.fixedShort(unpaid) + " are not paid yet."), Ui.SMALL, x, y, GOLD);
+			Ui.draw(g, font, Lang.f("hypixelslayer.carry.finished_bosses_worth_are_not", Format.fixedShort(unpaid)), Ui.SMALL, x, y, GOLD);
 			y += 12;
 		}
 		y += 4;
 
 		// ---------- Aufträge
-		Ui.draw(g, font, Lang.t("Aufträge", "Orders"), Ui.SEMIBOLD, x, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.orders"), Ui.SEMIBOLD, x, y, Ui.CYAN);
 		y += 13;
 		for (Order o : new ArrayList<>(c.orders)) {
 			Ui.box(g, x, y, w, 20, 4, Ui.TILE, Ui.TILE_BORDER);
 			Ui.drawClipped(g, font, o.category, Ui.REGULAR, x + 7, y + 6, o.finished() ? GREEN : SlayerHud.bossColor(o.category), 120);
 			int bx = x + 132;
-			Ui.draw(g, font, Lang.t("erledigt", "done"), Ui.SMALL, bx, y + 7, Ui.TEXT_DIM);
-			bx += Ui.width(font, Lang.t("erledigt", "done"), Ui.SMALL) + 4;
+			Ui.draw(g, font, Lang.t("hypixelslayer.carry.done_2"), Ui.SMALL, bx, y + 7, Ui.TEXT_DIM);
+			bx += Ui.width(font, Lang.t("hypixelslayer.carry.done_2"), Ui.SMALL) + 4;
 			smallButton(g, "-", bx, y + 3, 12, mx, my, () -> CarryManager.changeDone(c, o, -1));
 			String done = String.valueOf(o.done);
 			Ui.drawCentered(g, font, done, Ui.SEMIBOLD, bx + 24, y + 6, Ui.TEXT, false);
 			smallButton(g, "+", bx + 36, y + 3, 12, mx, my, () -> CarryManager.changeDone(c, o, 1));
 			bx += 54;
-			Ui.draw(g, font, Lang.t("von", "of"), Ui.SMALL, bx, y + 7, Ui.TEXT_DIM);
-			bx += Ui.width(font, Lang.t("von", "of"), Ui.SMALL) + 4;
+			Ui.draw(g, font, Lang.t("hypixelslayer.carry.of"), Ui.SMALL, bx, y + 7, Ui.TEXT_DIM);
+			bx += Ui.width(font, Lang.t("hypixelslayer.carry.of"), Ui.SMALL) + 4;
 			smallButton(g, "-", bx, y + 3, 12, mx, my, () -> CarryManager.changeRequested(c, o, -1));
 			Ui.drawCentered(g, font, String.valueOf(o.requested), Ui.SEMIBOLD, bx + 24, y + 6, Ui.TEXT, false);
 			smallButton(g, "+", bx + 36, y + 3, 12, mx, my, () -> CarryManager.changeRequested(c, o, 1));
@@ -462,52 +453,51 @@ public class SlayerCarryScreen extends Screen {
 			boolean xHover = hovered(mx, my, rx, y + 3, 14, 14);
 			Ui.draw(g, font, "x", Ui.SEMIBOLD, rx + 4, y + 5, xHover ? RED : Ui.TEXT_DIM);
 			if (xHover) {
-				tooltip = Lang.t("Auftrag entfernen", "Remove order");
+				tooltip = Lang.t("hypixelslayer.carry.remove_order");
 				hot(g, rx, y + 3, 14, 14, mx, my, () -> CarryManager.removeOrder(c, o));
 			}
 			if (hovered(mx, my, x, y, 128, 20)) {
-				tooltip = o.category + "\n" + Lang.t("Preis pro Boss: ", "Price per boss: ") + Format.fixedShort(o.pricePer)
-						+ "\n" + Lang.t("Angelegt: ", "Created: ") + dateTime(o.createdAt);
+				tooltip = o.category + "\n" + Lang.t("hypixelslayer.carry.price_per_boss") + Format.fixedShort(o.pricePer)
+						+ "\n" + Lang.t("hypixelslayer.carry.created") + dateTime(o.createdAt);
 			}
 			y += 23;
 		}
 		if (c.orders.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Keine Aufträge. Füge unten einen hinzu.", "No orders. Add one below."), Ui.SMALL, x, y, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.carry.no_orders_add_one_below"), Ui.SMALL, x, y, Ui.TEXT_DIM);
 			y += 13;
 		}
 		y += 4;
-		Ui.draw(g, font, Lang.t("Auftrag hinzufügen", "Add order"), Ui.SMALL, x, y, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.add_order"), Ui.SMALL, x, y, Ui.TEXT_MUTED);
 		y += 11;
 		y = orderBuilder(g, x, y, w - 90, mx, my);
-		button(g, Lang.t("Hinzufügen", "Add"), x + w - 80, y - 31, 80, true, false, mx, my, () -> CarryManager.addOrder(c, category(), amount));
+		button(g, Lang.t("hypixelslayer.gear_pick.add"), x + w - 80, y - 31, 80, true, false, mx, my, () -> CarryManager.addOrder(c, category(), amount));
 		y += 10;
 
 		// ---------- Zahlung
-		Ui.draw(g, font, Lang.t("Zahlung", "Payment"), Ui.SEMIBOLD, x, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.payment"), Ui.SEMIBOLD, x, y, Ui.CYAN);
 		y += 13;
-		field(g, "pay", x, y, 90, payInput, Lang.t("z. B. 1.5m", "e.g. 1.5m"), "number", v -> payInput = v, mx, my);
+		field(g, "pay", x, y, 90, payInput, Lang.t("hypixelslayer.carry.e_g_1_5m"), "number", v -> payInput = v, mx, my);
 		int bx = x + 96;
-		bx += button(g, Lang.t("Eintragen", "Add"), bx, y - 1, 0, !current("pay", payInput).isBlank(), false, mx, my, () -> {
+		bx += button(g, Lang.t("hypixelslayer.carry.add"), bx, y - 1, 0, !current("pay", payInput).isBlank(), false, mx, my, () -> {
 			long v = parseCoins(payInput);
 			if (v > 0) CarryManager.addPayment(c, v, false);
 			payInput = "";
 		}) + 6;
 		if (c.open() > 0) {
-			bx += button(g, Lang.t("Rest bezahlt (", "Rest paid (") + Format.fixedShort(c.open()) + ")", bx, y - 1, 0, true, false, mx, my,
+			bx += button(g, Lang.t("hypixelslayer.carry.rest_paid") + Format.fixedShort(c.open()) + ")", bx, y - 1, 0, true, false, mx, my,
 					() -> CarryManager.addPayment(c, c.open(), false)) + 6;
 		}
 		y += 20;
-		Ui.draw(g, font, Lang.t("Zahlungen per Handel werden automatisch erkannt. Für Korrekturen auch negative Beträge (z. B. -500k).",
-				"Payments by trade are detected automatically. For corrections also negative amounts (e.g. -500k)."), Ui.SMALL, x, y, Ui.TEXT_DIM);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.payments_by_trade_are_detected"), Ui.SMALL, x, y, Ui.TEXT_DIM);
 		y += 16;
 
 		// ---------- Party-Chat
-		Ui.draw(g, font, Lang.t("In den Partychat senden", "Send to party chat"), Ui.SEMIBOLD, x, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.send_to_party_chat"), Ui.SEMIBOLD, x, y, Ui.CYAN);
 		y += 13;
 		bx = x;
-		bx += partyButton(g, Lang.t("Fortschritt", "Progress"), CarryManager.progressMessage(c), bx, y, mx, my) + 6;
-		bx += partyButton(g, Lang.t("Noch offen", "Still open"), CarryManager.openMessage(c), bx, y, mx, my) + 6;
-		partyButton(g, Lang.t("Fertig, danke!", "Done, thanks!"), CarryManager.doneMessage(c), bx, y, mx, my);
+		bx += partyButton(g, Lang.t("hypixelslayer.carry.progress"), CarryManager.progressMessage(c), bx, y, mx, my) + 6;
+		bx += partyButton(g, Lang.t("hypixelslayer.carry.still_open"), CarryManager.openMessage(c), bx, y, mx, my) + 6;
+		partyButton(g, Lang.t("hypixelslayer.carry.done_thanks"), CarryManager.doneMessage(c), bx, y, mx, my);
 		y += 26;
 
 		// ---------- Abschließen / Löschen
@@ -515,14 +505,14 @@ public class SlayerCarryScreen extends Screen {
 		y += 8;
 		String finishKey = "finish:" + c.name, deleteKey = "delete:" + c.name;
 		bx = x;
-		bx += button(g, finishKey.equals(confirm) ? Lang.t("Wirklich abschließen?", "Really finish?") : Lang.t("Abschließen (in die Historie)", "Finish (to history)"),
+		bx += button(g, finishKey.equals(confirm) ? Lang.t("hypixelslayer.carry.really_finish") : Lang.t("hypixelslayer.carry.finish_to_history"),
 				bx, y, 0, true, false, mx, my, () -> {
 					if (confirmed(finishKey)) {
 						CarryManager.finishCustomer(c);
 						go(Page.OVERVIEW, null);
 					}
 				}) + 6;
-		button(g, deleteKey.equals(confirm) ? Lang.t("Wirklich löschen?", "Really delete?") : Lang.t("Kunde löschen", "Delete customer"),
+		button(g, deleteKey.equals(confirm) ? Lang.t("hypixelslayer.carry.really_delete") : Lang.t("hypixelslayer.carry.delete_customer"),
 				bx, y, 0, true, true, mx, my, () -> {
 					if (confirmed(deleteKey)) {
 						CarryManager.deleteCustomer(c);
@@ -530,23 +520,21 @@ public class SlayerCarryScreen extends Screen {
 					}
 				});
 		y += 22;
-		return paragraph(g, Lang.t("Abschließen speichert die Aufträge in der Historie (Einnahmen, Stammkunden). Löschen entfernt den Kunden ohne Historie.",
-				"Finishing saves the orders to the history (earnings, regulars). Deleting removes the customer without history."), x, y, w);
+		return paragraph(g, Lang.t("hypixelslayer.carry.finishing_saves_the_orders_to"), x, y, w);
 	}
 
 	private int partyButton(GuiGraphicsExtractor g, String label, String message, int x, int y, int mx, int my) {
 		int w = button(g, label, x, y, 0, true, false, mx, my, () -> CarryManager.sendParty(message));
-		if (hovered(mx, my, x, y, w, 16)) tooltip = Lang.t("Sendet in den Partychat:\n", "Sends to party chat:\n") + message;
+		if (hovered(mx, my, x, y, w, 16)) tooltip = Lang.t("hypixelslayer.carry.sends_to_party_chat") + message;
 		return w;
 	}
 
 	// ------------------------------------------------------------------ Preisliste
 
 	private int prices(GuiGraphicsExtractor g, int x, int y, int w, int mx, int my) {
-		heading(g, Lang.t("Preisliste", "Price list"), x, y);
+		heading(g, Lang.t("hypixelslayer.carry.price_list"), x, y);
 		y += 22;
-		y = paragraph(g, Lang.t("Preis pro Boss je Tier. Gilt für neue Aufträge. Eingabe z. B. 1.5m, 500k oder 1500000, leer = kein Preis.",
-				"Price per boss for each tier. Applies to new orders. Enter e.g. 1.5m, 500k or 1500000, empty = no price."), x, y, w) + 6;
+		y = paragraph(g, Lang.t("hypixelslayer.carry.price_per_boss_for_each"), x, y, w) + 6;
 		int labelW = 112;
 		int fieldW = Math.min(56, (w - labelW) / 5 - 4);
 		for (int t = 1; t <= 5; t++) {
@@ -564,30 +552,29 @@ public class SlayerCarryScreen extends Screen {
 			y += 18;
 		}
 		y += 8;
-		Ui.draw(g, font, Lang.t("Mengenrabatt", "Bulk discount"), Ui.SEMIBOLD, x, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.bulk_discount_2"), Ui.SEMIBOLD, x, y, Ui.CYAN);
 		y += 13;
-		Ui.draw(g, font, Lang.t("ab", "from"), Ui.SMALL, x, y + 4, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.from"), Ui.SMALL, x, y + 4, Ui.TEXT_MUTED);
 		field(g, "bulkMin", x + 16, y, 36, String.valueOf(CarryManager.bulkMin()), "", "digits", v -> {
 			try {
 				CarryManager.setBulk(Integer.parseInt(v.trim()), CarryManager.bulkPercent());
 			} catch (NumberFormatException ignored) {}
 		}, mx, my);
-		Ui.draw(g, font, Lang.t("Bossen", "bosses"), Ui.SMALL, x + 58, y + 4, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.bosses_2"), Ui.SMALL, x + 58, y + 4, Ui.TEXT_MUTED);
 		field(g, "bulkPercent", x + 100, y, 30, String.valueOf(CarryManager.bulkPercent()), "", "digits", v -> {
 			try {
 				CarryManager.setBulk(CarryManager.bulkMin(), Integer.parseInt(v.trim()));
 			} catch (NumberFormatException ignored) {}
 		}, mx, my);
-		Ui.draw(g, font, Lang.t("% Rabatt (0 = aus)", "% discount (0 = off)"), Ui.SMALL, x + 136, y + 4, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.discount_0_off"), Ui.SMALL, x + 136, y + 4, Ui.TEXT_MUTED);
 		y += 24;
-		return paragraph(g, Lang.t("Warnungen und das Carry HUD stellst du oben unter \"Einstellungen\" ein.",
-				"Warnings and the carry HUD can be set up under \"Settings\" at the top."), x, y, w);
+		return paragraph(g, Lang.t("hypixelslayer.carry.warnings_and_the_carry_hud"), x, y, w);
 	}
 
 	// ------------------------------------------------------------------ Historie
 
 	private int historyPage(GuiGraphicsExtractor g, int x, int y, int w, int mx, int my) {
-		heading(g, Lang.t("Historie und Einnahmen", "History and earnings"), x, y);
+		heading(g, Lang.t("hypixelslayer.carry.history_and_earnings"), x, y);
 		y += 22;
 		ZoneId zone = ZoneId.systemDefault();
 		long today = CarryManager.earnedSince(LocalDate.now().atStartOfDay(zone).toInstant().toEpochMilli());
@@ -595,13 +582,13 @@ public class SlayerCarryScreen extends Screen {
 		long total = CarryManager.earnedSince(0);
 		long allMillis = CarryManager.carryMillisSince(LocalDate.of(2000, 1, 1));
 		int gap = 6, fw = (w - gap * 3) / 4;
-		SlayerPageScreen.drawStatBox(g, font, x, y, fw, Lang.t("Heute", "Today"), Format.fixedShort(today), Lang.t("eingenommen", "earned"), GREEN);
-		SlayerPageScreen.drawStatBox(g, font, x + fw + gap, y, fw, Lang.t("Letzte 7 Tage", "Last 7 days"), Format.fixedShort(week), Lang.t("eingenommen", "earned"), GREEN);
-		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 2, y, fw, Lang.t("Gesamt", "Total"), Format.fixedShort(total),
-				CarryManager.history().size() + Lang.t(" Aufträge", " orders"), GOLD);
-		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 3, y, fw, Lang.t("Coins pro Stunde", "Coins per hour"),
+		SlayerPageScreen.drawStatBox(g, font, x, y, fw, Lang.t("hypixelslayer.bank.today_2"), Format.fixedShort(today), Lang.t("hypixelslayer.carry.earned"), GREEN);
+		SlayerPageScreen.drawStatBox(g, font, x + fw + gap, y, fw, Lang.t("hypixelslayer.bank.last_7_days"), Format.fixedShort(week), Lang.t("hypixelslayer.carry.earned"), GREEN);
+		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 2, y, fw, Lang.t("hypixelslayer.bank.total"), Format.fixedShort(total),
+				CarryManager.history().size() + Lang.t("hypixelslayer.carry.orders_2"), GOLD);
+		SlayerPageScreen.drawStatBox(g, font, x + (fw + gap) * 3, y, fw, Lang.t("hypixelslayer.carry.coins_per_hour"),
 				allMillis > 60_000 ? Format.fixedShort(total / (allMillis / 3_600_000.0)) : "–",
-				allMillis > 0 ? RngMeter.hoursMinutes(allMillis / 1000.0) + Lang.t(" Carry Zeit", " carry time") : Lang.t("beim Carryen", "while carrying"), GOLD);
+				allMillis > 0 ? RngMeter.hoursMinutes(allMillis / 1000.0) + Lang.t("hypixelslayer.carry.carry_time") : Lang.t("hypixelslayer.carry.while_carrying"), GOLD);
 		y += SlayerPageScreen.STAT_H + 10;
 
 		// Stammkunden
@@ -620,19 +607,19 @@ public class SlayerCarryScreen extends Screen {
 		}
 		List<Map.Entry<String, long[]>> sorted = new ArrayList<>(regulars.entrySet());
 		sorted.sort((a, b) -> Long.compare(b.getValue()[2], a.getValue()[2]));
-		Ui.draw(g, font, Lang.t("Stammkunden", "Regulars"), Ui.SEMIBOLD, x, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.regulars"), Ui.SEMIBOLD, x, y, Ui.CYAN);
 		y += 13;
 		int[] col = {x + 4, x + w * 45 / 100, x + w * 60 / 100, x + w * 80 / 100, x + w - 4};
 		Ui.draw(g, font, "Name", Ui.SMALL, col[0], y, Ui.TEXT_MUTED);
-		right(g, Lang.t("Aufträge", "Orders"), col[1], y, Ui.TEXT_MUTED);
-		right(g, Lang.t("Bosse", "Bosses"), col[2], y, Ui.TEXT_MUTED);
-		right(g, Lang.t("Bezahlt", "Paid"), col[3], y, Ui.TEXT_MUTED);
-		right(g, Lang.t("Zuletzt", "Last"), col[4], y, Ui.TEXT_MUTED);
+		right(g, Lang.t("hypixelslayer.carry.orders"), col[1], y, Ui.TEXT_MUTED);
+		right(g, Lang.t("hypixelslayer.csv_export.bosses"), col[2], y, Ui.TEXT_MUTED);
+		right(g, Lang.t("hypixelslayer.carry.paid_2"), col[3], y, Ui.TEXT_MUTED);
+		right(g, Lang.t("hypixelslayer.carry.last_2"), col[4], y, Ui.TEXT_MUTED);
 		y += 11;
 		g.fill(x, y, x + w, y + 1, Ui.PANEL_BORDER);
 		y += 3;
 		if (sorted.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Noch keine abgeschlossenen Aufträge.", "No finished orders yet."), Ui.SMALL, x + 4, y, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.carry.no_finished_orders_yet"), Ui.SMALL, x + 4, y, Ui.TEXT_DIM);
 			y += ROW;
 		}
 		for (int i = 0; i < Math.min(10, sorted.size()); i++) {
@@ -647,14 +634,14 @@ public class SlayerCarryScreen extends Screen {
 		y += 8;
 
 		// Letzte Aufträge
-		Ui.draw(g, font, Lang.t("Letzte Aufträge", "Recent orders"), Ui.SEMIBOLD, x, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.recent_orders"), Ui.SEMIBOLD, x, y, Ui.CYAN);
 		y += 13;
 		int[] c2 = {x + 4, x + w * 22 / 100, x + w * 48 / 100, x + w * 82 / 100, x + w - 4};
-		Ui.draw(g, font, Lang.t("Datum", "Date"), Ui.SMALL, c2[0], y, Ui.TEXT_MUTED);
-		Ui.draw(g, font, Lang.t("Kunde", "Customer"), Ui.SMALL, c2[1], y, Ui.TEXT_MUTED);
-		Ui.draw(g, font, Lang.t("Auftrag", "Order"), Ui.SMALL, c2[2], y, Ui.TEXT_MUTED);
-		right(g, Lang.t("Betrag", "Amount"), c2[3], y, Ui.TEXT_MUTED);
-		right(g, Lang.t("Ø Kill", "Ø kill"), c2[4], y, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.csv_export.date"), Ui.SMALL, c2[0], y, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.csv_export.customer"), Ui.SMALL, c2[1], y, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.order"), Ui.SMALL, c2[2], y, Ui.TEXT_MUTED);
+		right(g, Lang.t("hypixelslayer.csv_export.amount_2"), c2[3], y, Ui.TEXT_MUTED);
+		right(g, Lang.t("hypixelslayer.carry.kill"), c2[4], y, Ui.TEXT_MUTED);
 		y += 11;
 		g.fill(x, y, x + w, y + 1, Ui.PANEL_BORDER);
 		y += 3;

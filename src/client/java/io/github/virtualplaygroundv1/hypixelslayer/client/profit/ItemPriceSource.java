@@ -21,6 +21,6 @@ public enum ItemPriceSource {
 	}
 
 	public String sellName() {
-		return Lang.t(de, en);
+		return Lang.t("hypixelslayer.item_price_source." + name().toLowerCase(java.util.Locale.ROOT));
 	}
 }

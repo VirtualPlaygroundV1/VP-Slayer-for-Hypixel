@@ -62,10 +62,10 @@ abstract class GuideBase extends Screen {
 	static String kindLabel(String kind) {
 		if (kind == null) return "";
 		return switch (kind) {
-			case "damage" -> Lang.t("Schadensphase", "Damage phase");
-			case "shield" -> Lang.t("Schild / Mechanik", "Shield / mechanic");
-			case "immune" -> Lang.t("Boss unverwundbar", "Boss invulnerable");
-			case "danger" -> Lang.t("Gefahr", "Danger");
+			case "damage" -> Lang.t("hypixelslayer.guide_base.damage_phase");
+			case "shield" -> Lang.t("hypixelslayer.guide_base.shield_mechanic");
+			case "immune" -> Lang.t("hypixelslayer.guide_base.boss_invulnerable");
+			case "danger" -> Lang.t("hypixelslayer.guide_base.danger");
 			default -> "";
 		};
 	}

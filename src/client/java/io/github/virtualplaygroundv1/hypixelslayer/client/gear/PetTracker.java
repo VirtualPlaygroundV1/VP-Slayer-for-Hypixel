@@ -174,17 +174,14 @@ public final class PetTracker {
 		debug((bossPhase ? "Boss" : "Quest") + "-Pet: erwartet " + expected + ", aktiv " + active + (ruleFired ? " (Pet Regel)" : ""));
 		if (same(active, expected)) return;
 		if (active == null && !ruleFired && tabPet() == null && chatAt == 0) return; // Pet nicht bekannt: lieber nichts melden
-		String phase = bossPhase ? Lang.t("Boss Spawn", "boss spawn") : Lang.t("Quest Start", "quest start");
-		String sub = Lang.t("Kein \"" + expected + "\" aktiv", "No \"" + expected + "\" active");
+		String phase = bossPhase ? Lang.t("hypixelslayer.pet_tracker.boss_spawn") : Lang.t("hypixelslayer.pet_tracker.quest_start");
+		String sub = Lang.f("hypixelslayer.pet_tracker.no_active", expected);
 		String chat = ruleFired
-				? Lang.t("Falsches Pet in Pet Regel (" + phase + "): kein \"" + expected + "\" aktiv, ausgerüstet wurde " + active + ".",
-						"Wrong pet in pet rule (" + phase + "): no \"" + expected + "\" active, it equipped " + active + ".")
-				: Lang.t("Falsches Pet beim " + phase + ": kein \"" + expected + "\" aktiv"
-								+ (active != null ? " (draußen: " + active + ")" : "") + ". Prüfe deine Pet Regel.",
-						"Wrong pet at " + phase + ": no \"" + expected + "\" active" + (active != null ? " (out: " + active + ")" : "")
-								+ ". Check your pet rule.");
+				? Lang.f("hypixelslayer.pet_tracker.wrong_pet_in_pet_rule", phase, expected, active)
+				: active != null ? Lang.f("hypixelslayer.pet_tracker.wrong_pet_out", phase, expected, active)
+						: Lang.f("hypixelslayer.pet_tracker.wrong_pet_none", phase, expected);
 		if (SlayerConfig.active(SlayerOptions.GEAR_PET_WARN_POPUP)) {
-			AlertHud.showImportant(Lang.t("FALSCHES PET!", "WRONG PET!"), sub,
+			AlertHud.showImportant(Lang.t("hypixelslayer.pet_tracker.wrong_pet"), sub,
 					SlayerOptions.alertColor(SlayerOptions.GEAR_PET_WARN_COLOR, AlertHud.COLOR_SPAWN_SOON));
 		}
 		SlayerTracker.chat(Component.literal(chat).withStyle(ChatFormatting.RED));

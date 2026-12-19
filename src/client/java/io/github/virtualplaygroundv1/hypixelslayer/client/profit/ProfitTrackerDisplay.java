@@ -135,13 +135,11 @@ public final class ProfitTrackerDisplay {
 		// ---------- Spawn-Kosten und Bosse
 		long spawnCost = data.slayerSpawnCost;
 		Line cost = new Line();
-		cost.cells.add(Cell.of(Lang.t("Spawnkosten: ", "Slayer Spawn Costs: "), GRAY));
+		cost.cells.add(Cell.of(Lang.t("hypixelslayer.profit_tracker_display.slayer_spawn_costs"), GRAY));
 		cost.cells.add(Cell.of(Format.fixedShort(spawnCost) + (vamp ? " Motes" : ""), RED));
 		String paid = Format.fixedShort(spawnCost) + (vamp ? " Motes" : "");
-		cost.tooltip = new ArrayList<>(Lang.german()
-				? List.of("§7Du hast insgesamt §c" + paid + " §7bezahlt,", "§7um die Slayer Quests zu starten.")
-				: List.of("§7You paid §c" + paid + " §7in total", "§7for starting the slayer quests."));
-		if (vamp && !motes) cost.tooltip.add(Lang.t("§7Werden nicht vom Profit in Coins abgezogen.", "§7Not subtracted from the profit in coins."));
+		cost.tooltip = new ArrayList<>(List.of(Lang.f("hypixelslayer.profit_tracker_display.cost_tooltip", paid).split("\n")));
+		if (vamp && !motes) cost.tooltip.add(Lang.t("hypixelslayer.profit_tracker_display.7not_subtracted_from_the_profit"));
 		lines.add(cost);
 		if (!vamp || motes) profit += spawnCost;
 
@@ -160,15 +158,15 @@ public final class ProfitTrackerDisplay {
 				long limit = showSession ? sessionLimit : dayLimit;
 				double frac = Math.max(dayFrac, sesFrac);
 				Line bank = new Line();
-				bank.cells.add(Cell.of(showSession ? Lang.t("Bank (Session): ", "Bank (session): ") : Lang.t("Bank (heute): ", "Bank (today): "), GRAY));
+				bank.cells.add(Cell.of(showSession ? Lang.t("hypixelslayer.profit_tracker_display.bank_session") : Lang.t("hypixelslayer.profit_tracker_display.bank_today"), GRAY));
 				bank.cells.add(Cell.of(Format.fixedShort(used) + (limit > 0 ? " / " + Format.fixedShort(limit) : ""),
 						frac >= 1 ? RED : frac >= 0.8 ? GOLD : GREEN));
-				bank.tooltip = List.of(Lang.t("§fBankwächter", "§fBank guard"), "",
-						Lang.t("§7Diese Session: §e", "§7This session: §e") + Format.fixedShort(session)
+				bank.tooltip = List.of(Lang.t("hypixelslayer.profit_tracker_display.fbank_guard"), "",
+						Lang.t("hypixelslayer.profit_tracker_display.7this_session_e") + Format.fixedShort(session)
 								+ (sessionLimit > 0 ? " §7/ " + Format.fixedShort(sessionLimit) : "") + " §7(" + BankGuard.sessionQuests() + " Quests)",
-						Lang.t("§7Heute: §e", "§7Today: §e") + Format.fixedShort(todayCoins) + (dayLimit > 0 ? " §7/ " + Format.fixedShort(dayLimit) : ""),
-						Lang.t("§7Letzte 7 Tage: §e", "§7Last 7 days: §e") + Format.fixedShort(BankGuard.lastDays(7, null)),
-						"", Lang.t("§7Nur Abbuchungen von Auto Slayer von der Bank.", "§7Only auto slayer withdrawals from the bank."));
+						Lang.t("hypixelslayer.profit_tracker_display.7today_e") + Format.fixedShort(todayCoins) + (dayLimit > 0 ? " §7/ " + Format.fixedShort(dayLimit) : ""),
+						Lang.t("hypixelslayer.profit_tracker_display.7last_7_days_e") + Format.fixedShort(BankGuard.lastDays(7, null)),
+						"", Lang.t("hypixelslayer.profit_tracker_display.7only_auto_slayer_withdrawals_from"));
 				lines.add(bank);
 			}
 		}
@@ -184,20 +182,18 @@ public final class ProfitTrackerDisplay {
 			usedLine.cells.add(Cell.of(name + " (" + Format.separators(used) + "x): ", GRAY));
 			usedLine.cells.add(Cell.of("-" + Format.fixedShort(loss), RED));
 			usedLine.tooltip = List.of("§f" + SkyblockItems.displayName(id), "",
-					Lang.t("§7Verbraucht: §e", "§7Used: §e") + Format.separators(used),
-					Lang.t("§7Preis pro Stück: §6", "§7Price each: §6") + Format.fixedShort(pricePer) + " §7(" + priceSource.sellName() + ")",
-					Lang.t("§7Wird wie die Spawnkosten vom Profit abgezogen.", "§7Subtracted from the profit like the spawn costs."));
+					Lang.t("hypixelslayer.profit_tracker_display.7used_e") + Format.separators(used),
+					Lang.t("hypixelslayer.profit_tracker_display.7price_each_6") + Format.fixedShort(pricePer) + " §7(" + priceSource.sellName() + ")",
+					Lang.t("hypixelslayer.profit_tracker_display.7subtracted_from_the_profit_like"));
 			lines.add(usedLine);
 			profit -= loss;
 		}
 
 		String completed = Format.separators(data.slayerCompletedCount);
 		Line bosses = new Line();
-		bosses.cells.add(Cell.of(Lang.t("Bosse besiegt: ", "Bosses killed: "), GRAY));
+		bosses.cells.add(Cell.of(Lang.t("hypixelslayer.profit_tracker_display.bosses_killed"), GRAY));
 		bosses.cells.add(Cell.of(completed, YELLOW));
-		bosses.tooltip = Lang.german()
-				? List.of("§7Du hast den " + category + "-Boss", "§e" + completed + " §7mal besiegt.")
-				: List.of("§7You killed the " + category + " boss", "§e" + completed + " §7times.");
+		bosses.tooltip = List.of(Lang.f("hypixelslayer.profit_tracker_display.bosses_tooltip", category, completed).split("\n"));
 		lines.add(bosses);
 
 		// ---------- Profit (addTotalProfit)
@@ -207,7 +203,7 @@ public final class ProfitTrackerDisplay {
 		// ---------- Preisquelle (nur im Inventar)
 		if (inventory) {
 			ItemPriceSource[] sources = ItemPriceSource.values();
-			lines.add(button(Lang.t("Preisquelle", "Price Source"), priceSource.sellName(), priceSource.ordinal(), sources.length,
+			lines.add(button(Lang.t("hypixelslayer.profit_tracker_display.price_source"), priceSource.sellName(), priceSource.ordinal(), sources.length,
 					i -> SlayerProfitTracker.setPriceSource(sources[i])));
 		}
 
@@ -216,25 +212,22 @@ public final class ProfitTrackerDisplay {
 			Line uptime = new Line();
 			uptime.cells.add(Cell.of("Uptime: ", YELLOW));
 			uptime.cells.add(Cell.of(Format.time(duration), AQUA));
-			if (SlayerProfitTracker.isPaused()) uptime.cells.add(Cell.of(Lang.t(" (Pausiert!)", " (Paused!)"), RED));
+			if (SlayerProfitTracker.isPaused()) uptime.cells.add(Cell.of(Lang.t("hypixelslayer.profit_tracker_display.paused"), RED));
 			List<String> tips = new ArrayList<>();
 			int afk = SlayerConfig.getInt(SlayerOptions.PROFIT_AFK_TIMEOUT);
-			tips.add(Lang.t("§7Aktive Zeit: §b", "§7Active time: §b") + Format.time(duration));
-			tips.add(Lang.t("§7Pausiert automatisch nach " + afk + " s ohne Änderung (AFK Timer).",
-					"§7Pauses automatically after " + afk + " s without changes (AFK timeout)."));
+			tips.add(Lang.t("hypixelslayer.profit_tracker_display.7active_time_b") + Format.time(duration));
+			tips.add(Lang.f("hypixelslayer.profit_tracker_display.7pauses_automatically_after_s_without", afk));
 			uptime.tooltip = tips;
 			lines.add(uptime);
 		}
 		if (inventory) {
 			DisplayMode[] modes = DisplayMode.values();
-			lines.add(button(Lang.t("Anzeige", "Display Mode"), mode.displayName(), mode.ordinal(), modes.length,
+			lines.add(button(Lang.t("hypixelslayer.profit_tracker_display.display_mode"), mode.displayName(), mode.ordinal(), modes.length,
 					i -> SlayerProfitTracker.setDisplayMode(modes[i])));
 			if (mode == DisplayMode.SESSION) {
 				Line reset = new Line();
-				reset.cells.add(Cell.of(Lang.t("Session beenden!", "End session!"), RED));
-				reset.tooltip = Lang.german()
-						? List.of("§cBeendet die aktuelle Session", "§cdes " + category + " Profit Trackers", "§cund speichert sie in der Profit Historie.")
-						: List.of("§cEnds the current session", "§cof the " + category + " Profit Tracker", "§cand saves it to the profit history.");
+				reset.cells.add(Cell.of(Lang.t("hypixelslayer.profit_tracker_display.end_session"), RED));
+				reset.tooltip = List.of(Lang.f("hypixelslayer.profit_tracker_display.reset_tooltip", category).split("\n"));
 				reset.click = (b, c, s) -> {
 					if (b == 0) SlayerProfitTracker.resetSession();
 				};
@@ -242,12 +235,11 @@ public final class ProfitTrackerDisplay {
 
 				boolean paused = SlayerProfitTracker.isPaused();
 				Line pause = new Line();
-				pause.cells.add(Cell.of(paused ? Lang.t("Session fortsetzen!", "Resume session!") : Lang.t("Session pausieren!", "Pause session!"),
+				pause.cells.add(Cell.of(paused ? Lang.t("hypixelslayer.profit_tracker_display.resume_session") : Lang.t("hypixelslayer.profit_tracker_display.pause_session"),
 						paused ? GREEN : RED));
 				String col = paused ? "§a" : "§c";
-				pause.tooltip = Lang.german()
-						? List.of(col + (paused ? "Setzt" : "Pausiert") + " die aktuelle Session", col + "des " + category + " Profit Trackers" + (paused ? " fort." : "."))
-						: List.of(col + "This will " + (paused ? "resume" : "pause") + " your", col + "current session of", col + category + " Profit Tracker");
+				pause.tooltip = List.of(Lang.f(paused ? "hypixelslayer.profit_tracker_display.resume_tooltip"
+						: "hypixelslayer.profit_tracker_display.pause_tooltip", col, category).split("\n"));
 				pause.click = (b, c, s) -> {
 					if (b != 0) return;
 					if (SlayerProfitTracker.isPaused()) SlayerProfitTracker.startSessionUptime();
@@ -265,7 +257,7 @@ public final class ProfitTrackerDisplay {
 		long displayAmount = coin ? item.timesGained : item.totalAmount;
 		boolean hidden = item.hidden;
 		boolean newDrop = System.currentTimeMillis() - item.lastTimeUpdated < RECENT_DROP && SlayerConfig.get(SlayerOptions.PROFIT_RECENT_DROPS);
-		String name = coin ? Lang.t("Mob Kill Coins", "Mob Kill Coins") : SkyblockItems.displayName(id);
+		String name = coin ? Lang.t("hypixelslayer.history.mob_kill_coins") : SkyblockItems.displayName(id);
 
 		Line line = new Line();
 		line.itemRow = true;
@@ -278,20 +270,18 @@ public final class ProfitTrackerDisplay {
 		lore.add("§f" + name);
 		lore.add("");
 		if (coin) {
-			lore.add(Lang.t("§7Mobs töten gibt dir Coins (mehr mit Scavenger).", "§7Killing mobs gives you coins (more with Scavenger)."));
-			lore.add(Lang.t("§7Du hast so §6" + Format.fixedShort(item.totalAmount) + " Coins §7bekommen.",
-					"§7You got §6" + Format.fixedShort(item.totalAmount) + " coins §7that way."));
+			lore.add(Lang.t("hypixelslayer.profit_tracker_display.7killing_mobs_gives_you_coins"));
+			lore.add(Lang.f("hypixelslayer.profit_tracker_display.7you_got_6_coins_7that", Format.fixedShort(item.totalAmount)));
 		} else {
 			double rate = data.slayerCompletedCount > 0 ? Math.min(1.0, item.timesGained / (double) data.slayerCompletedCount) : 1.0;
-			lore.add(Lang.t("§7Gedroppt: §e" + Format.separators(item.timesGained) + " §7mal.",
-					"§7Dropped §e" + Format.separators(item.timesGained) + " §7times."));
-			lore.add(Lang.t("§7Deine Droprate: §c", "§7Your drop rate: §c") + String.format(Format.locale(), "%.2f %%", rate * 100));
+			lore.add(Lang.f("hypixelslayer.profit_tracker_display.7dropped_e_7times", Format.separators(item.timesGained)));
+			lore.add(Lang.t("hypixelslayer.profit_tracker_display.7your_drop_rate_c") + String.format(Format.locale(), "%.2f %%", rate * 100));
 			// Verkaufs-Assistent: nur die Wege, die es für dieses Item gibt
 			if (SlayerConfig.get(SlayerOptions.SELL_TOOLTIP)) {
 				List<SellAssistant.Option> opts = SellAssistant.options(id, 1, false);
 				if (!opts.isEmpty()) {
 					lore.add("");
-					lore.add(Lang.t("§6§lVerkaufen §r§7· pro Stück, nach Steuern", "§6§lSelling §r§7· each, after taxes"));
+					lore.add(Lang.t("hypixelslayer.profit_tracker_display.6_lselling_r_7_each"));
 					for (int i = 0; i < opts.size(); i++) {
 						SellAssistant.Option o = opts.get(i);
 						lore.add((i == 0 ? "§a§l» " : "§l  ") + "§e§l" + o.place().displayName() + ": §6§l" + Format.fixedShort(o.net()) + " Coins");
@@ -301,11 +291,11 @@ public final class ProfitTrackerDisplay {
 		}
 		lore.add("");
 		if (newDrop) {
-			lore.add(Lang.t("§aDu hast dieses Item gerade erhalten.", "§aYou obtained this item recently."));
+			lore.add(Lang.t("hypixelslayer.profit_tracker_display.ayou_obtained_this_item_recently"));
 			lore.add("");
 		}
-		lore.add(Lang.t("§eKlicken zum " + (hidden ? "Einblenden" : "Ausblenden") + "!", "§eClick to " + (hidden ? "show" : "hide") + "!"));
-		lore.add(Lang.t("§eStrg + Klick zum Entfernen!", "§eControl + Click to remove this item!"));
+		lore.add(Lang.t(hidden ? "hypixelslayer.profit_tracker_display.click_to_show" : "hypixelslayer.profit_tracker_display.click_to_hide"));
+		lore.add(Lang.t("hypixelslayer.profit_tracker_display.econtrol_click_to_remove_this"));
 		line.tooltip = lore;
 		line.click = (button, ctrl, shift) -> {
 			if (button != 0) return;
@@ -340,13 +330,13 @@ public final class ProfitTrackerDisplay {
 				: hourSnapshot(category + "|" + mode + "|" + SlayerProfitTracker.priceSource() + "|" + motes, profit, totalAmount, duration);
 		String hourPrefix = snap.perHour() < 0 ? "§c" : "§6";
 		List<String> stats = new ArrayList<>();
-		if (totalAmount > 0) stats.add(Lang.t("§7Profit pro Boss: ", "§7Profit per boss: ") + prefix + Format.fixedShort(profit / totalAmount));
-		if (snap.duration() > 0) stats.add(Lang.t("§7Profit pro Stunde: ", "§7Profit per hour: ") + hourPrefix + Format.fixedShort(snap.perHour()));
+		if (totalAmount > 0) stats.add(Lang.t("hypixelslayer.profit_tracker_display.7profit_per_boss") + prefix + Format.fixedShort(profit / totalAmount));
+		if (snap.duration() > 0) stats.add(Lang.t("hypixelslayer.profit_tracker_display.7profit_per_hour") + hourPrefix + Format.fixedShort(snap.perHour()));
 		if (totalAmount > 0 && snap.duration() > 0) {
-			stats.add(Lang.t("§7Bosse pro Stunde: §e", "§7Bosses per hour: §e") + String.format(Format.locale(), "%.1f", snap.bossesPerHour()));
+			stats.add(Lang.t("hypixelslayer.profit_tracker_display.7bosses_per_hour_e") + String.format(Format.locale(), "%.1f", snap.bossesPerHour()));
 		}
 
-		String profitLabel = mode.displayName() + Lang.t("-Profit: ", " Profit: ");
+		String profitLabel = mode.displayName() + Lang.t("hypixelslayer.profit_tracker_display.profit");
 		String unit = motes ? "Motes" : Format.coins(profit);
 		String text = profitLabel + Format.separators(profit) + " " + unit;
 		Line profitLine = new Line();
@@ -354,8 +344,8 @@ public final class ProfitTrackerDisplay {
 		profitLine.cells.add(Cell.of(Format.separators(profit) + " " + unit, profit < 0 ? RED : GOLD));
 		List<String> tips = new ArrayList<>(stats);
 		tips.add("");
-		tips.add(Lang.t("§eKlicken zum Kopieren!", "§eClick to copy line!"));
-		tips.add(Lang.t("§eShift + Klick: mit Statistik kopieren!", "§eShift Click to include stats in this tooltip!"));
+		tips.add(Lang.t("hypixelslayer.profit_tracker_display.eclick_to_copy_line"));
+		tips.add(Lang.t("hypixelslayer.profit_tracker_display.eshift_click_to_include_stats"));
 		profitLine.tooltip = tips;
 		profitLine.click = (b, c, shift) -> {
 			if (b != 0) return;
@@ -371,22 +361,22 @@ public final class ProfitTrackerDisplay {
 				&& (SlayerConfig.choice(SlayerOptions.PROFIT_UPTIME) == 0 ? mode != DisplayMode.TOTAL : uptimeInView(mode));
 		if (show && snap.duration() > 0) {
 			double perHour = snap.perHour();
-			String phLabel = Lang.t("Profit pro Stunde: ", "Profit Per Hour: ");
+			String phLabel = Lang.t("hypixelslayer.profit_tracker_display.profit_per_hour");
 			String hourUnit = motes ? " Motes" : " Coins";
 			String perHourText = phLabel + Format.fixedShort(perHour) + hourUnit;
 			Line ph = new Line();
 			ph.cells.add(Cell.of(phLabel, YELLOW));
 			ph.cells.add(Cell.of(Format.fixedShort(perHour) + hourUnit, perHour < 0 ? RED : GOLD));
 			ph.tooltip = List.of(
-					Lang.t("§7Stand nach Boss §e", "§7As of boss §e") + Format.separators(snap.completed())
-							+ Lang.t("§7, Uptime damals: §b", "§7, uptime then: §b") + Format.time(snap.duration()),
-					Lang.t("§7Wird nach jedem Boss neu berechnet.", "§7Recalculated after every boss."), "",
-					Lang.t("§eKlicken zum Kopieren!", "§eClick to copy line!"),
-					Lang.t("§eShift + Klick: mit Statistik kopieren!", "§eShift Click to include stats in this tooltip!"));
+					Lang.t("hypixelslayer.profit_tracker_display.7as_of_boss_e") + Format.separators(snap.completed())
+							+ Lang.t("hypixelslayer.profit_tracker_display.7_uptime_then_b") + Format.time(snap.duration()),
+					Lang.t("hypixelslayer.profit_tracker_display.7recalculated_after_every_boss"), "",
+					Lang.t("hypixelslayer.profit_tracker_display.eclick_to_copy_line"),
+					Lang.t("hypixelslayer.profit_tracker_display.eshift_click_to_include_stats"));
 			ph.click = (b, c, shift) -> {
 				if (b != 0) return;
 				String line = category + " Profit Tracker: " + perHourText;
-				copy(shift ? line + "\nUptime: " + Format.time(snap.duration()) : line, Lang.t("Profit pro Stunde", "profit per hour"));
+				copy(shift ? line + "\nUptime: " + Format.time(snap.duration()) : line, Lang.t("hypixelslayer.profit_tracker_display.profit_per_hour_2"));
 			};
 			lines.add(ph);
 		}
@@ -397,9 +387,7 @@ public final class ProfitTrackerDisplay {
 		Line line = new Line();
 		line.cells.add(Cell.of(label + ": ", GRAY));
 		line.cells.add(Cell.of("[" + current + "]", AQUA));
-		line.tooltip = Lang.german()
-				? List.of("§eKlicken zum Wechseln!", "§bRechtsklick: zurück", "§8Mausrad geht auch!")
-				: List.of("§eClick to switch " + label + "!", "§bRight click to go backwards!", "§8You can also mouse scroll!");
+		line.tooltip = List.of(Lang.f("hypixelslayer.profit_tracker_display.switch_tooltip", label).split("\n"));
 		line.click = (b, c, s) -> select.accept(Math.floorMod(index + (b == 1 ? -1 : 1), count));
 		line.scroll = dir -> select.accept(Math.floorMod(index + (dir > 0 ? -1 : 1), count));
 		return line;
@@ -413,8 +401,7 @@ public final class ProfitTrackerDisplay {
 
 	private static void copy(String text, String what) {
 		Minecraft.getInstance().keyboardHandler.setClipboard(text);
-		SlayerTracker.chat(Component.literal(Lang.t(SlayerProfitTracker.trackerName() + " " + what + " in die Zwischenablage kopiert!",
-						"Copied " + SlayerProfitTracker.trackerName() + " " + what + " to clipboard!"))
+		SlayerTracker.chat(Component.literal(Lang.f("hypixelslayer.profit_tracker_display.copied_to_clipboard", SlayerProfitTracker.trackerName(), what))
 				.withStyle(ChatFormatting.YELLOW));
 	}
 

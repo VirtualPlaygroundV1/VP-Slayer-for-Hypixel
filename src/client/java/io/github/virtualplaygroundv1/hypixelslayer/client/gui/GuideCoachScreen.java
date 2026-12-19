@@ -25,12 +25,12 @@ public class GuideCoachScreen extends GuideBase {
 
 	@Override
 	String title() {
-		return Lang.t("Slayer Coach", "Slayer Coach");
+		return Lang.t("hypixelslayer.guide_coach.slayer_coach");
 	}
 
 	@Override
 	void topButtons(GuiGraphicsExtractor g, int rightX, int py, int mx, int my) {
-		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampfzeitleiste", "Fight Timeline"), rightX, py, mx, my,
+		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.fight_preview.fight_timeline"), rightX, py, mx, my,
 				() -> minecraft.gui.setScreen(new GuideTimelineScreen(parent, type, tier, -1)));
 	}
 
@@ -40,26 +40,26 @@ public class GuideCoachScreen extends GuideBase {
 	private List<Item> items(Guide.Slayer s, Guide.Tier t) {
 		List<Item> out = new ArrayList<>();
 		SlayerLevels.State st = SlayerLevels.state(type);
-		out.add(new Item("unlock", Lang.t("Freischaltung erfüllt", "Unlock met"), t.unlock,
-				st.level >= 0 ? Lang.t("Level ", "Level ") + st.level : null));
+		out.add(new Item("unlock", Lang.t("hypixelslayer.guide_coach.unlock_met"), t.unlock,
+				st.level >= 0 ? Lang.t("hypixelslayer.guide_coach.level") + st.level : null));
 		if (t.tier > 1) {
 			KillStats.Stats prev = KillStats.get(category(t.tier - 1));
-			out.add(new Item("prev", Lang.t("Tier ", "Tier ") + (t.tier - 1) + Lang.t(" sicher geschafft", " done safely"), null,
+			out.add(new Item("prev", Lang.t("hypixelslayer.guide_coach.tier") + (t.tier - 1) + Lang.t("hypixelslayer.guide_coach.done_safely"), null,
 					prev != null && prev.count > 0 ? prev.count + " Kills" : null));
 		}
-		addGear(out, "weapons", Lang.t("Waffen", "Weapons"), t.gear.weapons);
-		addGear(out, "armor", Lang.t("Rüstung", "Armor"), t.gear.armor);
-		addGear(out, "extra", Lang.t("Extra Items", "Extra items"), t.gear.extra);
-		addGear(out, "equipment", Lang.t("Ausrüstung", "Equipment"), t.gear.equipment);
+		addGear(out, "weapons", Lang.t("hypixelslayer.guide_coach.weapons"), t.gear.weapons);
+		addGear(out, "armor", Lang.t("hypixelslayer.gear_pick.armor"), t.gear.armor);
+		addGear(out, "extra", Lang.t("hypixelslayer.guide_coach.extra_items"), t.gear.extra);
+		addGear(out, "equipment", Lang.t("hypixelslayer.guide_coach.equipment"), t.gear.equipment);
 		addGear(out, "pets", "Pets", t.gear.pets);
 		if (GearList.PET_TYPES.contains(type)) {
 			GearList.PetSlots p = GearList.pets(type);
 			boolean set = p.quest != null && p.boss != null;
-			out.add(new Item("petrule", Lang.t("Pet Regel eingestellt (Quest + Boss)", "Pet rule set (quest + boss)"), null,
-					set ? Lang.t("Gear Helfer: gesetzt", "Gear helper: set") : null));
+			out.add(new Item("petrule", Lang.t("hypixelslayer.guide_coach.pet_rule_set_quest_boss"), null,
+					set ? Lang.t("hypixelslayer.guide_coach.gear_helper_set") : null));
 		}
 		// null = im Guide bewusst ausgeblendet (z. B. Vampire T1 bis T4), dann auch im Coach keine Buffs
-		addGear(out, "buffs", "Buffs", t.gear.buffs == null ? null : t.gear.buffs.isEmpty() ? List.of(Lang.t("God Potion, Booster Cookie", "God Potion, Booster Cookie")) : t.gear.buffs);
+		addGear(out, "buffs", "Buffs", t.gear.buffs == null ? null : t.gear.buffs.isEmpty() ? List.of(Lang.t("hypixelslayer.guide_coach.god_potion_booster_cookie")) : t.gear.buffs);
 		return out;
 	}
 
@@ -85,7 +85,7 @@ public class GuideCoachScreen extends GuideBase {
 		int bottom = top + ph - 8;
 
 		// Links: dein Weg
-		Ui.draw(g, font, Lang.t("Dein Weg", "Your path"), Ui.SEMIBOLD, x, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("hypixelslayer.guide_coach.your_path"), Ui.SEMIBOLD, x, y, Ui.CYAN);
 		int ly = y + 14;
 		for (Guide.Tier ti : s.tiers) {
 			KillStats.Stats ks = KillStats.get(category(ti.tier));
@@ -96,8 +96,8 @@ public class GuideCoachScreen extends GuideBase {
 			Ui.fillRounded(g, x + 6, ly + 8, 10, 10, 5, (dot & 0x00FFFFFF) | 0x40000000);
 			Ui.drawCentered(g, font, done ? "✔" : String.valueOf(ti.tier), Ui.SMALL, x + 11, ly + 9, dot, false);
 			Ui.draw(g, font, "Tier " + ti.tier, Ui.SEMIBOLD, x + 22, ly + 4, Ui.TEXT);
-			String sub = done ? (ks.best > 0 ? Lang.t("Bestzeit ", "Best ") + String.format(Locale.GERMAN, "%.1f s", ks.best) : ks.count + " Kills")
-					: Lang.t("noch nicht geschafft", "not done yet");
+			String sub = done ? (ks.best > 0 ? Lang.t("hypixelslayer.guide_coach.best") + String.format(Locale.GERMAN, "%.1f s", ks.best) : ks.count + " Kills")
+					: Lang.t("hypixelslayer.guide_coach.not_done_yet");
 			Ui.drawClipped(g, font, sub, Ui.SMALL, x + 22, ly + 15, done ? Ui.TEXT_MUTED : Ui.TEXT_DIM, leftW - 26);
 			int tt = ti.tier;
 			hotspots.add(new Ui.Hotspot(x, ly, leftW, 26, () -> tier = tt));
@@ -115,8 +115,8 @@ public class GuideCoachScreen extends GuideBase {
 		String big = pct + " %";
 		Ui.draw(g, font, big, Ui.HEADING, midX + 8, y + 9, pc);
 		int bx = midX + 14 + Ui.width(font, big, Ui.HEADING);
-		Ui.draw(g, font, Lang.t("Bereit für ", "Ready for ") + s.shortName + " T" + tier + "?", Ui.SEMIBOLD, bx, y + 6, Ui.TEXT);
-		Ui.drawClipped(g, font, done + " / " + list.size() + Lang.t(" abgehakt, klick zum Abhaken", " ticked, click to tick"), Ui.SMALL, bx, y + 19, Ui.TEXT_MUTED, midX + midW - bx - 6);
+		Ui.draw(g, font, Lang.t("hypixelslayer.guide_coach.ready_for") + s.shortName + " T" + tier + "?", Ui.SEMIBOLD, bx, y + 6, Ui.TEXT);
+		Ui.drawClipped(g, font, done + " / " + list.size() + Lang.t("hypixelslayer.guide_coach.ticked_click_to_tick"), Ui.SMALL, bx, y + 19, Ui.TEXT_MUTED, midX + midW - bx - 6);
 		g.fill(midX + 1, y + 32, midX + 1 + Math.round((midW - 2) * pct / 100f), y + 33, pc);
 		int cy = y + 40;
 		for (Item it : list) {
@@ -140,12 +140,11 @@ public class GuideCoachScreen extends GuideBase {
 		}
 
 		// Rechts: Tipps aus deiner Zeitanalyse
-		Ui.draw(g, font, Lang.t("Tipps für dich", "Tips for you"), Ui.SEMIBOLD, rightX, y, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("hypixelslayer.guide_coach.tips_for_you"), Ui.SEMIBOLD, rightX, y, Ui.CYAN);
 		int ry = y + 14;
 		List<String[]> tips = tips(t);
 		if (tips.isEmpty()) {
-			para(g, Lang.t("Noch zu wenige Kills in " + category(tier) + ". Nach ein paar Kills zeigt der Coach, wo du am meisten Zeit verlierst.",
-					"Not enough kills in " + category(tier) + " yet. After a few kills the coach shows where you lose the most time."),
+			para(g, Lang.f("hypixelslayer.guide_coach.not_enough_kills_in_yet", category(tier)),
 					Ui.SMALL, rightX, ry, rightW, Ui.TEXT_MUTED);
 		}
 		for (int i = 0; i < tips.size() && ry < bottom - 40; i++) {
@@ -154,7 +153,7 @@ public class GuideCoachScreen extends GuideBase {
 			List<String> lines = Ui.wrap(font, tip[1], Ui.SMALL, rightW - 12);
 			int bh = 28 + lines.size() * 10;
 			Ui.box(g, rightX, ry, rightW, bh, 4, (c & 0x00FFFFFF) | 0x14000000, (c & 0x00FFFFFF) | 0x70000000);
-			Ui.draw(g, font, i == 0 ? Lang.t("HIER VERLIERST DU AM MEISTEN", "WHERE YOU LOSE MOST") : Lang.t("ZWEITER PUNKT", "SECOND POINT"),
+			Ui.draw(g, font, i == 0 ? Lang.t("hypixelslayer.guide_coach.where_you_lose_most") : Lang.t("hypixelslayer.guide_coach.second_point"),
 					Ui.SMALL, rightX + 6, ry + 5, c);
 			Ui.draw(g, font, tip[0], Ui.SEMIBOLD, rightX + 6, ry + 15, Ui.TEXT);
 			int ty = ry + 27;
@@ -164,7 +163,7 @@ public class GuideCoachScreen extends GuideBase {
 			}
 			ry += bh + 6;
 		}
-		GearUi.button(g, font, hotspots, Lang.t("Guide für T", "Guide for T") + tier, rightX, bottom - 15, true, mx, my,
+		GearUi.button(g, font, hotspots, Lang.t("hypixelslayer.guide_coach.guide_for_t") + tier, rightX, bottom - 15, true, mx, my,
 				() -> minecraft.gui.setScreen(new SlayerGuideScreen(parent, type, tier)));
 	}
 
@@ -192,9 +191,8 @@ public class GuideCoachScreen extends GuideBase {
 				}
 			}
 			if (tip == null) tip = p == TimeAnalysis.Phase.IDLE
-					? Lang.t("Der Boss war schlagbar, aber sein Leben fiel nicht. Dranbleiben, Waffe/Abstand prüfen.",
-					"The boss was hittable but its health didn't drop. Stay on it, check weapon/range.")
-					: Lang.t("Gegenüber deinen schnellsten Kills.", "Compared to your fastest kills.");
+					? Lang.t("hypixelslayer.guide_coach.the_boss_was_hittable_but")
+					: Lang.t("hypixelslayer.guide_coach.compared_to_your_fastest_kills");
 			out.add(new String[] {p.label() + String.format(Locale.GERMAN, ": +%.1f s", d), tip});
 		}
 		return out;

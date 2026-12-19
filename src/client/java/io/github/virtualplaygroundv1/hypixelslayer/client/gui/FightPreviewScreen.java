@@ -57,12 +57,12 @@ public class FightPreviewScreen extends GuideBase {
 	@Override
 	String title() {
 		Guide.Slayer s = slayer();
-		return Lang.t("Kampfvorschau", "Fight Preview") + (s != null ? " · " + s.shortName + " T" + tier : "");
+		return Lang.t("hypixelslayer.fight_preview.fight_preview") + (s != null ? " · " + s.shortName + " T" + tier : "");
 	}
 
 	@Override
 	void topButtons(GuiGraphicsExtractor g, int rightX, int py, int mx, int my) {
-		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampfzeitleiste", "Fight Timeline"), rightX, py, mx, my,
+		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.fight_preview.fight_timeline"), rightX, py, mx, my,
 				() -> minecraft.gui.setScreen(new GuideTimelineScreen(parent, type, tier, -1)));
 	}
 
@@ -80,15 +80,14 @@ public class FightPreviewScreen extends GuideBase {
 		int x = px + 12, w = pw - 24, y = top + 8;
 		slayerChips(g, x, y, w, mx, my);
 		y += 22;
-		Ui.draw(g, font, Lang.t("Stufe", "Tier"), Ui.SMALL, x, y + 3, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.fight_preview.tier"), Ui.SMALL, x, y + 3, Ui.TEXT_MUTED);
 		int tw = tierPills(g, x + 32, y, mx, my);
-		Ui.draw(g, font, Lang.t("PROTOTYP · nachgestellt, Zeiten verkürzt", "PROTOTYPE · re-enacted, times shortened"), Ui.SMALL, x + 32 + tw + 10, y + 3, GOLD);
+		Ui.draw(g, font, Lang.t("hypixelslayer.fight_preview.prototype_re_enacted_times_shortened"), Ui.SMALL, x + 32 + tw + 10, y + 3, GOLD);
 		y += 22;
 
 		Fight f = fight();
 		if (f == null) {
-			y = para(g, Lang.t("Für diesen Slayer und diese Stufe gibt es noch keine Kampfvorschau. Verfügbar sind:",
-					"There is no fight preview for this slayer and tier yet. Available:"), Ui.REGULAR, x, y + 6, w, Ui.TEXT_MUTED);
+			y = para(g, Lang.t("hypixelslayer.fight_preview.there_is_no_fight_preview"), Ui.REGULAR, x, y + 6, w, Ui.TEXT_MUTED);
 			int bx = x;
 			for (Fight a : FightScripts.ALL) {
 				String l = a.label();
@@ -264,7 +263,7 @@ public class FightPreviewScreen extends GuideBase {
 				int hitsLeft = Math.max(0, Math.round(seg.hits() * (1 - u)));
 				int pulse = (int) (Math.sin(time * 6) * 2);
 				ellipseRing(g, fr.bossX, fr.bossY - scale, 26 + pulse, 44 + pulse, 0xA0FF6FD8);
-				caption(g, Lang.t("HIT SCHILD · ", "HIT SHIELD · ") + hitsLeft, cx, y, PINK);
+				caption(g, Lang.t("hypixelslayer.fight_preview.hit_shield") + hitsLeft, cx, y, PINK);
 			}
 			case DAMAGE -> {
 				fr.creepy = true;
@@ -280,11 +279,11 @@ public class FightPreviewScreen extends GuideBase {
 				if (f.deathAura() && u > 0.55f && u < 0.8f) {
 					float k = (u - 0.55f) / 0.25f;
 					ellipseRing(g, fr.bossX, fr.bossY, (int) (k * rx), (int) (k * ry), 0xC0B46CFF);
-					caption(g, Lang.t("TODESAURA", "DEATH AURA"), cx, y, 0xFFB46CFF);
+					caption(g, Lang.t("hypixelslayer.fight_preview.death_aura"), cx, y, 0xFFB46CFF);
 				}
 				if (u >= 0.8f) {
 					fr.deathTime = Math.min(20f, (u - 0.8f) / 0.12f * 20f);
-					caption(g, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), cx, y, GREEN);
+					caption(g, Lang.t("hypixelslayer.fight_preview.boss_slain"), cx, y, GREEN);
 				}
 			}
 			case TNT, TNT_DOUBLE -> tnt(g, seg, u, fr, cx, y, rx, ry, blocks, top);
@@ -314,7 +313,7 @@ public class FightPreviewScreen extends GuideBase {
 			fr.bossX = (int) (bossHomeX + (tx - bossHomeX) * k);
 			fr.bossY = (int) (bossHomeY + (ty - bossHomeY) * k);
 			beam(g, bossHomeX, bossHomeY - 20, Math.atan2(ty - bossHomeY, tx - bossHomeX), (int) (Math.hypot(tx - bossHomeX, ty - bossHomeY) * k), 1f, 0xFFB46CFF);
-			caption(g, Lang.t("fliegt in den ", "flies into the ") + name, cx, y, 0xFFB46CFF);
+			caption(g, Lang.t("hypixelslayer.fight_preview.flies_into_the") + name, cx, y, 0xFFB46CFF);
 		} else if (u < 0.75f) {
 			fr.bossHidden = true;
 			fr.possessed = i;
@@ -323,7 +322,7 @@ public class FightPreviewScreen extends GuideBase {
 			fr.playerX = (int) (homeX + (tx - 26 - homeX) * k);
 			fr.playerY = (int) (homeY + (ty + 4 - homeY) * k);
 			if (k >= 1f) fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 5);
-			caption(g, Lang.t("Chief töten: ", "Kill the chief: ") + name, cx, y, GREEN);
+			caption(g, Lang.t("hypixelslayer.fight_preview.kill_the_chief") + name, cx, y, GREEN);
 		} else {
 			if (u < 0.8f) burst(g, tx, ty - 14, (u - 0.75f) / 0.05f * 24, 0xFFB46CFF);
 			float back = Math.max(0f, (u - 0.85f) / 0.15f);
@@ -331,7 +330,7 @@ public class FightPreviewScreen extends GuideBase {
 			fr.bossY = (int) (ty + (bossHomeY - ty) * back);
 			fr.playerX = (int) (tx - 26 + (homeX - (tx - 26)) * back);
 			fr.playerY = (int) (ty + 4 + (homeY - (ty + 4)) * back);
-			caption(g, Lang.t("Boss kommt heraus", "Boss comes out"), cx, y, GREEN);
+			caption(g, Lang.t("hypixelslayer.fight_preview.boss_comes_out"), cx, y, GREEN);
 		}
 	}
 
@@ -348,9 +347,9 @@ public class FightPreviewScreen extends GuideBase {
 			fr.chiefY[i] = (int) (sy + (ey - sy) * k);
 			fr.chiefDeath[i] = -1f;
 			fr.playerY += (int) (Math.sin(Math.min(1f, k * 1.6f) * Math.PI) * 10);
-			caption(g, Lang.t("SPECTRERUSH · seitlich ausweichen", "SPECTRERUSH · dodge sideways"), cx, y, HP_RED);
+			caption(g, Lang.t("hypixelslayer.fight_preview.spectrerush_dodge_sideways"), cx, y, HP_RED);
 		} else {
-			caption(g, Lang.t("VOLLER SCHADEN", "FULL DAMAGE"), cx, y, GREEN);
+			caption(g, Lang.t("hypixelslayer.fight_preview.full_damage"), cx, y, GREEN);
 		}
 	}
 
@@ -360,13 +359,13 @@ public class FightPreviewScreen extends GuideBase {
 		int homeX = fr.playerX, homeY = fr.playerY;
 		fr.bossHidden = u < 0.8f;
 		if (u < 0.22f) {
-			caption(g, String.format(Locale.ROOT, Lang.t("Welcher Chief? · %.1f s warten", "Which chief? · wait %.1f s"), 4f * (1 - u / 0.22f)), cx, y, 0xFFB46CFF);
+			caption(g, String.format(Locale.ROOT, Lang.t("hypixelslayer.fight_preview.which_chief_wait_1f_s"), 4f * (1 - u / 0.22f)), cx, y, 0xFFB46CFF);
 		} else if (u < 0.4f) {
 			float k = Math.min(1f, (u - 0.22f) / 0.08f);
 			fr.playerX = (int) (homeX + (fr.chiefX[wrong] - 24 - homeX) * k);
 			fr.playerY = (int) (homeY + (fr.chiefY[wrong] + 4 - homeY) * k);
 			fr.wrong = wrong;
-			caption(g, Lang.t("FALSCHER CHIEF · nur 20 % Schaden", "WRONG CHIEF · only 20% damage"), cx, y, HP_RED);
+			caption(g, Lang.t("hypixelslayer.fight_preview.wrong_chief_only_20_damage"), cx, y, HP_RED);
 		} else if (u < 0.8f) {
 			if (u < 0.48f) burst(g, fr.chiefX[target], fr.chiefY[target] - 12, (u - 0.4f) / 0.08f * 26, 0xFFB46CFF);
 			fr.killTarget = target;
@@ -375,7 +374,7 @@ public class FightPreviewScreen extends GuideBase {
 			int fromX = fr.chiefX[wrong] - 24, fromY = fr.chiefY[wrong] + 4;
 			fr.playerX = u < 0.48f ? fromX : (int) (fromX + (fr.chiefX[target] - 26 - fromX) * k);
 			fr.playerY = u < 0.48f ? fromY : (int) (fromY + (fr.chiefY[target] + 4 - fromY) * k);
-			caption(g, Lang.t("TELEPORT · das ist der Explosive", "TELEPORT · it's the Explosive"), cx, y, GREEN);
+			caption(g, Lang.t("hypixelslayer.fight_preview.teleport_it_s_the_explosive"), cx, y, GREEN);
 		} else {
 			float back = Math.max(0f, (u - 0.88f) / 0.12f);
 			int tx = fr.chiefX[target], ty = fr.chiefY[target];
@@ -384,7 +383,7 @@ public class FightPreviewScreen extends GuideBase {
 			fr.bossY = (int) (ty + (bossHomeY - ty) * back);
 			fr.playerX = (int) (tx - 26 + (homeX - (tx - 26)) * back);
 			fr.playerY = (int) (ty + 4 + (homeY - (ty + 4)) * back);
-			caption(g, Lang.t("Boss kommt heraus", "Boss comes out"), cx, y, GREEN);
+			caption(g, Lang.t("hypixelslayer.fight_preview.boss_comes_out"), cx, y, GREEN);
 		}
 	}
 
@@ -394,7 +393,7 @@ public class FightPreviewScreen extends GuideBase {
 		if (u < 0.18f) {
 			float k = u / 0.18f;
 			fr.bossX = (int) (bossHomeX + (fr.playerX + 24 - bossHomeX) * k);
-			caption(g, Lang.t("STÜRZT AUF DICH ZU", "DIVES AT YOU"), cx, y, HP_RED);
+			caption(g, Lang.t("hypixelslayer.fight_preview.dives_at_you"), cx, y, HP_RED);
 		} else if (u < 0.5f) {
 			float k = (u - 0.18f) / 0.32f;
 			int far = cx + (int) (rx * 0.8f);
@@ -405,7 +404,7 @@ public class FightPreviewScreen extends GuideBase {
 				g.fill(fx, fy - 8, fx + 2, fy, 0xFFF0F0F0);
 				g.fill(fx - 3, fy - 1, fx + 5, fy, 0xFFFF4D5E);
 			}
-			caption(g, Lang.t("ZÄHNE AUS DEM BODEN · dranbleiben, heilen", "FANGS FROM THE GROUND · stay on it, heal"), cx, y, HP_RED);
+			caption(g, Lang.t("hypixelslayer.fight_preview.fangs_from_the_ground_stay"), cx, y, HP_RED);
 		} else {
 			int far = cx + (int) (rx * 0.8f);
 			fr.bossX = far;
@@ -413,9 +412,9 @@ public class FightPreviewScreen extends GuideBase {
 			if (u < 0.85f) damageNumbers(g, fr.bossX, top, false);
 			if (u >= 0.85f) {
 				fr.deathTime = Math.min(20f, (u - 0.85f) / 0.1f * 20f);
-				caption(g, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), cx, y, GREEN);
+				caption(g, Lang.t("hypixelslayer.fight_preview.boss_slain"), cx, y, GREEN);
 			} else {
-				caption(g, Lang.t("VOLLER SCHADEN", "FULL DAMAGE"), cx, y, GREEN);
+				caption(g, Lang.t("hypixelslayer.fight_preview.full_damage"), cx, y, GREEN);
 			}
 		}
 	}
@@ -435,9 +434,9 @@ public class FightPreviewScreen extends GuideBase {
 			if (diff < 0.55) fr.playerLift = (float) ((0.55 - diff) / 0.55) * 18f;
 			caption(g, String.format(Locale.ROOT, "LASER · %.1f s", 6f * (1 - lu)), cx, y, LASER);
 		} else {
-			caption(g, String.format(Locale.ROOT, Lang.t("sitzt · %.1f s", "sitting · %.1f s"), 8f * (1 - u / sitPart)), cx, y, LASER);
+			caption(g, String.format(Locale.ROOT, Lang.t("hypixelslayer.fight_preview.sitting_1f_s"), 8f * (1 - u / sitPart)), cx, y, LASER);
 		}
-		Ui.drawCentered(g, font, Lang.t("UNVERWUNDBAR", "INVULNERABLE"), Ui.SMALL, fr.bossX, top - 16, LASER, true);
+		Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.invulnerable"), Ui.SMALL, fr.bossX, top - 16, LASER, true);
 	}
 
 	private void beacon(GuiGraphicsExtractor g, float u, Frame fr, int cx, int floorY, int rx, int ry, int top) {
@@ -445,7 +444,7 @@ public class FightPreviewScreen extends GuideBase {
 		int tx = cx - rx / 3, ty = floorY + ry / 2;
 		if (u < 0.28f) {
 			item(g, new ItemStack(Items.BEACON), fr.bossX - 8, top - 22, 1f);
-			Ui.drawCentered(g, font, Lang.t("hält Beacon", "holding beacon"), Ui.SMALL, fr.bossX, top - 32, BEACON_CYAN, true);
+			Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.holding_beacon"), Ui.SMALL, fr.bossX, top - 32, BEACON_CYAN, true);
 		} else if (u < 0.42f) {
 			float k = (u - 0.28f) / 0.14f;
 			int bx = (int) (fr.bossX + (tx - fr.bossX) * k), by = (int) (top - 22 + (ty - (top - 22)) * k - Math.sin(k * Math.PI) * 30);
@@ -458,7 +457,7 @@ public class FightPreviewScreen extends GuideBase {
 			fr.playerY = (int) (fr.playerY + (ty + 2 - fr.playerY) * k);
 			if (u > 0.57f) {
 				int hits = (int) Math.max(0, 5 - (u - 0.57f) / 0.25f * 5);
-				Ui.drawCentered(g, font, Lang.t("zerstören · ", "break · ") + hits, Ui.SMALL, tx, ty - 26, BEACON_CYAN, true);
+				Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.break") + hits, Ui.SMALL, tx, ty - 26, BEACON_CYAN, true);
 			}
 		} else {
 			burst(g, tx, ty - 6, (u - 0.82f) / 0.18f * 22, BEACON_CYAN);
@@ -482,7 +481,7 @@ public class FightPreviewScreen extends GuideBase {
 			if (u > gone - 0.08f) GearUi.outline(g, hx - 10, hy - 10, 20, 20, 0xFFFFD000);
 		}
 		fr.playerHeadYaw = (float) Math.sin(time * 2) * 30f;
-		caption(g, Lang.t("Köpfe: ", "Heads: ") + left, cx, y, 0xFFFFD000);
+		caption(g, Lang.t("hypixelslayer.fight_preview.heads") + left, cx, y, 0xFFFFD000);
 	}
 
 	/** Revenant: der Spieler läuft rückwärts im Kreis um den Boss, TNT landet dort, wo er gerade war. */
@@ -515,10 +514,10 @@ public class FightPreviewScreen extends GuideBase {
 			}
 		}
 		if (mistake) {
-			Ui.drawCentered(g, font, Lang.t("FEHLER: stehen geblieben", "MISTAKE: stood still"), Ui.SMALL, fr.playerX, fr.playerY - 62, HP_RED, true);
-			if (u > 0.8f) Ui.drawCentered(g, font, Lang.t("+500.000 geheilt", "+500,000 healed"), Ui.SEMIBOLD, fr.bossX, top - 16, GREEN, true);
+			Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.mistake_stood_still"), Ui.SMALL, fr.playerX, fr.playerY - 62, HP_RED, true);
+			if (u > 0.8f) Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.500_000_healed"), Ui.SEMIBOLD, fr.bossX, top - 16, GREEN, true);
 		}
-		caption(g, dbl ? Lang.t("DOPPELT TNT", "DOUBLE TNT") : Lang.t("RÜCKWÄRTS LAUFEN", "WALK BACKWARDS"), cx, y, dbl ? HP_RED : BOOM);
+		caption(g, dbl ? Lang.t("hypixelslayer.fight_preview.double_tnt") : Lang.t("hypixelslayer.fight_preview.walk_backwards"), cx, y, dbl ? HP_RED : BOOM);
 	}
 
 	/** Revenant Thermonuclear: Bedrock breitet sich aus, Spieler läuft raus, Blitz, Spieler kommt zurück. */
@@ -542,11 +541,11 @@ public class FightPreviewScreen extends GuideBase {
 				g.fill(lx, y + 20, lx + 2, ly, 0xFFFFF59D);
 			}
 			ellipseRing(g, fr.bossX, fr.bossY + 8, r7, r7y, 0xFFFFF59D);
-			caption(g, Lang.t("BLITZ", "LIGHTNING"), cx, y, 0xFFFFF59D);
+			caption(g, Lang.t("hypixelslayer.fight_preview.lightning"), cx, y, 0xFFFFF59D);
 		} else {
-			caption(g, Lang.t("zurück zum Boss", "back to the boss"), cx, y, GREEN);
+			caption(g, Lang.t("hypixelslayer.fight_preview.back_to_the_boss"), cx, y, GREEN);
 		}
-		Ui.drawCentered(g, font, Lang.t("7 Blöcke", "7 blocks"), Ui.SMALL, fr.bossX - r7 + 22, fr.bossY + 8 + r7y - 2, HP_RED, true);
+		Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.7_blocks"), Ui.SMALL, fr.bossX - r7 + 22, fr.bossY + 8 + r7y - 2, HP_RED, true);
 	}
 
 	/** Tarantula: Fledermäuse um den Spieler, einmal Backstab. */
@@ -557,9 +556,9 @@ public class FightPreviewScreen extends GuideBase {
 		if (backstab) {
 			fr.bossX = fr.playerX - 34;
 			caption(g, "BACKSTAB", cx, y, HP_RED);
-			Ui.drawCentered(g, font, Lang.t("springt hinter dich", "leaps behind you"), Ui.SMALL, fr.bossX, top - 6, HP_RED, true);
+			Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.leaps_behind_you"), Ui.SMALL, fr.bossX, top - 6, HP_RED, true);
 		} else {
-			caption(g, Lang.t("FLEDERMÄUSE WEGMACHEN", "CLEAR THE BATS"), cx, y, 0xFFC9A0FF);
+			caption(g, Lang.t("hypixelslayer.fight_preview.clear_the_bats"), cx, y, 0xFFC9A0FF);
 		}
 		int alive = u < 0.4f ? 3 : u < 0.5f ? 2 : u < 0.9f ? 1 : 0;
 		for (int i = 0; i < alive; i++) {
@@ -599,7 +598,7 @@ public class FightPreviewScreen extends GuideBase {
 				GearUi.outline(g, sx - 10, sy - 10, 20, 20, 0xFFFFD000);
 			}
 		}
-		caption(g, Lang.t("EIERSÄCKE · ", "EGG SACS · ") + (sacs - done) + Lang.t(" · Teleport gesperrt", " · no teleport"), cx, y, EGG);
+		caption(g, Lang.t("hypixelslayer.fight_preview.egg_sacs") + (sacs - done) + Lang.t("hypixelslayer.fight_preview.no_teleport"), cx, y, EGG);
 	}
 
 	/** Tarantula: Broodmother kommt dazu, beide verschmelzen zur Conjoined Brood, dann der zweite Kampf. */
@@ -608,7 +607,7 @@ public class FightPreviewScreen extends GuideBase {
 			float k = u / 0.3f;
 			int mx = (int) (x + 10 + (fr.bossX - 20 - (x + 10)) * k);
 			drawModel(g, "cave_spider", GUI_ID - 20, mx, fr.bossY, scale, 180f + 70f, 0f, time * 20f, null);
-			caption(g, Lang.t("BROODMOTHER KOMMT", "BROODMOTHER COMES"), cx, y, HP_RED);
+			caption(g, Lang.t("hypixelslayer.fight_preview.broodmother_comes"), cx, y, HP_RED);
 			fr.bossName = "Tarantula Broodfather V";
 		} else if (u < 0.38f) {
 			burst(g, fr.bossX, fr.bossY - 10, (u - 0.3f) / 0.08f * 40, HP_RED);
@@ -619,10 +618,10 @@ public class FightPreviewScreen extends GuideBase {
 			fr.flipped = true;
 			if (u < 0.9f) damageNumbers(g, fr.bossX, top, false);
 			fr.playerX += (int) (Math.abs(Math.sin(time * 7)) * 6);
-			caption(g, Lang.t("CONJOINED BROOD · doppelte Werte", "CONJOINED BROOD · double stats"), cx, y, HP_RED);
+			caption(g, Lang.t("hypixelslayer.fight_preview.conjoined_brood_double_stats"), cx, y, HP_RED);
 			if (u >= 0.9f) {
 				fr.deathTime = Math.min(20f, (u - 0.9f) / 0.08f * 20f);
-				caption(g, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), cx, y + 12, GREEN);
+				caption(g, Lang.t("hypixelslayer.fight_preview.boss_slain"), cx, y + 12, GREEN);
 			}
 		}
 	}
@@ -631,7 +630,7 @@ public class FightPreviewScreen extends GuideBase {
 	private void attune(GuiGraphicsExtractor g, Frame fr, int cx, int y, int top) {
 		damageNumbers(g, fr.bossX, top, false);
 		fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 6);
-		caption(g, Lang.t("DOLCHMODUS FOLGEN", "FOLLOW THE DAGGER MODE"), cx, y, BOOM);
+		caption(g, Lang.t("hypixelslayer.fight_preview.follow_the_dagger_mode"), cx, y, BOOM);
 		// Immolate: jede Sekunde True Damage
 		if (time % 1f < 0.3f) Ui.drawCentered(g, font, "Immolate", Ui.SMALL, fr.playerX + 16, fr.playerY - 52, HP_RED, true);
 	}
@@ -645,7 +644,7 @@ public class FightPreviewScreen extends GuideBase {
 		ellipseRing(g, fr.bossX, fr.bossY - scale, 24 + pulse, 40 + pulse, (col & 0x00FFFFFF) | 0xB0000000);
 		Ui.drawCentered(g, font, FightScripts.ATT[att[0]] + " · " + att[1] + (att[1] == 1 ? " Hit" : " Hits"), Ui.SEMIBOLD,
 				fr.bossX, fr.bossY - 3 * scale - 18, col, true);
-		if (att[1] == 8 && time > 3f) Ui.drawCentered(g, font, Lang.t("Modus wechseln", "switch mode"), Ui.SMALL, fr.playerX, fr.playerY - 66, col, true);
+		if (att[1] == 8 && time > 3f) Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.switch_mode"), Ui.SMALL, fr.playerX, fr.playerY - 66, col, true);
 	}
 
 	/** Inferno: der Boss teilt sich, erst Quazii mit drehendem Strahl, dann Typhoeus mit Feuerspur, dann kommt der Boss zurück. */
@@ -654,14 +653,14 @@ public class FightPreviewScreen extends GuideBase {
 		fr.bossHidden = u < 0.9f;
 		if (u < 0.12f) {
 			burst(g, fr.bossX, fr.bossY - 20, u / 0.12f * 40, BOOM);
-			caption(g, last ? Lang.t("LETZTE TEILUNG · Sorrow Chestplate, Ragnarok", "LAST SPLIT · Sorrow Chestplate, Ragnarok")
-					: Lang.t("TEILT SICH · Ragnarok benutzen", "SPLITS · use Ragnarok"), cx, y, BOOM);
+			caption(g, last ? Lang.t("hypixelslayer.fight_preview.last_split_sorrow_chestplate_ragnarok")
+					: Lang.t("hypixelslayer.fight_preview.splits_use_ragnarok"), cx, y, BOOM);
 			return;
 		}
 		int slot = FightScripts.demonSlot(u), d = slot < 0 ? -1 : FightScripts.demonOf(seg, slot);
 		if (d < 0) {
 			burst(g, fr.bossX, fr.bossY - 20, (u - 0.9f) / 0.1f * 30, BOOM);
-			caption(g, Lang.t("Boss kommt zurück", "Boss comes back"), cx, y, GREEN);
+			caption(g, Lang.t("hypixelslayer.fight_preview.boss_comes_back"), cx, y, GREEN);
 			return;
 		}
 		fr.demon = d;
@@ -680,7 +679,7 @@ public class FightPreviewScreen extends GuideBase {
 				}
 				if (diff < 0.5) fr.playerLift = (float) ((0.5 - diff) / 0.5) * 18f;
 			}
-			caption(g, Lang.t("QUAZII · Strahl ausweichen, er heilt ihn", "QUAZII · dodge the beam, it heals him"), cx, y, BOOM);
+			caption(g, Lang.t("hypixelslayer.fight_preview.quazii_dodge_the_beam_it"), cx, y, BOOM);
 		} else {
 			float local = (u - FightScripts.slotStart(slot)) / 0.4f;
 			fr.demonX = fr.bossX - (int) (Math.sin(local * Math.PI * 2) * rx * 0.45);
@@ -690,7 +689,7 @@ public class FightPreviewScreen extends GuideBase {
 				int flick = (int) (Math.sin(time * 18 + k) * 2);
 				g.fill(tx - 3, fr.demonY - 2 + flick, tx + 3, fr.demonY + 3, k % 2 == 0 ? BOOM : 0xFFFFD166);
 			}
-			caption(g, Lang.t("TYPHOEUS · nicht durch die Feuerspur", "TYPHOEUS · don't walk through the fire trail"), cx, y, BOOM);
+			caption(g, Lang.t("hypixelslayer.fight_preview.typhoeus_don_t_walk_through"), cx, y, BOOM);
 		}
 		if (alive) {
 			damageNumbers(g, fr.demonX, top, false);
@@ -709,7 +708,7 @@ public class FightPreviewScreen extends GuideBase {
 			int bx = (int) (fr.bossX + (tx - fr.bossX) * k), by = (int) (top + (ty - top) * k - Math.sin(k * Math.PI) * 30);
 			burst(g, bx, by, 4, BOOM);
 			damageNumbers(g, fr.bossX, top, false);
-			caption(g, Lang.t("WIRFT FEUERSÄULE", "THROWS FIRE PILLAR"), cx, y, BOOM);
+			caption(g, Lang.t("hypixelslayer.fight_preview.throws_fire_pillar"), cx, y, BOOM);
 			return;
 		}
 		if (u < 0.72f) {
@@ -731,14 +730,14 @@ public class FightPreviewScreen extends GuideBase {
 				fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 4);
 			}
 			Ui.drawCentered(g, font, secs + " s · " + hits + (hits == 1 ? " Hit" : " Hits"), Ui.SMALL, tx, ty - hgt - 14, BOOM, true);
-			caption(g, Lang.t("FEUERSÄULE · zerschlagen", "FIRE PILLAR · break it"), cx, y, BOOM);
+			caption(g, Lang.t("hypixelslayer.fight_preview.fire_pillar_break_it"), cx, y, BOOM);
 		} else {
 			if (u < 0.8f) burst(g, tx, ty - 20, (u - 0.72f) / 0.08f * 26, BOOM);
 			float back = Math.min(1f, (u - 0.72f) / 0.1f);
 			fr.playerX = (int) (tx - 18 + (homeX - (tx - 18)) * back);
 			fr.playerY = (int) (ty + 2 + (homeY - (ty + 2)) * back);
 			damageNumbers(g, fr.bossX, top, false);
-			caption(g, Lang.t("SÄULE WEG · voller Schaden", "PILLAR GONE · full damage"), cx, y, GREEN);
+			caption(g, Lang.t("hypixelslayer.fight_preview.pillar_gone_full_damage"), cx, y, GREEN);
 		}
 	}
 
@@ -750,7 +749,7 @@ public class FightPreviewScreen extends GuideBase {
 		fr.playerLift = 6;
 		if (u >= 0.85f) {
 			fr.deathTime = Math.min(20f, (u - 0.85f) / 0.1f * 20f);
-			caption(g, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), cx, y, GREEN);
+			caption(g, Lang.t("hypixelslayer.fight_preview.boss_slain"), cx, y, GREEN);
 			return;
 		}
 		damageNumbers(g, fr.bossX, top, false);
@@ -772,7 +771,7 @@ public class FightPreviewScreen extends GuideBase {
 			ellipseRing(g, sx, sy - 30, 18, 32, 0xC0FFD166);
 			Ui.drawCentered(g, font, "Wither Impact", Ui.SMALL, sx, sy - 72, 0xFFFFD166, true);
 		}
-		caption(g, Lang.t("FEUERGRUBEN · auf dem Cheese Spot bleiben", "FIRE PITS · stay on the cheese spot"), cx, y, BOOM);
+		caption(g, Lang.t("hypixelslayer.fight_preview.fire_pits_stay_on_the"), cx, y, BOOM);
 	}
 
 	private void drawDemon(GuiGraphicsExtractor g, Frame fr, int scale, float anim) {
@@ -929,10 +928,10 @@ public class FightPreviewScreen extends GuideBase {
 			ellipseRing(g, ox, fr.playerY + 4, 16, 5, 0x80FFD166);
 			item(g, FightWeapons.stack(FightWeapons.Weapon.ORB), ox - 8, oy + bob, 1f);
 		} else if (u > 0.5f) {
-			Ui.drawCentered(g, font, Lang.t("Overflux Power Orb setzen", "place Overflux Power Orb"), Ui.SMALL, fr.playerX, fr.playerY - 66, 0xFFFFD166, true);
+			Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.place_overflux_power_orb"), Ui.SMALL, fr.playerX, fr.playerY - 66, 0xFFFFD166, true);
 		}
 		if (FightWeapons.healing(f, seg, u)) {
-			Ui.drawCentered(g, font, Lang.t("+❤ Florid Zombie Sword · heilen", "+❤ Florid Zombie Sword · heal"), Ui.SMALL, fr.playerX, fr.playerY - 66, GREEN, true);
+			Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.florid_zombie_sword_heal"), Ui.SMALL, fr.playerX, fr.playerY - 66, GREEN, true);
 			for (int i = 0; i < 6; i++) {
 				int px = fr.playerX - 12 + i * 5, py = fr.playerY - 10 - (int) ((time * 30 + i * 9) % 40);
 				g.fill(px, py, px + 2, py + 2, GREEN);
@@ -942,7 +941,7 @@ public class FightPreviewScreen extends GuideBase {
 			float tu = FightWeapons.tankUntil();
 			fr.tanks = u > tu * 0.5f;
 			if (u < tu) {
-				Ui.drawCentered(g, font, Lang.t("Reaper Scythe · Tank Zombies rufen", "Reaper Scythe · summon Tank Zombies"), Ui.SMALL, fr.playerX, fr.playerY - 66, 0xFF7CFC9A, true);
+				Ui.drawCentered(g, font, Lang.t("hypixelslayer.fight_preview.reaper_scythe_summon_tank_zombies"), Ui.SMALL, fr.playerX, fr.playerY - 66, 0xFF7CFC9A, true);
 			} else {
 				int ex = fr.playerX + 6, ey = fr.playerY - 34, tx = fr.bossX, ty = fr.bossY - scale * 2;
 				for (int k = 0; k < 3; k++) {
@@ -1025,9 +1024,9 @@ public class FightPreviewScreen extends GuideBase {
 		Guide.Tier t = tierData();
 		if (t != null && seg.guidePhase() >= 0 && seg.guidePhase() < t.phases.size()) {
 			Guide.Phase p = t.phases.get(seg.guidePhase());
-			cy = labeled(g, Lang.t("Was tun:", "What to do:"), p.todo, x + 8, cy, w - 16, GREEN, Ui.TEXT) + 3;
-			cy = labeled(g, Lang.t("Häufiger Fehler:", "Common mistake:"), p.mistake, x + 8, cy, w - 16, RED, Ui.TEXT) + 3;
-			labeled(g, Lang.t("Mod hilft:", "Mod helps:"), p.mod, x + 8, cy, w - 16, Ui.CYAN, Ui.TEXT);
+			cy = labeled(g, Lang.t("hypixelslayer.fight_preview.what_to_do"), p.todo, x + 8, cy, w - 16, GREEN, Ui.TEXT) + 3;
+			cy = labeled(g, Lang.t("hypixelslayer.fight_preview.common_mistake"), p.mistake, x + 8, cy, w - 16, RED, Ui.TEXT) + 3;
+			labeled(g, Lang.t("hypixelslayer.fight_preview.mod_helps"), p.mod, x + 8, cy, w - 16, Ui.CYAN, Ui.TEXT);
 		}
 	}
 
@@ -1036,12 +1035,12 @@ public class FightPreviewScreen extends GuideBase {
 	private void controls(GuiGraphicsExtractor g, Fight f, int x, int y, int w, int h, int current, int mx, int my) {
 		float total = f.total();
 		int bx = x;
-		bx = button(g, bx, y, Lang.t("Neustart", "Restart"), mx, my, () -> {
+		bx = button(g, bx, y, Lang.t("hypixelslayer.fight_preview.restart"), mx, my, () -> {
 			time = 0;
 			playing = true;
 		});
 		boolean ended = time >= total;
-		bx = button(g, bx, y, playing ? "Pause" : Lang.t("Abspielen", "Play"), mx, my, () -> {
+		bx = button(g, bx, y, playing ? "Pause" : Lang.t("hypixelslayer.fight_preview.play"), mx, my, () -> {
 			if (ended) time = 0;
 			playing = !playing || ended;
 		});
@@ -1058,7 +1057,7 @@ public class FightPreviewScreen extends GuideBase {
 			bx += bw + 3;
 		}
 		// Umschalten auf die Vorschau in der Welt: Menü zu, derselbe Kampf vor dir
-		button(g, bx + 6, y, Lang.t("In der Welt ansehen", "Watch in the world"), mx, my, () -> {
+		button(g, bx + 6, y, Lang.t("hypixelslayer.fight_preview.watch_in_the_world"), mx, my, () -> {
 			FightPreviewWorld.start(f, time >= total ? 0 : time);
 			minecraft.gui.setScreen(null);
 		});

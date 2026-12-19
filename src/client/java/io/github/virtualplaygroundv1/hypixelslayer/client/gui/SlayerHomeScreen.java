@@ -75,14 +75,14 @@ public class SlayerHomeScreen extends Screen {
 		// Hinweis: Die große Titelschrift wird oberhalb ihrer y-Position gezeichnet, daher der größere Abstand.
 		Ui.drawSpaced(g, font, "HYPIXEL SKYBLOCK · SLAYER", Ui.SEMIBOLD, tx, py + 9, Ui.CYAN, 1);
 		Ui.drawClipped(g, font, "VP Slayer for Hypixel", Ui.TITLE, tx, py + 29, Ui.TEXT, textMax);
-		Ui.drawClipped(g, font, Lang.t("Tracker, Overlays und Hilfen für deine Slayer Quests.", "Trackers, overlays and helpers for your slayer quests."),
+		Ui.drawClipped(g, font, Lang.t("hypixelslayer.home.trackers_overlays_and_helpers_for"),
 				Ui.REGULAR, tx, py + 43, 0xFFC9D1DB, textMax);
 
 		int pillY = py + 55;
 		int pillX = tx;
 		pillX += Ui.pill(g, font, "Slayer " + HypixelSlayerClient.version(), pillX, pillY, Ui.BLUE, Ui.BLUE_BORDER, Ui.TEXT) + 5;
 		pillX += Ui.pill(g, font, "Minecraft 26.2", pillX, pillY, 0xFF1A2130, 0xFF2A3344, 0xFFC9D1DB) + 5;
-		Ui.pill(g, font, SlayerConfig.OPTIONS.size() + Lang.t(" Einstellungen", " settings"), pillX, pillY, 0xFF1A2130, 0xFF2A3344, 0xFFC9D1DB);
+		Ui.pill(g, font, SlayerConfig.OPTIONS.size() + Lang.t("hypixelslayer.home.settings"), pillX, pillY, 0xFF1A2130, 0xFF2A3344, 0xFFC9D1DB);
 
 		// Schließen-Knopf
 		closeButton(g, px + pw - 16, py + 7, mx, my, this::onClose);
@@ -96,60 +96,60 @@ public class SlayerHomeScreen extends Screen {
 
 		// Reihe 1: Einstellungen und Overlays · Reihe 2: Profit-Tracker und Profit-Historie
 		int half = (aw - gap) / 2;
-		tile(g, x0, y, half, tileH, Items.COMPARATOR, Lang.t("Einstellungen", "Settings"),
-				Lang.t("Alle " + SlayerConfig.OPTIONS.size() + " Einstellungen auf einen Blick", "All " + SlayerConfig.OPTIONS.size() + " settings at a glance"),
+		tile(g, x0, y, half, tileH, Items.COMPARATOR, Lang.t("hypixelslayer.gear_profile.settings"),
+				Lang.f("hypixelslayer.home.all_settings_at_a_glance", SlayerConfig.OPTIONS.size()),
 				true, null, mx, my, () -> minecraft.gui.setScreen(new SlayerSettingsScreen(this)));
-		tile(g, x0 + half + gap, y, aw - half - gap, tileH, Items.PAINTING, Lang.t("Overlays verschieben", "Move Overlays"),
-				Lang.t("Position und Größe der Anzeigen ändern", "Change position and size of the overlays"),
+		tile(g, x0 + half + gap, y, aw - half - gap, tileH, Items.PAINTING, Lang.t("hypixelslayer.home.move_overlays"),
+				Lang.t("hypixelslayer.home.change_position_and_size_of"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
 
 		y += tileH + gap;
 		int third2 = (aw - gap * 2) / 3;
-		tile(g, x0, y, third2, tileH, Items.GOLD_INGOT, Lang.t("Profit Tracker", "Profit Tracker"),
-				Lang.t("Drops, Kosten, Profit/h", "Drops, costs, profit/h"),
+		tile(g, x0, y, third2, tileH, Items.GOLD_INGOT, Lang.t("hypixelslayer.home.profit_tracker"),
+				Lang.t("hypixelslayer.home.drops_costs_profit_h"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, "Profit")));
-		tile(g, x0 + (third2 + gap) * 2, y, aw - (third2 + gap) * 2, tileH, Items.DIAMOND_SWORD, Lang.t("Carrys", "Carries"),
-				Lang.t("Kunden und Einnahmen", "Customers and earnings"),
+		tile(g, x0 + (third2 + gap) * 2, y, aw - (third2 + gap) * 2, tileH, Items.DIAMOND_SWORD, Lang.t("hypixelslayer.carry.carries"),
+				Lang.t("hypixelslayer.home.customers_and_earnings"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerCarryScreen(this)));
-		tile(g, x0 + third2 + gap, y, third2, tileH, Items.WRITABLE_BOOK, Lang.t("Profit Historie", "Profit History"),
-				Lang.t("Letzte 10 Sessions", "Last 10 sessions"),
+		tile(g, x0 + third2 + gap, y, third2, tileH, Items.WRITABLE_BOOK, Lang.t("hypixelslayer.history.profit_history"),
+				Lang.t("hypixelslayer.home.last_10_sessions"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerHistoryScreen(this)));
 
 		y += tileH + gap;
 		int third = (aw - gap * 2) / 3;
-		tile(g, x0, y, third, tileH, Items.CLOCK, Lang.t("Killzeiten", "Kill Times"),
-				Lang.t("Bestzeit, Ø, Median", "Best, average, median"),
+		tile(g, x0, y, third, tileH, Items.CLOCK, Lang.t("hypixelslayer.home.kill_times"),
+				Lang.t("hypixelslayer.home.best_average_median"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerKillStatsScreen(this)));
-		tile(g, x0 + third + gap, y, third, tileH, Items.COBWEB, Lang.t("Cocoon Bilanz", "Cocoon Balance"),
-				Lang.t("Gesparte Coins und Zeit", "Saved coins and time"),
+		tile(g, x0 + third + gap, y, third, tileH, Items.COBWEB, Lang.t("hypixelslayer.cocoon.cocoon_balance"),
+				Lang.t("hypixelslayer.home.saved_coins_and_time"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerCocoonScreen(this)));
-		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.RABBIT_FOOT, Lang.t("Glücksmeter", "Luck Meter"),
-				Lang.t("Erwartete gegen echte Drops", "Expected vs. actual drops"),
+		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.RABBIT_FOOT, Lang.t("hypixelslayer.home.luck_meter"),
+				Lang.t("hypixelslayer.home.expected_vs_actual_drops"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerLuckScreen(this)));
 
 		// Reihe 4: Boss-Hilfe (daneben ist Platz für zwei weitere Kacheln)
 		y += tileH + gap;
-		tile(g, x0, y, third, tileH, Items.ENDER_EYE, Lang.t("Bosshilfe", "Boss Helper"),
-				Lang.t("Phasen, Hitbox, Warnungen", "Phases, hitbox, warnings"),
+		tile(g, x0, y, third, tileH, Items.ENDER_EYE, Lang.t("hypixelslayer.home.boss_helper"),
+				Lang.t("hypixelslayer.home.phases_hitbox_warnings"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, "Bosshilfen")));
-		tile(g, x0 + third + gap, y, third, tileH, Items.DIAMOND_CHESTPLATE, Lang.t("Slayer Gear Helfer", "Slayer Gear Helper"),
-				Lang.t("Profil und Ausrüstungscheck", "Profile and gear check"), false, null, mx, my,
+		tile(g, x0 + third + gap, y, third, tileH, Items.DIAMOND_CHESTPLATE, Lang.t("hypixelslayer.home.slayer_gear_helper"),
+				Lang.t("hypixelslayer.home.profile_and_gear_check"), false, null, mx, my,
 				() -> minecraft.gui.setScreen(new GearProfileScreen(this)));
 		// Slayer-Guide (Hauptseite A, Unterseiten Zeitleiste und Coach)
-		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.KNOWLEDGE_BOOK, Lang.t("Slayer Guides", "Slayer Guides"),
-				Lang.t("Taktik, Ausrüstung, Coach", "Tactics, gear, coach"), false, null, mx, my,
+		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.KNOWLEDGE_BOOK, Lang.t("hypixelslayer.home.slayer_guides"),
+				Lang.t("hypixelslayer.home.tactics_gear_coach"), false, null, mx, my,
 				() -> minecraft.gui.setScreen(new SlayerGuideScreen(this)));
 
 		// Reihe 5: Level-Prognose, Bank-Wächter, Verkaufen
 		y += tileH + gap;
-		tile(g, x0, y, third, tileH, Items.EXPERIENCE_BOTTLE, Lang.t("Level Prognose", "Level Forecast"),
-				Lang.t("Bosse bis zum Level Up", "Bosses to level up"),
+		tile(g, x0, y, third, tileH, Items.EXPERIENCE_BOTTLE, Lang.t("hypixelslayer.home.level_forecast"),
+				Lang.t("hypixelslayer.home.bosses_to_level_up"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerLevelScreen(this)));
-		tile(g, x0 + third + gap, y, third, tileH, Items.CHEST, Lang.t("Bankwächter", "Bank Guard"),
-				Lang.t("Auto Slayer und Limits", "Auto slayer and limits"),
+		tile(g, x0 + third + gap, y, third, tileH, Items.CHEST, Lang.t("hypixelslayer.bank.bank_guard"),
+				Lang.t("hypixelslayer.home.auto_slayer_and_limits"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerBankScreen(this)));
-		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.EMERALD, Lang.t("Verkaufen", "Selling"),
-				Lang.t("Bester Verkaufsweg", "Best way to sell"),
+		tile(g, x0 + (third + gap) * 2, y, aw - (third + gap) * 2, tileH, Items.EMERALD, Lang.t("hypixelslayer.home.selling"),
+				Lang.t("hypixelslayer.home.best_way_to_sell"),
 				false, null, mx, my, () -> minecraft.gui.setScreen(new SlayerSellScreen(this)));
 
 		// Fußzeile

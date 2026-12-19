@@ -313,12 +313,12 @@ public final class SkyblockItems {
 
 	private static String rarityName(int index) {
 		return switch (index) {
-			case 0 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Gewöhnlich", "Common");
-			case 1 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Ungewöhnlich", "Uncommon");
-			case 2 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Selten", "Rare");
-			case 3 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Episch", "Epic");
-			case 4 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Legendär", "Legendary");
-			case 5 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Mythisch", "Mythic");
+			case 0 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.skyblock_items.common");
+			case 1 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.skyblock_items.uncommon");
+			case 2 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.skyblock_items.rare");
+			case 3 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.skyblock_items.epic");
+			case 4 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.skyblock_items.legendary");
+			case 5 -> io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.skyblock_items.mythic");
 			default -> "?";
 		};
 	}

@@ -105,7 +105,7 @@ public final class SlayerProfitTracker {
 		}
 
 		public String displayName() {
-			return Lang.t(de, en);
+			return Lang.t("hypixelslayer.profit_tracker.display_mode." + name().toLowerCase(java.util.Locale.ROOT));
 		}
 	}
 
@@ -532,8 +532,7 @@ public final class SlayerProfitTracker {
 	public static void removeItem(String id) {
 		String name = SkyblockItems.displayName(id);
 		modifyExisting(d -> d.items.remove(id));
-		SlayerTracker.chat(Component.literal(Lang.t(name + " aus dem " + trackerName() + " entfernt.",
-				"Removed " + name + " from " + trackerName() + ".")).withStyle(ChatFormatting.YELLOW));
+		SlayerTracker.chat(Component.literal(Lang.f("hypixelslayer.profit_tracker.removed_from", name, trackerName())).withStyle(ChatFormatting.YELLOW));
 	}
 
 	/** Nur bestehende Daten ändern (Ausblenden/Entfernen per Klick), ohne die Uptime zu starten. */
@@ -555,9 +554,7 @@ public final class SlayerProfitTracker {
 		if (category.isEmpty()) return;
 		archiveSession(category);
 		save();
-		SlayerTracker.chat(Component.literal(Lang.t(
-				"Session des " + trackerName() + " beendet und in der Profit Historie gespeichert!",
-				"Session of the " + trackerName() + " ended and saved to the profit history!")).withStyle(ChatFormatting.YELLOW));
+		SlayerTracker.chat(Component.literal(Lang.f("hypixelslayer.profit_tracker.session_of_the_ended_and", trackerName())).withStyle(ChatFormatting.YELLOW));
 	}
 
 	// ------------------------------------------------------------------ Befehl /slayer profit reset
@@ -566,19 +563,16 @@ public final class SlayerProfitTracker {
 
 	public static void resetCommand() {
 		if (category.isEmpty()) {
-			SlayerTracker.chat(Component.literal(Lang.t("Keine aktuellen Slayer Daten gefunden! ", "No current slayer data found! "))
+			SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.profit_tracker.no_current_slayer_data_found"))
 					.withStyle(ChatFormatting.RED)
-					.append(Component.literal(Lang.t(
-							"Geh in ein Slayer Gebiet und starte den Slayer Typ, dessen Daten du zurücksetzen willst.",
-							"Go to a slayer area and start the specific slayer type you want to reset the data of."))
+					.append(Component.literal(Lang.t("hypixelslayer.profit_tracker.go_to_a_slayer_area"))
 							.withStyle(ChatFormatting.YELLOW)));
 			return;
 		}
 		confirmUntil = System.currentTimeMillis() + 60_000;
-		SlayerTracker.chat(Component.literal(Lang.t("Willst du den gesamten " + trackerName() + " wirklich zurücksetzen? ",
-						"Are you sure you want to reset your total " + trackerName() + "? "))
+		SlayerTracker.chat(Component.literal(Lang.f("hypixelslayer.profit_tracker.are_you_sure_you_want", trackerName()))
 				.withStyle(ChatFormatting.YELLOW)
-				.append(Component.literal(Lang.t("[Hier klicken zum Bestätigen]", "[Click here to confirm]"))
+				.append(Component.literal(Lang.t("hypixelslayer.profit_tracker.click_here_to_confirm"))
 						.withStyle(s -> s.withColor(ChatFormatting.RED)
 						.withBold(true).withClickEvent(new ClickEvent.RunCommand("/slayer profit reset confirm")))));
 	}
@@ -588,8 +582,7 @@ public final class SlayerProfitTracker {
 		confirmUntil = 0;
 		total().reset();
 		save();
-		SlayerTracker.chat(Component.literal(Lang.t("Gesamter " + trackerName() + " zurückgesetzt!",
-				"Reset total " + trackerName() + "!")).withStyle(ChatFormatting.YELLOW));
+		SlayerTracker.chat(Component.literal(Lang.f("hypixelslayer.profit_tracker.reset_total", trackerName())).withStyle(ChatFormatting.YELLOW));
 	}
 
 	// ------------------------------------------------------------------ Speichern

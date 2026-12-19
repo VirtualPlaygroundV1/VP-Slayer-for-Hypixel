@@ -98,7 +98,7 @@ public class SlayerSettingsScreen extends Screen {
 		boolean searchHover = Ui.inside(mx, my, searchX, py + 5, searchW, 16);
 		Ui.box(g, searchX, py + 5, searchW, 16, 3, 0xFF0A0D11, searchFocused ? Ui.BLUE_BORDER : (searchHover ? 0xFF4A5363 : 0xFF3A4250));
 		if (search.isEmpty() && !searchFocused) {
-			Ui.draw(g, font, Lang.t("Alle Einstellungen durchsuchen…", "Search all settings…"), Ui.SMALL, searchX + 6, py + 10, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.settings.search_all_settings"), Ui.SMALL, searchX + 6, py + 10, Ui.TEXT_DIM);
 		} else {
 			String shown = search;
 			while (!shown.isEmpty() && Ui.width(font, shown, Ui.REGULAR) > searchW - 14) shown = shown.substring(1);
@@ -157,7 +157,7 @@ public class SlayerSettingsScreen extends Screen {
 				}
 			}
 		} else {
-			heading = Lang.t("Suchergebnisse", "Search results");
+			heading = Lang.t("hypixelslayer.settings.search_results");
 			String q = search.toLowerCase(Locale.ROOT).trim();
 			for (Option o : SlayerConfig.OPTIONS) {
 				// In beiden Sprachen suchen
@@ -176,48 +176,41 @@ public class SlayerSettingsScreen extends Screen {
 		y += 24;
 
 		// Knöpfe oben in einzelnen Kategorien
-		String open = Lang.t("Öffnen", "Open");
+		String open = Lang.t("hypixelslayer.gear_profile.open");
 		if (search.isBlank() && category.equals("Allgemein")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Minecraft Sprache", "Minecraft Language"),
-					Lang.t("Öffnet die Spracheinstellungen von Minecraft.", "Opens Minecraft's language settings."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.settings.minecraft_language"),
+					Lang.t("hypixelslayer.settings.opens_minecraft_s_language_settings"), open, false,
 					() -> minecraft.gui.setScreen(new LanguageSelectScreen(this, minecraft.options, minecraft.getLanguageManager())));
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("HUD")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Overlays verschieben", "Move Overlays"),
-					Lang.t("Position und Größe von HUD, Boss Timer, Profit Tracker und Meldungen ändern.",
-							"Change position and size of HUD, boss timer, profit tracker and alerts."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.home.move_overlays"),
+					Lang.t("hypixelslayer.settings.change_position_and_size_of"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("Meldungen")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Meldungen verschieben", "Move Alerts"),
-					Lang.t("Position und Größe der Bildschirmmeldungen ändern (Mausrad = Größe).",
-							"Change position and size of the on screen alerts (mouse wheel = size)."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.settings.move_alerts"),
+					Lang.t("hypixelslayer.settings.change_position_and_size_of_2"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("Profit")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Profit Historie", "Profit History"),
-					Lang.t("Die letzten 10 Sessions pro Slayer ansehen.",
-							"View the last 10 sessions per slayer."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.history.profit_history"),
+					Lang.t("hypixelslayer.settings.view_the_last_10_sessions"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHistoryScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Verkaufen", "Selling"),
-					Lang.t("Slayer Drops im Inventar mit bestem Verkaufsweg und Gesamtwert.",
-							"Slayer drops in your inventory with the best way to sell and total value."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.home.selling"),
+					Lang.t("hypixelslayer.settings.slayer_drops_in_your_inventory"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerSellScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Bankwächter", "Bank Guard"),
-					Lang.t("Was Auto Slayer von der Bank abbucht, Limits und die letzten 14 Tage.",
-							"What auto slayer takes from your bank, limits and the last 14 days."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.bank.bank_guard"),
+					Lang.t("hypixelslayer.settings.what_auto_slayer_takes_from"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerBankScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Profit Tracker verschieben", "Move Profit Tracker"),
-					Lang.t("Position und Größe auf dem Bildschirm ändern.",
-							"Change position and size on screen."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.settings.move_profit_tracker"),
+					Lang.t("hypixelslayer.settings.change_position_and_size_on"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Gesamt zurücksetzen", "Reset Total"),
-					Lang.t("Aktuellen Slayer Typ zurücksetzen, mit Bestätigung im Chat.",
-							"Reset the current slayer type, confirmed in chat."),
-					Lang.t("Zurücksetzen", "Reset"), true,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.settings.reset_total"),
+					Lang.t("hypixelslayer.settings.reset_the_current_slayer_type"),
+					Lang.t("hypixelslayer.cocoon.reset"), true,
 					() -> {
 						minecraft.gui.setScreen(null);
 						SlayerProfitTracker.resetCommand();
@@ -226,42 +219,36 @@ public class SlayerSettingsScreen extends Screen {
 		}
 
 		if (search.isBlank() && category.equals("Carrys")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Carry Tracker öffnen", "Open Carry Tracker"),
-					Lang.t("Kunden, Aufträge, Zahlungen, Preisliste und Einnahmen.",
-							"Customers, orders, payments, price list and earnings."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.settings.open_carry_tracker"),
+					Lang.t("hypixelslayer.settings.customers_orders_payments_price_list"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerCarryScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Carry HUD verschieben", "Move Carry HUD"),
-					Lang.t("Position und Größe auf dem Bildschirm ändern.", "Change position and size on screen."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.settings.move_carry_hud"),
+					Lang.t("hypixelslayer.settings.change_position_and_size_on"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerHudEditorScreen(this)));
 			y += 6;
 		}
 		if (search.isBlank() && category.equals("Statistik")) {
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Killzeit Statistik", "Kill Time Statistics"),
-					Lang.t("Bestzeit, Durchschnitt, Median und die letzten 50 Kills pro Tier.",
-							"Personal best, average, median and the last 50 kills per tier."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.settings.kill_time_statistics"),
+					Lang.t("hypixelslayer.settings.personal_best_average_median_and"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerKillStatsScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Cocoon Bilanz", "Cocoon Balance"),
-					Lang.t("Cocoon Rate und was dir der Primordial Belt an Coins und Zeit spart.",
-							"Cocoon rate and how many coins and how much time the Primordial Belt saves you."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.cocoon.cocoon_balance"),
+					Lang.t("hypixelslayer.settings.cocoon_rate_and_how_many"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerCocoonScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Glücksmeter", "Luck Meter"),
-					Lang.t("Erwartete gegen echte Drops und Pechsträhnen pro Item.",
-							"Expected vs. actual drops and dry streaks per item."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.home.luck_meter"),
+					Lang.t("hypixelslayer.settings.expected_vs_actual_drops_and"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerLuckScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Level Prognose", "Level Forecast"),
-					Lang.t("Bosse, Kosten und Zeit bis zum nächsten Slayer Level und Level Guide.",
-							"Bosses, costs and time until the next slayer level and level guide."), open, false,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.home.level_forecast"),
+					Lang.t("hypixelslayer.settings.bosses_costs_and_time_until"), open, false,
 					() -> minecraft.gui.setScreen(new SlayerLevelScreen(this)));
-			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("Ziele zurücksetzen", "Reset Goals"),
-					Lang.t("Startet die Session für die Session Ziele neu (Bosse, Profit und Zeit wieder ab 0).",
-							"Starts the session for the session goals over (bosses, profit and time from 0 again)."),
-					Lang.t("Zurücksetzen", "Reset"), true,
+			y = actionRow(g, mx, my, cx, cw, y, top, bottom, Lang.t("hypixelslayer.settings.reset_goals"),
+					Lang.t("hypixelslayer.settings.starts_the_session_for_the"),
+					Lang.t("hypixelslayer.cocoon.reset"), true,
 					io.github.virtualplaygroundv1.hypixelslayer.client.slayer.SessionGoals::reset);
 			y += 6;
 		}
 
 		if (sections.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Keine Einstellungen gefunden.", "No settings found."), Ui.REGULAR, cx + 2, y, Ui.TEXT_MUTED);
+			Ui.draw(g, font, Lang.t("hypixelslayer.settings.no_settings_found"), Ui.REGULAR, cx + 2, y, Ui.TEXT_MUTED);
 			y += 14;
 		}
 
@@ -275,8 +262,8 @@ public class SlayerSettingsScreen extends Screen {
 				if (headHover) Ui.fillRounded(g, cx - 2, y - 4, cw + 4, 17, 3, 0xFF161B23);
 				Ui.draw(g, font, (collapsed ? "▶ " : "▼ ") + section.getKey(), Ui.SEMIBOLD, cx + 2, y, Ui.CYAN);
 				String toggle = collapsed
-						? Lang.t("aufklappen", "expand") + " (" + section.getValue().size() + ")"
-						: Lang.t("zuklappen", "collapse");
+						? Lang.t("hypixelslayer.luck.expand") + " (" + section.getValue().size() + ")"
+						: Lang.t("hypixelslayer.luck.collapse");
 				Ui.draw(g, font, toggle, Ui.SMALL, cx + cw - 2 - Ui.width(font, toggle, Ui.SMALL), y + 1, headHover ? Ui.TEXT : Ui.TEXT_MUTED);
 				if (headHover) {
 					hotspots.add(new Ui.Hotspot(cx - 2, Math.max(y - 4, top), cw + 4, 17, () -> {
@@ -395,7 +382,7 @@ public class SlayerSettingsScreen extends Screen {
 		int border = !enabled ? 0xFF2A313D : hover ? Ui.BLUE_BORDER : 0xFF3A4250;
 		if (c == null) {
 			Ui.box(g, x, y, w, 14, 3, 0xFF11151B, border);
-			Ui.drawCentered(g, font, Lang.t("Standard", "Default"), Ui.SMALL, x + w / 2, y + 3, enabled ? Ui.TEXT_MUTED : Ui.TEXT_DIM, false);
+			Ui.drawCentered(g, font, Lang.t("hypixelslayer.color_picker.default"), Ui.SMALL, x + w / 2, y + 3, enabled ? Ui.TEXT_MUTED : Ui.TEXT_DIM, false);
 			return;
 		}
 		int fill = 0xFF000000 | c;
@@ -507,7 +494,7 @@ public class SlayerSettingsScreen extends Screen {
 		boolean enabled = SlayerConfig.get(SlayerOptions.RARE_DROP_EFFECTS);
 		boolean inView = my >= top && my < bottom && y + rowH > top && y < bottom;
 		g.fill(cx + 4, y - 1, cx + 5, y + rowH - 3, enabled ? Ui.PANEL_BORDER : 0xFF1A1F27);
-		Ui.draw(g, font, Lang.t("Vorschau ansehen", "Watch preview"), Ui.REGULAR, cx + 2 + indent, y + 3, enabled ? Ui.TEXT : Ui.TEXT_DIM);
+		Ui.draw(g, font, Lang.t("hypixelslayer.settings.watch_preview"), Ui.REGULAR, cx + 2 + indent, y + 3, enabled ? Ui.TEXT : Ui.TEXT_DIM);
 		String[] names = {"A", "B", "C", "D"};
 		int bw = 34, gap = 6;
 		int bx = cx + cw - 4 - (names.length * bw + (names.length - 1) * gap);

@@ -38,15 +38,14 @@ public class GearPickScreen extends Screen {
 		int pw = 9 * GearUi.SLOT + 24 + 150, ph = 236;
 		int px = (width - pw) / 2, py = (height - ph) / 2;
 		Ui.box(g, px, py, pw, ph, 6, Ui.PANEL, Ui.BLUE_BORDER);
-		Ui.draw(g, font, Lang.t("Item hinzufügen · ", "Add item · ") + type, Ui.SEMIBOLD, px + 10, py + 9, Ui.CYAN);
-		Ui.drawClipped(g, font, Lang.t("Klick ein Item aus deinem Inventar an. Erkannt wird die SkyBlock ID, Reforge und Enchants sind egal.",
-				"Click an item from your inventory. It is recognized by its SkyBlock ID; reforge and enchants don't matter."),
+		Ui.draw(g, font, Lang.t("hypixelslayer.gear_pick.add_item") + type, Ui.SEMIBOLD, px + 10, py + 9, Ui.CYAN);
+		Ui.drawClipped(g, font, Lang.t("hypixelslayer.gear_pick.click_an_item_from_your"),
 				Ui.SMALL, px + 10, py + 22, Ui.TEXT_MUTED, pw - 20);
 
 		ItemStack hoverStack = null;
 		int gx = px + 10, gy = py + 40;
 		// Rüstung
-		Ui.draw(g, font, Lang.t("Rüstung", "Armor"), Ui.SMALL, gx, gy, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.gear_pick.armor"), Ui.SMALL, gx, gy, Ui.TEXT_MUTED);
 		EquipmentSlot[] armor = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 		for (int i = 0; i < 4; i++) {
 			ItemStack st = minecraft.player.getItemBySlot(armor[i]);
@@ -55,7 +54,7 @@ public class GearPickScreen extends Screen {
 		// Inventar und Hotbar
 		List<ItemStack> inv = minecraft.player.getInventory().getNonEquipmentItems();
 		int iy = gy + 34;
-		Ui.draw(g, font, Lang.t("Inventar", "Inventory"), Ui.SMALL, gx, iy, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.gear_pick.inventory"), Ui.SMALL, gx, iy, Ui.TEXT_MUTED);
 		for (int i = 9; i < 36 && i < inv.size(); i++) {
 			int col = (i - 9) % 9, row = (i - 9) / 9;
 			ItemStack st = inv.get(i);
@@ -66,25 +65,25 @@ public class GearPickScreen extends Screen {
 			ItemStack st = inv.get(i);
 			if (pickSlot(g, gx + i * GearUi.SLOT, hy, st, GearList.Kind.WEAPON, mx, my)) hoverStack = st;
 		}
-		Ui.draw(g, font, Lang.t("Hotbar", "Hotbar"), Ui.SMALL, gx, hy + GearUi.SLOT + 3, Ui.TEXT_DIM);
+		Ui.draw(g, font, Lang.t("hypixelslayer.gear_pick.hotbar"), Ui.SMALL, gx, hy + GearUi.SLOT + 3, Ui.TEXT_DIM);
 
 		// Rechts: Auswahl
 		int rx = gx + 9 * GearUi.SLOT + 14, rw = px + pw - 10 - rx;
 		int ry = gy;
-		Ui.draw(g, font, Lang.t("Gewählt", "Selected"), Ui.SMALL, rx, ry, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.gear_pick.selected"), Ui.SMALL, rx, ry, Ui.TEXT_MUTED);
 		ry += 11;
 		if (pickedId == null) {
-			Ui.drawClipped(g, font, Lang.t("noch nichts", "nothing yet"), Ui.REGULAR, rx, ry, Ui.TEXT_DIM, rw);
+			Ui.drawClipped(g, font, Lang.t("hypixelslayer.gear_pick.nothing_yet"), Ui.REGULAR, rx, ry, Ui.TEXT_DIM, rw);
 		} else {
 			GearUi.slot(g, font, rx, ry - 2, picked, GearUi.SELECTED, false, mx, my);
 			List<String> lines = Ui.wrap(font, draft.name, Ui.REGULAR, rw - 24);
 			for (int i = 0; i < Math.min(2, lines.size()); i++) Ui.draw(g, font, lines.get(i), Ui.REGULAR, rx + 22, ry + i * 10, Ui.TEXT);
 		}
 		ry += 26;
-		Ui.draw(g, font, Lang.t("Gebraucht", "Needed"), Ui.SMALL, rx, ry, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.gear_grid.needed"), Ui.SMALL, rx, ry, Ui.TEXT_MUTED);
 		GearUi.requiredToggle(g, font, hotspots, draft, rx, ry + 10, mx, my);
 		ry += 30;
-		Ui.draw(g, font, Lang.t("Art", "Type"), Ui.SMALL, rx, ry, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.csv_export.type"), Ui.SMALL, rx, ry, Ui.TEXT_MUTED);
 		int kx = rx, ky = ry + 10;
 		for (GearList.Kind k : GearList.Kind.values()) {
 			String label = k.label();
@@ -102,12 +101,12 @@ public class GearPickScreen extends Screen {
 			kx += bw + 4;
 		}
 		ry = ky + 22;
-		Ui.draw(g, font, Lang.t("Menge (mindestens)", "Amount (at least)"), Ui.SMALL, rx, ry, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.gear_grid.amount_at_least"), Ui.SMALL, rx, ry, Ui.TEXT_MUTED);
 		GearUi.amountStepper(g, font, hotspots, draft, rx, ry + 10, mx, my);
 
 		// Knöpfe
 		int by = py + ph - 24;
-		String add = Lang.t("Hinzufügen", "Add");
+		String add = Lang.t("hypixelslayer.gear_pick.add");
 		int addW = Ui.width(font, add, Ui.SMALL) + 14;
 		GearUi.button(g, font, hotspots, add, px + pw - 10 - addW, by, true, mx, my, pickedId == null ? null : () -> {
 			GearList.Entry e = new GearList.Entry(pickedId, draft.name, GearList.iconKey(picked), draft.kind);
@@ -117,7 +116,7 @@ public class GearPickScreen extends Screen {
 			GearList.add(type, e);
 			onClose();
 		});
-		String cancel = Lang.t("Abbrechen", "Cancel");
+		String cancel = Lang.t("hypixelslayer.gear_pet_pick.cancel");
 		int cancelW = Ui.width(font, cancel, Ui.SMALL) + 14;
 		GearUi.button(g, font, hotspots, cancel, px + pw - 10 - addW - 6 - cancelW, by, false, mx, my, this::onClose);
 

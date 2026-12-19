@@ -36,13 +36,13 @@ public class GearPetPickScreen extends Screen {
 
 	/** Name des Slots, z. B. "Quest Pet". */
 	static String slotName(boolean boss) {
-		return boss ? Lang.t("Boss Pet", "Boss pet") : Lang.t("Quest Pet", "Quest pet");
+		return boss ? Lang.t("hypixelslayer.gear_pet_pick.boss_pet") : Lang.t("hypixelslayer.gear_pet_pick.quest_pet");
 	}
 
 	/** Erklärung des Slots (wann die Pet-Regel greift). */
 	static String slotHint(boolean boss) {
-		return boss ? Lang.t("Pet Regel beim Boss Spawn (z. B. Golden Dragon)", "Pet rule at boss spawn (e.g. Golden Dragon)")
-				: Lang.t("Pet Regel beim Quest Start (z. B. Ghoul)", "Pet rule at quest start (e.g. Ghoul)");
+		return boss ? Lang.t("hypixelslayer.gear_pet_pick.pet_rule_at_boss_spawn")
+				: Lang.t("hypixelslayer.gear_pet_pick.pet_rule_at_quest_start");
 	}
 
 	@Override
@@ -53,7 +53,7 @@ public class GearPetPickScreen extends Screen {
 		pw = Math.max(pw, 260);
 		int px = (width - pw) / 2, py = (height - ph) / 2;
 		Ui.box(g, px, py, pw, ph, 6, Ui.PANEL, Ui.BLUE_BORDER);
-		Ui.drawClipped(g, font, Lang.t("Pet wählen · ", "Choose pet · ") + slotName(boss) + " · " + type.split(" ")[0],
+		Ui.drawClipped(g, font, Lang.t("hypixelslayer.gear_pet_pick.choose_pet") + slotName(boss) + " · " + type.split(" ")[0],
 				Ui.SEMIBOLD, px + 10, py + 9, Ui.CYAN, pw - 20);
 		Ui.drawClipped(g, font, slotHint(boss), Ui.SMALL, px + 10, py + 22, Ui.TEXT_MUTED, pw - 20);
 
@@ -63,22 +63,20 @@ public class GearPetPickScreen extends Screen {
 
 		// Aktives Pet übernehmen
 		int y = py + 36;
-		String takeLabel = active != null ? Lang.t("Aktives Pet nehmen: ", "Take active pet: ") + active
-				: Lang.t("Kein aktives Pet erkannt", "No active pet detected");
+		String takeLabel = active != null ? Lang.t("hypixelslayer.gear_pet_pick.take_active_pet") + active
+				: Lang.t("hypixelslayer.gear_pet_pick.no_active_pet_detected");
 		GearUi.button(g, font, hotspots, takeLabel, px + 10, y, true, mx, my, active == null ? null : () -> choose(active));
 		y += 22;
 
 		// Bekannte Pets
 		List<String> names = new ArrayList<>(GearList.knownPets().keySet());
 		names.sort(String.CASE_INSENSITIVE_ORDER);
-		Ui.draw(g, font, Lang.t("Deine Pets", "Your pets") + (names.isEmpty() ? "" : " (" + names.size() + ")"), Ui.SMALL, px + 10, y, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.gear_pet_pick.your_pets") + (names.isEmpty() ? "" : " (" + names.size() + ")"), Ui.SMALL, px + 10, y, Ui.TEXT_MUTED);
 		y += 11;
 		int gridTop = y, visibleRows = 6;
 		String hoverName = null;
 		if (names.isEmpty()) {
-			List<String> lines = Ui.wrap(font, Lang.t("Noch keine Pets bekannt. Öffne einmal dein Pet Menü (/pets) und blättere alle Seiten durch, "
-					+ "dann stehen deine Pets hier.", "No pets known yet. Open your pet menu (/pets) once and flip through all pages, "
-					+ "then your pets show up here."), Ui.SMALL, pw - 20);
+			List<String> lines = Ui.wrap(font, Lang.t("hypixelslayer.gear_pet_pick.no_pets_known_yet_open"), Ui.SMALL, pw - 20);
 			for (String l : lines) {
 				Ui.draw(g, font, l, Ui.SMALL, px + 10, y, Ui.TEXT_DIM);
 				y += 10;
@@ -105,16 +103,16 @@ public class GearPetPickScreen extends Screen {
 				int barY = gridTop + (int) ((trackH - barH) * (scrollRows / (double) maxScrollRows));
 				Ui.fillRounded(g, px + pw - 7, barY, 3, barH, 1, 0xFF3A4250);
 			}
-			Ui.draw(g, font, Lang.t("Blau = gewählt · Grün = gerade draußen", "Blue = chosen · Green = out right now"), Ui.SMALL,
+			Ui.draw(g, font, Lang.t("hypixelslayer.gear_pet_pick.blue_chosen_green_out_right"), Ui.SMALL,
 					px + 10, gridTop + visibleRows * GearUi.SLOT + 4, Ui.TEXT_DIM);
 		}
 
 		// Knöpfe
 		int by = py + ph - 24;
-		String cancel = Lang.t("Abbrechen", "Cancel");
+		String cancel = Lang.t("hypixelslayer.gear_pet_pick.cancel");
 		int cancelW = Ui.width(font, cancel, Ui.SMALL) + 14;
 		GearUi.button(g, font, hotspots, cancel, px + pw - 10 - cancelW, by, false, mx, my, this::onClose);
-		GearUi.button(g, font, hotspots, Lang.t("Slot leeren", "Clear slot"), px + 10, by, false, mx, my, chosen == null ? null : () -> choose(null));
+		GearUi.button(g, font, hotspots, Lang.t("hypixelslayer.gear_pet_pick.clear_slot"), px + 10, by, false, mx, my, chosen == null ? null : () -> choose(null));
 
 		if (hoverName != null) g.setComponentTooltipForNextFrame(font, List.of(Component.literal(hoverName)), mx, my);
 	}

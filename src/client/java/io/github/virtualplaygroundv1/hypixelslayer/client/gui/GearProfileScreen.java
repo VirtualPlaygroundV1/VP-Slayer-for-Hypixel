@@ -76,7 +76,7 @@ public class GearProfileScreen extends Screen {
 			boolean backHover = Ui.inside(mx, my, px + 6, py + 4, 16, 16);
 			Ui.draw(g, font, "<", Ui.SEMIBOLD, px + 11, py + 8, backHover ? Ui.TEXT : Ui.TEXT_MUTED);
 			hotspots.add(new Ui.Hotspot(px + 6, py + 4, 16, 16, this::onClose));
-			Ui.drawCentered(g, font, Lang.t("Der Gear Helfer braucht eine laufende Welt (Hypixel).", "The gear helper needs a running world (Hypixel)."),
+			Ui.drawCentered(g, font, Lang.t("hypixelslayer.gear_profile.the_gear_helper_needs_a"),
 					Ui.REGULAR, px + pw / 2, py + ph / 2 - 4, Ui.TEXT_MUTED, false);
 			return;
 		}
@@ -133,15 +133,15 @@ public class GearProfileScreen extends Screen {
 		Ui.draw(g, font, name, Ui.SEMIBOLD, px + 28, py + 8, Ui.CYAN);
 		int nx = px + 28 + Ui.width(font, name, Ui.SEMIBOLD) + 8;
 		String quest = SlayerProfitTracker.hasCategory() && SlayerTracker.questVisible()
-				? Lang.t("Quest: ", "Quest: ") + SlayerProfitTracker.category() : Lang.t("Keine Quest", "No quest");
+				? Lang.t("hypixelslayer.gear_profile.quest") + SlayerProfitTracker.category() : Lang.t("hypixelslayer.gear_profile.no_quest");
 		Ui.draw(g, font, quest, Ui.SMALL, nx, py + 9, SlayerTracker.questVisible() ? GearUi.GOLD : Ui.TEXT_DIM);
 
 		boolean closeHover = Ui.inside(mx, my, px + pw - 20, py + 4, 14, 16);
 		Ui.draw(g, font, "x", Ui.SEMIBOLD, px + pw - 16, py + 8, closeHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		hotspots.add(new Ui.Hotspot(px + pw - 20, py + 4, 14, 16, () -> minecraft.gui.setScreen(null)));
-		int bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Raster bearbeiten", "Edit grid"), px + pw - 26, py - 1, mx, my,
+		int bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.gear_profile.edit_grid"), px + pw - 26, py - 1, mx, my,
 				() -> minecraft.gui.setScreen(new GearGridScreen(this, type)));
-		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Liste bearbeiten", "Edit list"), bx - 5, py - 1, mx, my,
+		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.gear_profile.edit_list"), bx - 5, py - 1, mx, my,
 				() -> minecraft.gui.setScreen(new GearListScreen(this, type)));
 	}
 
@@ -169,12 +169,12 @@ public class GearProfileScreen extends Screen {
 			} else if (!missingArmor.isEmpty()) {
 				GearList.Entry e = missingArmor.poll();
 				ItemStack icon = e.iconStack();
-				if (GearUi.slot(g, font, sx, sy, icon, GearUi.MISSING, true, mx, my)) hoverText = Lang.t("Fehlt: ", "Missing: ") + e.name;
+				if (GearUi.slot(g, font, sx, sy, icon, GearUi.MISSING, true, mx, my)) hoverText = Lang.t("hypixelslayer.gear_profile.missing") + e.name;
 			} else {
 				GearUi.slot(g, font, sx, sy, ItemStack.EMPTY, GearUi.NONE, false, mx, my);
 			}
 		}
-		Ui.drawCentered(g, font, Lang.t("Rüst.", "Armor"), Ui.SMALL, x + w / 2, y + h - 12, Ui.TEXT_DIM, false);
+		Ui.drawCentered(g, font, Lang.t("hypixelslayer.gear_profile.armor"), Ui.SMALL, x + w / 2, y + h - 12, Ui.TEXT_DIM, false);
 	}
 
 	private void equipment(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
@@ -188,8 +188,7 @@ public class GearProfileScreen extends Screen {
 				boolean hover = GearUi.slot(g, font, sx, sy, ItemStack.EMPTY, GearUi.NONE, false, mx, my);
 				if (eq.isEmpty()) {
 					Ui.drawCentered(g, font, "?", Ui.SMALL, sx + 9, sy + 5, Ui.TEXT_DIM, false);
-					if (hover) hoverText = Lang.t("Ausrüstung unbekannt.\nÖffne einmal das Ausrüstungsmenü (/equipment).",
-							"Equipment unknown.\nOpen the equipment menu once (/equipment).");
+					if (hover) hoverText = Lang.t("hypixelslayer.gear_profile.equipment_unknown_open_the_equipment");
 				}
 				continue;
 			}
@@ -199,14 +198,14 @@ public class GearProfileScreen extends Screen {
 				hoverText = n != null && !n.isEmpty() ? n : SkyblockItems.displayName(id);
 			}
 		}
-		Ui.drawCentered(g, font, Lang.t("Ausr.", "Equip"), Ui.SMALL, x + w / 2, y + h - 12, Ui.TEXT_DIM, false);
+		Ui.drawCentered(g, font, Lang.t("hypixelslayer.gear_profile.equip"), Ui.SMALL, x + w / 2, y + h - 12, Ui.TEXT_DIM, false);
 	}
 
 	private void inventory(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
 		List<GearList.Entry> list = GearList.list(type);
 		int have = GearList.Check.presentCount(type);
 		String right = list.isEmpty() ? null : "✔ " + have + " · ✘ " + (list.size() - have);
-		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Inventar", "Inventory"), right);
+		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("hypixelslayer.gear_pick.inventory"), right);
 		Set<String> ids = listIds();
 		List<ItemStack> inv = minecraft.player.getInventory().getNonEquipmentItems();
 		for (int i = 9; i < 36 && i < inv.size(); i++) {
@@ -223,21 +222,21 @@ public class GearProfileScreen extends Screen {
 	}
 
 	private void session(GuiGraphicsExtractor g, int x, int y, int w, int h) {
-		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Pet · Session", "Pet · Session"), null);
+		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("hypixelslayer.gear_profile.pet_session"), null);
 		String pet = io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.currentLabel();
-		cy = kv(g, x, cy, w, "Pet", pet != null ? pet : Lang.t("unbekannt", "unknown"), pet != null ? GearUi.GOLD : Ui.TEXT_DIM);
+		cy = kv(g, x, cy, w, "Pet", pet != null ? pet : Lang.t("hypixelslayer.gear_profile.unknown"), pet != null ? GearUi.GOLD : Ui.TEXT_DIM);
 		if (SlayerProfitTracker.hasCategory()) {
 			SlayerProfitTracker.Data d = SlayerProfitTracker.session();
 			String cat = SlayerProfitTracker.category();
 			double profit = SlayerProfitTracker.profit(d, SlayerProfitTracker.priceSource(), cat);
 			double hours = d.getTotalUptime() / 3_600_000.0;
 			String unit = SlayerProfitTracker.unit(cat);
-			cy = kv(g, x, cy, w, Lang.t("Bosse (Session)", "Bosses (session)"), String.valueOf(d.slayerCompletedCount), Ui.TEXT);
-			cy = kv(g, x, cy, w, Lang.t("Profit (Session)", "Profit (session)"), (profit >= 0 ? "+" : "") + Format.fixedShort(profit) + unit,
+			cy = kv(g, x, cy, w, Lang.t("hypixelslayer.gear_profile.bosses_session"), String.valueOf(d.slayerCompletedCount), Ui.TEXT);
+			cy = kv(g, x, cy, w, Lang.t("hypixelslayer.gear_profile.profit_session"), (profit >= 0 ? "+" : "") + Format.fixedShort(profit) + unit,
 					profit >= 0 ? GearUi.GREEN : GearUi.RED);
-			cy = kv(g, x, cy, w, Lang.t("Profit / h", "Profit / h"), hours > 0.01 ? Format.fixedShort(profit / hours) + unit : "–", GearUi.GREEN);
+			cy = kv(g, x, cy, w, Lang.t("hypixelslayer.gear_profile.profit_h"), hours > 0.01 ? Format.fixedShort(profit / hours) + unit : "–", GearUi.GREEN);
 		} else {
-			cy = kv(g, x, cy, w, Lang.t("Session", "Session"), Lang.t("keine Quest", "no quest"), Ui.TEXT_DIM);
+			cy = kv(g, x, cy, w, Lang.t("hypixelslayer.gear_profile.session"), Lang.t("hypixelslayer.gear_profile.no_quest_2"), Ui.TEXT_DIM);
 		}
 		RngMeter.Meter m = RngMeter.meter(type);
 		String rng = "–";
@@ -246,7 +245,7 @@ public class GearProfileScreen extends Screen {
 		}
 		cy = kv(g, x, cy, w, "RNG", rng, Ui.CYAN);
 		String mayor = PurseApi.inRift() ? null : MayorInfo.hudText();
-		kv(g, x, cy, w, "Aatrox", mayor != null ? Lang.t("im Amt", "in office") : Lang.t("nicht im Amt", "not in office"), mayor != null ? GearUi.GREEN : Ui.TEXT_DIM);
+		kv(g, x, cy, w, "Aatrox", mayor != null ? Lang.t("hypixelslayer.gear_profile.in_office") : Lang.t("hypixelslayer.gear_profile.not_in_office"), mayor != null ? GearUi.GREEN : Ui.TEXT_DIM);
 	}
 
 	private int kv(GuiGraphicsExtractor g, int x, int y, int w, String label, String value, int color) {
@@ -260,7 +259,7 @@ public class GearProfileScreen extends Screen {
 	// ------------------------------------------------------------------ Reihe 2
 
 	private void levels(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
-		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Slayer Level", "Slayer Levels"), null);
+		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("hypixelslayer.gear_profile.slayer_levels"), null);
 		for (SlayerLevels.Slayer s : SlayerLevels.SLAYERS) {
 			SlayerLevels.State st = SlayerLevels.state(s.type());
 			boolean sel = s.type().equals(type);
@@ -294,16 +293,15 @@ public class GearProfileScreen extends Screen {
 		List<GearList.Entry> list = GearList.list(type);
 		int have = GearList.Check.presentCount(type);
 		String shortName = type.split(" ")[0];
-		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Gear Liste · ", "Gear list · ") + shortName,
+		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("hypixelslayer.gear_profile.gear_list") + shortName,
 				list.isEmpty() ? null : have + " / " + list.size());
 		if (list.isEmpty()) {
-			List<String> lines = Ui.wrap(font, Lang.t("Noch keine Liste für diesen Slayer. Leg sie unter \"Liste bearbeiten\" an.",
-					"No list for this slayer yet. Create it with \"Edit list\"."), Ui.SMALL, w - 12);
+			List<String> lines = Ui.wrap(font, Lang.t("hypixelslayer.gear_profile.no_list_for_this_slayer"), Ui.SMALL, w - 12);
 			for (String l : lines) {
 				Ui.draw(g, font, l, Ui.SMALL, x + 6, cy, Ui.TEXT_MUTED);
 				cy += 10;
 			}
-			GearUi.button(g, font, hotspots, Lang.t("Liste anlegen", "Create list"), x + 6, cy + 4, true, mx, my,
+			GearUi.button(g, font, hotspots, Lang.t("hypixelslayer.gear_profile.create_list"), x + 6, cy + 4, true, mx, my,
 					() -> minecraft.gui.setScreen(new GearListScreen(this, type)));
 			return;
 		}
@@ -328,8 +326,8 @@ public class GearProfileScreen extends Screen {
 				ItemStack icon = e.iconStack();
 				if (GearUi.slot(g, font, sx, sy, icon, ok ? GearUi.OK : GearUi.MISSING, !ok, mx, my)) {
 					if (ok) hoverStack = icon;
-					else hoverText = Lang.t("Fehlt: ", "Missing: ") + e.name + (e.amount > 1 ? " ×" + e.amount : "")
-							+ (e.required ? "" : Lang.t(" (optional)", " (optional)"));
+					else hoverText = Lang.t("hypixelslayer.gear_profile.missing") + e.name + (e.amount > 1 ? " ×" + e.amount : "")
+							+ (e.required ? "" : Lang.t("hypixelslayer.gear_profile.optional"));
 				}
 			}
 			gx += gw + 10;
@@ -355,20 +353,20 @@ public class GearProfileScreen extends Screen {
 		// Fußzeile: was fehlt
 		List<GearList.Entry> missing = GearList.Check.missing(type, false);
 		int fy = y + h - 15;
-		String edit = Lang.t("Bearbeiten", "Edit");
+		String edit = Lang.t("hypixelslayer.gear_profile.edit");
 		int ew = Ui.width(font, edit, Ui.SMALL) + 14;
 		GearUi.button(g, font, hotspots, edit, x + w - 6 - ew, fy - 2, false, mx, my, () -> minecraft.gui.setScreen(new GearListScreen(this, type)));
 		if (missing.isEmpty()) {
-			Ui.draw(g, font, Lang.t("✔ Alles dabei", "✔ Everything there"), Ui.SMALL, x + 6, fy + 2, GearUi.GREEN);
+			Ui.draw(g, font, Lang.t("hypixelslayer.gear_profile.everything_there"), Ui.SMALL, x + 6, fy + 2, GearUi.GREEN);
 		} else {
 			List<String> names = new ArrayList<>();
 			for (GearList.Entry e : missing) names.add(e.name);
-			Ui.drawClipped(g, font, Lang.t("Fehlt: ", "Missing: ") + String.join(", ", names), Ui.SMALL, x + 6, fy + 2, GearUi.RED, w - 18 - ew);
+			Ui.drawClipped(g, font, Lang.t("hypixelslayer.gear_profile.missing") + String.join(", ", names), Ui.SMALL, x + 6, fy + 2, GearUi.RED, w - 18 - ew);
 		}
 	}
 
 	private void hotbar(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
-		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Hotbar", "Hotbar"), null);
+		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("hypixelslayer.gear_pick.hotbar"), null);
 		Set<String> ids = listIds();
 		List<ItemStack> inv = minecraft.player.getInventory().getNonEquipmentItems();
 		for (int i = 0; i < 9 && i < inv.size(); i++) invSlot(g, x + 6 + (i % 3) * GearUi.SLOT, cy + (i / 3) * GearUi.SLOT, inv.get(i), ids, mx, my);
@@ -378,11 +376,11 @@ public class GearProfileScreen extends Screen {
 
 	private void tiers(GuiGraphicsExtractor g, int x, int y, int w, int h) {
 		String shortName = type.split(" ")[0];
-		int cy = GearUi.box(g, font, x, y, w, h, shortName + Lang.t(" · Bestzeit und Kills", " · Best time and kills"), null);
+		int cy = GearUi.box(g, font, x, y, w, h, shortName + Lang.t("hypixelslayer.gear_profile.best_time_and_kills"), null);
 		List<Map.Entry<String, KillStats.Stats>> rows = new ArrayList<>(KillStats.forType(type));
 		rows.sort((a, b) -> Integer.compare(KillStats.tier(a.getKey()), KillStats.tier(b.getKey())));
 		if (rows.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Noch keine Kills gemessen.", "No kills measured yet."), Ui.SMALL, x + 6, cy, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.gear_profile.no_kills_measured_yet"), Ui.SMALL, x + 6, cy, Ui.TEXT_DIM);
 			return;
 		}
 		int colW = (w - 12) / 2;
@@ -390,7 +388,7 @@ public class GearProfileScreen extends Screen {
 		for (int half = 0; half < 2; half++) {
 			int hx = x + 6 + half * colW;
 			Ui.draw(g, font, "Tier", Ui.SMALL, hx + cols[0], cy, Ui.TEXT_DIM);
-			Ui.draw(g, font, Lang.t("Best", "Best"), Ui.SMALL, hx + cols[1], cy, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.gear_profile.best"), Ui.SMALL, hx + cols[1], cy, Ui.TEXT_DIM);
 			Ui.draw(g, font, "Ø", Ui.SMALL, hx + cols[2], cy, Ui.TEXT_DIM);
 			Ui.draw(g, font, "Kills", Ui.SMALL, hx + cols[3], cy, Ui.TEXT_DIM);
 		}
@@ -409,9 +407,9 @@ public class GearProfileScreen extends Screen {
 	}
 
 	private void drops(GuiGraphicsExtractor g, int x, int y, int w, int h) {
-		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Drops (Session)", "Drops (session)"), null);
+		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("hypixelslayer.gear_profile.drops_session"), null);
 		if (!SlayerProfitTracker.hasCategory()) {
-			Ui.draw(g, font, Lang.t("Keine Session.", "No session."), Ui.SMALL, x + 6, cy, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.gear_profile.no_session"), Ui.SMALL, x + 6, cy, Ui.TEXT_DIM);
 			return;
 		}
 		String cat = SlayerProfitTracker.category();
@@ -422,7 +420,7 @@ public class GearProfileScreen extends Screen {
 				SlayerProfitTracker.itemValue(b.getKey(), b.getValue().totalAmount, SlayerProfitTracker.priceSource(), cat),
 				SlayerProfitTracker.itemValue(a.getKey(), a.getValue().totalAmount, SlayerProfitTracker.priceSource(), cat)));
 		if (items.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Noch keine Drops.", "No drops yet."), Ui.SMALL, x + 6, cy, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.gear_profile.no_drops_yet"), Ui.SMALL, x + 6, cy, Ui.TEXT_DIM);
 			return;
 		}
 		for (Map.Entry<String, SlayerProfitTracker.TrackedItem> e : items) {
@@ -432,8 +430,8 @@ public class GearProfileScreen extends Screen {
 	}
 
 	private void actions(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
-		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("Öffnen", "Open"), null);
-		String[] labels = {Lang.t("Killzeiten", "Kill times"), Lang.t("Historie", "History"), Lang.t("Einstellungen", "Settings")};
+		int cy = GearUi.box(g, font, x, y, w, h, Lang.t("hypixelslayer.gear_profile.open"), null);
+		String[] labels = {Lang.t("hypixelslayer.gear_profile.kill_times"), Lang.t("hypixelslayer.gear_profile.history"), Lang.t("hypixelslayer.gear_profile.settings")};
 		Runnable[] acts = {
 				() -> minecraft.gui.setScreen(new SlayerKillStatsScreen(this)),
 				() -> minecraft.gui.setScreen(new SlayerHistoryScreen(this)),

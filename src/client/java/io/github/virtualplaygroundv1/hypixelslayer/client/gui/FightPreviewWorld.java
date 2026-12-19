@@ -237,8 +237,7 @@ public final class FightPreviewWorld {
 		Arrays.fill(bats, null);
 		level = null;
 		if (message && mc.player != null) {
-			io.github.virtualplaygroundv1.hypixelslayer.client.slayer.SlayerTracker.chat(Component.literal(Lang.t(
-					"Kampfvorschau beendet. Du findest sie jederzeit im Slayer Guide.", "Fight preview ended. You can find it in the Slayer Guide at any time.")));
+			io.github.virtualplaygroundv1.hypixelslayer.client.slayer.SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.fight_preview_world.fight_preview_ended_you_can")));
 		}
 	}
 
@@ -453,7 +452,7 @@ public final class FightPreviewWorld {
 						swing = true;
 						int hits = Math.max(0, Math.round(seg.hits() * (1 - u)));
 						Gizmos.cuboid(new AABB(c.x - 0.7, c.y, c.z - 0.7, c.x + 0.7, c.y + 3.2, c.z + 0.7), GizmoStyle.strokeAndFill(PINK, 3f, 0x33FF6FD8));
-						text(Lang.t("HIT SCHILD · ", "HIT SHIELD · ") + hits, c.add(0, 4.2, 0), PINK, 1.6f);
+						text(Lang.t("hypixelslayer.fight_preview.hit_shield") + hits, c.add(0, 4.2, 0), PINK, 1.6f);
 					}
 					case DAMAGE -> {
 						creepy = true;
@@ -463,7 +462,7 @@ public final class FightPreviewWorld {
 					case LASER -> {
 						sits = true;
 						float sitPart = 0.3f;
-						text(Lang.t("UNVERWUNDBAR", "INVULNERABLE"), c.add(0, 3.6, 0), LASER, 1.1f);
+						text(Lang.t("hypixelslayer.fight_preview.invulnerable"), c.add(0, 3.6, 0), LASER, 1.1f);
 						if (u >= sitPart) {
 							float lu = (u - sitPart) / (1 - sitPart);
 							double base = lu * Math.PI * 2 * 1.5;
@@ -477,7 +476,7 @@ public final class FightPreviewWorld {
 							if (diff < 0.5) lift = (float) ((0.5 - diff) / 0.5) * 1.1f;
 							text(String.format(Locale.ROOT, "LASER · %.1f s", 6f * (1 - lu)), c.add(0, 4.4, 0), LASER, 1.6f);
 						} else {
-							text(String.format(Locale.ROOT, Lang.t("sitzt · %.1f s", "sitting · %.1f s"), 8f * (1 - u / sitPart)), c.add(0, 4.4, 0), LASER, 1.6f);
+							text(String.format(Locale.ROOT, Lang.t("hypixelslayer.fight_preview.sitting_1f_s"), 8f * (1 - u / sitPart)), c.add(0, 4.4, 0), LASER, 1.6f);
 						}
 					}
 					case BEACON -> {
@@ -486,7 +485,7 @@ public final class FightPreviewWorld {
 						Vec3 held = c.add(0, 3.4, 0);
 						if (u < 0.28f) {
 							beaconPos = held;
-							text(Lang.t("hält Beacon", "holding beacon"), held.add(0, 0.9, 0), CYAN, 1.1f);
+							text(Lang.t("hypixelslayer.fight_preview.holding_beacon"), held.add(0, 0.9, 0), CYAN, 1.1f);
 						} else if (u < 0.42f) {
 							float k = (u - 0.28f) / 0.14f;
 							beaconPos = held.add(target.subtract(held).scale(k)).add(0, Math.sin(k * Math.PI) * 2, 0);
@@ -499,7 +498,7 @@ public final class FightPreviewWorld {
 							swing = u > 0.57f;
 							if (u > 0.57f) {
 								int hits = (int) Math.max(0, 5 - (u - 0.57f) / 0.25f * 5);
-								text(Lang.t("zerstören · ", "break · ") + hits, target.add(0, 1.6, 0), CYAN, 1.3f);
+								text(Lang.t("hypixelslayer.fight_preview.break") + hits, target.add(0, 1.6, 0), CYAN, 1.3f);
 							}
 						} else {
 							burst(target.add(0, 0.5, 0), (u - 0.82f) / 0.18f * 1.5f, CYAN);
@@ -522,7 +521,7 @@ public final class FightPreviewWorld {
 							headPos[i] = h.add(0, -0.3, 0);
 							if (u > gone - 0.08f) Gizmos.cuboid(new AABB(h.x - 0.35, h.y - 0.35, h.z - 0.35, h.x + 0.35, h.y + 0.35, h.z + 0.35), GizmoStyle.stroke(YELLOW, 2.5f));
 						}
-						text(Lang.t("Köpfe: ", "Heads: ") + left, c.add(0, 4.4, 0), YELLOW, 1.5f);
+						text(Lang.t("hypixelslayer.fight_preview.heads") + left, c.add(0, 4.4, 0), YELLOW, 1.5f);
 					}
 					case FINISH -> {
 						creepy = true;
@@ -531,11 +530,11 @@ public final class FightPreviewWorld {
 						if (fight.deathAura() && u > 0.55f && u < 0.8f) {
 							float k = (u - 0.55f) / 0.25f;
 							Gizmos.circle(c.add(0, 0.2, 0), Math.max(0.2f, k * 6f), GizmoStyle.stroke(PURPLE, 4f));
-							text(Lang.t("TODESAURA", "DEATH AURA"), c.add(0, 4.4, 0), PURPLE, 1.6f);
+							text(Lang.t("hypixelslayer.fight_preview.death_aura"), c.add(0, 4.4, 0), PURPLE, 1.6f);
 						}
 						if (u >= 0.8f) {
 							deathTime = Math.min(20f, (u - 0.8f) / 0.12f * 20f);
-							text(Lang.t("BOSS BESIEGT", "BOSS SLAIN"), c.add(0, 3.2, 0), GREEN, 1.8f);
+							text(Lang.t("hypixelslayer.fight_preview.boss_slain"), c.add(0, 3.2, 0), GREEN, 1.8f);
 						}
 					}
 					case TNT, TNT_DOUBLE -> {
@@ -563,10 +562,10 @@ public final class FightPreviewWorld {
 							}
 						}
 						if (mistake) {
-							text(Lang.t("FEHLER: stehen geblieben", "MISTAKE: stood still"), player.add(0, 2.5, 0), RED, 1.1f);
-							if (u > 0.8f) text(Lang.t("+500.000 ❤ geheilt", "+500,000 ❤ healed"), c.add(0, 3.7, 0), GREEN, 1.3f);
+							text(Lang.t("hypixelslayer.fight_preview.mistake_stood_still"), player.add(0, 2.5, 0), RED, 1.1f);
+							if (u > 0.8f) text(Lang.t("hypixelslayer.fight_preview_world.500_000_healed"), c.add(0, 3.7, 0), GREEN, 1.3f);
 						}
-						text(dbl ? Lang.t("DOPPELT TNT", "DOUBLE TNT") : Lang.t("RÜCKWÄRTS LAUFEN", "WALK BACKWARDS"), c.add(0, 4.4, 0), dbl ? RED : BOOM, 1.5f);
+						text(dbl ? Lang.t("hypixelslayer.fight_preview.double_tnt") : Lang.t("hypixelslayer.fight_preview.walk_backwards"), c.add(0, 4.4, 0), dbl ? RED : BOOM, 1.5f);
 					}
 					case THERMO -> {
 						float grow = Math.min(1f, u / 0.6f);
@@ -587,11 +586,11 @@ public final class FightPreviewWorld {
 								Gizmos.line(p, p.add(0, 18, 0), 0xFFFFF59D, 6f);
 							}
 							Gizmos.circle(c.add(0, 0.2, 0), 7f, GizmoStyle.stroke(0xFFFFF59D, 6f));
-							text(Lang.t("BLITZ", "LIGHTNING"), c.add(0, 4.4, 0), 0xFFFFF59D, 1.8f);
+							text(Lang.t("hypixelslayer.fight_preview.lightning"), c.add(0, 4.4, 0), 0xFFFFF59D, 1.8f);
 						} else {
-							text(Lang.t("zurück zum Boss", "back to the boss"), c.add(0, 4.4, 0), GREEN, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.back_to_the_boss"), c.add(0, 4.4, 0), GREEN, 1.4f);
 						}
-						text(Lang.t("7 Blöcke", "7 blocks"), c.add(dir.scale(7)).add(0, 0.6, 0), RED, 1f);
+						text(Lang.t("hypixelslayer.fight_preview.7_blocks"), c.add(dir.scale(7)).add(0, 0.6, 0), RED, 1f);
 					}
 					case BATS -> {
 						swing = true;
@@ -601,9 +600,9 @@ public final class FightPreviewWorld {
 							Vec3 away = player.subtract(c).normalize();
 							bossPos = player.add(away.scale(1.6));
 							text("BACKSTAB", c.add(0, 4.4, 0), RED, 1.6f);
-							text(Lang.t("springt hinter dich", "leaps behind you"), bossPos.add(0, 2.2, 0), RED, 1f);
+							text(Lang.t("hypixelslayer.fight_preview.leaps_behind_you"), bossPos.add(0, 2.2, 0), RED, 1f);
 						} else {
-							text(Lang.t("FLEDERMÄUSE WEGMACHEN", "CLEAR THE BATS"), c.add(0, 4.4, 0), 0xFFC9A0FF, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.clear_the_bats"), c.add(0, 4.4, 0), 0xFFC9A0FF, 1.4f);
 						}
 						int alive = u < 0.4f ? 3 : u < 0.5f ? 2 : u < 0.9f ? 1 : 0;
 						for (int i = 0; i < alive; i++) {
@@ -639,14 +638,14 @@ public final class FightPreviewWorld {
 								text(String.valueOf(Math.max(1, shots)), sp.add(0, 1.2, 0), 0xFFB9C46A, 1.2f);
 							}
 						}
-						text(Lang.t("EIERSÄCKE · ", "EGG SACS · ") + (sacs - done) + Lang.t(" · Teleport gesperrt", " · no teleport"), c.add(0, 4.4, 0), 0xFFB9C46A, 1.4f);
+						text(Lang.t("hypixelslayer.fight_preview.egg_sacs") + (sacs - done) + Lang.t("hypixelslayer.fight_preview.no_teleport"), c.add(0, 4.4, 0), 0xFFB9C46A, 1.4f);
 					}
 					case BROOD -> {
 						if (u < 0.3f) {
 							float k = u / 0.3f;
 							Vec3 startP = c.add(side.scale(-6)).add(toViewer.scale(-1));
 							broodPos = startP.add(c.add(side.scale(-1)).subtract(startP).scale(k));
-							text(Lang.t("BROODMOTHER KOMMT", "BROODMOTHER COMES"), c.add(0, 4.4, 0), RED, 1.5f);
+							text(Lang.t("hypixelslayer.fight_preview.broodmother_comes"), c.add(0, 4.4, 0), RED, 1.5f);
 						} else if (u < 0.38f) {
 							burst(c.add(0, 1, 0), (u - 0.3f) / 0.08f * 3f, RED);
 							name = "Conjoined Brood";
@@ -656,10 +655,10 @@ public final class FightPreviewWorld {
 							flipped = true;
 							swing = u < 0.9f;
 							if (u < 0.9f) damageNumbers(c, false);
-							text(Lang.t("CONJOINED BROOD · doppelte Werte", "CONJOINED BROOD · double stats"), c.add(0, 4.4, 0), RED, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.conjoined_brood_double_stats"), c.add(0, 4.4, 0), RED, 1.4f);
 							if (u >= 0.9f) {
 								deathTime = Math.min(20f, (u - 0.9f) / 0.08f * 20f);
-								text(Lang.t("BOSS BESIEGT", "BOSS SLAIN"), c.add(0, 3.2, 0), GREEN, 1.8f);
+								text(Lang.t("hypixelslayer.fight_preview.boss_slain"), c.add(0, 3.2, 0), GREEN, 1.8f);
 							}
 						}
 						if (u < 0.3f) name = fight.bossName();
@@ -673,7 +672,7 @@ public final class FightPreviewWorld {
 							float k = u / 0.25f;
 							bossPos = c.add(tp.subtract(c).scale(k)).add(0, Math.sin(k * Math.PI) * 1.5, 0);
 							Gizmos.line(c.add(0, 1, 0), bossPos.add(0, 1, 0), PURPLE, 4f);
-							text(Lang.t("fliegt in den ", "flies into the ") + cn, c.add(0, 4.4, 0), PURPLE, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.flies_into_the") + cn, c.add(0, 4.4, 0), PURPLE, 1.4f);
 						} else if (u < 0.75f) {
 							hidden = true;
 							bossPos = tp;
@@ -682,13 +681,13 @@ public final class FightPreviewWorld {
 							float k = Math.min(1f, (u - 0.25f) / 0.15f);
 							player = player.add(stand.subtract(player).scale(k));
 							swing = k >= 1f;
-							text(Lang.t("Chief töten: ", "Kill the chief: ") + cn, c.add(0, 4.4, 0), GREEN, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.kill_the_chief") + cn, c.add(0, 4.4, 0), GREEN, 1.4f);
 						} else {
 							if (u < 0.8f) burst(tp.add(0, 0.8, 0), (u - 0.75f) / 0.05f * 1.5f, PURPLE);
 							float back = Math.max(0f, (u - 0.85f) / 0.15f);
 							bossPos = tp.add(c.subtract(tp).scale(back));
 							player = stand.add(home().subtract(stand).scale(back));
-							text(Lang.t("Boss kommt heraus", "Boss comes out"), c.add(0, 4.4, 0), GREEN, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.boss_comes_out"), c.add(0, 4.4, 0), GREEN, 1.4f);
 						}
 					}
 					case RUSH -> {
@@ -701,9 +700,9 @@ public final class FightPreviewWorld {
 							chiefPos[i] = from.add(to.subtract(from).scale(k));
 							chiefDeathW[i] = -1f;
 							player = player.add(side.scale(Math.sin(Math.min(1f, k * 1.6f) * Math.PI) * 1.4));
-							text(Lang.t("SPECTRERUSH · seitlich ausweichen", "SPECTRERUSH · dodge sideways"), c.add(0, 4.4, 0), RED, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.spectrerush_dodge_sideways"), c.add(0, 4.4, 0), RED, 1.4f);
 						} else {
-							text(Lang.t("VOLLER SCHADEN", "FULL DAMAGE"), c.add(0, 4.4, 0), GREEN, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.full_damage"), c.add(0, 4.4, 0), GREEN, 1.4f);
 						}
 					}
 					case INVIS -> {
@@ -713,13 +712,13 @@ public final class FightPreviewWorld {
 						Vec3 tp = chiefPos[target];
 						Vec3 targetStand = tp.add(home().subtract(tp).normalize().scale(1.4));
 						if (u < 0.22f) {
-							text(String.format(Locale.ROOT, Lang.t("Welcher Chief? · %.1f s warten", "Which chief? · wait %.1f s"), 4f * (1 - u / 0.22f)), c.add(0, 4.4, 0), PURPLE, 1.4f);
+							text(String.format(Locale.ROOT, Lang.t("hypixelslayer.fight_preview.which_chief_wait_1f_s"), 4f * (1 - u / 0.22f)), c.add(0, 4.4, 0), PURPLE, 1.4f);
 						} else if (u < 0.4f) {
 							float k = Math.min(1f, (u - 0.22f) / 0.08f);
 							player = player.add(wrongStand.subtract(player).scale(k));
 							swing = k >= 1f;
 							wrongChief = wrong;
-							text(Lang.t("FALSCHER CHIEF · nur 20 % Schaden", "WRONG CHIEF · only 20% damage"), c.add(0, 4.4, 0), RED, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.wrong_chief_only_20_damage"), c.add(0, 4.4, 0), RED, 1.4f);
 						} else if (u < 0.8f) {
 							if (u < 0.48f) burst(tp.add(0, 0.8, 0), (u - 0.4f) / 0.08f * 1.8f, PURPLE);
 							killTarget = target;
@@ -727,12 +726,12 @@ public final class FightPreviewWorld {
 							float k = Math.min(1f, Math.max(0f, (u - 0.48f) / 0.1f));
 							player = wrongStand.add(targetStand.subtract(wrongStand).scale(k));
 							swing = k >= 1f;
-							text(Lang.t("TELEPORT · das ist der Explosive", "TELEPORT · it's the Explosive"), c.add(0, 4.4, 0), GREEN, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.teleport_it_s_the_explosive"), c.add(0, 4.4, 0), GREEN, 1.4f);
 						} else {
 							float back = Math.max(0f, (u - 0.88f) / 0.12f);
 							bossPos = tp.add(c.subtract(tp).scale(back));
 							player = targetStand.add(home().subtract(targetStand).scale(back));
-							text(Lang.t("Boss kommt heraus", "Boss comes out"), c.add(0, 4.4, 0), GREEN, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.boss_comes_out"), c.add(0, 4.4, 0), GREEN, 1.4f);
 						}
 					}
 					case FINAL -> {
@@ -741,7 +740,7 @@ public final class FightPreviewWorld {
 						if (u < 0.18f) {
 							float k = u / 0.18f;
 							bossPos = c.add(player.subtract(c).scale(k * 0.8));
-							text(Lang.t("STÜRZT AUF DICH ZU", "DIVES AT YOU"), c.add(0, 4.4, 0), RED, 1.5f);
+							text(Lang.t("hypixelslayer.fight_preview.dives_at_you"), c.add(0, 4.4, 0), RED, 1.5f);
 						} else if (u < 0.5f) {
 							float k = (u - 0.18f) / 0.32f;
 							Vec3 near = c.add(player.subtract(c).scale(0.8));
@@ -753,7 +752,7 @@ public final class FightPreviewWorld {
 								Gizmos.line(f0, f0.add(0, 0.9, 0), 0xFFF0F0F0, 5f);
 								Gizmos.circle(f0.add(0, 0.05, 0), 0.4f, GizmoStyle.stroke(RED, 2f));
 							}
-							text(Lang.t("ZÄHNE AUS DEM BODEN · dranbleiben, heilen", "FANGS FROM THE GROUND · stay on it, heal"), c.add(0, 4.4, 0), RED, 1.3f);
+							text(Lang.t("hypixelslayer.fight_preview.fangs_from_the_ground_stay"), c.add(0, 4.4, 0), RED, 1.3f);
 						} else {
 							bossPos = far;
 							player = chase;
@@ -761,16 +760,16 @@ public final class FightPreviewWorld {
 							if (u < 0.85f) damageNumbers(far, false);
 							if (u >= 0.85f) {
 								deathTime = Math.min(20f, (u - 0.85f) / 0.1f * 20f);
-								text(Lang.t("BOSS BESIEGT", "BOSS SLAIN"), far.add(0, 2.6, 0), GREEN, 1.8f);
+								text(Lang.t("hypixelslayer.fight_preview.boss_slain"), far.add(0, 2.6, 0), GREEN, 1.8f);
 							} else {
-								text(Lang.t("VOLLER SCHADEN", "FULL DAMAGE"), c.add(0, 4.4, 0), GREEN, 1.4f);
+								text(Lang.t("hypixelslayer.fight_preview.full_damage"), c.add(0, 4.4, 0), GREEN, 1.4f);
 							}
 						}
 					}
 					case ATTUNE -> {
 						swing = true;
 						damageNumbers(c, false);
-						text(Lang.t("DOLCHMODUS FOLGEN", "FOLLOW THE DAGGER MODE"), c.add(0, 4.4, 0), BOOM, 1.4f);
+						text(Lang.t("hypixelslayer.fight_preview.follow_the_dagger_mode"), c.add(0, 4.4, 0), BOOM, 1.4f);
 						if (time % 1f < 0.3f) text("Immolate", player.add(0, 2.2, 0), RED, 0.9f);
 					}
 					case DEMONS -> {
@@ -779,11 +778,11 @@ public final class FightPreviewWorld {
 						int slot = FightScripts.demonSlot(u), d = slot < 0 ? -1 : FightScripts.demonOf(seg, slot);
 						if (u < 0.12f) {
 							burst(c.add(0, 1, 0), u / 0.12f * 3f, BOOM);
-							text(last ? Lang.t("LETZTE TEILUNG · Sorrow Chestplate, Ragnarok", "LAST SPLIT · Sorrow Chestplate, Ragnarok")
-									: Lang.t("TEILT SICH · Ragnarok benutzen", "SPLITS · use Ragnarok"), c.add(0, 4.4, 0), BOOM, 1.4f);
+							text(last ? Lang.t("hypixelslayer.fight_preview.last_split_sorrow_chestplate_ragnarok")
+									: Lang.t("hypixelslayer.fight_preview.splits_use_ragnarok"), c.add(0, 4.4, 0), BOOM, 1.4f);
 						} else if (d < 0) {
 							burst(c.add(0, 1, 0), (u - 0.9f) / 0.1f * 2.5f, BOOM);
-							text(Lang.t("Boss kommt zurück", "Boss comes back"), c.add(0, 4.4, 0), GREEN, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.boss_comes_back"), c.add(0, 4.4, 0), GREEN, 1.4f);
 						} else {
 							demonDeathW[d] = FightScripts.demonDeath(u, slot);
 							boolean alive = demonDeathW[d] < 0;
@@ -800,7 +799,7 @@ public final class FightPreviewWorld {
 									}
 									if (diff < 0.5) lift = (float) ((0.5 - diff) / 0.5) * 1.1f;
 								}
-								text(Lang.t("QUAZII · Strahl ausweichen, er heilt ihn", "QUAZII · dodge the beam, it heals him"), c.add(0, 4.4, 0), BOOM, 1.4f);
+								text(Lang.t("hypixelslayer.fight_preview.quazii_dodge_the_beam_it"), c.add(0, 4.4, 0), BOOM, 1.4f);
 							} else {
 								float local = (u - FightScripts.slotStart(slot)) / 0.4f;
 								dp = c.add(side.scale(Math.sin(local * Math.PI * 2) * 2.6));
@@ -810,7 +809,7 @@ public final class FightPreviewWorld {
 									Gizmos.point(tp, k % 2 == 0 ? BOOM : 0xFFFFD166, 9f);
 									Gizmos.line(tp, tp.add(0, 0.5 + Math.sin(time * 18 + k) * 0.15, 0), BOOM, 4f);
 								}
-								text(Lang.t("TYPHOEUS · nicht durch die Feuerspur", "TYPHOEUS · don't walk through the fire trail"), c.add(0, 4.4, 0), BOOM, 1.4f);
+								text(Lang.t("hypixelslayer.fight_preview.typhoeus_don_t_walk_through"), c.add(0, 4.4, 0), BOOM, 1.4f);
 							}
 							demonPos[d] = dp;
 							if (alive) {
@@ -830,7 +829,7 @@ public final class FightPreviewWorld {
 							burst(from.add(target.subtract(from).scale(k)).add(0, Math.sin(k * Math.PI) * 2, 0), 0.3f, BOOM);
 							swing = true;
 							damageNumbers(c, false);
-							text(Lang.t("WIRFT FEUERSÄULE", "THROWS FIRE PILLAR"), c.add(0, 4.4, 0), BOOM, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.throws_fire_pillar"), c.add(0, 4.4, 0), BOOM, 1.4f);
 						} else if (u < 0.72f) {
 							pillarPos = target;
 							int secs = (int) Math.ceil(7 * (1 - (u - 0.15f) / 0.85f));
@@ -842,14 +841,14 @@ public final class FightPreviewWorld {
 								swing = true;
 							}
 							text(secs + " s · " + hits + (hits == 1 ? " Hit" : " Hits"), target.add(0, 4.6, 0), BOOM, 1.3f);
-							text(Lang.t("FEUERSÄULE · zerschlagen", "FIRE PILLAR · break it"), c.add(0, 4.4, 0), BOOM, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.fire_pillar_break_it"), c.add(0, 4.4, 0), BOOM, 1.4f);
 						} else {
 							if (u < 0.8f) burst(target.add(0, 1.2, 0), (u - 0.72f) / 0.08f * 2f, BOOM);
 							float back = Math.min(1f, (u - 0.72f) / 0.1f);
 							player = stand.add(home().subtract(stand).scale(back));
 							swing = true;
 							damageNumbers(c, false);
-							text(Lang.t("SÄULE WEG · voller Schaden", "PILLAR GONE · full damage"), c.add(0, 4.4, 0), GREEN, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.pillar_gone_full_damage"), c.add(0, 4.4, 0), GREEN, 1.4f);
 						}
 					}
 					case PITS -> {
@@ -859,7 +858,7 @@ public final class FightPreviewWorld {
 						lift = 0.5f;
 						if (u >= 0.85f) {
 							deathTime = Math.min(20f, (u - 0.85f) / 0.1f * 20f);
-							text(Lang.t("BOSS BESIEGT", "BOSS SLAIN"), c.add(0, 3.2, 0), GREEN, 1.8f);
+							text(Lang.t("hypixelslayer.fight_preview.boss_slain"), c.add(0, 3.2, 0), GREEN, 1.8f);
 						} else {
 							swing = true;
 							damageNumbers(c, false);
@@ -880,7 +879,7 @@ public final class FightPreviewWorld {
 								Gizmos.circle(spot.add(0, 1.0, 0), 1.0f, GizmoStyle.stroke(0xFFFFD166, 4f));
 								text("Wither Impact", spot.add(0, 2.7, 0), 0xFFFFD166, 1.1f);
 							}
-							text(Lang.t("FEUERGRUBEN · auf dem Cheese Spot bleiben", "FIRE PITS · stay on the cheese spot"), c.add(0, 4.4, 0), BOOM, 1.4f);
+							text(Lang.t("hypixelslayer.fight_preview.fire_pits_stay_on_the"), c.add(0, 4.4, 0), BOOM, 1.4f);
 						}
 					}
 				}
@@ -890,10 +889,10 @@ public final class FightPreviewWorld {
 					orbPos = home().add(side.scale(-1.4)).add(0, 2.3 + Math.sin(time * 2) * 0.08, 0);
 					Gizmos.circle(home().add(side.scale(-1.4)).add(0, 0.05, 0), 1.6f, GizmoStyle.stroke(0x80FFD166, 2f));
 				} else if (u > 0.5f) {
-					text(Lang.t("Overflux Power Orb setzen", "place Overflux Power Orb"), player.add(0, 2.6, 0), 0xFFFFD166, 1.0f);
+					text(Lang.t("hypixelslayer.fight_preview.place_overflux_power_orb"), player.add(0, 2.6, 0), 0xFFFFD166, 1.0f);
 				}
 				if (FightWeapons.healing(fight, seg, u)) {
-					text(Lang.t("+❤ Florid Zombie Sword · heilen", "+❤ Florid Zombie Sword · heal"), player.add(0, 2.6, 0), GREEN, 1.1f);
+					text(Lang.t("hypixelslayer.fight_preview.florid_zombie_sword_heal"), player.add(0, 2.6, 0), GREEN, 1.1f);
 					for (int i = 0; i < 6; i++) {
 						double a = time * 3 + i;
 						Gizmos.point(player.add(Math.cos(a) * 0.6, 0.5 + (i * 0.3 + time) % 1.8, Math.sin(a) * 0.6), GREEN, 7f);
@@ -906,7 +905,7 @@ public final class FightPreviewWorld {
 						tankPos[1] = c.add(side.scale(-1.3)).add(toViewer.scale(0.9));
 					}
 					if (u < tu) {
-						text(Lang.t("Reaper Scythe · Tank Zombies rufen", "Reaper Scythe · summon Tank Zombies"), player.add(0, 2.6, 0), 0xFF7CFC9A, 1.1f);
+						text(Lang.t("hypixelslayer.fight_preview.reaper_scythe_summon_tank_zombies"), player.add(0, 2.6, 0), 0xFF7CFC9A, 1.1f);
 					} else {
 						Vec3 eye = player.add(0, 1.5, 0);
 						for (int k = 0; k < 3; k++) {
@@ -937,7 +936,7 @@ public final class FightPreviewWorld {
 					int col = FightScripts.ATT_COLOR[att[0]];
 					Gizmos.circle(bossPos.add(0, 0.1, 0), 1.3f + (float) Math.sin(time * 6) * 0.1f, GizmoStyle.stroke(col, 4f));
 					text(FightScripts.ATT[att[0]] + " · " + att[1] + (att[1] == 1 ? " Hit" : " Hits"), bossPos.add(0, 3.4, 0), col, 1.5f);
-					if (att[1] == 8 && time > 3f) text(Lang.t("Modus wechseln", "switch mode"), player.add(0, 2.6, 0), col, 1.1f);
+					if (att[1] == 8 && time > 3f) text(Lang.t("hypixelslayer.fight_preview.switch_mode"), player.add(0, 2.6, 0), col, 1.1f);
 				}
 				// Sven: Chief Namen und Markierungen (wie die echte Bosshilfe: grüner Rahmen und KILL)
 				if (sven) {
@@ -1065,7 +1064,7 @@ public final class FightPreviewWorld {
 		int h = 34 + lines.size() * 10;
 		Ui.box(g, x, y, w, h, 4, 0xD00D1015, Ui.PANEL_BORDER);
 		int c = GuideBase.kindColor(seg.phaseKind());
-		Ui.draw(g, mc.font, Lang.t("Kampfvorschau · ", "Fight preview · ") + fight.label() + " · " + seg.name(), Ui.SEMIBOLD, x + 8, y + 6, c);
+		Ui.draw(g, mc.font, Lang.t("hypixelslayer.fight_preview_world.fight_preview") + fight.label() + " · " + seg.name(), Ui.SEMIBOLD, x + 8, y + 6, c);
 		float shown = Math.min(time, total);
 		String clock = String.format(Locale.ROOT, "%d:%02d / %d:%02d", (int) shown / 60, (int) shown % 60, (int) total / 60, (int) total % 60);
 		Ui.draw(g, mc.font, clock, Ui.SMALL, x + w - 8 - Ui.width(mc.font, clock, Ui.SMALL), y + 7, Ui.TEXT_MUTED);
@@ -1077,7 +1076,7 @@ public final class FightPreviewWorld {
 		int bx = x + 8, bw = w - 16, by = y + h - 11;
 		g.fill(bx, by, bx + bw, by + 3, 0xFF1A1F27);
 		g.fill(bx, by, bx + (int) (bw * Math.min(1f, time / total)), by + 3, c);
-		String hint = shiftTicks > 0 ? Lang.t("Beenden …", "Ending …") : Lang.t("Shift gedrückt halten: beenden", "Hold Shift: stop");
+		String hint = shiftTicks > 0 ? Lang.t("hypixelslayer.fight_preview_world.ending") : Lang.t("hypixelslayer.fight_preview_world.hold_shift_stop");
 		Ui.drawCentered(g, mc.font, hint, Ui.SMALL, g.guiWidth() / 2, y + h + 4, Ui.TEXT_MUTED, true);
 	}
 

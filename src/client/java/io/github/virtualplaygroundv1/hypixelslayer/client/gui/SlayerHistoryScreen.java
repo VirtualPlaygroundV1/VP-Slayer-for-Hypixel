@@ -81,14 +81,14 @@ public class SlayerHistoryScreen extends Screen {
 		boolean backHover = Ui.inside(mx, my, px + 6, py + 5, 16, 16);
 		Ui.draw(g, font, "<", Ui.SEMIBOLD, px + 11, py + 9, backHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		addHotspot(g, px + 6, py + 5, 16, 16, mx, my, this::onClose);
-		String title = Lang.t("Profit Historie", "Profit History");
+		String title = Lang.t("hypixelslayer.history.profit_history");
 		Ui.draw(g, font, title, Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
-		String hint = Lang.t("Letzte ", "Last ") + SlayerProfitTracker.MAX_HISTORY + Lang.t(" Sessions pro Slayer · Preise: ", " sessions per slayer · Prices: ")
+		String hint = Lang.t("hypixelslayer.history.last") + SlayerProfitTracker.MAX_HISTORY + Lang.t("hypixelslayer.history.sessions_per_slayer_prices")
 				+ SlayerProfitTracker.priceSource().sellName();
 		// Knöpfe: Tracker-Einstellungen und CSV-Export
-		int bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Einstellungen", "Settings"), px + pw - 28, py, mx, my,
+		int bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.gear_profile.settings"), px + pw - 28, py, mx, my,
 				() -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, "Profit")));
-		bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Als CSV exportieren", "Export as CSV"), bx - 5, py, mx, my,
+		bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.carry.export_as_csv"), bx - 5, py, mx, my,
 				io.github.virtualplaygroundv1.hypixelslayer.client.export.CsvExport::exportAll);
 		int hintX = px + 28 + Ui.width(font, title, Ui.SEMIBOLD) + 10;
 		Ui.drawClipped(g, font, hint, Ui.SMALL, hintX, py + 10, Ui.TEXT_DIM, bx - 8 - hintX);
@@ -131,10 +131,9 @@ public class SlayerHistoryScreen extends Screen {
 
 		List<HistorySession> sessions = SlayerProfitTracker.history(selected.type());
 		if (sessions.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Noch keine Sessions.", "No sessions yet."), Ui.REGULAR, cx + 2, y, Ui.TEXT_MUTED);
-			Ui.draw(g, font, Lang.t("Eine Session wird gespeichert, wenn du sie im Tracker beendest",
-					"A session is saved when you end it in the tracker"), Ui.SMALL, cx + 2, y + 13, Ui.TEXT_DIM);
-			Ui.draw(g, font, Lang.t("oder den Server verlässt.", "or leave the server."), Ui.SMALL, cx + 2, y + 23, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.history.no_sessions_yet"), Ui.REGULAR, cx + 2, y, Ui.TEXT_MUTED);
+			Ui.draw(g, font, Lang.t("hypixelslayer.history.a_session_is_saved_when"), Ui.SMALL, cx + 2, y + 13, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.history.or_leave_the_server"), Ui.SMALL, cx + 2, y + 23, Ui.TEXT_DIM);
 			y += 36;
 		}
 		for (HistorySession s : sessions) {
@@ -185,8 +184,8 @@ public class SlayerHistoryScreen extends Screen {
 		}
 
 		// Zeile 2: Kennzahlen
-		String stats = Format.separators(d.slayerCompletedCount) + Lang.t(" Bosse · Uptime ", " bosses · uptime ") + Format.time(d.getTotalUptime())
-				+ Lang.t(" · Spawnkosten ", " · spawn costs ") + Format.fixedShort(d.slayerSpawnCost)
+		String stats = Format.separators(d.slayerCompletedCount) + Lang.t("hypixelslayer.history.bosses_uptime") + Format.time(d.getTotalUptime())
+				+ Lang.t("hypixelslayer.history.spawn_costs") + Format.fixedShort(d.slayerSpawnCost)
 				+ (io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerOptions.isVampire(s.category) ? " Motes" : "");
 		Ui.drawClipped(g, font, stats, Ui.SMALL, x + 8, y + 21, Ui.TEXT_MUTED, w - 16);
 
@@ -206,8 +205,8 @@ public class SlayerHistoryScreen extends Screen {
 				if (i > 0) top3.append("  ·  ");
 				top3.append(Format.separators(items.get(i).getValue().totalAmount)).append("x ").append(itemName(items.get(i).getKey()));
 			}
-			String line = items.isEmpty() ? Lang.t("Keine Drops", "No drops")
-					: top3 + (items.size() > 3 ? "  ·  +" + (items.size() - 3) + Lang.t(" weitere", " more") : "");
+			String line = items.isEmpty() ? Lang.t("hypixelslayer.history.no_drops")
+					: top3 + (items.size() > 3 ? "  ·  +" + (items.size() - 3) + Lang.t("hypixelslayer.history.more") : "");
 			Ui.drawClipped(g, font, line, Ui.SMALL, x + 8, y + 45, Ui.TEXT_DIM, w - 16);
 		} else {
 			int ly = y + 47;
@@ -218,7 +217,7 @@ public class SlayerHistoryScreen extends Screen {
 						Format.fixedShort(SlayerProfitTracker.itemValue(e.getKey(), e.getValue().totalAmount, src, s.category)), GOLD);
 				ly += 10;
 			}
-			row(g, x, w, ly, "", Lang.t("Spawnkosten", "Spawn costs"), Format.fixedShort(d.slayerSpawnCost), RED);
+			row(g, x, w, ly, "", Lang.t("hypixelslayer.csv_export.spawn_costs"), Format.fixedShort(d.slayerSpawnCost), RED);
 			ly += 10;
 			for (Map.Entry<String, Long> e : d.usedItems.entrySet()) {
 				String name = UsedItemTracker.ITEMS.getOrDefault(e.getKey(), SkyblockItems.displayName(e.getKey()));
@@ -244,7 +243,7 @@ public class SlayerHistoryScreen extends Screen {
 	}
 
 	private static String itemName(String id) {
-		return SkyblockItems.COIN.equals(id) ? Lang.t("Mob Kill Coins", "Mob Kill Coins") : SkyblockItems.displayName(id);
+		return SkyblockItems.COIN.equals(id) ? Lang.t("hypixelslayer.history.mob_kill_coins") : SkyblockItems.displayName(id);
 	}
 
 	/** z. B. "Heute, 20:14 – 20:51" bzw. "02.12.2026, 20:14 – 20:51". */
@@ -254,7 +253,7 @@ public class SlayerHistoryScreen extends Screen {
 		ZonedDateTime end = Instant.ofEpochMilli(s.end).atZone(zone);
 		DateTimeFormatter date = DateTimeFormatter.ofPattern(Lang.german() ? "dd.MM.yyyy" : "MM/dd/yyyy");
 		DateTimeFormatter time = DateTimeFormatter.ofPattern(Lang.german() ? "HH:mm" : "h:mm a", java.util.Locale.US);
-		String day = start.toLocalDate().equals(LocalDate.now(zone)) ? Lang.t("Heute", "Today") : start.format(date);
+		String day = start.toLocalDate().equals(LocalDate.now(zone)) ? Lang.t("hypixelslayer.bank.today_2") : start.format(date);
 		String text = day + ", " + start.format(time) + " – ";
 		if (!start.toLocalDate().equals(end.toLocalDate())) text += end.format(date) + ", ";
 		return text + end.format(time);

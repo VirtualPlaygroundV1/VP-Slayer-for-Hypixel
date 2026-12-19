@@ -57,7 +57,7 @@ public final class GearList {
 		}
 
 		public String label() {
-			return Lang.t(de, en);
+			return Lang.t("hypixelslayer.gear_list.kind." + name().toLowerCase(java.util.Locale.ROOT));
 		}
 	}
 
@@ -507,10 +507,10 @@ public final class GearList {
 		for (Entry e : missing) names.add(e.name);
 		String sub = names.size() <= 2 ? String.join(", ", names) : names.get(0) + ", " + names.get(1) + " +" + (names.size() - 2);
 		if (SlayerConfig.active(SlayerOptions.GEAR_WARN_POPUP)) {
-			AlertHud.showImportant(Lang.t("AUSRÜSTUNG FEHLT!", "GEAR MISSING!"), sub,
+			AlertHud.showImportant(Lang.t("hypixelslayer.gear_list.gear_missing"), sub,
 					SlayerOptions.alertColor(SlayerOptions.GEAR_WARN_COLOR, AlertHud.COLOR_SPAWN));
 		}
-		SlayerTracker.chat(Component.literal(Lang.t("Es fehlt: ", "Missing: ") + String.join(", ", names)).withStyle(ChatFormatting.RED));
+		SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.gear_list.missing") + String.join(", ", names)).withStyle(ChatFormatting.RED));
 	}
 
 	// ------------------------------------------------------------------ Speichern
