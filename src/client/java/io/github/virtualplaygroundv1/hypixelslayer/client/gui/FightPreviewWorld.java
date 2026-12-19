@@ -60,7 +60,7 @@ public final class FightPreviewWorld {
 	// IDs der Darsteller: alle in diesem Bereich (negativ, vergibt der Server nie)
 	public static final int BOSS_ID = -424_243;
 	private static final int ACTOR_ID = -424_244, BEACON_ID = -424_245, HEAD_ID = -424_246, TNT_ID = -424_249,
-			EGG_ID = -424_252, BAT_ID = -424_256, BROOD_ID = -424_259, CHIEF_ID = -424_260, DEMON_ID = -424_264, PILLAR_ID = -424_266, LAST_ID = -424_269;
+			EGG_ID = -424_252, BAT_ID = -424_256, BROOD_ID = -424_259, CHIEF_ID = -424_260, DEMON_ID = -424_264, PILLAR_ID = -424_266, TOP_ID = -424_270, LAST_ID = -424_270;
 
 	private static boolean running;
 	private static Fight fight;
@@ -70,7 +70,7 @@ public final class FightPreviewWorld {
 	private static ClientLevel level;
 	private static int shiftTicks, ticks;
 
-	private static Entity boss, brood;
+	private static Entity boss, brood, taraTop;
 	private static Actor actor;
 	private static Display.ItemDisplay beacon;
 	private static final Display.ItemDisplay[] heads = new Display.ItemDisplay[3], tnts = new Display.ItemDisplay[3], eggs = new Display.ItemDisplay[4];
@@ -92,7 +92,7 @@ public final class FightPreviewWorld {
 	private static boolean actorSwing;
 	private static final Vec3[] headPos = new Vec3[3], tntPos = new Vec3[3], eggPos = new Vec3[4], batPos = new Vec3[3];
 	// Pose des Bosses im aktuellen Frame
-	private static boolean sits, creepy, hidden;
+	private static boolean sits, creepy, hidden, flipped;
 	private static float deathTime;
 
 	private FightPreviewWorld() {}
@@ -168,6 +168,11 @@ public final class FightPreviewWorld {
 				}
 			}
 			brood = FightScripts.create("cave_spider", mc.level, BROOD_ID);
+			taraTop = FightScripts.create("spider", mc.level, TOP_ID);
+			if (taraTop != null) {
+				snap(taraTop, center.add(0, 0.75, 0), 0);
+				mc.level.addEntity(taraTop);
+			}
 			if (brood != null) {
 				snap(brood, hiddenPos(), 0);
 				mc.level.addEntity(brood);
@@ -211,6 +216,7 @@ public final class FightPreviewWorld {
 		}
 		boss = null;
 		brood = null;
+		taraTop = null;
 		actor = null;
 		beacon = null;
 		Arrays.fill(heads, null);
@@ -352,6 +358,8 @@ public final class FightPreviewWorld {
 			move(bats[i], p, ticks * 12f + i * 120);
 		}
 		if (brood != null) move(brood, broodPos != null ? broodPos : hiddenPos(), yawTo(broodPos != null ? broodPos : hiddenPos(), bossPos));
+		// Tarantula: die große Spinne reitet auf der Höhlenspinne (1,5×: 0,75 Blöcke hoch)
+		if (taraTop != null && bossPos != null) move(taraTop, bossPos.add(0, 0.75, 0), yawTo(bossPos, actorPos != null ? actorPos : home()));
 		for (int i = 0; i < 4; i++) {
 			if (chiefs[i] == null || chiefPos[i] == null) continue;
 			move(chiefs[i], chiefPos[i], yawTo(chiefPos[i], actorPos != null ? actorPos : home()));
@@ -383,6 +391,7 @@ public final class FightPreviewWorld {
 		creepy = false;
 		hidden = false;
 		deathTime = 0;
+		flipped = false;
 		clearTargets();
 		Vec3 c = center;
 		Vec3 player = home();
@@ -618,8 +627,10 @@ public final class FightPreviewWorld {
 						} else if (u < 0.38f) {
 							burst(c.add(0, 1, 0), (u - 0.3f) / 0.08f * 3f, RED);
 							name = "Conjoined Brood";
+							flipped = true;
 						} else {
 							name = "Conjoined Brood";
+							flipped = true;
 							swing = u < 0.9f;
 							if (u < 0.9f) damageNumbers(c, false);
 							text(Lang.t("CONJOINED BROOD · doppelte Werte", "CONJOINED BROOD · double stats"), c.add(0, 4.4, 0), RED, 1.4f);
@@ -878,7 +889,7 @@ public final class FightPreviewWorld {
 				boolean prot = seg.kind() == Kind.SHIELD || seg.kind() == Kind.LASER || seg.kind() == Kind.THERMO || seg.kind() == Kind.EGGS || seg.kind() == Kind.DEMONS;
 				if (!hidden && deathTime == 0) {
 					String v = hp <= 0 ? "0" : hp >= 10 ? String.format(Locale.ROOT, "%.0fM", hp) : String.format(Locale.ROOT, "%.1fM", hp);
-					text(name + " · " + v, bossPos.add(0, fight.entity().equals("spider") || fight.entity().equals("wolf") ? 1.7 : fight.entity().equals("blaze") ? 2.6 : 3.25, 0), prot ? PINK : RED, 1f);
+					text(name + " · " + v, bossPos.add(0, fight.entity().equals("wolf") ? 1.7 : fight.entity().equals("blaze") || fight.entity().equals("cave_spider") ? 2.6 : 3.25, 0), prot ? PINK : RED, 1f);
 				}
 			}
 		}
@@ -937,7 +948,7 @@ public final class FightPreviewWorld {
 			if (st instanceof LivingEntityRenderState l) l.deathTime = Math.max(0, demonDeathW[DEMON_ID - id]);
 			return;
 		}
-		if (id != BOSS_ID) return;
+		if (id != BOSS_ID && id != TOP_ID) return;
 		if (st instanceof net.minecraft.client.renderer.entity.state.WolfRenderState w) {
 			w.texture = FightScripts.wolfTexture(FightScripts.BOSS_WOLF_TEX);
 			w.isAngry = true;
@@ -946,6 +957,7 @@ public final class FightPreviewWorld {
 		if (st instanceof EndermanRenderState en) en.isCreepy = creepy;
 		if (st instanceof LivingEntityRenderState l) {
 			l.deathTime = deathTime;
+			l.isUpsideDown = flipped;
 			if (hidden) {
 				l.isInvisible = true;
 				l.isInvisibleToPlayer = true;
