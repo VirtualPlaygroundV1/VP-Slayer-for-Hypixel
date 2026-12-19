@@ -217,7 +217,10 @@ public class FightPreviewScreen extends GuideBase {
 		boolean sven = f.entity().equals("wolf");
 		if (sven) for (int i = 0; i < 4; i++) chiefHome(i, f, cx, floorY, rx, ry, fr);
 		if (ended) fr.deathTime = 20f;
-		else effects(g, f, seg, u, fr, x, y, cx, floorY, rx, ry, blocks, scale);
+		else {
+			effects(g, f, seg, u, fr, x, y, cx, floorY, rx, ry, blocks, scale);
+			attunementOverlay(g, f, fr, scale);
+		}
 
 		if (sven) drawChiefs(g, fr, scale, anim);
 		if (!fr.bossHidden) drawBoss(g, f, fr, scale, anim);
@@ -284,7 +287,7 @@ public class FightPreviewScreen extends GuideBase {
 			case RUSH -> rush(g, seg, u, fr, cx, y, top);
 			case INVIS -> invis(g, seg, u, fr, cx, y);
 			case FINAL -> finalFight(g, u, fr, cx, y, rx, top);
-			case ATTUNE -> attune(g, u, fr, cx, y, scale, top);
+			case ATTUNE -> attune(g, fr, cx, y, top);
 			case DEMONS -> demons(g, seg, u, fr, cx, y, rx, ry, top);
 			case PILLAR -> pillar(g, u, fr, cx, floorY, y, rx, ry, top);
 			case PITS -> pits(g, u, fr, cx, y, top);
@@ -614,19 +617,24 @@ public class FightPreviewScreen extends GuideBase {
 	}
 
 	/** Inferno: Attunement wechselt alle 8 Treffer (Ashen, Spirit, Auric, Crystal), der Spieler wechselt den Dolchmodus. */
-	private void attune(GuiGraphicsExtractor g, float u, Frame fr, int cx, int y, int scale, int top) {
-		int cycle = Math.min(3, (int) (u * 4));
-		float cu = u * 4 - cycle;
-		int col = FightScripts.ATT_COLOR[cycle];
-		int hits = Math.max(1, 8 - (int) (cu * 8));
+	private void attune(GuiGraphicsExtractor g, Frame fr, int cx, int y, int top) {
 		damageNumbers(g, fr.bossX, top, false);
 		fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 6);
-		int pulse = (int) (Math.sin(time * 6) * 2);
-		ellipseRing(g, fr.bossX, fr.bossY - scale, 24 + pulse, 40 + pulse, (col & 0x00FFFFFF) | 0xB0000000);
-		caption(g, FightScripts.ATT[cycle] + " · " + hits + (hits == 1 ? " Hit" : " Hits"), cx, y, col);
-		if (cycle > 0 && cu < 0.15f) Ui.drawCentered(g, font, Lang.t("Modus wechseln", "switch mode"), Ui.SMALL, fr.playerX, fr.playerY - 66, col, true);
+		caption(g, Lang.t("DOLCHMODUS FOLGEN", "FOLLOW THE DAGGER MODE"), cx, y, BOOM);
 		// Immolate: jede Sekunde True Damage
 		if (time % 1f < 0.3f) Ui.drawCentered(g, font, "Immolate", Ui.SMALL, fr.playerX + 16, fr.playerY - 52, HP_RED, true);
+	}
+
+	/** Inferno: Attunement Ring und "ASHEN · 5 Hits" über dem Boss, läuft den ganzen Kampf über weiter (nach Crystal wieder Ashen). */
+	private void attunementOverlay(GuiGraphicsExtractor g, Fight f, Frame fr, int scale) {
+		int[] att = FightScripts.bossAttunement(f, time);
+		if (att == null || fr.bossHidden) return;
+		int col = FightScripts.ATT_COLOR[att[0]];
+		int pulse = (int) (Math.sin(time * 6) * 2);
+		ellipseRing(g, fr.bossX, fr.bossY - scale, 24 + pulse, 40 + pulse, (col & 0x00FFFFFF) | 0xB0000000);
+		Ui.drawCentered(g, font, FightScripts.ATT[att[0]] + " · " + att[1] + (att[1] == 1 ? " Hit" : " Hits"), Ui.SEMIBOLD,
+				fr.bossX, fr.bossY - 3 * scale - 18, col, true);
+		if (att[1] == 8 && time > 3f) Ui.drawCentered(g, font, Lang.t("Modus wechseln", "switch mode"), Ui.SMALL, fr.playerX, fr.playerY - 66, col, true);
 	}
 
 	/** Inferno: der Boss teilt sich, erst Quazii mit drehendem Strahl, dann Typhoeus mit Feuerspur, dann kommt der Boss zurück. */

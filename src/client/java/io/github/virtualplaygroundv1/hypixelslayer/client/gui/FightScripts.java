@@ -205,8 +205,8 @@ final class FightScripts {
 							"Der Inferno Demonlord erscheint mit 150 Mio. Leben. Sein Hellion Shield lässt nur Treffer mit dem Dolch im passenden Modus durch, alles andere macht 99 % weniger Schaden.",
 							"The Inferno Demonlord spawns with 150M health. Its Hellion Shield only lets hits with the dagger in the right mode through, everything else deals 99% less damage.", 150, 150, 0),
 					new Seg(Kind.ATTUNE, 12f, 0, "damage", "Attunement", "Attunement",
-							"Je 8 Treffer pro Attunement, immer in dieser Reihenfolge: Ashen, Spirit, Auric, Crystal. Jedes Mal den Dolchmodus wechseln (Firedust, Kindlebane, Pyrochaos: Ashen und Auric. Twilight, Mawdredge, Deathripper: Spirit und Crystal). Wann er sich teilt, hängt von deinem Schaden ab: manchmal direkt nach den 8 Ashen Treffern, manchmal erst mitten in Spirit. Immolate macht dabei jede Sekunde True Damage, deshalb Hyperion etwa alle 5 s benutzen.",
-							"8 hits per attunement, always in this order: Ashen, Spirit, Auric, Crystal. Switch your dagger mode every time (Firedust, Kindlebane, Pyrochaos: Ashen and Auric. Twilight, Mawdredge, Deathripper: Spirit and Crystal). When it splits depends on your damage: sometimes right after the 8 Ashen hits, sometimes in the middle of Spirit. Immolate deals true damage every second, so use Hyperion about every 5 s.", 150, 100, 8),
+							"Je 8 Treffer pro Attunement, immer in dieser Reihenfolge: Ashen, Spirit, Auric, Crystal, danach wieder von vorn, den ganzen Kampf über. Jedes Mal den Dolchmodus wechseln (Firedust, Kindlebane, Pyrochaos: Ashen und Auric. Twilight, Mawdredge, Deathripper: Spirit und Crystal). Wann er sich teilt, hängt von deinem Schaden ab: manchmal direkt nach den 8 Ashen Treffern, manchmal erst mitten in Spirit. Immolate macht dabei jede Sekunde True Damage, deshalb Hyperion etwa alle 5 s benutzen.",
+							"8 hits per attunement, always in this order: Ashen, Spirit, Auric, Crystal, then from the start again, for the whole fight. Switch your dagger mode every time (Firedust, Kindlebane, Pyrochaos: Ashen and Auric. Twilight, Mawdredge, Deathripper: Spirit and Crystal). When it splits depends on your damage: sometimes right after the 8 Ashen hits, sometimes in the middle of Spirit. Immolate deals true damage every second, so use Hyperion about every 5 s.", 150, 100, 8),
 					new Seg(Kind.DEMONS, 13f, 1, "shield", "Dämonen 1", "Demons 1",
 							"Bei ⅔ teilt er sich: erst Quazii (Spirit, 8 Treffer), dann Typhoeus (Ashen, 8 Treffer). Beim Spawn Ragnarok benutzen. Quazii dreht einen Strahl (ROFLcopter), der ihn um 20 % heilt, wenn er dich trifft: ausweichen. Typhoeus hinterlässt eine Feuerspur mit 1.350 True Damage: nicht durchlaufen. Danach kommt der Boss zurück.",
 							"At ⅔ it splits: first Quazii (Spirit, 8 hits), then Typhoeus (Ashen, 8 hits). Use Ragnarok when they spawn. Quazii spins a beam (ROFLcopter) that heals it by 20% if it hits you: dodge it. Typhoeus leaves a trail of fire with 1,350 true damage: don't walk through it. Then the boss comes back.", 100, 100, 0),
@@ -219,6 +219,50 @@ final class FightScripts {
 					new Seg(Kind.PITS, 12f, 4, "danger", "Feuergruben", "Fire pits",
 							"Ab ⅓ erscheinen Feuergruben unter dir, nach 1,5 s brennen sie (2.865 True Damage pro Sekunde). Auf einem Cheese Spot stehen, zum Beispiel mit Re-heated Gummy Polar Bear auf den kleinen Säulen im Smoldering Tomb, dann spawnen sie nicht unter dir. Hyperion alle 5 s benutzen und um die 3.000 Leben halten.",
 							"From ⅓ fire pits appear under you and start burning after 1.5 s (2,865 true damage per second). Stand on a cheese spot, for example with a Re-heated Gummy Polar Bear on the small pillars in the Smoldering Tomb, then they don't spawn under you. Use Hyperion every 5 s and stay around 3,000 health.", 50, 0, 0)));
+
+	/** Inferno: so viele Treffer pro Sekunde am Boss (8 Treffer in 3 s). */
+	static final float BOSS_HITS_PER_S = 8f / 3f;
+
+	/** Inferno: Sekunden, in denen der Spieler im Abschnitt s bis zum Anteil u auf den Boss schlägt. */
+	private static float hitTime(Seg s, float u) {
+		return switch (s.kind()) {
+			case ATTUNE -> u * s.dur();
+			// Feuersäule: am Anfang (Wurf) und nach dem Zerschlagen am Boss
+			case PILLAR -> (Math.min(u, 0.15f) + Math.max(0f, u - 0.72f)) * s.dur();
+			case PITS -> Math.min(u, 0.85f) * s.dur();
+			default -> 0f;
+		};
+	}
+
+	/**
+	 * Inferno: Attunement des Bosses zur Zeit t als {Index in ATT, restliche Treffer}, oder null (kein Inferno, Boss gerade
+	 * nicht angreifbar). Läuft über den ganzen Kampf weiter: nach Crystal wieder Ashen, Spirit, Auric, Crystal.
+	 */
+	static int[] bossAttunement(Fight f, float t) {
+		if (!f.type().startsWith("Inferno")) return null;
+		float hitSeconds = 0, start = 0;
+		Seg current = null;
+		float cu = 0;
+		for (Seg s : f.segs()) {
+			if (t < start + s.dur()) {
+				current = s;
+				cu = Math.max(0f, (t - start) / s.dur());
+				hitSeconds += hitTime(s, cu);
+				break;
+			}
+			hitSeconds += hitTime(s, 1f);
+			start += s.dur();
+		}
+		boolean hitting = current != null && switch (current.kind()) {
+			case ATTUNE -> true;
+			case PILLAR -> cu < 0.15f || cu >= 0.72f;
+			case PITS -> cu < 0.85f;
+			default -> false;
+		};
+		if (!hitting) return null;
+		int hits = (int) (hitSeconds * BOSS_HITS_PER_S);
+		return new int[] {(hits / 8) % 4, 8 - hits % 8};
+	}
 
 	/** Inferno: welcher Dämon gerade dran ist (0 = erster, 1 = zweiter, -1 = keiner) zum Anteil u im Dämonen Abschnitt. */
 	static int demonSlot(float u) {
