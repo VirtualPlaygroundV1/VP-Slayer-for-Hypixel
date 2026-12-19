@@ -639,14 +639,14 @@ public class FightPreviewScreen extends GuideBase {
 					: Lang.t("TEILT SICH · Ragnarok benutzen", "SPLITS · use Ragnarok"), cx, y, BOOM);
 			return;
 		}
-		int d = FightScripts.demonAt(u);
+		int slot = FightScripts.demonSlot(u), d = slot < 0 ? -1 : FightScripts.demonOf(seg, slot);
 		if (d < 0) {
 			burst(g, fr.bossX, fr.bossY - 20, (u - 0.9f) / 0.1f * 30, BOOM);
 			caption(g, Lang.t("Boss kommt zurück", "Boss comes back"), cx, y, GREEN);
 			return;
 		}
 		fr.demon = d;
-		fr.demonDeath = FightScripts.demonDeath(u, d);
+		fr.demonDeath = FightScripts.demonDeath(u, slot);
 		fr.demonX = fr.bossX;
 		fr.demonY = fr.bossY;
 		boolean alive = fr.demonDeath < 0;
@@ -663,7 +663,7 @@ public class FightPreviewScreen extends GuideBase {
 			}
 			caption(g, Lang.t("QUAZII · Strahl ausweichen, er heilt ihn", "QUAZII · dodge the beam, it heals him"), cx, y, BOOM);
 		} else {
-			float local = (u - 0.5f) / 0.4f;
+			float local = (u - FightScripts.slotStart(slot)) / 0.4f;
 			fr.demonX = fr.bossX - (int) (Math.sin(local * Math.PI * 2) * rx * 0.45);
 			for (int k = 1; k <= 12; k++) {
 				float lt = Math.max(0f, local - k * 0.025f);
@@ -677,7 +677,7 @@ public class FightPreviewScreen extends GuideBase {
 			damageNumbers(g, fr.demonX, top, false);
 			fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 6);
 			int att = FightScripts.DEMON_ATT[d];
-			Ui.drawCentered(g, font, FightScripts.DEMON_NAME[d] + " · " + FightScripts.ATT[att], Ui.SMALL, fr.demonX, top - 6, FightScripts.ATT_COLOR[att], true);
+			Ui.drawCentered(g, font, FightScripts.DEMON_NAME[d] + " · " + FightScripts.ATT[att] + " · " + FightScripts.demonHits(u, slot) + (FightScripts.demonHits(u, slot) == 1 ? " Hit" : " Hits"), Ui.SMALL, fr.demonX, top - 6, FightScripts.ATT_COLOR[att], true);
 		}
 	}
 

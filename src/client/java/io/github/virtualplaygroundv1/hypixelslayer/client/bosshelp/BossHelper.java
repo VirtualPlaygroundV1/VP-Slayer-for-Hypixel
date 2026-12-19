@@ -813,9 +813,9 @@ public final class BossHelper {
 			ItemStack s = inv.getItem(i);
 			if (s.isEmpty()) continue;
 			String name = s.getHoverName().getString();
-			boolean fire = name.contains("Firedust") || name.contains("Burstfire") || name.contains("Heartfire") || name.contains("Pyrochaos");
-			boolean kindle = name.contains("Kindlebane") || name.contains("Mawdredge") || name.contains("Twilight") || name.contains("Deathripper");
-			if (needFire ? !fire : !kindle) continue;
+			boolean fire = name.contains("Firedust") || name.contains("Kindlebane") || name.contains("Pyrochaos");
+			boolean twilight = name.contains("Twilight") || name.contains("Mawdredge") || name.contains("Deathripper");
+			if (needFire ? !fire : !twilight) continue;
 			// Reforge (z. B. "Fabled") weglassen: nur "<Name> Dagger"
 			String[] words = name.trim().split("\\s+");
 			String shortName = words.length >= 2 ? words[words.length - 2] + " " + words[words.length - 1] : name;
@@ -833,8 +833,8 @@ public final class BossHelper {
 	private static void logDagger(Minecraft mc) {
 		ItemStack held = mc.player.getMainHandItem();
 		String name = held.getHoverName().getString();
-		boolean dagger = name.contains("Firedust") || name.contains("Burstfire") || name.contains("Heartfire") || name.contains("Pyrochaos")
-				|| name.contains("Kindlebane") || name.contains("Mawdredge") || name.contains("Twilight") || name.contains("Deathripper");
+		boolean dagger = name.contains("Firedust") || name.contains("Kindlebane") || name.contains("Pyrochaos")
+				|| name.contains("Twilight") || name.contains("Mawdredge") || name.contains("Deathripper");
 		// Kurz: "Waffe: Deathripper Dagger (Modus Crystal)" bei jedem Wechsel von Waffe oder Modus
 		String mode = "?";
 		if (dagger) {
@@ -852,9 +852,9 @@ public final class BossHelper {
 	/** Zuletzt ins Log geschriebene Inferno-Anzeige unter dem Fadenkreuz (nur Änderungen loggen). */
 	private static String loggedInfernoLine = "";
 
-	/** Welcher Dagger zu welcher Attunement passt (Firedust-Reihe: Ashen/Auric, Kindlebane-Reihe: Spirit/Crystal). */
+	/** Welcher Dagger zu welcher Attunement passt (Firedust Reihe: Ashen/Auric, Twilight Reihe: Spirit/Crystal; vom Spieler bestätigt 2026-12-19). */
 	private static String dagger(String att) {
-		return att.equals("ASHEN") || att.equals("AURIC") ? "Firedust / Burstfire / Heartfire / Pyrochaos" : "Kindlebane / Mawdredge / Twilight / Deathripper";
+		return att.equals("ASHEN") || att.equals("AURIC") ? "Firedust / Kindlebane / Pyrochaos" : "Twilight / Mawdredge / Deathripper";
 	}
 
 	private static int attColor(String att) {

@@ -196,7 +196,7 @@ final class FightScripts {
 	/** Dämonen: Name, Mob, Attunement (Index in ATT). */
 	static final String[] DEMON_NAME = {"Quazii", "Typhoeus"};
 	static final String[] DEMON_MOB = {"wither_skeleton", "zombified_piglin"};
-	static final int[] DEMON_ATT = {1, 2};
+	static final int[] DEMON_ATT = {1, 0};
 
 	static final Fight INFERNO_T4 = new Fight("Inferno Demonlord", 4, "Inferno T4", "Inferno Demonlord IV", "blaze", 150, 1.15f, false,
 			List.of(new Mark(100, GOLD), new Mark(50, GOLD)),
@@ -205,31 +205,53 @@ final class FightScripts {
 							"Der Inferno Demonlord erscheint mit 150 Mio. Leben. Sein Hellion Shield lässt nur Treffer mit dem Dolch im passenden Modus durch, alles andere macht 99 % weniger Schaden.",
 							"The Inferno Demonlord spawns with 150M health. Its Hellion Shield only lets hits with the dagger in the right mode through, everything else deals 99% less damage.", 150, 150, 0),
 					new Seg(Kind.ATTUNE, 12f, 0, "damage", "Attunement", "Attunement",
-							"Nach 8 Treffern wechselt er das Attunement: Ashen, Spirit, Auric, Crystal. Jedes Mal den Dolchmodus wechseln (Firedust Reihe: Ashen und Auric, Twilight Reihe: Spirit und Crystal). Immolate macht dabei jede Sekunde True Damage, deshalb Hyperion etwa alle 5 s benutzen.",
-							"After 8 hits it changes its attunement: Ashen, Spirit, Auric, Crystal. Switch your dagger mode every time (Firedust line: Ashen and Auric, Twilight line: Spirit and Crystal). Immolate deals true damage every second, so use Hyperion about every 5 s.", 150, 100, 8),
+							"Je 8 Treffer pro Attunement, immer in dieser Reihenfolge: Ashen, Spirit, Auric, Crystal. Jedes Mal den Dolchmodus wechseln (Firedust, Kindlebane, Pyrochaos: Ashen und Auric. Twilight, Mawdredge, Deathripper: Spirit und Crystal). Wann er sich teilt, hängt von deinem Schaden ab: manchmal direkt nach den 8 Ashen Treffern, manchmal erst mitten in Spirit. Immolate macht dabei jede Sekunde True Damage, deshalb Hyperion etwa alle 5 s benutzen.",
+							"8 hits per attunement, always in this order: Ashen, Spirit, Auric, Crystal. Switch your dagger mode every time (Firedust, Kindlebane, Pyrochaos: Ashen and Auric. Twilight, Mawdredge, Deathripper: Spirit and Crystal). When it splits depends on your damage: sometimes right after the 8 Ashen hits, sometimes in the middle of Spirit. Immolate deals true damage every second, so use Hyperion about every 5 s.", 150, 100, 8),
 					new Seg(Kind.DEMONS, 13f, 1, "shield", "Dämonen 1", "Demons 1",
-							"Bei ⅔ teilt er sich: erst Quazii, dann Typhoeus, jeder mit eigenem Attunement. Beim Spawn Ragnarok benutzen. Quazii dreht einen Strahl (ROFLcopter), der ihn um 20 % heilt, wenn er dich trifft: ausweichen. Typhoeus hinterlässt eine Feuerspur mit 1.350 True Damage: nicht durchlaufen. Danach kommt der Boss zurück.",
-							"At ⅔ it splits: first Quazii, then Typhoeus, each with its own attunement. Use Ragnarok when they spawn. Quazii spins a beam (ROFLcopter) that heals it by 20% if it hits you: dodge it. Typhoeus leaves a trail of fire with 1,350 true damage: don't walk through it. Then the boss comes back.", 100, 100, 0),
+							"Bei ⅔ teilt er sich: erst Quazii (Spirit, 8 Treffer), dann Typhoeus (Ashen, 8 Treffer). Beim Spawn Ragnarok benutzen. Quazii dreht einen Strahl (ROFLcopter), der ihn um 20 % heilt, wenn er dich trifft: ausweichen. Typhoeus hinterlässt eine Feuerspur mit 1.350 True Damage: nicht durchlaufen. Danach kommt der Boss zurück.",
+							"At ⅔ it splits: first Quazii (Spirit, 8 hits), then Typhoeus (Ashen, 8 hits). Use Ragnarok when they spawn. Quazii spins a beam (ROFLcopter) that heals it by 20% if it hits you: dodge it. Typhoeus leaves a trail of fire with 1,350 true damage: don't walk through it. Then the boss comes back.", 100, 100, 0),
 					new Seg(Kind.PILLAR, 10f, 2, "danger", "Feuersäule", "Fire pillar",
 							"Ab jetzt wirft er Feuersäulen mit Countdown. Läuft er ab, gibt es One Shot True Damage. Die Säule mit 8 Treffern zerschlagen oder kurz vor Ablauf Withercloak benutzen und den Treffer tanken.",
 							"From now on it throws fire pillars with a countdown. When it runs out you take one shot true damage. Break the pillar with 8 hits, or use Withercloak just before it runs out and tank the hit.", 100, 50, 8),
 					new Seg(Kind.DEMONS, 11f, 3, "shield", "Dämonen 2", "Demons 2",
-							"Bei ⅓ die letzte Teilung. Jetzt auf die Sorrow Chestplate wechseln und wieder Ragnarok benutzen. Gleich danach wird es gefährlich.",
-							"At ⅓ the last split. Switch to the Sorrow Chestplate now and use Ragnarok again. Right after this it gets dangerous.", 50, 50, 1),
+							"Bei ⅓ die letzte Teilung, jetzt andersherum: erst Typhoeus (Ashen, 8 Treffer), dann Quazii (Spirit, 8 Treffer). Jetzt auf die Sorrow Chestplate wechseln und wieder Ragnarok benutzen. Gleich danach wird es gefährlich.",
+							"At ⅓ the last split, now the other way round: first Typhoeus (Ashen, 8 hits), then Quazii (Spirit, 8 hits). Switch to the Sorrow Chestplate now and use Ragnarok again. Right after this it gets dangerous.", 50, 50, 1),
 					new Seg(Kind.PITS, 12f, 4, "danger", "Feuergruben", "Fire pits",
 							"Ab ⅓ erscheinen Feuergruben unter dir, nach 1,5 s brennen sie (2.865 True Damage pro Sekunde). Auf einem Cheese Spot stehen, zum Beispiel mit Re-heated Gummy Polar Bear auf den kleinen Säulen im Smoldering Tomb, dann spawnen sie nicht unter dir. Hyperion alle 5 s benutzen und um die 3.000 Leben halten.",
 							"From ⅓ fire pits appear under you and start burning after 1.5 s (2,865 true damage per second). Stand on a cheese spot, for example with a Re-heated Gummy Polar Bear on the small pillars in the Smoldering Tomb, then they don't spawn under you. Use Hyperion every 5 s and stay around 3,000 health.", 50, 0, 0)));
 
-	/** Inferno: welcher Dämon (0 Quazii, 1 Typhoeus, -1 keiner) zum Anteil u im Dämonen Abschnitt. */
-	static int demonAt(float u) {
+	/** Inferno: welcher Dämon gerade dran ist (0 = erster, 1 = zweiter, -1 = keiner) zum Anteil u im Dämonen Abschnitt. */
+	static int demonSlot(float u) {
 		if (u < 0.12f || u >= 0.9f) return -1;
 		return u < 0.5f ? 0 : 1;
 	}
 
-	/** Inferno: Todesanimation (0 bis 20) des Dämons d zum Anteil u, -1 = lebt. */
-	static float demonDeath(float u, int d) {
-		float dieAt = d == 0 ? 0.44f : 0.84f;
+	/**
+	 * Welcher Dämon in diesem Platz kommt (0 Quazii, 1 Typhoeus). Erste Teilung: erst Quazii (Spirit), dann Typhoeus (Ashen).
+	 * Zweite Teilung andersherum: erst Typhoeus, dann Quazii (vom Spieler bestätigt 2026-12-19).
+	 */
+	static int demonOf(Seg s, int slot) {
+		return s.hits() == 1 ? 1 - slot : slot;
+	}
+
+	static float slotStart(int slot) {
+		return slot == 0 ? 0.12f : 0.5f;
+	}
+
+	static float slotDieAt(int slot) {
+		return slot == 0 ? 0.44f : 0.84f;
+	}
+
+	/** Inferno: Todesanimation (0 bis 20) des Dämons im Platz slot zum Anteil u, -1 = lebt. */
+	static float demonDeath(float u, int slot) {
+		float dieAt = slotDieAt(slot);
 		return u >= dieAt ? Math.min(20f, (u - dieAt) / 0.06f * 20f) : -1f;
+	}
+
+	/** Inferno: restliche Treffer (8 bis 1) am Dämon im Platz slot. */
+	static int demonHits(float u, int slot) {
+		float k = (u - slotStart(slot)) / (slotDieAt(slot) - slotStart(slot));
+		return Math.max(1, 8 - (int) (Math.max(0f, k) * 8));
 	}
 
 	/** Todesanimation (0 bis 20) des Chiefs i zur Zeit t, -1 = lebt noch. */
