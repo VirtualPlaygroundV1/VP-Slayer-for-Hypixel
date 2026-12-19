@@ -162,7 +162,8 @@ public class SlayerSettingsScreen extends Screen {
 			String q = search.toLowerCase(Locale.ROOT).trim();
 			for (Option o : SlayerConfig.OPTIONS) {
 				// In beiden Sprachen suchen
-				String hay = (o.name() + " " + o.description() + " " + o.displayName() + " " + o.displayDescription() + " "
+				String hay = (Lang.in("de_de", o.textKey("name")) + " " + Lang.in("de_de", o.textKey("desc")) + " "
+						+ Lang.in("en_us", o.textKey("name")) + " " + Lang.in("en_us", o.textKey("desc")) + " " + o.displayName() + " " + o.displayDescription() + " "
 						+ o.section() + " " + o.category()).toLowerCase(Locale.ROOT);
 				if (hay.contains(q)) {
 					sections.computeIfAbsent(SlayerOptions.label(o.category()) + " · " + SlayerOptions.label(o.section()),
