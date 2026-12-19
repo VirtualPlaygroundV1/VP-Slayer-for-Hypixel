@@ -1112,7 +1112,16 @@ public final class BossHelper {
 			if (!egg) continue;
 			double d = e.distanceTo(center);
 			if (d < 2.5 || d > 10.5 || nearestBoss(mc, e, Type.TARANTULA) != b) continue;
-			ownEggs.add(e.getId());
+			// Ein Ei besteht aus zwei Rüstungsständern an derselben Stelle (gemessen T5: 4 Eier = 8 Ständer): nur einen zählen
+			boolean sameEgg = false;
+			for (int id : ownEggs) {
+				Entity other = mc.level.getEntity(id);
+				if (other != null && horizontalDistSqr(e, other) < 0.6 * 0.6 && Math.abs(e.getY() - other.getY()) < 2) {
+					sameEgg = true;
+					break;
+				}
+			}
+			if (!sameEgg) ownEggs.add(e.getId());
 		}
 		eggEntities.addAll(ownEggs);
 		if (ticks % 4 == 0) {
