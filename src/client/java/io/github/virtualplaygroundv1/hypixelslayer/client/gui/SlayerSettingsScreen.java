@@ -132,6 +132,8 @@ public class SlayerSettingsScreen extends Screen {
 				Ui.fillRounded(g, px + 5, cy, SIDEBAR - 10, 18, 3, 0xFF161B23);
 			}
 			Ui.draw(g, font, SlayerOptions.label(cat), Ui.REGULAR, px + 12, cy + 5, selected || hover ? Ui.TEXT : Ui.TEXT_MUTED);
+			// VORÜBERGEHEND (Test): gelber Punkt bei Kategorien mit neuen Einstellungen
+			if (SlayerOptions.ALL.stream().anyMatch(o -> SlayerOptions.testMarked(o) && o.category().equals(cat))) Ui.fillRounded(g, px + SIDEBAR - 14, cy + 7, 4, 4, 2, TEST_MARK);
 			final String c = cat;
 			addHotspot(g, px + 5, cy, SIDEBAR - 10, 18, mx, my, () -> {
 				category = c;
@@ -311,6 +313,7 @@ public class SlayerSettingsScreen extends Screen {
 				boolean hover = enabled && rowVisible && Ui.inside(mx, my, cx, Math.max(y - 3, top), cw, rowH) && my < bottom && my >= top;
 
 				if (hover && !o.isNumber()) Ui.fillRounded(g, cx - 2, y - 3, cw + 4, rowH, 3, 0xFF11151B);
+				if (rowVisible && SlayerOptions.testMarked(o)) testOutline(g, cx - 2 + indent, y - 3, cw + 4 - indent, rowH, top, bottom);
 				if (indent > 0) g.fill(cx + 4, y - 1, cx + 5, y + rowH - 5, enabled ? Ui.PANEL_BORDER : 0xFF1A1F27);
 				Ui.draw(g, font, o.displayName(), Ui.REGULAR, cx + 2 + indent, y, enabled ? Ui.TEXT : Ui.TEXT_DIM);
 				int ly = y + 12;
@@ -441,6 +444,18 @@ public class SlayerSettingsScreen extends Screen {
 		numberAreas.add(new NumberArea(x, y, STEPPER_W, h, o));
 		if (minusHover || plusHover) g.requestCursor(CursorTypes.POINTING_HAND);
 		else if (hoverBox) g.requestCursor(CursorTypes.IBEAM);
+	}
+
+	/** VORÜBERGEHEND (Test 2026-12-16): Rahmenfarbe für neue Einstellungen, siehe SlayerOptions.TEST_MARKED. */
+	private static final int TEST_MARK = 0xFFFFD000;
+
+	private static void testOutline(GuiGraphicsExtractor g, int x, int y, int w, int h, int top, int bottom) {
+		int y0 = Math.max(y, top), y1 = Math.min(y + h, bottom);
+		if (y1 <= y0) return;
+		if (y >= top) g.fill(x, y, x + w, y + 1, TEST_MARK);
+		if (y + h <= bottom) g.fill(x, y + h - 1, x + w, y + h, TEST_MARK);
+		g.fill(x, y0, x + 1, y1, TEST_MARK);
+		g.fill(x + w - 1, y0, x + w, y1, TEST_MARK);
 	}
 
 	/** Breite der Auswahl "< Nur Session >": so breit wie die längste Möglichkeit. */

@@ -20,11 +20,11 @@ a line below your crosshair that always shows the current phase, and a phase dis
   laser countdown adapts to server lag), plus your own beacons and skulls.
 - **Inferno Demonlord:** "SPIRIT · Deathripper Dagger · 4 hits": the matching dagger from your inventory, whether it
   is in the wrong mode and the hits until the next switch, also for the demons Quazii and Typhoeus.
-- **Tarantula Broodfather:** your own eggs, highlighted through walls
+- **Tarantula Broodfather:** your own eggs, highlighted with a frame and counted
 - **Revenant Horror:** Thermonuclear, TNT, Enrage and an early warning a few seconds before it enrages
 - **Riftstalker Bloodfiend (Beta):** Twinclaws, Steak Stake, Ichor and Mania. Not tested in game yet, so feedback is
   very welcome.
-- **Mob marking:** your boss and slayer minibosses get a green outline, a filled colour or both, visible through walls.
+- **Mob marking:** your boss and slayer minibosses get a green outline, a filled colour or both.
 - **Boss and miniboss sounds:** mute the sounds of each boss and miniboss separately, including what they summon.
 - Works for your party members' and carry customers' bosses too.
 
