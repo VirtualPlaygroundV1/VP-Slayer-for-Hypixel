@@ -192,11 +192,11 @@ public final class BuffTracker {
 				b.warnedExpired = true;
 				b.warnedEarly = true;
 				b.expiresAt = -1;
-				alert(Lang.t(b.name + " abgelaufen!", b.name + " expired!"), Lang.t("Neu aktivieren", "Activate it again"));
+				alert(Lang.f("hypixelslayer.buff_tracker.expired", b.name), Lang.t("hypixelslayer.buff_tracker.activate_it_again"));
 			} else if (left > 0 && left <= warnMs && !b.warnedEarly) {
 				b.warnedEarly = true;
-				String rest = Lang.t("noch ", "") + format(left) + Lang.t("", " left");
-				alert(Lang.t(b.name + " läuft ab", b.name + " running out"), rest);
+				String rest = Lang.t("hypixelslayer.boss_helper.text") + format(left) + Lang.t("hypixelslayer.hud.left");
+				alert(Lang.f("hypixelslayer.buff_tracker.running_out", b.name), rest);
 			}
 		}
 	}
@@ -262,7 +262,7 @@ public final class BuffTracker {
 		long min = Math.max(1, Math.round(ms / 60_000.0));
 		if (min < 60) return min + " Min";
 		long h = min / 60;
-		return h < 48 ? h + " h " + (min % 60) + " Min" : (h / 24) + Lang.t(" Tage", " days");
+		return h < 48 ? h + " h " + (min % 60) + " Min" : (h / 24) + Lang.t("hypixelslayer.buff_tracker.days");
 	}
 
 	private static void alert(String title, String sub) {

@@ -750,11 +750,10 @@ public final class CarryManager {
 				save();
 				if (SlayerConfig.get(SlayerOptions.CARRY_WRONG_TIER)) {
 					String spawned = t.type + " " + SlayerLevels.roman(tier);
-					SlayerTracker.chat(Component.literal(Lang.t("Falsches Tier: ", "Wrong tier: ")).withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
-							.append(Component.literal(Lang.t(c.name + " hat " + spawned + " gespawnt, bestellt ist " + sameType.category + ". Zählt nicht.",
-									c.name + " spawned " + spawned + ", ordered is " + sameType.category + ". Not counted."))
+					SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.carry_manager.wrong_tier")).withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
+							.append(Component.literal(Lang.f("hypixelslayer.carry_manager.spawned_ordered_is_not_counted", c.name, spawned, sameType.category))
 									.withStyle(s -> s.withBold(false).withColor(ChatFormatting.YELLOW))));
-					AlertHud.showImportant(Lang.t("Falsches Tier!", "Wrong tier!"), c.name + ": " + spawned, SlayerOptions.alertColor(SlayerOptions.CARRY_WRONG_TIER_COLOR, AlertHud.COLOR_SPAWN));
+					AlertHud.showImportant(Lang.t("hypixelslayer.carry_manager.wrong_tier_2"), c.name + ": " + spawned, SlayerOptions.alertColor(SlayerOptions.CARRY_WRONG_TIER_COLOR, AlertHud.COLOR_SPAWN));
 				}
 			}
 			return;
@@ -777,11 +776,11 @@ public final class CarryManager {
 		save();
 
 		if (match.finished() && SlayerConfig.get(SlayerOptions.CARRY_DONE_ALERT)) {
-			SlayerTracker.chat(Component.literal(Lang.t("Carry fertig: ", "Carry done: ")).withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD)
+			SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.carry_manager.carry_done")).withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD)
 					.append(Component.literal(c.name + " · " + match.requested + "x " + match.category
-							+ (c.open() > 0 ? Lang.t(" · noch offen: ", " · still open: ") + Format.fixedShort(c.open()) : Lang.t(" · bezahlt", " · paid")))
+							+ (c.open() > 0 ? Lang.t("hypixelslayer.carry_manager.still_open") + Format.fixedShort(c.open()) : Lang.t("hypixelslayer.carry_manager.paid")))
 							.withStyle(s -> s.withBold(false).withColor(ChatFormatting.WHITE))));
-			AlertHud.showImportant(Lang.t("Carry fertig!", "Carry done!"), c.name + " · " + match.requested + "x " + match.category, SlayerOptions.alertColor(SlayerOptions.CARRY_DONE_COLOR, AlertHud.COLOR_KILL));
+			AlertHud.showImportant(Lang.t("hypixelslayer.carry_manager.carry_done_2"), c.name + " · " + match.requested + "x " + match.category, SlayerOptions.alertColor(SlayerOptions.CARRY_DONE_COLOR, AlertHud.COLOR_KILL));
 			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.2f));
 		}
 		checkPayment(c);
@@ -794,9 +793,9 @@ public final class CarryManager {
 		if (unpaid <= 0 || c.totalCost() <= 0) return;
 		long avgPrice = Math.max(1, c.totalCost() / Math.max(1, c.requested()));
 		long bosses = (long) Math.ceil(unpaid / (double) avgPrice);
-		SlayerTracker.chat(Component.literal(Lang.t("Nicht bezahlt: ", "Not paid: ")).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-				.append(Component.literal(Lang.t(c.name + " hat " + bosses + (bosses == 1 ? " erledigten Boss" : " erledigte Bosse") + " nicht bezahlt (",
-						c.name + " has not paid for " + bosses + (bosses == 1 ? " finished boss" : " finished bosses") + " (") + Format.fixedShort(unpaid) + ").")
+		SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.carry_manager.not_paid")).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+				.append(Component.literal(Lang.f(bosses == 1 ? "hypixelslayer.carry_manager.unpaid_one" : "hypixelslayer.carry_manager.unpaid_many",
+						c.name, bosses) + Format.fixedShort(unpaid) + ").")
 						.withStyle(s -> s.withBold(false).withColor(ChatFormatting.YELLOW))));
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS, 0.8f));
 	}
@@ -868,13 +867,13 @@ public final class CarryManager {
 			try {
 				long amount = Math.round(PurseApi.parse(coins.group("coins")));
 				addPayment(c, amount, true);
-				String rest = c.open() > 0 ? Lang.t(" · noch offen: ", " · still open: ") + Format.fixedShort(c.open()) : Lang.t(" · alles bezahlt", " · fully paid");
+				String rest = c.open() > 0 ? Lang.t("hypixelslayer.carry_manager.still_open") + Format.fixedShort(c.open()) : Lang.t("hypixelslayer.carry_manager.fully_paid");
 				if (SlayerOptions.showChat(SlayerOptions.CARRY_PAYMENT_ALERT)) {
-					SlayerTracker.chat(Component.literal(Lang.t("Zahlung erhalten: ", "Payment received: ")).withStyle(ChatFormatting.GREEN)
+					SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.carry_manager.payment_received")).withStyle(ChatFormatting.GREEN)
 							.append(Component.literal(c.name + " +" + Format.fixedShort(amount) + rest).withStyle(ChatFormatting.WHITE)));
 				}
 				if (SlayerOptions.showPopup(SlayerOptions.CARRY_PAYMENT_ALERT)) {
-					AlertHud.show(Lang.t("Zahlung erhalten!", "Payment received!"), c.name + " +" + Format.fixedShort(amount) + rest, SlayerOptions.alertColor(SlayerOptions.CARRY_PAYMENT_COLOR, AlertHud.COLOR_KILL));
+					AlertHud.show(Lang.t("hypixelslayer.carry_manager.payment_received_2"), c.name + " +" + Format.fixedShort(amount) + rest, SlayerOptions.alertColor(SlayerOptions.CARRY_PAYMENT_COLOR, AlertHud.COLOR_KILL));
 				}
 			} catch (NumberFormatException ignored) {}
 		}
@@ -899,13 +898,12 @@ public final class CarryManager {
 	}
 
 	public static String openMessage(Customer c) {
-		return c.name + " Carry: " + Lang.t("bezahlt ", "paid ") + Format.fixedShort(c.paid) + " / " + Format.fixedShort(c.totalCost())
-				+ ", " + Lang.t("noch offen ", "still open ") + Format.fixedShort(Math.max(0, c.open()));
+		return c.name + " Carry: " + Lang.t("hypixelslayer.carry_manager.paid_2") + Format.fixedShort(c.paid) + " / " + Format.fixedShort(c.totalCost())
+				+ ", " + Lang.t("hypixelslayer.carry_manager.still_open_2") + Format.fixedShort(Math.max(0, c.open()));
 	}
 
 	public static String doneMessage(Customer c) {
-		return Lang.t("Carry für " + c.name + " fertig (" + c.done() + "/" + c.requested() + "). Danke!",
-				"Carry for " + c.name + " done (" + c.done() + "/" + c.requested() + "). Thanks!");
+		return Lang.f("hypixelslayer.carry_manager.carry_for_done_thanks", c.name, c.done(), c.requested());
 	}
 
 	/** "Revenant Horror V" → "Rev V". */

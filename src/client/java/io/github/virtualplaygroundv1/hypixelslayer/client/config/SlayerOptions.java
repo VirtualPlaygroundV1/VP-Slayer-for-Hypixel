@@ -45,6 +45,10 @@ public final class SlayerOptions {
 
 	/** Kategorie- oder Abschnittsname in der Spielsprache. */
 	public static String label(String german) {
+		// Aus den Sprachdateien (hypixelslayer.category.<name>), sonst wie bisher
+		String k = "hypixelslayer.category." + german.toLowerCase(java.util.Locale.ROOT).replace("ä", "ae").replace("ö", "oe")
+				.replace("ü", "ue").replace("ß", "ss").replaceAll("[^a-z0-9]+", "_").replaceAll("^_|_$", "");
+		if (Lang.has(k)) return Lang.t(k);
 		if (Lang.german()) return german;
 		if (german.startsWith(AREAS + ": ")) return "Areas: " + german.substring(AREAS.length() + 2);
 		return EN.getOrDefault(german, german);

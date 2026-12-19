@@ -23,18 +23,18 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 
 	@Override
 	protected String title() {
-		return Lang.t("Glücksmeter", "Luck Meter");
+		return Lang.t("hypixelslayer.home.luck_meter");
 	}
 
 	@Override
 	protected String hint() {
-		return Lang.t("Erwartete gegen echte Drops", "Expected vs. actual drops");
+		return Lang.t("hypixelslayer.home.expected_vs_actual_drops");
 	}
 
 	@Override
 	protected String sidebarInfo(SlayerEntry e) {
 		LuckStats.TypeLuck t = LuckStats.get(e.type());
-		return Format.separators(t != null ? t.totalBosses() : 0) + Lang.t(" Bosse", " bosses");
+		return Format.separators(t != null ? t.totalBosses() : 0) + Lang.t("hypixelslayer.cocoon.bosses_2");
 	}
 
 	@Override
@@ -43,9 +43,8 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 		String type = selected.type();
 		RngMeter.Meter meter = RngMeter.meter(type);
 		if (meter == null || meter.drops.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Drop Chancen noch unbekannt.", "Drop chances not known yet."), Ui.REGULAR, x + 2, y, Ui.TEXT_MUTED);
-			Ui.draw(g, font, Lang.t("Öffne einmal das RNG Meter dieses Slayers bei Maddox.",
-					"Open this slayer's RNG meter at Maddox once."), Ui.SMALL, x + 2, y + 13, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.luck.drop_chances_not_known_yet"), Ui.REGULAR, x + 2, y, Ui.TEXT_MUTED);
+			Ui.draw(g, font, Lang.t("hypixelslayer.luck.open_this_slayer_s_rng"), Ui.SMALL, x + 2, y + 13, Ui.TEXT_DIM);
 			return y + 30;
 		}
 		LuckStats.TypeLuck t = LuckStats.get(type);
@@ -61,22 +60,22 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 		}
 		int h = 26 + STAT_H + 8;
 		Ui.box(g, x, y, w, h, 5, Ui.TILE, Ui.TILE_BORDER);
-		Ui.draw(g, font, Lang.t("Übersicht", "Overview"), Ui.SEMIBOLD, x + 8, y + 8, Ui.TEXT);
-		String since = t != null ? Lang.t("seit ", "since ") + java.time.Instant.ofEpochMilli(t.since).atZone(java.time.ZoneId.systemDefault())
+		Ui.draw(g, font, Lang.t("hypixelslayer.carry.overview"), Ui.SEMIBOLD, x + 8, y + 8, Ui.TEXT);
+		String since = t != null ? Lang.t("hypixelslayer.luck.since") + java.time.Instant.ofEpochMilli(t.since).atZone(java.time.ZoneId.systemDefault())
 				.format(java.time.format.DateTimeFormatter.ofPattern(Lang.german() ? "dd.MM.yyyy" : "MM/dd/yyyy")) : "";
-		Ui.draw(g, font, since, Ui.SMALL, x + 14 + Ui.width(font, Lang.t("Übersicht", "Overview"), Ui.SEMIBOLD), y + 9, Ui.TEXT_MUTED);
+		Ui.draw(g, font, since, Ui.SMALL, x + 14 + Ui.width(font, Lang.t("hypixelslayer.carry.overview"), Ui.SEMIBOLD), y + 9, Ui.TEXT_MUTED);
 		resetButton(g, type, x + w - 8, y + 6, mx, my);
 
 		int sy = y + 26, gap = 6, fw = (w - 16 - gap * 3) / 4;
-		statBox(g, x + 8, sy, fw, Lang.t("Bosse", "Bosses"), Format.separators(t != null ? t.totalBosses() : 0),
-				Lang.t("gezählt", "counted"), Ui.TEXT);
-		statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Seltene Drops", "Rare drops"), Format.separators(sumDrops),
-				sumMeter > 0 ? "+" + sumMeter + Lang.t(" vom RNG Meter", " from RNG meter") : Lang.t("durch Glück", "by luck"), GOLD);
-		statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("Erwartet", "Expected"), decimal(sumExpected),
-				t != null && t.magicFind > 0 ? Lang.t("inkl. Magic Find", "incl. Magic Find") : Lang.t("ohne Magic Find", "no Magic Find"), Ui.TEXT);
+		statBox(g, x + 8, sy, fw, Lang.t("hypixelslayer.csv_export.bosses"), Format.separators(t != null ? t.totalBosses() : 0),
+				Lang.t("hypixelslayer.luck.counted"), Ui.TEXT);
+		statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("hypixelslayer.luck.rare_drops"), Format.separators(sumDrops),
+				sumMeter > 0 ? "+" + sumMeter + Lang.t("hypixelslayer.luck.from_rng_meter") : Lang.t("hypixelslayer.luck.by_luck"), GOLD);
+		statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("hypixelslayer.csv_export.expected"), decimal(sumExpected),
+				t != null && t.magicFind > 0 ? Lang.t("hypixelslayer.luck.incl_magic_find") : Lang.t("hypixelslayer.luck.no_magic_find"), Ui.TEXT);
 		double luck = sumExpected > 0 ? (sumDrops / sumExpected - 1) * 100 : Double.NaN;
-		statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("Glück", "Luck"), percent(luck),
-				Double.isNaN(luck) ? "–" : luck >= 0 ? Lang.t("über dem Schnitt", "above average") : Lang.t("unter dem Schnitt", "below average"),
+		statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("hypixelslayer.luck.luck"), percent(luck),
+				Double.isNaN(luck) ? "–" : luck >= 0 ? Lang.t("hypixelslayer.luck.above_average") : Lang.t("hypixelslayer.luck.below_average"),
 				luckColor(luck));
 		y += h + 8;
 
@@ -85,17 +84,11 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 		y = infoCard(g, results, x, y, w, mx, my) + 8;
 
 		Ui.draw(g, font, "Item", Ui.SMALL, col[0], y, Ui.TEXT_MUTED);
-		header(g, Lang.t("Chance", "Chance"), col[1], y, mx, my, Lang.t(
-				"Grundchance pro Boss laut RNG Meter Menü\n(ohne Magic Find)", "Base chance per boss from the RNG meter menu\n(without Magic Find)"));
-		header(g, "Drops", col[2], y, mx, my, Lang.t(
-				"Deine Drops durch Glück\n\"+1\" = zusätzlich vom RNG Meter garantiert", "Your drops by luck\n\"+1\" = additionally guaranteed by the RNG meter"));
-		header(g, Lang.t("Erwartet", "Expected"), col[3], y, mx, my, Lang.t(
-				"So viele Drops wären bei deiner Anzahl Bosse\nim Durchschnitt zu erwarten", "This many drops would be expected on average\nfor your number of bosses"));
-		header(g, Lang.t("Glück", "Luck"), col[4], y, mx, my, Lang.t(
-				"Drops ÷ Erwartet − 1\n+100 % = doppelt so viele wie im Schnitt\n−50 % = halb so viele", "Drops ÷ expected − 1\n+100 % = twice as many as average\n−50 % = half as many"));
-		header(g, Lang.t("Seit Drop", "Since drop"), col[5], y, mx, my, Lang.t(
-				"Bosse seit dem letzten Drop\nGelb/Rot: nur noch 30 % / 10 % aller Spieler\nhätten so lange gewartet",
-				"Bosses since the last drop\nYellow/red: only 30 % / 10 % of all players\nwould have waited this long"));
+		header(g, Lang.t("hypixelslayer.luck.chance"), col[1], y, mx, my, Lang.t("hypixelslayer.luck.base_chance_per_boss_from"));
+		header(g, "Drops", col[2], y, mx, my, Lang.t("hypixelslayer.luck.your_drops_by_luck_1"));
+		header(g, Lang.t("hypixelslayer.csv_export.expected"), col[3], y, mx, my, Lang.t("hypixelslayer.luck.this_many_drops_would_be"));
+		header(g, Lang.t("hypixelslayer.luck.luck"), col[4], y, mx, my, Lang.t("hypixelslayer.luck.drops_expected_1_100_twice"));
+		header(g, Lang.t("hypixelslayer.luck.since_drop"), col[5], y, mx, my, Lang.t("hypixelslayer.luck.bosses_since_the_last_drop"));
 		y += 11;
 		g.fill(x, y, x + w, y + 1, Ui.PANEL_BORDER);
 		y += 3;
@@ -105,11 +98,11 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 				Ui.fillRounded(g, x, y - 2, w, ROW, 2, 0xFF161B23);
 				double per = r.bossesPerDrop(r.mfFactor());
 				tooltip = r.name() + "\n"
-						+ Lang.t("Ab Tier ", "From tier ") + r.minTier() + " · " + Format.separators(r.eligible()) + Lang.t(" passende Bosse", " eligible bosses") + "\n"
-						+ (per > 0 ? Lang.t("Im Schnitt alle ", "On average every ") + Format.separators(Math.round(per)) + Lang.t(" Bosse", " bosses") + "\n" : "")
-						+ Lang.t("So lange ohne Drop zu bleiben: ", "Chance to stay dry this long: ")
+						+ Lang.t("hypixelslayer.luck.from_tier") + r.minTier() + " · " + Format.separators(r.eligible()) + Lang.t("hypixelslayer.luck.eligible_bosses") + "\n"
+						+ (per > 0 ? Lang.t("hypixelslayer.luck.on_average_every") + Format.separators(Math.round(per)) + Lang.t("hypixelslayer.cocoon.bosses_2") + "\n" : "")
+						+ Lang.t("hypixelslayer.luck.chance_to_stay_dry_this")
 						+ String.format(Format.locale(), "%.1f %%", r.dryChance() * 100)
-						+ (r.meterDrops() > 0 ? "\n" + r.meterDrops() + Lang.t("x vom RNG Meter (zählt nicht als Glück)", "x from RNG meter (not counted as luck)") : "");
+						+ (r.meterDrops() > 0 ? "\n" + r.meterDrops() + Lang.t("hypixelslayer.luck.x_from_rng_meter_not") : "");
 			}
 			Ui.drawClipped(g, font, r.name(), Ui.SMALL, col[0], y, Ui.TEXT, col[1] - col[0] - 46);
 			right(g, chance(r.chance()), col[1], y, Ui.TEXT_MUTED);
@@ -146,37 +139,24 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 		// Inhalt als Zeilen: {Text, Stil-Kennung}; "h" = Zwischenüberschrift, "f" = Formel, "t" = Text
 		List<String[]> blocks = new java.util.ArrayList<>();
 		if (open) {
-			blocks.add(new String[] {Lang.t("Was zeigt „Glück“?", "What does \"Luck\" show?"), "h"});
-			blocks.add(new String[] {Lang.t(
-					"Wie viel öfter oder seltener du ein Item bekommen hast, als es bei deiner Anzahl Bosse im Durchschnitt zu erwarten war. "
-							+ "0 % = genau im Schnitt · +100 % = doppelt so viele · −50 % = halb so viele · −100 % = noch keiner, obwohl schon welche "
-							+ "zu erwarten wären · „–“ = noch zu wenige Bosse für eine Aussage.",
-					"How much more or less often you got an item than expected on average for your number of bosses. "
-							+ "0 % = exactly average · +100 % = twice as many · −50 % = half as many · −100 % = none yet although some were "
-							+ "expected · \"–\" = not enough bosses yet."), "t"});
-			blocks.add(new String[] {Lang.t("So wird gerechnet", "How it is calculated"), "h"});
-			blocks.add(new String[] {Lang.t("1. Chance pro Boss = Chance aus dem RNG Meter × (1 + Magic Find ÷ 100)",
-					"1. Chance per boss = chance from the RNG meter × (1 + Magic Find ÷ 100)"), "f"});
-			blocks.add(new String[] {Lang.t("2. Erwartet = passende Bosse × Chance pro Boss", "2. Expected = eligible bosses × chance per boss"), "f"});
-			blocks.add(new String[] {Lang.t("3. Glück = Drops ÷ Erwartet − 1", "3. Luck = drops ÷ expected − 1"), "f"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.what_does_luck_show"), "h"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.how_much_more_or_less"), "t"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.how_it_is_calculated"), "h"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.1_chance_per_boss_chance"), "f"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.2_expected_eligible_bosses_chance"), "f"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.3_luck_drops_expected_1"), "f"});
 			String example = example(results);
 			if (example != null) {
-				blocks.add(new String[] {Lang.t("Beispiel mit deinen Werten", "Example with your numbers"), "h"});
+				blocks.add(new String[] {Lang.t("hypixelslayer.luck.example_with_your_numbers"), "h"});
 				blocks.add(new String[] {example, "t"});
 			}
-			blocks.add(new String[] {Lang.t("Gut zu wissen", "Good to know"), "h"});
-			blocks.add(new String[] {Lang.t("• Ein Drop zählt einmal, egal wie viele Stück („3x Foul Flesh“ = 1 Drop).",
-					"• A drop counts once, no matter how many items (\"3x Foul Flesh\" = 1 drop)."), "t"});
-			blocks.add(new String[] {Lang.t("• Es zählen nur Bosse ab dem Mindesttier des Items.",
-					"• Only bosses from the item's minimum tier count."), "t"});
-			blocks.add(new String[] {Lang.t("• Drops vom RNG Meter sind kein Glück: Sie stehen als „+1“ neben den Drops und beenden nur die Pechsträhne.",
-					"• RNG meter drops are not luck: they show as \"+1\" next to the drops and only end the dry streak."), "t"});
-			blocks.add(new String[] {Lang.t("• Am Anfang schwankt der Wert stark. Aussagekräftig wird er erst nach einigen hundert Bossen, bei sehr seltenen Items erst nach Tausenden.",
-					"• The value fluctuates a lot at first. It becomes meaningful after a few hundred bosses, for very rare items only after thousands."), "t"});
-			blocks.add(new String[] {Lang.t("• Der Bonus des RNG Meters auf das gewählte Item ist nicht eingerechnet, dort ist das Glück etwas zu hoch.",
-					"• The RNG meter's bonus on the selected item is not included, so luck is slightly too high for it."), "t"});
-			blocks.add(new String[] {Lang.t("• Fahr mit der Maus über eine Spaltenüberschrift oder eine Zeile für mehr Details.",
-					"• Hover a column header or a row for more details."), "t"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.good_to_know"), "h"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.a_drop_counts_once_no"), "t"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.only_bosses_from_the_item"), "t"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.rng_meter_drops_are_not"), "t"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.the_value_fluctuates_a_lot"), "t"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.the_rng_meter_s_bonus"), "t"});
+			blocks.add(new String[] {Lang.t("hypixelslayer.luck.hover_a_column_header_or"), "t"});
 		}
 
 		// Höhe berechnen
@@ -194,8 +174,8 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 		int h = 20 + (open ? contentH + 6 : 0);
 		boolean headHover = hovered(mx, my, x, y, w, 20);
 		Ui.box(g, x, y, w, h, 5, 0xFF101722, headHover ? Ui.TILE_BORDER_HOVER : 0xFF24344C);
-		Ui.draw(g, font, Lang.t("So funktioniert das Glücksmeter", "How the luck meter works"), Ui.SEMIBOLD, x + 8, y + 6, Ui.CYAN);
-		String toggle = open ? Lang.t("zuklappen", "collapse") : Lang.t("aufklappen", "expand");
+		Ui.draw(g, font, Lang.t("hypixelslayer.luck.how_the_luck_meter_works"), Ui.SEMIBOLD, x + 8, y + 6, Ui.CYAN);
+		String toggle = open ? Lang.t("hypixelslayer.luck.collapse") : Lang.t("hypixelslayer.luck.expand");
 		Ui.draw(g, font, toggle, Ui.SMALL, x + w - 8 - Ui.width(font, toggle, Ui.SMALL), y + 7, headHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		if (headHover) addHotspot(g, x, y, w, 20, mx, my, () -> {
 			io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerConfig.setNumber(INFO_KEY, open ? 0 : 1);
@@ -229,9 +209,9 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 		String luck = pick.expected() > 0 ? percent(pick.luckPercent()) : "–";
 		return pick.name() + ": " + chance(pick.chance()) + " × " + decimal(pick.mfFactor())
 				+ (mf > 0 ? " (" + mf + " Magic Find)" : "") + " = " + String.format(Format.locale(), "%.2f %%", perBoss * 100)
-				+ Lang.t(" pro Boss. ", " per boss. ")
-				+ Format.separators(pick.eligible()) + Lang.t(" Bosse × ", " bosses × ") + String.format(Format.locale(), "%.2f %%", perBoss * 100)
-				+ " = " + decimal(pick.expected()) + Lang.t(" erwartet. ", " expected. ")
+				+ Lang.t("hypixelslayer.luck.per_boss")
+				+ Format.separators(pick.eligible()) + Lang.t("hypixelslayer.luck.bosses") + String.format(Format.locale(), "%.2f %%", perBoss * 100)
+				+ " = " + decimal(pick.expected()) + Lang.t("hypixelslayer.luck.expected")
 				+ pick.drops() + " Drops ÷ " + decimal(pick.expected()) + " − 1 = " + luck + ".";
 	}
 
@@ -267,7 +247,7 @@ public class SlayerLuckScreen extends SlayerPageScreen {
 	}
 
 	private void resetButton(GuiGraphicsExtractor g, String type, int right, int y, int mx, int my) {
-		String label = confirmReset ? Lang.t("Wirklich löschen?", "Really delete?") : Lang.t("Zurücksetzen", "Reset");
+		String label = confirmReset ? Lang.t("hypixelslayer.carry.really_delete") : Lang.t("hypixelslayer.cocoon.reset");
 		int rw = Ui.width(font, label, Ui.SMALL) + 12;
 		int rx = right - rw;
 		boolean hover = hovered(mx, my, rx, y, rw, 15);

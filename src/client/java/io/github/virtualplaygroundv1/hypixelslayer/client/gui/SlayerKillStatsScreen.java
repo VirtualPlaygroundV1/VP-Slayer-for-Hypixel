@@ -71,13 +71,12 @@ public class SlayerKillStatsScreen extends Screen {
 		boolean backHover = Ui.inside(mx, my, px + 6, py + 5, 16, 16);
 		Ui.draw(g, font, "<", Ui.SEMIBOLD, px + 11, py + 9, backHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		addHotspot(g, px + 6, py + 5, 16, 16, mx, my, this::onClose);
-		String title = Lang.t("Killzeiten", "Kill Times");
+		String title = Lang.t("hypixelslayer.home.kill_times");
 		Ui.draw(g, font, title, Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
-		String hint = Lang.t("Bestzeit, Durchschnitt und die letzten " + KillStats.RECENT + " Kills",
-				"Personal best, average and the last " + KillStats.RECENT + " kills");
-		int bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Einstellungen", "Settings"), px + pw - 28, py, mx, my,
+		String hint = Lang.f("hypixelslayer.kill_stats.personal_best_average_and_the", KillStats.RECENT);
+		int bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.gear_profile.settings"), px + pw - 28, py, mx, my,
 				() -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, "Statistik")));
-		bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Als CSV exportieren", "Export as CSV"), bx - 5, py, mx, my,
+		bx = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.carry.export_as_csv"), bx - 5, py, mx, my,
 				io.github.virtualplaygroundv1.hypixelslayer.client.export.CsvExport::exportAll);
 		int hintX = px + 28 + Ui.width(font, title, Ui.SEMIBOLD) + 10;
 		Ui.drawClipped(g, font, hint, Ui.SMALL, hintX, py + 10, Ui.TEXT_DIM, bx - 8 - hintX);
@@ -117,7 +116,7 @@ public class SlayerKillStatsScreen extends Screen {
 		Ui.draw(g, font, selected.type(), Ui.HEADING, cx, y + 3, SlayerHud.bossColor(selected.type()));
 		// Umschalter: Kill-Zeiten | Zeitanalyse
 		int tabX = cx + cw;
-		String[] tabs = {Lang.t("Zeitanalyse", "Time Analysis"), Lang.t("Killzeiten", "Kill Times")};
+		String[] tabs = {Lang.t("hypixelslayer.kill_stats.time_analysis"), Lang.t("hypixelslayer.home.kill_times")};
 		for (int i = 0; i < tabs.length; i++) {
 			boolean isAnalysis = i == 0;
 			int tw = Ui.width(font, tabs[i], Ui.SMALL) + 14;
@@ -144,9 +143,8 @@ public class SlayerKillStatsScreen extends Screen {
 		} else {
 			List<Map.Entry<String, Stats>> tiers = KillStats.forType(selected.type());
 			if (tiers.isEmpty()) {
-				Ui.draw(g, font, Lang.t("Noch keine Killzeiten.", "No kill times yet."), Ui.REGULAR, cx + 2, y, Ui.TEXT_MUTED);
-				Ui.draw(g, font, Lang.t("Jeder Boss mit gemessener Killzeit wird hier gespeichert.",
-						"Every boss with a measured kill time is saved here."), Ui.SMALL, cx + 2, y + 13, Ui.TEXT_DIM);
+				Ui.draw(g, font, Lang.t("hypixelslayer.kill_stats.no_kill_times_yet"), Ui.REGULAR, cx + 2, y, Ui.TEXT_MUTED);
+				Ui.draw(g, font, Lang.t("hypixelslayer.kill_stats.every_boss_with_a_measured"), Ui.SMALL, cx + 2, y + 13, Ui.TEXT_DIM);
 				y += 30;
 			}
 			for (Map.Entry<String, Stats> e : tiers) {
@@ -178,7 +176,7 @@ public class SlayerKillStatsScreen extends Screen {
 		Ui.draw(g, font, tier, Ui.SEMIBOLD, x + 8, y + 8, Ui.TEXT);
 		Ui.draw(g, font, Format.separators(s.count) + " Kills", Ui.SMALL, x + 14 + Ui.width(font, tier, Ui.SEMIBOLD), y + 9, Ui.TEXT_MUTED);
 		boolean confirming = category.equals(confirmReset);
-		String reset = confirming ? Lang.t("Wirklich löschen?", "Really delete?") : Lang.t("Zurücksetzen", "Reset");
+		String reset = confirming ? Lang.t("hypixelslayer.carry.really_delete") : Lang.t("hypixelslayer.cocoon.reset");
 		int rw = Ui.width(font, reset, Ui.SMALL) + 12;
 		int rx = x + w - rw - 8;
 		boolean rHover = my >= top && my < bottom && Ui.inside(mx, my, rx, y + 5, rw, 15);
@@ -202,17 +200,17 @@ public class SlayerKillStatsScreen extends Screen {
 		int sy = y + 26;
 		int gap = 6;
 		int fw = (w - 16 - gap * 3) / 4;
-		statBox(g, x + 8, sy, fw, Lang.t("Bestzeit", "Best"), SlayerTracker.seconds(s.best), date(s.bestAt), GOLD);
-		statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("Ø Gesamt", "Ø All time"), SlayerTracker.seconds(s.average()),
+		statBox(g, x + 8, sy, fw, Lang.t("hypixelslayer.kill_stats.best"), SlayerTracker.seconds(s.best), date(s.bestAt), GOLD);
+		statBox(g, x + 8 + (fw + gap), sy, fw, Lang.t("hypixelslayer.kill_stats.all_time"), SlayerTracker.seconds(s.average()),
 				Format.separators(s.count) + " Kills", Ui.TEXT);
-		statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("Ø Letzte ", "Ø Last ") + s.recent.size(), SlayerTracker.seconds(s.recentAverage()),
-				Lang.t("Durchschnitt", "Average"), Ui.TEXT);
-		statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("Median", "Median"), SlayerTracker.seconds(s.recentMedian()),
-				Lang.t("Letzte ", "Last ") + s.recent.size(), Ui.TEXT);
+		statBox(g, x + 8 + (fw + gap) * 2, sy, fw, Lang.t("hypixelslayer.kill_stats.last") + s.recent.size(), SlayerTracker.seconds(s.recentAverage()),
+				Lang.t("hypixelslayer.kill_stats.average"), Ui.TEXT);
+		statBox(g, x + 8 + (fw + gap) * 3, sy, fw, Lang.t("hypixelslayer.kill_stats.median"), SlayerTracker.seconds(s.recentMedian()),
+				Lang.t("hypixelslayer.history.last") + s.recent.size(), Ui.TEXT);
 
 		// Balken der letzten Kills (älteste links), Linie = Durchschnitt der letzten Kills
 		int chartX = x + 8, chartY = sy + SlayerPageScreen.STAT_H + 6, chartW = w - 16;
-		Ui.draw(g, font, Lang.t("Letzte Kills", "Recent kills"), Ui.SMALL, chartX, chartY, Ui.TEXT_MUTED);
+		Ui.draw(g, font, Lang.t("hypixelslayer.kill_stats.recent_kills"), Ui.SMALL, chartX, chartY, Ui.TEXT_MUTED);
 		int areaY = chartY + 11, areaH = CHART_H - 14;
 		g.fill(chartX, areaY + areaH, chartX + chartW, areaY + areaH + 1, Ui.PANEL_BORDER);
 		List<Double> recent = s.recent;
@@ -233,7 +231,7 @@ public class SlayerKillStatsScreen extends Screen {
 				g.fill(bxx, areaY + areaH - bh, bxx + barW, areaY + areaH, color);
 				if (hover) {
 					int nr = recent.size() - i;
-					tooltip[0] = (nr == 1 ? Lang.t("Letzter Kill: ", "Last kill: ") : Lang.t("Vor " + nr + " Kills: ", nr + " kills ago: "))
+					tooltip[0] = (nr == 1 ? Lang.t("hypixelslayer.kill_stats.last_kill") : Lang.f("hypixelslayer.kill_stats.kills_ago", nr))
 							+ SlayerTracker.seconds(v);
 				}
 			}
@@ -246,10 +244,10 @@ public class SlayerKillStatsScreen extends Screen {
 		// Legende
 		int ly = y + h - 14;
 		g.fill(x + 8, ly + 3, x + 14, ly + 4, GREEN);
-		Ui.draw(g, font, Lang.t("Durchschnitt", "Average"), Ui.SMALL, x + 18, ly, Ui.TEXT_DIM);
-		int lx = x + 26 + Ui.width(font, Lang.t("Durchschnitt", "Average"), Ui.SMALL);
+		Ui.draw(g, font, Lang.t("hypixelslayer.kill_stats.average"), Ui.SMALL, x + 18, ly, Ui.TEXT_DIM);
+		int lx = x + 26 + Ui.width(font, Lang.t("hypixelslayer.kill_stats.average"), Ui.SMALL);
 		g.fill(lx, ly + 1, lx + 5, ly + 6, GOLD);
-		Ui.draw(g, font, Lang.t("Schnellster der letzten Kills", "Fastest of the recent kills"), Ui.SMALL, lx + 9, ly, Ui.TEXT_DIM);
+		Ui.draw(g, font, Lang.t("hypixelslayer.kill_stats.fastest_of_the_recent_kills"), Ui.SMALL, lx + 9, ly, Ui.TEXT_DIM);
 		return y + h;
 	}
 
@@ -258,13 +256,11 @@ public class SlayerKillStatsScreen extends Screen {
 	private int analysisContent(GuiGraphicsExtractor g, int x, int y, int w, int top, int bottom, int mx, int my, String[] tooltip) {
 		List<Map.Entry<String, TimeAnalysis.Stats>> tiers = TimeAnalysis.forType(selected.type());
 		if (tiers.isEmpty()) {
-			Ui.draw(g, font, Lang.t("Noch keine Zeitanalyse.", "No time analysis yet."), Ui.REGULAR, x + 2, y, Ui.TEXT_MUTED);
-			Ui.draw(g, font, Lang.t("Jeder Kill, den du von Anfang an mitmachst, wird hier in Phasen aufgeteilt.",
-					"Every kill you take part in from the start is split into phases here."), Ui.SMALL, x + 2, y + 13, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.kill_stats.no_time_analysis_yet"), Ui.REGULAR, x + 2, y, Ui.TEXT_MUTED);
+			Ui.draw(g, font, Lang.t("hypixelslayer.kill_stats.every_kill_you_take_part"), Ui.SMALL, x + 2, y + 13, Ui.TEXT_DIM);
 			if (!io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerConfig.get(
 					io.github.virtualplaygroundv1.hypixelslayer.client.config.SlayerOptions.TA_ENABLED)) {
-				Ui.draw(g, font, Lang.t("Die Zeitanalyse ist in den Einstellungen ausgeschaltet (Statistik → Zeitanalyse).",
-						"Time analysis is turned off in the settings (Statistics → Time Analysis)."), Ui.SMALL, x + 2, y + 25, GOLD);
+				Ui.draw(g, font, Lang.t("hypixelslayer.kill_stats.time_analysis_is_turned_off"), Ui.SMALL, x + 2, y + 25, GOLD);
 				y += 12;
 			}
 			return y + 30;
@@ -297,11 +293,11 @@ public class SlayerKillStatsScreen extends Screen {
 		// Kopf
 		String tier = "Tier " + category.substring(category.lastIndexOf(' ') + 1);
 		Ui.draw(g, font, tier, Ui.SEMIBOLD, x + 8, y + 8, Ui.TEXT);
-		Ui.draw(g, font, fights.size() + Lang.t(" analysierte Kills", " analysed kills"), Ui.SMALL,
+		Ui.draw(g, font, fights.size() + Lang.t("hypixelslayer.kill_stats.analysed_kills"), Ui.SMALL,
 				x + 14 + Ui.width(font, tier, Ui.SEMIBOLD), y + 9, Ui.TEXT_MUTED);
 		String key = "ta:" + category;
 		boolean confirming = key.equals(confirmReset);
-		String reset = confirming ? Lang.t("Wirklich löschen?", "Really delete?") : Lang.t("Zurücksetzen", "Reset");
+		String reset = confirming ? Lang.t("hypixelslayer.carry.really_delete") : Lang.t("hypixelslayer.cocoon.reset");
 		int rw = Ui.width(font, reset, Ui.SMALL) + 12;
 		int rx = x + w - rw - 8;
 		boolean rHover = my >= top && my < bottom && Ui.inside(mx, my, rx, y + 5, rw, 15);
@@ -342,9 +338,9 @@ public class SlayerKillStatsScreen extends Screen {
 		int ty = by + bh + 8;
 		int c1 = x + 8, c2 = x + w * 45 / 100, c3 = x + w * 64 / 100, c4 = x + w - 10;
 		Ui.draw(g, font, "Phase", Ui.SMALL, c1, ty, Ui.TEXT_DIM);
-		String hAll = Lang.t("Ø Letzte ", "Ø Last ") + fights.size();
-		String hTop = Lang.t("Ø Schnellste ", "Ø Fastest ") + fastestList.size();
-		String hDiff = Lang.t("Unterschied", "Difference");
+		String hAll = Lang.t("hypixelslayer.kill_stats.last") + fights.size();
+		String hTop = Lang.t("hypixelslayer.kill_stats.fastest") + fastestList.size();
+		String hDiff = Lang.t("hypixelslayer.kill_stats.difference");
 		Ui.draw(g, font, hAll, Ui.SMALL, c2, ty, Ui.TEXT_DIM);
 		Ui.draw(g, font, hTop, Ui.SMALL, c3, ty, Ui.TEXT_DIM);
 		Ui.draw(g, font, hDiff, Ui.SMALL, c4 - Ui.width(font, hDiff, Ui.SMALL), ty, Ui.TEXT_DIM);
@@ -369,24 +365,23 @@ public class SlayerKillStatsScreen extends Screen {
 		// Zusammenfassung
 		int sy = ry + 6;
 		g.fill(x + 8, sy - 3, x + w - 8, sy - 2, Ui.PANEL_BORDER);
-		String sum = Lang.t("Ø Kill ", "Ø kill ") + SlayerTracker.seconds(all.total) + Lang.t("  ·  Schnellste ", "  ·  fastest ")
+		String sum = Lang.t("hypixelslayer.kill_stats.kill") + SlayerTracker.seconds(all.total) + Lang.t("hypixelslayer.kill_stats.fastest_2")
 				+ SlayerTracker.seconds(top10.total);
-		if (all.dps() > 0) sum += Lang.t("  ·  Ø Schaden/s ", "  ·  Ø damage/s ") + Format.fixedShort(all.dps())
+		if (all.dps() > 0) sum += Lang.t("hypixelslayer.kill_stats.damage_s") + Format.fixedShort(all.dps())
 				+ (top10.dps() > 0 ? " (" + Format.fixedShort(top10.dps()) + ")" : "");
 		Ui.drawClipped(g, font, sum, Ui.SMALL, x + 8, sy, Ui.TEXT_MUTED, w - 16);
 		String verdict;
 		int vc;
 		if (fights.size() < 5) {
-			verdict = Lang.t("Ab 5 Kills wird der Vergleich aussagekräftig.", "From 5 kills on the comparison becomes meaningful.");
+			verdict = Lang.t("hypixelslayer.kill_stats.from_5_kills_on_the");
 			vc = Ui.TEXT_DIM;
 		} else if (!rows.isEmpty() && all.get(rows.getFirst()) - top10.get(rows.getFirst()) > 0.3) {
 			TimeAnalysis.Phase worst = rows.getFirst();
-			verdict = Lang.t("Hier verlierst du am meisten Zeit: ", "This is where you lose the most time: ") + worst.label()
-					+ " (+" + SlayerTracker.seconds(all.get(worst) - top10.get(worst)) + Lang.t(" pro Kill)", " per kill)");
+			verdict = Lang.t("hypixelslayer.kill_stats.this_is_where_you_lose") + worst.label()
+					+ " (+" + SlayerTracker.seconds(all.get(worst) - top10.get(worst)) + Lang.t("hypixelslayer.kill_stats.per_kill");
 			vc = GOLD;
 		} else {
-			verdict = Lang.t("Deine Kills sind gleichmäßig, kaum Unterschied zu deinen schnellsten.",
-					"Your kills are consistent, hardly any difference to your fastest.");
+			verdict = Lang.t("hypixelslayer.kill_stats.your_kills_are_consistent_hardly");
 			vc = GREEN;
 		}
 		Ui.drawClipped(g, font, verdict, Ui.SMALL, x + 8, sy + 11, vc, w - 16);
@@ -396,14 +391,11 @@ public class SlayerKillStatsScreen extends Screen {
 	/** Erklärung einer Phase (Tooltip in der Tabelle). */
 	private static String phaseHint(TimeAnalysis.Phase p) {
 		return switch (p) {
-			case DAMAGE -> Lang.t("Schaden: das Leben des Bosses sinkt.", "Damage: the boss's health is dropping.");
-			case IDLE -> Lang.t("Kein Schaden: Boss angreifbar, aber sein Leben sinkt seit über 1,5 s nicht (laufen, Waffe wechseln, verfehlen …).",
-					"No damage: the boss can be hit, but its health has not dropped for over 1.5 s (walking, switching weapons, missing …).");
-			case GONE -> Lang.t("Boss weg: dein Boss war nicht zu sehen (z. B. Phasenwechsel oder zu weit weg).",
-					"Boss gone: your boss could not be seen (e.g. phase change or too far away).");
-			case OTHER -> Lang.t("Sonstiges: Rest der Killzeit, der keiner Phase zugeordnet werden konnte.",
-					"Other: rest of the kill time that could not be assigned to a phase.");
-			default -> p.label() + Lang.t(": Boss geschützt (Hypixel Mechanik).", ": boss protected (Hypixel mechanic).");
+			case DAMAGE -> Lang.t("hypixelslayer.kill_stats.damage_the_boss_s_health");
+			case IDLE -> Lang.t("hypixelslayer.kill_stats.no_damage_the_boss_can");
+			case GONE -> Lang.t("hypixelslayer.kill_stats.boss_gone_your_boss_could");
+			case OTHER -> Lang.t("hypixelslayer.kill_stats.other_rest_of_the_kill");
+			default -> p.label() + Lang.t("hypixelslayer.kill_stats.boss_protected_hypixel_mechanic");
 		};
 	}
 
@@ -416,7 +408,7 @@ public class SlayerKillStatsScreen extends Screen {
 		if (millis <= 0) return "";
 		ZoneId zone = ZoneId.systemDefault();
 		ZonedDateTime t = Instant.ofEpochMilli(millis).atZone(zone);
-		if (t.toLocalDate().equals(LocalDate.now(zone))) return Lang.t("Heute, ", "Today, ")
+		if (t.toLocalDate().equals(LocalDate.now(zone))) return Lang.t("hypixelslayer.kill_stats.today")
 				+ t.format(DateTimeFormatter.ofPattern(Lang.german() ? "HH:mm" : "h:mm a", java.util.Locale.US));
 		return t.format(DateTimeFormatter.ofPattern(Lang.german() ? "dd.MM.yyyy" : "MM/dd/yyyy"));
 	}

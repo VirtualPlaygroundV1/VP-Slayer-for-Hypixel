@@ -70,13 +70,12 @@ public class SlayerHudEditorScreen extends Screen {
 		if (dragging == null) {
 			int cy = height / 2 - 10;
 			if (!anyEnabled) {
-				Ui.drawCentered(g, font, Lang.t("Alle Anzeigen sind ausgeschaltet.", "All overlays are turned off."), Ui.SEMIBOLD, width / 2, cy - 14, Ui.TEXT, true);
-				Ui.drawCentered(g, font, Lang.t("Schalte sie unter Einstellungen → HUD ein.", "Turn them on in Settings → HUD."),
+				Ui.drawCentered(g, font, Lang.t("hypixelslayer.hud_editor.all_overlays_are_turned_off"), Ui.SEMIBOLD, width / 2, cy - 14, Ui.TEXT, true);
+				Ui.drawCentered(g, font, Lang.t("hypixelslayer.hud_editor.turn_them_on_in_settings"),
 						Ui.REGULAR, width / 2, cy, Ui.TEXT_MUTED, true);
 			} else {
-				Ui.drawCentered(g, font, Lang.t("Overlays verschieben", "Move Overlays"), Ui.SEMIBOLD, width / 2, cy - 14, Ui.TEXT, true);
-				Ui.drawCentered(g, font, Lang.t("Ziehen: verschieben  ·  Mausrad: Größe  ·  Rechtsklick: zurücksetzen  ·  Esc: fertig",
-								"Drag: move  ·  Scroll: size  ·  Right click: reset  ·  Esc: done"),
+				Ui.drawCentered(g, font, Lang.t("hypixelslayer.home.move_overlays"), Ui.SEMIBOLD, width / 2, cy - 14, Ui.TEXT, true);
+				Ui.drawCentered(g, font, Lang.t("hypixelslayer.hud_editor.drag_move_scroll_size_right"),
 						Ui.SMALL, width / 2, cy, Ui.TEXT_MUTED, true);
 			}
 		}

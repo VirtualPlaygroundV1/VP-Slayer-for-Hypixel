@@ -96,7 +96,7 @@ public final class ColorPicker {
 		// Vorschau
 		int sx = bx + bw + 8, sw = x + W - PAD - sx;
 		Ui.box(g, sx, by, sw, 24, 3, 0xFF000000 | rgb(), 0xFF3A4250);
-		Ui.drawCentered(g, font, Lang.t("Text", "Text"), Ui.SEMIBOLD, sx + sw / 2, by + 32, 0xFF000000 | rgb(), true);
+		Ui.drawCentered(g, font, Lang.t("hypixelslayer.color_picker.text"), Ui.SEMIBOLD, sx + sw / 2, by + 32, 0xFF000000 | rgb(), true);
 
 		// Hex-Feld
 		int hx = x + PAD, hy = y + H - PAD - 14, hw = 2 * R;
@@ -114,7 +114,7 @@ public final class ColorPicker {
 		int rx = bx - 2, rw = x + W - PAD - rx;
 		boolean resetHover = Ui.inside(mx, my, rx, hy, rw, 14);
 		Ui.box(g, rx, hy, rw, 14, 3, resetHover ? 0xFF161B23 : 0xFF11151B, resetHover ? Ui.BLUE_BORDER : 0xFF3A4250);
-		Ui.drawCentered(g, font, Lang.t("Standard", "Default"), Ui.SMALL, rx + rw / 2, hy + 3, resetHover ? Ui.TEXT : Ui.TEXT_MUTED, false);
+		Ui.drawCentered(g, font, Lang.t("hypixelslayer.color_picker.default"), Ui.SMALL, rx + rw / 2, hy + 3, resetHover ? Ui.TEXT : Ui.TEXT_MUTED, false);
 		if (resetHover || inWheel(mx, my) || inBar(mx, my)) g.requestCursor(CursorTypes.POINTING_HAND);
 	}
 

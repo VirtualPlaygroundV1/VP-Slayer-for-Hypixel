@@ -81,7 +81,7 @@ final class GearUi {
 
 	/** Pflicht/Optional als zwei kleine Knöpfe. @return Breite */
 	static int requiredToggle(GuiGraphicsExtractor g, Font font, List<Ui.Hotspot> hotspots, GearList.Entry e, int x, int y, int mx, int my) {
-		String a = Lang.t("Pflicht", "Required"), b = Lang.t("Optional", "Optional");
+		String a = Lang.t("hypixelslayer.gear_list.required"), b = Lang.t("hypixelslayer.gear_list.optional");
 		int wa = Ui.width(font, a, Ui.SMALL) + 10, wb = Ui.width(font, b, Ui.SMALL) + 10;
 		Ui.box(g, x, y, wa + wb, 13, 3, 0xFF11151B, 0xFF3A4250);
 		if (e.required) Ui.fillRounded(g, x + 1, y + 1, wa - 1, 11, 2, 0xFF5A3A0E);
@@ -121,7 +121,7 @@ final class GearUi {
 
 	/** Status-Pille "✔ Dabei" / "✘ Fehlt". @return Breite */
 	static int statusPill(GuiGraphicsExtractor g, Font font, boolean ok, int x, int y) {
-		String s = ok ? Lang.t("✔ Dabei", "✔ Have") : Lang.t("✘ Fehlt", "✘ Missing");
+		String s = ok ? Lang.t("hypixelslayer.gear_list.have") : Lang.t("hypixelslayer.gear_list.missing_2");
 		int w = Ui.width(font, s, Ui.SMALL) + 10;
 		int c = ok ? GREEN : RED;
 		Ui.box(g, x, y, w, 13, 3, (c & 0x00FFFFFF) | 0x1A000000, (c & 0x00FFFFFF) | 0x90000000);
@@ -155,11 +155,11 @@ final class GearUi {
 	/** Tooltip-Text eines Pet-Slots. */
 	static String petTooltip(String type, boolean boss) {
 		String name = petName(type, boss);
-		String head = GearPetPickScreen.slotName(boss) + ": " + (name != null ? name : Lang.t("nicht gewählt", "not chosen"));
-		String state = name == null ? Lang.t("Klick zum Wählen", "Click to choose")
+		String head = GearPetPickScreen.slotName(boss) + ": " + (name != null ? name : Lang.t("hypixelslayer.gear_list.not_chosen"));
+		String state = name == null ? Lang.t("hypixelslayer.gear_ui.click_to_choose")
 				: io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.same(name,
 						io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.current())
-						? Lang.t("gerade draußen", "out right now") : Lang.t("gerade nicht draußen", "not out right now");
+						? Lang.t("hypixelslayer.gear_ui.out_right_now") : Lang.t("hypixelslayer.gear_ui.not_out_right_now");
 		return head + "\n" + GearPetPickScreen.slotHint(boss) + "\n" + state;
 	}
 

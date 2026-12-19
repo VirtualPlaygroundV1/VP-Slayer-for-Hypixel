@@ -246,16 +246,15 @@ public final class RngMeter {
 			} else if (diff < 0 && m.hasGoal()) {
 				// Das Item ist über das Meter gedroppt: Hypixel zieht die benötigte XP ab, der Rest bleibt gespeichert
 				if (SlayerOptions.showChat(SlayerOptions.RNG_ALERT)) {
-					SlayerTracker.chat(Component.literal(Lang.t("RNG Meter: " + m.goalName + " erhalten! ",
-									"RNG Meter: " + m.goalName + " obtained! "))
+					SlayerTracker.chat(Component.literal(Lang.f("hypixelslayer.rng_meter.rng_meter_obtained", m.goalName))
 							.withStyle(ChatFormatting.LIGHT_PURPLE)
-							.append(Component.literal(Lang.t("Verbraucht ", "Used ") + Format.separators(old - xp + gainOrZero(m, cat))
-									+ " XP, " + Lang.t("übrig ", "left ") + Format.separators(xp) + " XP")
+							.append(Component.literal(Lang.t("hypixelslayer.rng_meter.used") + Format.separators(old - xp + gainOrZero(m, cat))
+									+ " XP, " + Lang.t("hypixelslayer.rng_meter.left") + Format.separators(xp) + " XP")
 									.withStyle(ChatFormatting.GRAY)));
 				}
 				if (SlayerOptions.showPopup(SlayerOptions.RNG_ALERT)) {
 					io.github.virtualplaygroundv1.hypixelslayer.client.hud.AlertHud.showImportant(
-							Lang.t("RNG Meter erhalten!", "RNG meter obtained!"), m.goalName,
+							Lang.t("hypixelslayer.rng_meter.rng_meter_obtained_2"), m.goalName,
 							SlayerOptions.alertColor(SlayerOptions.RNG_ALERT_COLOR, io.github.virtualplaygroundv1.hypixelslayer.client.hud.AlertHud.COLOR_COCOON));
 				}
 			}
@@ -491,13 +490,12 @@ public final class RngMeter {
 		Meter m = meters.computeIfAbsent(type, k -> new Meter());
 		String category = !m.lastCategory.isEmpty() ? m.lastCategory : bestCategory(m);
 		lines.add(Component.empty());
-		lines.add(Component.literal(Lang.t("RNG Planer", "RNG Planner"))
+		lines.add(Component.literal(Lang.t("hypixelslayer.rng_meter.rng_planner"))
 				.withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
 				.append(Component.literal(category.isEmpty() ? "" : "  (" + category + ")")
 						.withStyle(s -> s.withBold(false).withColor(ChatFormatting.DARK_GRAY))));
 		if (category.isEmpty()) {
-			lines.add(Component.literal(Lang.t("Töte einen Boss dieses Slayers, dann wird gerechnet.",
-					"Kill a boss of this slayer to get an estimate.")).withStyle(ChatFormatting.GRAY));
+			lines.add(Component.literal(Lang.t("hypixelslayer.rng_meter.kill_a_boss_of_this")).withStyle(ChatFormatting.GRAY));
 			return;
 		}
 		Plan p = plan(m, category, xp[0], xp[1]);
@@ -519,15 +517,15 @@ public final class RngMeter {
 	public static List<String[]> rows(Plan p, double price) {
 		List<String[]> rows = new ArrayList<>();
 		if (p.bosses() < 0) {
-			rows.add(new String[] {Lang.t("Bosse: ", "Bosses: "), Lang.t("unbekannt", "unknown")});
+			rows.add(new String[] {Lang.t("hypixelslayer.hud.bosses"), Lang.t("hypixelslayer.gear_profile.unknown")});
 			return rows;
 		}
-		String bosses = p.bosses() == 1 ? Lang.t("nächster Boss!", "next boss!")
+		String bosses = p.bosses() == 1 ? Lang.t("hypixelslayer.rng_meter.next_boss")
 				: (p.gainEstimated() ? "≈ " : "") + Format.separators(p.bosses());
-		rows.add(new String[] {Lang.t("Noch: ", "Left: "), p.bosses() == 1 ? bosses : bosses + Lang.t(" Bosse", " bosses")});
-		rows.add(new String[] {Lang.t("Zeit: ", "Time: "), p.seconds() >= 0 ? "≈ " + hoursMinutes(p.seconds()) : "–"});
-		rows.add(new String[] {Lang.t("Spawnkosten: ", "Spawn cost: "), p.cost() >= 0 ? Format.fixedShort(p.cost()) : "–"});
-		if (price > 0) rows.add(new String[] {Lang.t("Wert: ", "Value: "), Format.fixedShort(price)});
+		rows.add(new String[] {Lang.t("hypixelslayer.rng_meter.left_2"), p.bosses() == 1 ? bosses : bosses + Lang.t("hypixelslayer.cocoon.bosses_2")});
+		rows.add(new String[] {Lang.t("hypixelslayer.boss_helper.time"), p.seconds() >= 0 ? "≈ " + hoursMinutes(p.seconds()) : "–"});
+		rows.add(new String[] {Lang.t("hypixelslayer.rng_meter.spawn_cost"), p.cost() >= 0 ? Format.fixedShort(p.cost()) : "–"});
+		if (price > 0) rows.add(new String[] {Lang.t("hypixelslayer.rng_meter.value"), Format.fixedShort(price)});
 		return rows;
 	}
 

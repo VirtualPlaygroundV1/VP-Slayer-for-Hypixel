@@ -149,10 +149,10 @@ public class HypixelSlayerClient implements ClientModInitializer {
 						}))
 						// Vorschau der Bildschirm-Meldungen, z. B. /slayer test cocoon
 						.then(ClientCommands.literal("test")
-								.then(ClientCommands.literal("spawnsoon").executes(ctx -> test(Lang.t("Boss spawnt gleich!", "Boss spawning soon!"), "Revenant Horror IV", AlertHud.COLOR_SPAWN_SOON)))
-								.then(ClientCommands.literal("spawn").executes(ctx -> test(Lang.t("Boss gespawnt!", "Boss spawned!"), "Revenant Horror IV", AlertHud.COLOR_SPAWN)))
-								.then(ClientCommands.literal("kill").executes(ctx -> test(Lang.t("Boss besiegt!", "Boss killed!"),
-										"Revenant Horror IV  ·  " + Lang.t("12,4 s", "12.4 s"), AlertHud.COLOR_KILL)))
+								.then(ClientCommands.literal("spawnsoon").executes(ctx -> test(Lang.t("hypixelslayer.alert_hud.boss_spawning_soon"), "Revenant Horror IV", AlertHud.COLOR_SPAWN_SOON)))
+								.then(ClientCommands.literal("spawn").executes(ctx -> test(Lang.t("hypixelslayer.alert_hud.boss_spawned"), "Revenant Horror IV", AlertHud.COLOR_SPAWN)))
+								.then(ClientCommands.literal("kill").executes(ctx -> test(Lang.t("hypixelslayer.hypixel_slayer_client.boss_killed"),
+										"Revenant Horror IV  ·  " + Lang.t("hypixelslayer.hypixel_slayer_client.12_4_s"), AlertHud.COLOR_KILL)))
 								.then(ClientCommands.literal("cocoon").executes(ctx -> test("Boss cocooned!", "Revenant Horror IV", AlertHud.COLOR_COCOON)))
 								.then(ClientCommands.literal("mob").executes(ctx -> test("Mob cocooned!", "Crypt Ghoul", AlertHud.COLOR_COCOON)))
 								.then(ClientCommands.literal("drop").executes(ctx -> {

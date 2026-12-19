@@ -68,30 +68,29 @@ public final class CsvExport {
 		try {
 			Files.createDirectories(dir);
 			int rows = 0;
-			rows += write(dir, Lang.t("sessions.csv", "sessions.csv"), sessions());
-			rows += write(dir, Lang.t("drops.csv", "drops.csv"), drops());
-			rows += write(dir, Lang.t("kill_zeiten.csv", "kill_times.csv"), killSummary());
-			rows += write(dir, Lang.t("kill_zeiten_einzeln.csv", "kill_times_single.csv"), killSingle());
-			rows += write(dir, Lang.t("zeitanalyse.csv", "time_analysis.csv"), timeAnalysis());
-			rows += write(dir, Lang.t("gluecks_meter.csv", "luck_meter.csv"), luck());
-			rows += write(dir, Lang.t("cocoon_bilanz.csv", "cocoon_balance.csv"), cocoons());
-			rows += write(dir, Lang.t("slayer_level.csv", "slayer_levels.csv"), levels());
-			rows += write(dir, Lang.t("carries.csv", "carries.csv"), carries());
-			rows += write(dir, Lang.t("carry_zahlungen.csv", "carry_payments.csv"), carryPayments());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.sessions_csv"), sessions());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.drops_csv"), drops());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.kill_times_csv"), killSummary());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.kill_times_single_csv"), killSingle());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.time_analysis_csv"), timeAnalysis());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.luck_meter_csv"), luck());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.cocoon_balance_csv"), cocoons());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.slayer_levels_csv"), levels());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.carries_csv"), carries());
+			rows += write(dir, Lang.t("hypixelslayer.csv_export.carry_payments_csv"), carryPayments());
 			HypixelSlayer.LOGGER.info("CSV Export: {} Zeilen nach {}", rows, dir);
 
 			final int total = rows;
-			SlayerTracker.chat(Component.literal(Lang.t("CSV Export fertig: 10 Dateien, " + total + " Zeilen. ",
-							"CSV export done: 10 files, " + total + " rows. "))
+			SlayerTracker.chat(Component.literal(Lang.f("hypixelslayer.csv_export.csv_export_done_10_files", total))
 					.withStyle(ChatFormatting.GREEN)
-					.append(Component.literal(Lang.t("[Ordner öffnen]", "[Open folder]"))
+					.append(Component.literal(Lang.t("hypixelslayer.csv_export.open_folder"))
 							.withStyle(s -> s.withColor(ChatFormatting.AQUA).withBold(true)
 									.withClickEvent(new ClickEvent.OpenFile(dir.toAbsolutePath()))
 									.withHoverEvent(new HoverEvent.ShowText(Component.literal(dir.toAbsolutePath().toString()))))));
 			return dir;
 		} catch (IOException e) {
 			HypixelSlayer.LOGGER.warn("CSV Export fehlgeschlagen", e);
-			SlayerTracker.chat(Component.literal(Lang.t("CSV Export fehlgeschlagen: ", "CSV export failed: ") + e.getMessage())
+			SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.csv_export.csv_export_failed") + e.getMessage())
 					.withStyle(ChatFormatting.RED));
 			return null;
 		}
@@ -107,10 +106,10 @@ public final class CsvExport {
 
 	private static Table sessions() {
 		ItemPriceSource src = SlayerProfitTracker.priceSource();
-		Table t = new Table("Slayer", "Session", Lang.t("Kategorie", "Category"), "Start", Lang.t("Ende", "End"),
-				Lang.t("Uptime (h)", "Uptime (h)"), Lang.t("Bosse", "Bosses"), Lang.t("Drops Wert", "Drop value"),
-				Lang.t("Spawnkosten", "Spawn costs"), Lang.t("Verbrauchte Items", "Used items"), "Profit",
-				Lang.t("Profit pro Stunde", "Profit per hour"), Lang.t("Preisquelle", "Price source"));
+		Table t = new Table("Slayer", "Session", Lang.t("hypixelslayer.csv_export.category"), "Start", Lang.t("hypixelslayer.csv_export.end"),
+				Lang.t("hypixelslayer.csv_export.uptime_h"), Lang.t("hypixelslayer.csv_export.bosses"), Lang.t("hypixelslayer.csv_export.drop_value"),
+				Lang.t("hypixelslayer.csv_export.spawn_costs"), Lang.t("hypixelslayer.csv_export.used_items"), "Profit",
+				Lang.t("hypixelslayer.csv_export.profit_per_hour"), Lang.t("hypixelslayer.csv_export.price_source"));
 		for (String type : types()) {
 			for (HistorySession h : SlayerProfitTracker.history(type)) {
 				Data d = h.data;
@@ -129,19 +128,19 @@ public final class CsvExport {
 
 	private static Table drops() {
 		ItemPriceSource src = SlayerProfitTracker.priceSource();
-		Table t = new Table("Slayer", "Session", Lang.t("Kategorie", "Category"), "Start", "Item", "ID",
-				Lang.t("Menge", "Amount"), Lang.t("Wert", "Value"), Lang.t("Art", "Type"));
+		Table t = new Table("Slayer", "Session", Lang.t("hypixelslayer.csv_export.category"), "Start", "Item", "ID",
+				Lang.t("hypixelslayer.csv_export.amount"), Lang.t("hypixelslayer.csv_export.value"), Lang.t("hypixelslayer.csv_export.type"));
 		for (String type : types()) {
 			for (HistorySession h : SlayerProfitTracker.history(type)) {
 				for (Map.Entry<String, TrackedItem> e : h.data.items.entrySet()) {
-					String name = SkyblockItems.COIN.equals(e.getKey()) ? Lang.t("Mob Kill Coins", "Mob kill coins") : SkyblockItems.displayName(e.getKey());
+					String name = SkyblockItems.COIN.equals(e.getKey()) ? Lang.t("hypixelslayer.csv_export.mob_kill_coins") : SkyblockItems.displayName(e.getKey());
 					t.add(h.type, h.number, h.category, date(h.start), name, e.getKey(), e.getValue().totalAmount,
 							num(SlayerProfitTracker.itemValue(e.getKey(), e.getValue().totalAmount, src)), "Drop");
 				}
 				for (Map.Entry<String, Long> e : h.data.usedItems.entrySet()) {
 					String name = UsedItemTracker.ITEMS.getOrDefault(e.getKey(), SkyblockItems.displayName(e.getKey()));
 					t.add(h.type, h.number, h.category, date(h.start), name, e.getKey(), e.getValue(),
-							num(-SlayerProfitTracker.itemValue(e.getKey(), e.getValue(), src)), Lang.t("Verbraucht", "Used"));
+							num(-SlayerProfitTracker.itemValue(e.getKey(), e.getValue(), src)), Lang.t("hypixelslayer.csv_export.used"));
 				}
 			}
 		}
@@ -149,9 +148,9 @@ public final class CsvExport {
 	}
 
 	private static Table killSummary() {
-		Table t = new Table(Lang.t("Kategorie", "Category"), "Kills", Lang.t("Bestzeit (s)", "Best (s)"), Lang.t("Bestzeit am", "Best on"),
-				Lang.t("Ø gesamt (s)", "Avg all (s)"), Lang.t("Ø letzte (s)", "Avg recent (s)"), Lang.t("Median letzte (s)", "Median recent (s)"),
-				Lang.t("Anzahl letzte", "Recent count"));
+		Table t = new Table(Lang.t("hypixelslayer.csv_export.category"), "Kills", Lang.t("hypixelslayer.csv_export.best_s"), Lang.t("hypixelslayer.csv_export.best_on"),
+				Lang.t("hypixelslayer.csv_export.avg_all_s"), Lang.t("hypixelslayer.csv_export.avg_recent_s"), Lang.t("hypixelslayer.csv_export.median_recent_s"),
+				Lang.t("hypixelslayer.csv_export.recent_count"));
 		for (String type : types()) {
 			for (Map.Entry<String, KillStats.Stats> e : KillStats.forType(type)) {
 				KillStats.Stats s = e.getValue();
@@ -165,10 +164,10 @@ public final class CsvExport {
 	/** Zeitanalyse: pro analysiertem Kill die Sekunden je Phase. */
 	private static Table timeAnalysis() {
 		var phases = io.github.virtualplaygroundv1.hypixelslayer.client.slayer.TimeAnalysis.Phase.values();
-		List<String> header = new ArrayList<>(List.of(Lang.t("Kategorie", "Category"), Lang.t("Nr. (1 = ältester)", "No. (1 = oldest)"),
-				Lang.t("Killzeit (s)", "Kill time (s)")));
+		List<String> header = new ArrayList<>(List.of(Lang.t("hypixelslayer.csv_export.category"), Lang.t("hypixelslayer.csv_export.no_1_oldest"),
+				Lang.t("hypixelslayer.csv_export.kill_time_s")));
 		for (var p : phases) header.add(p.label() + " (s)");
-		header.add(Lang.t("Schaden/s", "Damage/s"));
+		header.add(Lang.t("hypixelslayer.csv_export.damage_s"));
 		Table t = new Table(header.toArray(new String[0]));
 		for (Map.Entry<String, io.github.virtualplaygroundv1.hypixelslayer.client.slayer.TimeAnalysis.Stats> e
 				: io.github.virtualplaygroundv1.hypixelslayer.client.slayer.TimeAnalysis.all().entrySet()) {
@@ -185,7 +184,7 @@ public final class CsvExport {
 	}
 
 	private static Table killSingle() {
-		Table t = new Table(Lang.t("Kategorie", "Category"), Lang.t("Nr. (1 = ältester)", "No. (1 = oldest)"), Lang.t("Killzeit (s)", "Kill time (s)"));
+		Table t = new Table(Lang.t("hypixelslayer.csv_export.category"), Lang.t("hypixelslayer.csv_export.no_1_oldest"), Lang.t("hypixelslayer.csv_export.kill_time_s"));
 		for (String type : types()) {
 			for (Map.Entry<String, KillStats.Stats> e : KillStats.forType(type)) {
 				List<Double> recent = e.getValue().recent;
@@ -196,10 +195,10 @@ public final class CsvExport {
 	}
 
 	private static Table luck() {
-		Table t = new Table("Slayer", "Item", Lang.t("Chance (%)", "Chance (%)"), Lang.t("Ab Tier", "From tier"),
-				Lang.t("Passende Bosse", "Eligible bosses"), "Drops", Lang.t("RNG Meter Drops", "RNG meter drops"),
-				Lang.t("Erwartet", "Expected"), Lang.t("Glück (%)", "Luck (%)"), Lang.t("Seit Drop (Bosse)", "Since drop (bosses)"),
-				Lang.t("Wahrscheinlichkeit so lange ohne Drop (%)", "Chance to stay dry this long (%)"));
+		Table t = new Table("Slayer", "Item", Lang.t("hypixelslayer.csv_export.chance"), Lang.t("hypixelslayer.csv_export.from_tier"),
+				Lang.t("hypixelslayer.csv_export.eligible_bosses"), "Drops", Lang.t("hypixelslayer.csv_export.rng_meter_drops"),
+				Lang.t("hypixelslayer.csv_export.expected"), Lang.t("hypixelslayer.csv_export.luck"), Lang.t("hypixelslayer.csv_export.since_drop_bosses"),
+				Lang.t("hypixelslayer.csv_export.chance_to_stay_dry_this"));
 		for (String type : types()) {
 			for (LuckStats.Result r : LuckStats.results(type)) {
 				double luck = r.luckPercent();
@@ -212,8 +211,8 @@ public final class CsvExport {
 	}
 
 	private static Table cocoons() {
-		Table t = new Table(Lang.t("Kategorie", "Category"), Lang.t("Bosse", "Bosses"), "Cocoons", Lang.t("Cocoon Rate (%)", "Cocoon rate (%)"),
-				Lang.t("Gespart: Coins", "Saved: coins"), Lang.t("Gespart: Zeit (h)", "Saved: time (h)"), Lang.t("Ø Mob Phase (s)", "Avg mob phase (s)"));
+		Table t = new Table(Lang.t("hypixelslayer.csv_export.category"), Lang.t("hypixelslayer.csv_export.bosses"), "Cocoons", Lang.t("hypixelslayer.csv_export.cocoon_rate"),
+				Lang.t("hypixelslayer.csv_export.saved_coins"), Lang.t("hypixelslayer.csv_export.saved_time_h"), Lang.t("hypixelslayer.csv_export.avg_mob_phase_s"));
 		for (String type : types()) {
 			for (Map.Entry<String, CocoonStats.Stats> e : CocoonStats.forType(type)) {
 				CocoonStats.Stats s = e.getValue();
@@ -226,8 +225,8 @@ public final class CsvExport {
 	}
 
 	private static Table levels() {
-		Table t = new Table("Slayer", "Level", Lang.t("Max Level", "Max level"), Lang.t("Gesamt XP", "Total XP"),
-				Lang.t("XP bis zum nächsten Level", "XP to next level"));
+		Table t = new Table("Slayer", "Level", Lang.t("hypixelslayer.csv_export.max_level"), Lang.t("hypixelslayer.csv_export.total_xp"),
+				Lang.t("hypixelslayer.csv_export.xp_to_next_level"));
 		for (SlayerLevels.Slayer s : SlayerLevels.SLAYERS) {
 			SlayerLevels.State st = SlayerLevels.state(s.type());
 			if (st.level < 0) continue;
@@ -238,23 +237,23 @@ public final class CsvExport {
 	}
 
 	private static Table carries() {
-		Table t = new Table(Lang.t("Kunde", "Customer"), Lang.t("Kategorie", "Category"), Lang.t("Bestellt", "Ordered"), Lang.t("Erledigt", "Done"),
-				Lang.t("Betrag", "Amount"), "Start", Lang.t("Ende", "End"), Lang.t("Ø Killzeit (s)", "Avg kill time (s)"), Lang.t("Status", "Status"));
+		Table t = new Table(Lang.t("hypixelslayer.csv_export.customer"), Lang.t("hypixelslayer.csv_export.category"), Lang.t("hypixelslayer.csv_export.ordered"), Lang.t("hypixelslayer.csv_export.done"),
+				Lang.t("hypixelslayer.csv_export.amount_2"), "Start", Lang.t("hypixelslayer.csv_export.end"), Lang.t("hypixelslayer.csv_export.avg_kill_time_s"), Lang.t("hypixelslayer.csv_export.status"));
 		for (io.github.virtualplaygroundv1.hypixelslayer.client.carry.CarryManager.Record r : io.github.virtualplaygroundv1.hypixelslayer.client.carry.CarryManager.history()) {
-			t.add(r.customer, r.category, r.amount, r.done, num(r.total), date(r.start), date(r.end), dec(r.avgKill, 2), Lang.t("abgeschlossen", "finished"));
+			t.add(r.customer, r.category, r.amount, r.done, num(r.total), date(r.start), date(r.end), dec(r.avgKill, 2), Lang.t("hypixelslayer.csv_export.finished"));
 		}
 		for (io.github.virtualplaygroundv1.hypixelslayer.client.carry.CarryManager.Customer c : io.github.virtualplaygroundv1.hypixelslayer.client.carry.CarryManager.customers()) {
 			for (io.github.virtualplaygroundv1.hypixelslayer.client.carry.CarryManager.Order o : c.orders) {
-				t.add(c.name, o.category, o.requested, o.done, num(o.total()), date(o.createdAt), "", dec(c.avgKill(), 2), Lang.t("läuft", "running"));
+				t.add(c.name, o.category, o.requested, o.done, num(o.total()), date(o.createdAt), "", dec(c.avgKill(), 2), Lang.t("hypixelslayer.csv_export.running"));
 			}
 		}
 		return t;
 	}
 
 	private static Table carryPayments() {
-		Table t = new Table(Lang.t("Datum", "Date"), Lang.t("Kunde", "Customer"), Lang.t("Betrag", "Amount"), Lang.t("Art", "Type"));
+		Table t = new Table(Lang.t("hypixelslayer.csv_export.date"), Lang.t("hypixelslayer.csv_export.customer"), Lang.t("hypixelslayer.csv_export.amount_2"), Lang.t("hypixelslayer.csv_export.type"));
 		for (io.github.virtualplaygroundv1.hypixelslayer.client.carry.CarryManager.Payment p : io.github.virtualplaygroundv1.hypixelslayer.client.carry.CarryManager.payments()) {
-			t.add(date(p.at), p.customer, num(p.amount), p.trade ? Lang.t("Handel", "Trade") : Lang.t("von Hand", "manual"));
+			t.add(date(p.at), p.customer, num(p.amount), p.trade ? Lang.t("hypixelslayer.csv_export.trade") : Lang.t("hypixelslayer.csv_export.manual"));
 		}
 		return t;
 	}

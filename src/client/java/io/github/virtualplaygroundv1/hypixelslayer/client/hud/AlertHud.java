@@ -171,11 +171,11 @@ public final class AlertHud {
 
 	/** Beispiel-Meldungen für den Overlay-Editor (ungeskaliert, Ursprung = linke obere Ecke des Kastens). */
 	public static void drawPreview(GuiGraphicsExtractor g, Font font) {
-		drawAlert(g, font, 0, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Boss gespawnt!", "Boss spawned!"),
+		drawAlert(g, font, 0, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.alert_hud.boss_spawned"),
 				"Revenant Horror V", COLOR_SPAWN, 255);
-		drawAlert(g, font, 1, "TWINCLAWS!", io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Holy Ice benutzen!", "Use Holy Ice!"),
+		drawAlert(g, font, 1, "TWINCLAWS!", io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.boss_helper.use_holy_ice"),
 				0x5EEAD4, 170);
-		drawAlert(g, font, 2, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Boss spawnt gleich!", "Boss spawning soon!"),
+		drawAlert(g, font, 2, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.alert_hud.boss_spawning_soon"),
 				"", COLOR_SPAWN_SOON, 110);
 	}
 }

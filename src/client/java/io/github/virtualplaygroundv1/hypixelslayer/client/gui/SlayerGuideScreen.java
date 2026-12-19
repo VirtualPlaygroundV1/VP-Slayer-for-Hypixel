@@ -16,8 +16,7 @@ import java.util.List;
  */
 public class SlayerGuideScreen extends GuideBase {
 	private static final int SIDEBAR = 112;
-	private static final String[] TABS_DE = {"Überblick", "Ausrüstung", "Phasen", "Tipps", "Drops"};
-	private static final String[] TABS_EN = {"Overview", "Gear", "Phases", "Tips", "Drops"};
+	private static final String[] TAB_KEYS = {"overview", "gear", "phases", "tips", "drops"};
 	private int tab = 0;
 
 	public SlayerGuideScreen(Screen parent) {
@@ -37,10 +36,10 @@ public class SlayerGuideScreen extends GuideBase {
 	void topButtons(GuiGraphicsExtractor g, int rightX, int py, int mx, int my) {
 		int x = SlayerPageScreen.drawTopButton(g, font, hotspots, "Coach", rightX, py, mx, my,
 				() -> minecraft.gui.setScreen(new GuideCoachScreen(this, type, tier)));
-		x = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampfzeitleiste", "Fight Timeline"), x - 4, py, mx, my,
+		x = SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.fight_preview.fight_timeline"), x - 4, py, mx, my,
 				() -> minecraft.gui.setScreen(new GuideTimelineScreen(this, type, tier, -1)));
 		// PROTOTYP: animierte Kampfvorschau
-		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Kampfvorschau", "Fight Preview"), x - 4, py, mx, my,
+		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.fight_preview.fight_preview"), x - 4, py, mx, my,
 				() -> minecraft.gui.setScreen(new FightPreviewScreen(this, type, tier)));
 	}
 
@@ -48,7 +47,7 @@ public class SlayerGuideScreen extends GuideBase {
 	void body(GuiGraphicsExtractor g, int px, int top, int pw, int ph, int mx, int my) {
 		Guide.Slayer s = slayer();
 		if (s == null) {
-			Ui.draw(g, font, Lang.t("Guide konnte nicht geladen werden.", "Guide could not be loaded."), Ui.REGULAR, px + 12, top + 12, Ui.TEXT_MUTED);
+			Ui.draw(g, font, Lang.t("hypixelslayer.guide.guide_could_not_be_loaded"), Ui.REGULAR, px + 12, top + 12, Ui.TEXT_MUTED);
 			return;
 		}
 		// Links: Slayer
@@ -75,7 +74,7 @@ public class SlayerGuideScreen extends GuideBase {
 			if (hover) g.requestCursor(CursorTypes.POINTING_HAND);
 			sy += 22;
 		}
-		String upd = Lang.t("Stand ", "As of ") + Guide.data().updated;
+		String upd = Lang.t("hypixelslayer.guide.as_of") + Guide.data().updated;
 		Ui.draw(g, font, upd, Ui.SMALL, px + 10, top + ph - 14, Ui.TEXT_DIM);
 
 		// Kopf: Name, Tiers, Level
@@ -85,15 +84,15 @@ public class SlayerGuideScreen extends GuideBase {
 		int tx = cx + Ui.width(font, s.type, Ui.SEMIBOLD) + 10;
 		tierPills(g, tx, y + 1, mx, my);
 		SlayerLevels.State st = SlayerLevels.state(type);
-		String lvl = st.level >= 0 ? Lang.t("Dein Level ", "Your level ") + st.level : Lang.t("Level unbekannt", "Level unknown");
+		String lvl = st.level >= 0 ? Lang.t("hypixelslayer.guide.your_level") + st.level : Lang.t("hypixelslayer.guide.level_unknown");
 		int lw = Ui.width(font, lvl, Ui.SMALL) + 12;
 		Ui.pill(g, font, lvl, cx + cw - lw, y + 2, st.level >= 0 ? 0x1A4ADE80 : 0x1A9AA4B2, st.level >= 0 ? 0x904ADE80 : 0x609AA4B2,
 				st.level >= 0 ? GREEN : Ui.TEXT_MUTED);
 		y += 22;
 		// Reiter
 		int rx = cx;
-		for (int i = 0; i < TABS_DE.length; i++) {
-			String l = Lang.t(TABS_DE[i], TABS_EN[i]);
+		for (int i = 0; i < TAB_KEYS.length; i++) {
+			String l = Lang.t("hypixelslayer.guide.tab." + TAB_KEYS[i]);
 			int bw = Ui.width(font, l, Ui.SMALL);
 			boolean sel = i == tab, hover = Ui.inside(mx, my, rx - 2, y - 2, bw + 4, 14);
 			Ui.draw(g, font, l, Ui.SMALL, rx, y, sel ? Ui.TEXT : hover ? Ui.TEXT : Ui.TEXT_MUTED);
@@ -156,11 +155,11 @@ public class SlayerGuideScreen extends GuideBase {
 		Ui.box(g, x, y, w, h, 4, 0xFF0F1319, Ui.TILE_BORDER);
 		g.fill(x + 1, y + 3, x + 3, y + h - 3, accent);
 		int cy = y + 8;
-		Ui.draw(g, font, Lang.t("VIDEO GUIDE · QUELLE", "VIDEO GUIDE · SOURCE"), Ui.SMALL, x + 10, cy, Ui.CYAN);
+		Ui.draw(g, font, Lang.t("hypixelslayer.guide.video_guide_source"), Ui.SMALL, x + 10, cy, Ui.CYAN);
 		cy += 10;
 		Ui.drawClipped(g, font, src.title, Ui.SEMIBOLD, x + 10, cy, Ui.TEXT, w - 18);
 		cy += 12;
-		String by = Lang.t("von ", "by ") + src.author + (src.date == null ? "" : " · " + src.date);
+		String by = Lang.t("hypixelslayer.guide.by") + src.author + (src.date == null ? "" : " · " + src.date);
 		Ui.draw(g, font, by, Ui.SMALL, x + 10, cy, Ui.TEXT_MUTED);
 		cy += 10;
 		for (String l : note) {
@@ -169,9 +168,9 @@ public class SlayerGuideScreen extends GuideBase {
 		}
 		cy += 4;
 		int bx = x + 10;
-		bx += videoButton(g, Lang.t("Ganzes Video ansehen", "Watch full video"), src.url, bx, cy, accent) + 6;
+		bx += videoButton(g, Lang.t("hypixelslayer.guide.watch_full_video"), src.url, bx, cy, accent) + 6;
 		Guide.Chapter c = src.chapter(t.tier);
-		if (c != null) videoButton(g, "T" + t.tier + Lang.t(" im Video · ", " in the video · ") + c.time(), src.link(c), bx, cy, accent);
+		if (c != null) videoButton(g, "T" + t.tier + Lang.t("hypixelslayer.guide.in_the_video") + c.time(), src.link(c), bx, cy, accent);
 		return y + h + 8;
 	}
 
@@ -180,10 +179,10 @@ public class SlayerGuideScreen extends GuideBase {
 		y = para(g, s.about, Ui.SMALL, x, y, w, Ui.TEXT_MUTED) + 6;
 		// Werte
 		String[][] kv = {
-				{Lang.t("Leben", "Health"), t.hp},
-				{Lang.t("Spawnkosten", "Spawn cost"), t.cost},
+				{Lang.t("hypixelslayer.guide.health"), t.hp},
+				{Lang.t("hypixelslayer.guide.spawn_cost"), t.cost},
 				{"Slayer XP", t.xp},
-				{Lang.t("Freischaltung", "Unlock"), t.unlock}};
+				{Lang.t("hypixelslayer.guide.unlock"), t.unlock}};
 		int colW = (w - 12) / 4;
 		for (int i = 0; i < kv.length; i++) {
 			int bx = x + i * (colW + 4);
@@ -193,7 +192,7 @@ public class SlayerGuideScreen extends GuideBase {
 			if (kv[i][1] != null && Ui.width(font, kv[i][1], Ui.SMALL) > colW - 10 && Ui.inside(lastMx, lastMy, bx, y, colW, 26)) hoverText = kv[i][1];
 		}
 		y += 34;
-		y = heading(g, Lang.t("Kampfablauf", "How the fight goes"), x, y);
+		y = heading(g, Lang.t("hypixelslayer.guide.how_the_fight_goes"), x, y);
 		int n = 1;
 		for (String step : t.steps) {
 			Ui.fillRounded(g, x, y - 1, 11, 11, 5, 0xFF1F2733);
@@ -201,15 +200,15 @@ public class SlayerGuideScreen extends GuideBase {
 			y = para(g, step, Ui.SMALL, x + 16, y, w - 16, Ui.TEXT) + 3;
 		}
 		y += 4;
-		y = heading(g, Lang.t("Fähigkeiten bis T", "Abilities up to T") + t.tier, x, y);
+		y = heading(g, Lang.t("hypixelslayer.guide.abilities_up_to_t") + t.tier, x, y);
 		for (Guide.Ability a : s.abilities) {
 			if (a.from > t.tier) continue;
 			Ui.draw(g, font, a.name, Ui.SEMIBOLD, x, y, s.argb());
-			Ui.draw(g, font, Lang.t("ab T", "from T") + a.from, Ui.SMALL, x + Ui.width(font, a.name, Ui.SEMIBOLD) + 6, y + 1, Ui.TEXT_DIM);
+			Ui.draw(g, font, Lang.t("hypixelslayer.guide.from_t") + a.from, Ui.SMALL, x + Ui.width(font, a.name, Ui.SEMIBOLD) + 6, y + 1, Ui.TEXT_DIM);
 			y += 12;
 			y = para(g, a.what, Ui.SMALL, x + 8, y, w - 8, Ui.TEXT_MUTED);
-			y = labeled(g, Lang.t("Tun:", "Do:"), a.counter, x + 8, y + 1, w - 8, GREEN, Ui.TEXT);
-			y = labeled(g, Lang.t("Mod hilft:", "Mod helps:"), a.mod, x + 8, y, w - 8, Ui.CYAN, Ui.TEXT);
+			y = labeled(g, Lang.t("hypixelslayer.guide.do"), a.counter, x + 8, y + 1, w - 8, GREEN, Ui.TEXT);
+			y = labeled(g, Lang.t("hypixelslayer.fight_preview.mod_helps"), a.mod, x + 8, y, w - 8, Ui.CYAN, Ui.TEXT);
 			y += 5;
 		}
 		return y;
@@ -218,18 +217,18 @@ public class SlayerGuideScreen extends GuideBase {
 	private int gear(GuiGraphicsExtractor g, Guide.Slayer s, Guide.Tier t, int x, int y, int w) {
 		if (s.source != null && s.source.url != null) {
 			int accent = s.argb();
-			String lbl = Lang.t("Empfehlungen aus dem Video von ", "Recommendations from the video by ") + s.source.author;
+			String lbl = Lang.t("hypixelslayer.guide.recommendations_from_the_video_by") + s.source.author;
 			Ui.draw(g, font, lbl, Ui.SMALL, x, y + 4, Ui.TEXT_MUTED);
 			Guide.Chapter c = s.source.chapter(t.tier);
 			int bx = x + Ui.width(font, lbl, Ui.SMALL) + 8;
-			videoButton(g, c != null ? "T" + t.tier + Lang.t(" im Video · ", " in the video · ") + c.time() : Lang.t("Video ansehen", "Watch video"),
+			videoButton(g, c != null ? "T" + t.tier + Lang.t("hypixelslayer.guide.in_the_video") + c.time() : Lang.t("hypixelslayer.guide.watch_video"),
 					c != null ? s.source.link(c) : s.source.url, bx, y, accent);
 			y += 22;
 		}
 		Guide.Gear gr = t.gear;
 		Object[][] groups = {
-				{Lang.t("Waffen", "Weapons"), gr.weapons}, {Lang.t("Rüstung", "Armor"), gr.armor},
-				{Lang.t("Extra Items", "Extra items"), gr.extra}, {Lang.t("Ausrüstung", "Equipment"), gr.equipment},
+				{Lang.t("hypixelslayer.guide_coach.weapons"), gr.weapons}, {Lang.t("hypixelslayer.gear_pick.armor"), gr.armor},
+				{Lang.t("hypixelslayer.guide_coach.extra_items"), gr.extra}, {Lang.t("hypixelslayer.guide_coach.equipment"), gr.equipment},
 				{"Pets", gr.pets}, {"Buffs", gr.buffs}};
 		int colW = (w - 10) / 2;
 		int leftY = y, rightY = y;
@@ -240,15 +239,14 @@ public class SlayerGuideScreen extends GuideBase {
 			int gx = left ? x : x + colW + 10;
 			int gy = left ? leftY : rightY;
 			gy = heading(g, (String) groups[i][0], gx, gy);
-			if (items == null || items.isEmpty()) gy = para(g, Lang.t("nichts Besonderes", "nothing special"), Ui.SMALL, gx, gy, colW, Ui.TEXT_DIM);
+			if (items == null || items.isEmpty()) gy = para(g, Lang.t("hypixelslayer.guide.nothing_special"), Ui.SMALL, gx, gy, colW, Ui.TEXT_DIM);
 			else for (String it : items) gy = bullet(g, it, gx, gy, colW, Ui.TEXT) + 1;
 			gy += 8;
 			if (left) leftY = gy;
 			else rightY = gy;
 		}
 		y = Math.max(leftY, rightY);
-		y = para(g, Lang.t("Gelb = noch offen, wird von Spielern ergänzt. Den Stand für dich hakst du im Coach ab.",
-				"Yellow = still open, to be filled in by players. Tick off your own progress in the coach."), Ui.SMALL, x, y, w, Ui.TEXT_DIM);
+		y = para(g, Lang.t("hypixelslayer.guide.yellow_still_open_to_be"), Ui.SMALL, x, y, w, Ui.TEXT_DIM);
 		return y;
 	}
 
@@ -256,7 +254,7 @@ public class SlayerGuideScreen extends GuideBase {
 		phaseBar(g, t.phases, x, y, w, 20, -1, mx, my,
 				i -> minecraft.gui.setScreen(new GuideTimelineScreen(this, type, tier, i)));
 		y += 26;
-		y = para(g, Lang.t("Klick auf eine Phase öffnet sie in der Kampfzeitleiste.", "Click a phase to open it in the fight timeline."),
+		y = para(g, Lang.t("hypixelslayer.guide.click_a_phase_to_open"),
 				Ui.SMALL, x, y, w, Ui.TEXT_DIM) + 6;
 		for (Guide.Phase p : t.phases) {
 			int c = kindColor(p.kind);
@@ -264,23 +262,23 @@ public class SlayerGuideScreen extends GuideBase {
 			Ui.draw(g, font, p.name, Ui.SEMIBOLD, x + 10, y, Ui.TEXT);
 			Ui.draw(g, font, kindLabel(p.kind), Ui.SMALL, x + 14 + Ui.width(font, p.name, Ui.SEMIBOLD), y + 1, c);
 			y += 12;
-			y = labeled(g, Lang.t("Was passiert:", "What happens:"), p.what, x + 10, y, w - 10, Ui.TEXT_MUTED, Ui.TEXT);
-			y = labeled(g, Lang.t("Was tun:", "What to do:"), p.todo, x + 10, y, w - 10, GREEN, Ui.TEXT);
-			y = labeled(g, Lang.t("Fehler:", "Mistake:"), p.mistake, x + 10, y, w - 10, RED, Ui.TEXT);
-			y = labeled(g, Lang.t("Mod hilft:", "Mod helps:"), p.mod, x + 10, y, w - 10, Ui.CYAN, Ui.TEXT);
+			y = labeled(g, Lang.t("hypixelslayer.guide_timeline.what_happens"), p.what, x + 10, y, w - 10, Ui.TEXT_MUTED, Ui.TEXT);
+			y = labeled(g, Lang.t("hypixelslayer.fight_preview.what_to_do"), p.todo, x + 10, y, w - 10, GREEN, Ui.TEXT);
+			y = labeled(g, Lang.t("hypixelslayer.guide.mistake"), p.mistake, x + 10, y, w - 10, RED, Ui.TEXT);
+			y = labeled(g, Lang.t("hypixelslayer.fight_preview.mod_helps"), p.mod, x + 10, y, w - 10, Ui.CYAN, Ui.TEXT);
 			y += 5;
 		}
 		return y;
 	}
 
 	private int tips(GuiGraphicsExtractor g, Guide.Slayer s, int x, int y, int w) {
-		y = heading(g, Lang.t("Allgemeine Tipps", "General tips"), x, y);
+		y = heading(g, Lang.t("hypixelslayer.guide.general_tips"), x, y);
 		for (String tip : s.general) y = bullet(g, tip, x, y, w, Ui.TEXT) + 2;
 		y += 6;
 		if (s.source != null && s.source.url != null && !s.source.chapters.isEmpty()) {
 			boolean several = s.source.chapters.stream().anyMatch(c -> c.by != null);
-			y = heading(g, several ? Lang.t("Kapitel in den Videos", "Chapters in the videos")
-					: Lang.t("Kapitel im Video von ", "Chapters in the video by ") + s.source.author, x, y);
+			y = heading(g, several ? Lang.t("hypixelslayer.guide.chapters_in_the_videos")
+					: Lang.t("hypixelslayer.guide.chapters_in_the_video_by") + s.source.author, x, y);
 			int colW = (w - 6) / 2;
 			java.util.List<String> labels = new java.util.ArrayList<>();
 			int widest = 0;
@@ -301,11 +299,10 @@ public class SlayerGuideScreen extends GuideBase {
 	}
 
 	private int drops(GuiGraphicsExtractor g, Guide.Tier t, int x, int y, int w) {
-		y = heading(g, Lang.t("Besondere Drops in T", "Notable drops in T") + t.tier, x, y);
+		y = heading(g, Lang.t("hypixelslayer.guide.notable_drops_in_t") + t.tier, x, y);
 		for (String d : t.drops) y = bullet(g, d, x, y, w, Ui.TEXT) + 1;
 		y += 6;
-		return para(g, Lang.t("Genaue Chancen und deinen Fortschritt zeigen der Profit Tracker und das Glücksmeter.",
-				"Exact chances and your progress are in the profit tracker and the luck meter."), Ui.SMALL, x, y, w, Ui.TEXT_DIM);
+		return para(g, Lang.t("hypixelslayer.guide.exact_chances_and_your_progress"), Ui.SMALL, x, y, w, Ui.TEXT_DIM);
 	}
 
 	private int lastMx, lastMy;

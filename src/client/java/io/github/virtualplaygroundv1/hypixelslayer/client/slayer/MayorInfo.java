@@ -64,10 +64,10 @@ public final class MayorInfo {
 	public static String hudText() {
 		if (holder == null) return null;
 		List<String> parts = new ArrayList<>();
-		parts.add(holder + (minister ? Lang.t(" (Minister)", " (minister)") : ""));
-		if (xpBuff) parts.add(Lang.t("+25 % XP", "+25 % XP"));
-		if (slashed) parts.add(Lang.t("Quests ½ Preis", "quests ½ price"));
-		if (pathfinder) parts.add(Lang.t("mehr seltene Drops", "more rare drops"));
+		parts.add(holder + (minister ? Lang.t("hypixelslayer.mayor_info.minister") : ""));
+		if (xpBuff) parts.add(Lang.t("hypixelslayer.mayor_info.25_xp"));
+		if (slashed) parts.add(Lang.t("hypixelslayer.mayor_info.quests_price"));
+		if (pathfinder) parts.add(Lang.t("hypixelslayer.mayor_info.more_rare_drops"));
 		return String.join(" · ", parts);
 	}
 
@@ -148,14 +148,14 @@ public final class MayorInfo {
 		pendingAlert = null;
 		if (!SlayerConfig.get(SlayerOptions.MAYOR_ALERT)) return;
 		if (alert.isEmpty()) {
-			AlertHud.show(Lang.t("Aatrox Perks vorbei", "Aatrox perks ended"), Lang.t("Keine Slayer Boni mehr", "No more slayer boosts"),
+			AlertHud.show(Lang.t("hypixelslayer.mayor_info.aatrox_perks_ended"), Lang.t("hypixelslayer.mayor_info.no_more_slayer_boosts"),
 					SlayerOptions.alertColor(SlayerOptions.MAYOR_COLOR, AlertHud.COLOR_SPAWN_SOON));
-			SlayerTracker.chat(Component.literal(Lang.t("Die Slayer Perks von Aatrox sind vorbei.", "Aatrox's slayer perks have ended."))
+			SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.mayor_info.aatrox_s_slayer_perks_have"))
 					.withStyle(ChatFormatting.GOLD));
 		} else {
 			String text = hudText();
-			AlertHud.show(Lang.t("Aatrox ist im Amt!", "Aatrox is in office!"), text != null ? text : "", SlayerOptions.alertColor(SlayerOptions.MAYOR_COLOR, AlertHud.COLOR_KILL));
-			SlayerTracker.chat(Component.literal(Lang.t("Aatrox ist im Amt: ", "Aatrox is in office: ") + (text != null ? text : ""))
+			AlertHud.show(Lang.t("hypixelslayer.mayor_info.aatrox_is_in_office"), text != null ? text : "", SlayerOptions.alertColor(SlayerOptions.MAYOR_COLOR, AlertHud.COLOR_KILL));
+			SlayerTracker.chat(Component.literal(Lang.t("hypixelslayer.mayor_info.aatrox_is_in_office_2") + (text != null ? text : ""))
 					.withStyle(ChatFormatting.GREEN));
 		}
 	}

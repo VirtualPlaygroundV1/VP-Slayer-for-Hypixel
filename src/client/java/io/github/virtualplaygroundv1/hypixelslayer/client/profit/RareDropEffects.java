@@ -126,7 +126,7 @@ public final class RareDropEffects {
 		double price = SkyblockItems.getPrice(id, SlayerProfitTracker.priceSource());
 		String value = price > 0 ? Format.fixedShort(price) + " Coins" : "";
 		if (SlayerConfig.active(SlayerOptions.RARE_DROP_CHAT)) {
-			SlayerTracker.chat(Component.literal(io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Seltener Drop: ", "Rare drop: "))
+			SlayerTracker.chat(Component.literal(io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.rare_drop_effects.rare_drop"))
 					.withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
 					.append(Component.literal(name).withStyle(s -> s.withBold(false).withColor(ChatFormatting.WHITE)))
 					.append(Component.literal(value.isEmpty() ? "" : " (" + Format.fixedShort(price) + ")")

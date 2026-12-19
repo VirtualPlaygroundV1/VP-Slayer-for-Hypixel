@@ -44,8 +44,8 @@ public class GearListScreen extends Screen {
 		boolean backHover = Ui.inside(mx, my, px + 6, py + 5, 16, 16);
 		Ui.draw(g, font, "<", Ui.SEMIBOLD, px + 11, py + 9, backHover ? Ui.TEXT : Ui.TEXT_MUTED);
 		hotspots.add(new Ui.Hotspot(px + 6, py + 5, 16, 16, this::onClose));
-		Ui.draw(g, font, Lang.t("Gear Liste bearbeiten", "Edit Gear List"), Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
-		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("Rasteransicht", "Grid View"), px + pw - 28, py, mx, my,
+		Ui.draw(g, font, Lang.t("hypixelslayer.gear_list.edit_gear_list"), Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
+		SlayerPageScreen.drawTopButton(g, font, hotspots, Lang.t("hypixelslayer.gear_list.grid_view"), px + pw - 28, py, mx, my,
 				() -> minecraft.gui.setScreen(new GearGridScreen(parent, type)));
 		boolean closeHover = Ui.inside(mx, my, px + pw - 20, py + 5, 14, 16);
 		Ui.draw(g, font, "x", Ui.SEMIBOLD, px + pw - 16, py + 9, closeHover ? Ui.TEXT : Ui.TEXT_MUTED);
@@ -64,7 +64,7 @@ public class GearListScreen extends Screen {
 			g.item(new ItemStack(e.icon()), px + 9, sy + 3);
 			Ui.draw(g, font, e.shortName(), Ui.REGULAR, px + 29, sy + 4, sel || hover ? Ui.TEXT : Ui.TEXT_MUTED);
 			int n = GearList.list(e.type()).size();
-			Ui.draw(g, font, n == 0 ? Lang.t("keine Liste", "no list") : n + " Items", Ui.SMALL, px + 29, sy + 13, Ui.TEXT_DIM);
+			Ui.draw(g, font, n == 0 ? Lang.t("hypixelslayer.gear_list.no_list") : n + " Items", Ui.SMALL, px + 29, sy + 13, Ui.TEXT_DIM);
 			Ui.fillRounded(g, px + SIDEBAR - 16, sy + 8, 6, 6, 3, GearUi.dotColor(e.type()));
 			String t = e.type();
 			hotspots.add(new Ui.Hotspot(px + 5, sy, SIDEBAR - 10, 22, () -> {
@@ -85,15 +85,14 @@ public class GearListScreen extends Screen {
 		Ui.draw(g, font, type, Ui.HEADING, cx, y + 3, SlayerHud.bossColor(type));
 		if (!list.isEmpty()) {
 			boolean all = GearList.Check.missing(type, true).isEmpty();
-			String pill = present + " / " + list.size() + Lang.t(" dabei", " there");
+			String pill = present + " / " + list.size() + Lang.t("hypixelslayer.gear_list.there");
 			int c = all ? GearUi.GREEN : GearUi.RED;
 			Ui.pill(g, font, pill, cx + cw - Ui.width(font, pill, Ui.SMALL) - 12, y + 4, (c & 0xFFFFFF) | 0x1A000000, (c & 0xFFFFFF) | 0x90000000, c);
 		}
 		y += 26;
 		ItemStack hoverStack = null;
 		if (list.isEmpty()) {
-			Ui.drawClipped(g, font, Lang.t("Noch keine Liste. Füge Items aus deinem Inventar hinzu oder übernimm dein aktuelles Inventar.",
-					"No list yet. Add items from your inventory or take over your current inventory."), Ui.REGULAR, cx, y, Ui.TEXT_MUTED, cw);
+			Ui.drawClipped(g, font, Lang.t("hypixelslayer.gear_list.no_list_yet_add_items"), Ui.REGULAR, cx, y, Ui.TEXT_MUTED, cw);
 			y += 14;
 		}
 		for (GearList.Kind kind : GearList.Kind.values()) {
@@ -118,19 +117,19 @@ public class GearListScreen extends Screen {
 				Ui.draw(g, font, "✕", Ui.SMALL, rx, y + 5, delHover ? GearUi.RED : Ui.TEXT_DIM);
 				hotspots.add(new Ui.Hotspot(rx - 2, y + 2, 12, 14, () -> GearList.remove(type, e)));
 				if (delHover) g.requestCursor(CursorTypes.POINTING_HAND);
-				String st = ok ? Lang.t("✔ Dabei", "✔ Have") : Lang.t("✘ Fehlt", "✘ Missing");
+				String st = ok ? Lang.t("hypixelslayer.gear_list.have") : Lang.t("hypixelslayer.gear_list.missing_2");
 				int sw = Ui.width(font, st, Ui.SMALL) + 10;
 				rx -= 8 + sw;
 				GearUi.statusPill(g, font, ok, rx, y + 3);
 				rx -= 6 + 46;
 				GearUi.amountStepper(g, font, hotspots, e, rx, y + 3, mx, my);
-				String a = Lang.t("Pflicht", "Required"), b = Lang.t("Optional", "Optional");
+				String a = Lang.t("hypixelslayer.gear_list.required"), b = Lang.t("hypixelslayer.gear_list.optional");
 				int tw = Ui.width(font, a, Ui.SMALL) + Ui.width(font, b, Ui.SMALL) + 20;
 				rx -= 6 + tw;
 				GearUi.requiredToggle(g, font, hotspots, e, rx, y + 3, mx, my);
 				int count = GearList.Check.count(e.id);
 				Ui.drawClipped(g, font, e.name, Ui.REGULAR, cx + 24, y + 1, ok ? Ui.TEXT : Ui.TEXT_MUTED, rx - cx - 30);
-				String info = count == 0 ? Lang.t("nicht dabei", "not with you") : Lang.t("dabei: ", "with you: ") + count + (e.amount > 1 ? " / " + e.amount : "");
+				String info = count == 0 ? Lang.t("hypixelslayer.gear_list.not_with_you") : Lang.t("hypixelslayer.gear_list.with_you") + count + (e.amount > 1 ? " / " + e.amount : "");
 				Ui.drawClipped(g, font, info, Ui.SMALL, cx + 24, y + 11, ok ? Ui.TEXT_DIM : GearUi.RED, rx - cx - 30);
 				// Zeile außerhalb des sichtbaren Bereichs: nicht anklickbar
 				if (y + rowH < top || y > bottom) hotspots.subList(hotspotsBefore, hotspots.size()).clear();
@@ -162,15 +161,15 @@ public class GearListScreen extends Screen {
 					hotspots.add(new Ui.Hotspot(rx - 2, y + 2, 12, 14, () -> GearList.setPet(type, boss, null)));
 					if (delHover) g.requestCursor(CursorTypes.POINTING_HAND);
 				}
-				String choose = Lang.t("Pet wählen", "Choose pet");
+				String choose = Lang.t("hypixelslayer.gear_list.choose_pet");
 				int bw = Ui.width(font, choose, Ui.SMALL) + 14;
 				rx -= 8 + bw;
 				GearUi.button(g, font, hotspots, choose, rx, y + 2, false, mx, my,
 						() -> minecraft.gui.setScreen(new GearPetPickScreen(this, type, boss)));
-				String title = GearPetPickScreen.slotName(boss) + ": " + (name != null ? name : Lang.t("nicht gewählt", "not chosen"));
+				String title = GearPetPickScreen.slotName(boss) + ": " + (name != null ? name : Lang.t("hypixelslayer.gear_list.not_chosen"));
 				Ui.drawClipped(g, font, title, Ui.REGULAR, cx + 24, y + 1, name != null ? Ui.TEXT : Ui.TEXT_MUTED, rx - cx - 30);
 				boolean out = name != null && io.github.virtualplaygroundv1.hypixelslayer.client.gear.PetTracker.same(name, active);
-				String info = GearPetPickScreen.slotHint(boss) + (out ? Lang.t(" · gerade draußen", " · out right now") : "");
+				String info = GearPetPickScreen.slotHint(boss) + (out ? Lang.t("hypixelslayer.gear_list.out_right_now") : "");
 				Ui.drawClipped(g, font, info, Ui.SMALL, cx + 24, y + 11, out ? GearUi.GREEN : Ui.TEXT_DIM, rx - cx - 30);
 				if (y + rowH < top || y > bottom) hotspots.subList(hotspotsBefore, hotspots.size()).clear();
 				y += rowH + 2;
@@ -192,12 +191,12 @@ public class GearListScreen extends Screen {
 		int fy = py + ph - footH + 4;
 		g.fill(px + SIDEBAR + 1, fy - 5, px + pw - 1, fy - 4, Ui.PANEL_BORDER);
 		int fx = cx;
-		fx += GearUi.button(g, font, hotspots, Lang.t("+ Item aus Inventar", "+ Item from inventory"), fx, fy, true, mx, my,
+		fx += GearUi.button(g, font, hotspots, Lang.t("hypixelslayer.gear_list.item_from_inventory"), fx, fy, true, mx, my,
 				() -> minecraft.gui.setScreen(new GearPickScreen(this, type, null))) + 6;
-		GearUi.button(g, font, hotspots, Lang.t("Aktuelles Inventar übernehmen", "Take current inventory"), fx, fy, false, mx, my,
+		GearUi.button(g, font, hotspots, Lang.t("hypixelslayer.gear_grid.take_current_inventory"), fx, fy, false, mx, my,
 				() -> GearList.takeCurrentInventory(type));
 		boolean warn = SlayerConfig.get(SlayerOptions.GEAR_WARN);
-		String wl = Lang.t("Warnung", "Warning");
+		String wl = Lang.t("hypixelslayer.gear_list.warning");
 		int tx = px + pw - 12 - 22;
 		Ui.toggle(g, tx, fy + 1, warn, Ui.inside(mx, my, tx, fy, 22, 14));
 		Ui.draw(g, font, wl, Ui.SMALL, tx - 6 - Ui.width(font, wl, Ui.SMALL), fy + 4, Ui.TEXT_MUTED);

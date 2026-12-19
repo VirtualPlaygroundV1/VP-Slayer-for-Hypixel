@@ -74,9 +74,9 @@ public abstract class SlayerPageScreen extends Screen {
 		addHotspot(g, px + 6, py + 5, 16, 16, mx, my, this::onClose);
 		Ui.draw(g, font, title(), Ui.SEMIBOLD, px + 28, py + 9, Ui.CYAN);
 
-		int bx = topButton(g, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Einstellungen", "Settings"), px + pw - 28, py, mx, my,
+		int bx = topButton(g, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.gear_profile.settings"), px + pw - 28, py, mx, my,
 				() -> minecraft.gui.setScreen(new SlayerSettingsScreen(this, settingsCategory())));
-		bx = topButton(g, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("Als CSV exportieren", "Export as CSV"), bx - 5, py, mx, my,
+		bx = topButton(g, io.github.virtualplaygroundv1.hypixelslayer.client.Lang.t("hypixelslayer.carry.export_as_csv"), bx - 5, py, mx, my,
 				io.github.virtualplaygroundv1.hypixelslayer.client.export.CsvExport::exportAll);
 		int hintX = px + 28 + Ui.width(font, title(), Ui.SEMIBOLD) + 10;
 		Ui.drawClipped(g, font, hint(), Ui.SMALL, hintX, py + 10, Ui.TEXT_DIM, bx - 8 - hintX);

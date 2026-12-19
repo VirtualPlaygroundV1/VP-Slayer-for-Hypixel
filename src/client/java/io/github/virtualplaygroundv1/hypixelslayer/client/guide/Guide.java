@@ -135,22 +135,20 @@ public final class Guide {
 		}
 	}
 
-	private static Data dataDe, dataEn;
+	/** Geladene Guides pro Sprachcode. */
+	private static final Map<String, Data> loaded = new java.util.HashMap<>();
 
-	/** Guide in der Sprache der Mod (Englisch fällt auf Deutsch zurück, falls die Datei fehlt). */
+	/**
+	 * Guide in der Sprache der Mod: guide_de.json, guide_en.json oder für weitere Sprachen guide_&lt;code&gt;.json
+	 * (z. B. guide_fr_fr.json). Fehlt die Datei, gilt der englische Guide, notfalls der deutsche.
+	 */
 	public static Data data() {
-		if (io.github.virtualplaygroundv1.hypixelslayer.client.Lang.german()) {
-			if (dataDe == null) dataDe = load("guide_de.json");
-			return dataDe;
-		}
-		if (dataEn == null) {
-			dataEn = load("guide_en.json");
-			if (dataEn.slayers.isEmpty()) {
-				if (dataDe == null) dataDe = load("guide_de.json");
-				dataEn = dataDe;
-			}
-		}
-		return dataEn;
+		String code = io.github.virtualplaygroundv1.hypixelslayer.client.Lang.code();
+		String file = code.startsWith("de") ? "guide_de.json" : code.equals("en_us") ? "guide_en.json" : "guide_" + code + ".json";
+		Data d = loaded.computeIfAbsent(file, Guide::load);
+		if (d.slayers.isEmpty()) d = loaded.computeIfAbsent("guide_en.json", Guide::load);
+		if (d.slayers.isEmpty()) d = loaded.computeIfAbsent("guide_de.json", Guide::load);
+		return d;
 	}
 
 	public static Slayer slayer(String type) {
