@@ -2043,6 +2043,18 @@ public final class BossHelper {
 	private static void looks(Minecraft mc, Entity center) {
 		if (loggedLooks.size() > 2000) loggedLooks.clear();
 		for (Entity e : mc.level.getEntities((Entity) null, center.getBoundingBox().inflate(10, 6, 10))) {
+			// Rüstungsständer mit Spielerkopf (z. B. Tarantula Eier): jede Kopf Textur einmal ins Log
+			if (e instanceof ArmorStand stand) {
+				ItemStack h = stand.getItemBySlot(EquipmentSlot.HEAD);
+				net.minecraft.world.item.component.ResolvableProfile pr = h.isEmpty() ? null : h.get(net.minecraft.core.component.DataComponents.PROFILE);
+				if (pr != null) {
+					for (com.mojang.authlib.properties.Property p : pr.partialProfile().properties().get("textures")) {
+						if (loggedLooks.put(p.value().hashCode(), "") == null) debug(String.format(Locale.ROOT, "Aussehen: armor_stand Kopf %.1f m vom Boss, sichtbar=%s Textur=%s",
+								e.distanceTo(center), !e.isInvisible(), p.value()));
+					}
+				}
+				continue;
+			}
 			if (!(e instanceof LivingEntity le) || e instanceof ArmorStand || e instanceof Player) continue;
 
 			StringBuilder s = new StringBuilder("Aussehen: ").append(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath())

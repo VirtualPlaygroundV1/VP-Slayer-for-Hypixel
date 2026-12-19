@@ -129,7 +129,7 @@ final class FightScripts {
 
 	// ------------------------------------------------------------------ Tarantula Broodfather V
 
-	static final Fight TARA_T5 = new Fight("Tarantula Broodfather", 5, "Tarantula T5", "Tarantula Broodfather V", "spider", 10, 1.15f, false,
+	static final Fight TARA_T5 = new Fight("Tarantula Broodfather", 5, "Tarantula T5", "Tarantula Broodfather V", "cave_spider", 10, 1.15f, false,
 			List.of(new Mark(6.67f, GOLD), new Mark(3.33f, GOLD)),
 			List.of(
 					new Seg(Kind.SPAWN, 2.5f, 0, "damage", "Boss erscheint", "Boss spawns",
@@ -335,7 +335,37 @@ final class FightScripts {
 		return null;
 	}
 
-	/** Mob über die Registry erzeugen (gleich in 26.2 und 26.3), mit Ausrüstung für den Atoned Horror. */
+	// ------------------------------------------------------------------ Aussehen wie bei Hypixel
+	// Gemessen im Spiel am 2026-12-19 (Debug Log "Aussehen:"): Kopf Texturen, Ausrüstung, Glanz, Lederfarben und Größen.
+
+	private static final String REV_HEAD = "ewogICJ0aW1lc3RhbXAiIDogMTYwODU2NTQ2MzMyMywKICAicHJvZmlsZUlkIiA6ICJmNzg4YzU5ZGY2MzU0M2MxOGMzY2M5YjczMzM4NGZlNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJCd2VlZjY5IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzJiMGFhZDJmNGYwNmQyZTBjYTgzYzU0NjI0NjAwNjVmYzRhMGQzMDkzYWI2N2M1NjRhNWFlNWQ4OWRiZjAyYjQiCiAgICB9CiAgfQp9";
+	private static final String QUAZII_HEAD = "ewogICJ0aW1lc3RhbXAiIDogMTU4ODE3NzgxODc4MywKICAicHJvZmlsZUlkIiA6ICIzMDQzZjNkOTliMGY0MDI2OTQwNzcyZDNkZDE2MjRiYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJERU1PTjMxOCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xNmNhMTQ1YmE0MzViMzc1Zjc2M2ZmNTNiNGNlMDRiMmEwYzg3M2U4ZmY1NDdlOGIxNGIzOTJmZGU2ZmJmZDk0IgogICAgfQogIH0KfQ==";
+	private static final String TYPHOEUS_HEAD = "ewogICJ0aW1lc3RhbXAiIDogMTYzMzk2MDM1MDkxNywKICAicHJvZmlsZUlkIiA6ICIzYTNmNzhkZmExZjQ0OTllYjE5NjlmYzlkOTEwZGYwYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJOb19jcmVyYXIiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTJmMjk5NDVhYTUzY2Q5NWEwOTc4YTYyZWYxYThjMTk3ODgwMzM5NWE4YWQ1YzA5MjFkOWNiZTVlMTk2YmI4YiIKICAgIH0KICB9Cn0=";
+
+	/** Spielerkopf mit einer Textur (Minecraft lädt sie von textures.minecraft.net). */
+	static ItemStack head(String texture, String name) {
+		ItemStack s = new ItemStack(Items.PLAYER_HEAD);
+		com.mojang.authlib.properties.PropertyMap props = new com.mojang.authlib.properties.PropertyMap(
+				com.google.common.collect.ImmutableMultimap.of("textures", new com.mojang.authlib.properties.Property("textures", texture)));
+		s.set(net.minecraft.core.component.DataComponents.PROFILE, net.minecraft.world.item.component.ResolvableProfile.createResolved(
+				new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(texture.getBytes(java.nio.charset.StandardCharsets.UTF_8)), name, props)));
+		return s;
+	}
+
+	/** Item mit Verzauberungsglanz und optional Lederfarbe (rgb, -1 = keine). */
+	private static ItemStack item(net.minecraft.world.item.Item it, boolean glint, int rgb) {
+		ItemStack s = new ItemStack(it);
+		if (glint) s.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+		if (rgb >= 0) s.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(rgb));
+		return s;
+	}
+
+	private static void scale(LivingEntity l, double s) {
+		var a = l.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE);
+		if (a != null) a.setBaseValue(s);
+	}
+
+	/** Mob über die Registry erzeugen (gleich in 26.2 und 26.3), mit Aussehen und Größe wie bei Hypixel. */
 	static Entity create(String id, Level level, int entityId) {
 		if (level == null) return null;
 		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace(id));
@@ -343,15 +373,38 @@ final class FightScripts {
 		if (e == null) return null;
 		e.setId(entityId);
 		e.setNoGravity(true);
-		if ("zombie".equals(id) && e instanceof LivingEntity l) {
-			l.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
-			l.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.DIAMOND_LEGGINGS));
-			l.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.DIAMOND_BOOTS));
-			l.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_SWORD));
+		if (!(e instanceof LivingEntity l)) return e;
+		switch (id) {
+			// Atoned Horror (Rev T5): 1,25×, eigener Kopf, Diamant Brust, weißes Leder, Eisenschwert, alles glänzt
+			case "zombie" -> {
+				scale(l, 1.25);
+				l.setItemSlot(EquipmentSlot.HEAD, head(REV_HEAD, "Atoned Horror"));
+				l.setItemSlot(EquipmentSlot.CHEST, item(Items.DIAMOND_CHESTPLATE, true, -1));
+				l.setItemSlot(EquipmentSlot.LEGS, item(Items.LEATHER_LEGGINGS, true, 0xFFFFFF));
+				l.setItemSlot(EquipmentSlot.FEET, item(Items.LEATHER_BOOTS, true, 0xFFFFFF));
+				l.setItemSlot(EquipmentSlot.MAINHAND, item(Items.IRON_SWORD, true, -1));
+			}
+			// Quazii: 1,25×, eigener Kopf, Kettenhemd, Diamantstiefel, Diamantaxt (glänzt)
+			case "wither_skeleton" -> {
+				scale(l, 1.25);
+				l.setItemSlot(EquipmentSlot.HEAD, head(QUAZII_HEAD, "Quazii"));
+				l.setItemSlot(EquipmentSlot.CHEST, item(Items.CHAINMAIL_CHESTPLATE, false, -1));
+				l.setItemSlot(EquipmentSlot.FEET, item(Items.DIAMOND_BOOTS, false, -1));
+				l.setItemSlot(EquipmentSlot.MAINHAND, item(Items.DIAMOND_AXE, true, -1));
+			}
+			// Typhoeus: 1,25×, eigener Kopf, Kettenhemd, dunkelrote Lederhose, Eisenstiefel, Lohenrute (glänzt)
+			case "zombified_piglin" -> {
+				scale(l, 1.25);
+				l.setItemSlot(EquipmentSlot.HEAD, head(TYPHOEUS_HEAD, "Typhoeus"));
+				l.setItemSlot(EquipmentSlot.CHEST, item(Items.CHAINMAIL_CHESTPLATE, false, -1));
+				l.setItemSlot(EquipmentSlot.LEGS, item(Items.LEATHER_LEGGINGS, false, 0x600800));
+				l.setItemSlot(EquipmentSlot.FEET, item(Items.IRON_BOOTS, false, -1));
+				l.setItemSlot(EquipmentSlot.MAINHAND, item(Items.BLAZE_ROD, true, -1));
+			}
+			// Inferno Demonlord und Tarantula Spinnen: 1,5×
+			case "blaze", "spider", "cave_spider" -> scale(l, 1.5);
+			default -> {}
 		}
-		// Inferno Dämonen: Quazii mit Steinschwert, Typhoeus mit Goldschwert
-		if ("wither_skeleton".equals(id) && e instanceof LivingEntity l) l.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.STONE_SWORD));
-		if ("zombified_piglin".equals(id) && e instanceof LivingEntity l) l.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_SWORD));
 		return e;
 	}
 }

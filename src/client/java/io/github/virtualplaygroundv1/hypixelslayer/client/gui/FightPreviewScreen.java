@@ -149,6 +149,8 @@ public class FightPreviewScreen extends GuideBase {
 		// Inferno: aktiver Dämon (-1 = keiner), Position und Todesanimation
 		int demon = -1, demonX, demonY;
 		float demonDeath = -1f;
+		// Tarantula: Conjoined Brood (Grumm und Dinnerbone stehen auf dem Kopf)
+		boolean flipped;
 	}
 
 	private void chiefHome(int i, Fight f, int cx, int floorY, int rx, int ry, Frame fr) {
@@ -604,8 +606,10 @@ public class FightPreviewScreen extends GuideBase {
 		} else if (u < 0.38f) {
 			burst(g, fr.bossX, fr.bossY - 10, (u - 0.3f) / 0.08f * 40, HP_RED);
 			fr.bossName = "Conjoined Brood";
+			fr.flipped = true;
 		} else {
 			fr.bossName = "Conjoined Brood";
+			fr.flipped = true;
 			if (u < 0.9f) damageNumbers(g, fr.bossX, top, false);
 			fr.playerX += (int) (Math.abs(Math.sin(time * 7)) * 6);
 			caption(g, Lang.t("CONJOINED BROOD · doppelte Werte", "CONJOINED BROOD · double stats"), cx, y, HP_RED);
@@ -864,8 +868,20 @@ public class FightPreviewScreen extends GuideBase {
 	}
 
 	private void drawBoss(GuiGraphicsExtractor g, Fight f, Frame fr, int scale, float anim) {
+		// Tarantula wie bei Hypixel: Höhlenspinne unten, große Spinne reitet oben; als Conjoined Brood beide verkehrt herum
+		if (f.type().startsWith("Tarantula")) {
+			drawModel(g, "spider", GUI_ID - 50, fr.bossX, fr.bossY - (int) (scale * 0.5f), scale, 180f + 35f, -10f, anim, st -> {
+				if (st instanceof LivingEntityRenderState l) {
+					l.deathTime = fr.deathTime;
+					l.isUpsideDown = fr.flipped;
+				}
+			});
+		}
 		drawModel(g, f.entity(), GUI_ID, fr.bossX, fr.bossY, scale, 180f + 35f, -10f, anim, st -> {
-			if (st instanceof LivingEntityRenderState l) l.deathTime = fr.deathTime;
+			if (st instanceof LivingEntityRenderState l) {
+				l.deathTime = fr.deathTime;
+				l.isUpsideDown = fr.flipped;
+			}
 			if (st instanceof HumanoidRenderState hs) hs.isPassenger = fr.sits;
 			if (st instanceof EndermanRenderState es) es.isCreepy = fr.creepy;
 			if (st instanceof net.minecraft.client.renderer.entity.state.WolfRenderState w) {
