@@ -1019,11 +1019,8 @@ public final class SlayerOptions {
 	public static final Option VAMP_STONEWRATH_POPUP = popupToggle(VAMP_STONEWRATH, "vamp_stonewrath_popup");
 	public static final Option VAMP_STONEWRATH_COLOR = colorChoice(VAMP_STONEWRATH_POPUP, "vamp_stonewrath_color");
 
-	/** VORÜBERGEHEND (Test Modrinth Umbau 2026-12-19, Markierungen nur bei freier Sicht): gelber Rahmen bis zum Test. Danach entfernen. */
-	public static final java.util.Set<Option> TEST_MARKED = java.util.Set.of(
-			BH_HITBOX, BH_HIGHLIGHT, BH_MINIBOSS, BH_MARK_STYLE,
-			EMAN_BEACON, EMAN_HEADS, REV_TNT, SVEN_PUPS, SVEN_POSSESSED, SVEN_TRACER, TARA_SPIDERS, TARA_EGGS,
-			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_SPRING, VAMP_SPRING_LINE, VAMP_STONEWRATH, VAMP_STONEWRATH_LINE);
+	/** VORÜBERGEHEND (Test 2026-12-19, Eier werden nur noch einmal gezählt): gelber Rahmen bis zum Test. Danach entfernen. */
+	public static final java.util.Set<Option> TEST_MARKED = java.util.Set.of(TARA_EGGS);
 
 	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED. */
 	public static boolean testMarked(Option o) {

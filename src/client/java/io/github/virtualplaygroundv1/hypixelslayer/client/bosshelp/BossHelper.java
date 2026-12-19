@@ -1083,6 +1083,8 @@ public final class BossHelper {
 		AABB area = center.getBoundingBox().inflate(16, 8, 16);
 		int eggsBefore = b.eggs;
 		Set<Integer> ownEggs = new HashSet<>();
+		// Alle Ständer, die zu einem eigenen Ei gehören (ein Ei besteht aus 2 oder 3 Ständern nebeneinander)
+		List<Entity> eggStands = new ArrayList<>();
 		b.companions.clear();
 		for (Entity e : mc.level.getEntities(center, area)) {
 			if (e == mob) continue;
@@ -1112,15 +1114,16 @@ public final class BossHelper {
 			if (!egg) continue;
 			double d = e.distanceTo(center);
 			if (d < 2.5 || d > 10.5 || nearestBoss(mc, e, Type.TARANTULA) != b) continue;
-			// Ein Ei besteht aus zwei Rüstungsständern an derselben Stelle (gemessen T5: 4 Eier = 8 Ständer): nur einen zählen
+			// Ein Ei besteht aus 2 oder 3 Rüstungsständern dicht nebeneinander (gemessen T5: 4 Eier = 8, 9 oder 12 Ständer).
+			// Liegt ein Ständer bis 1 Block neben einem schon gefundenen, gehört er zum selben Ei und zählt nicht extra.
 			boolean sameEgg = false;
-			for (int id : ownEggs) {
-				Entity other = mc.level.getEntity(id);
-				if (other != null && horizontalDistSqr(e, other) < 0.6 * 0.6 && Math.abs(e.getY() - other.getY()) < 2) {
+			for (Entity other : eggStands) {
+				if (horizontalDistSqr(e, other) < 1.0 && Math.abs(e.getY() - other.getY()) < 2) {
 					sameEgg = true;
 					break;
 				}
 			}
+			eggStands.add(e);
 			if (!sameEgg) ownEggs.add(e.getId());
 		}
 		eggEntities.addAll(ownEggs);
@@ -1147,9 +1150,9 @@ public final class BossHelper {
 				if (e == null) continue;
 				what.append(" | ").append(e.getClass().getSimpleName()).append(" '").append(text(e)).append("'");
 				if (e instanceof LivingEntity le && !le.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) what.append(" Kopf=").append(itemId(le.getItemBySlot(EquipmentSlot.HEAD)));
-				what.append(" ").append(Math.round(e.distanceTo(center))).append("m");
+				what.append(" ").append(Math.round(e.distanceTo(center))).append("m @").append(String.format(java.util.Locale.ROOT, "%.1f/%.1f/%.1f", e.getX(), e.getY(), e.getZ()));
 			}
-			debug("Eier: " + eggs + " (Entities " + eggEntities.size() + ", Blöcke " + eggBlocks.size() + ")" + what);
+			debug("Eier: " + eggs + " (Ständer " + eggStands.size() + ", Blöcke " + eggBlocks.size() + ")" + what);
 		}
 		// Eine Eier-Welle hat 8–12 Eier: erst ab 4 melden (einzelne Köpfe in der Nähe sind keine Eier-Phase)
 		if (eggs == 0) b.eggAlerted = false;
