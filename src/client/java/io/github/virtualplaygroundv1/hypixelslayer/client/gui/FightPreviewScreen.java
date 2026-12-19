@@ -146,6 +146,9 @@ public class FightPreviewScreen extends GuideBase {
 		final int[] chiefX = new int[4], chiefY = new int[4];
 		final float[] chiefDeath = new float[4];
 		int possessed = -1, killTarget = -1, wrong = -1;
+		// Inferno: aktiver Dämon (-1 = keiner), Position und Todesanimation
+		int demon = -1, demonX, demonY;
+		float demonDeath = -1f;
 	}
 
 	private void chiefHome(int i, Fight f, int cx, int floorY, int rx, int ry, Frame fr) {
@@ -194,9 +197,9 @@ public class FightPreviewScreen extends GuideBase {
 		}
 		int cx = x + w / 2, floorY = y + h - 34;
 		int rx = w / 2 - 18, ry = Math.max(14, rx / 4);
-		boolean tara = f.type().startsWith("Tarantula");
-		int rim = end ? 0xFF2A2140 : tara ? 0xFF24301E : 0xFF2B2620;
-		int floor = end ? 0xFF161126 : tara ? 0xFF141A10 : 0xFF181512;
+		boolean tara = f.type().startsWith("Tarantula"), inferno = f.type().startsWith("Inferno");
+		int rim = end ? 0xFF2A2140 : tara ? 0xFF24301E : inferno ? 0xFF3A1A12 : 0xFF2B2620;
+		int floor = end ? 0xFF161126 : tara ? 0xFF141A10 : inferno ? 0xFF1E0E0A : 0xFF181512;
 		ellipse(g, cx, floorY, rx + 3, ry + 2, rim);
 		ellipse(g, cx, floorY, rx, ry, floor);
 		float blocks = rx / 9f; // Pixel pro Block in der Breite
@@ -218,11 +221,12 @@ public class FightPreviewScreen extends GuideBase {
 
 		if (sven) drawChiefs(g, fr, scale, anim);
 		if (!fr.bossHidden) drawBoss(g, f, fr, scale, anim);
+		if (fr.demon >= 0) drawDemon(g, fr, scale, anim);
 		drawPlayer(g, fr.playerX, (int) (fr.playerY - fr.playerLift), base, anim, fr.playerHeadYaw);
 
 		float hp = ended ? 0 : seg.hpFrom() + (seg.hpTo() - seg.hpFrom()) * u;
 		float max = seg.hpMax() > 0 ? seg.hpMax() : f.maxHp();
-		boolean prot = seg.kind() == Kind.SHIELD || seg.kind() == Kind.LASER || seg.kind() == Kind.THERMO || seg.kind() == Kind.EGGS;
+		boolean prot = seg.kind() == Kind.SHIELD || seg.kind() == Kind.LASER || seg.kind() == Kind.THERMO || seg.kind() == Kind.EGGS || seg.kind() == Kind.DEMONS;
 		hpBar(g, f, fr.bossName, x + 10, y + 8, w - 20, hp, max, prot, seg.hpMax() > 0);
 		g.disableScissor();
 	}
@@ -236,7 +240,7 @@ public class FightPreviewScreen extends GuideBase {
 					double a = i * Math.PI * 2 / 24 + time;
 					float r = (1 - u) * 60 + 6;
 					int px = fr.bossX + (int) (Math.cos(a) * r), py = fr.bossY - 40 + (int) (Math.sin(a) * r * 0.6);
-					g.fill(px, py, px + 2, py + 2, f.type().equals("Voidgloom Seraph") ? 0xFFB46CFF : 0xFF7A8A99);
+					g.fill(px, py, px + 2, py + 2, f.type().equals("Voidgloom Seraph") ? 0xFFB46CFF : f.type().startsWith("Inferno") ? BOOM : 0xFF7A8A99);
 				}
 				fr.bossHidden = u < 0.55f;
 			}
@@ -280,6 +284,10 @@ public class FightPreviewScreen extends GuideBase {
 			case RUSH -> rush(g, seg, u, fr, cx, y, top);
 			case INVIS -> invis(g, seg, u, fr, cx, y);
 			case FINAL -> finalFight(g, u, fr, cx, y, rx, top);
+			case ATTUNE -> attune(g, u, fr, cx, y, scale, top);
+			case DEMONS -> demons(g, seg, u, fr, cx, y, rx, ry, top);
+			case PILLAR -> pillar(g, u, fr, cx, floorY, y, rx, ry, top);
+			case PITS -> pits(g, u, fr, cx, y, top);
 		}
 	}
 
@@ -603,6 +611,151 @@ public class FightPreviewScreen extends GuideBase {
 				caption(g, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), cx, y + 12, GREEN);
 			}
 		}
+	}
+
+	/** Inferno: Attunement wechselt alle 8 Treffer (Ashen, Spirit, Auric, Crystal), der Spieler wechselt den Dolchmodus. */
+	private void attune(GuiGraphicsExtractor g, float u, Frame fr, int cx, int y, int scale, int top) {
+		int cycle = Math.min(3, (int) (u * 4));
+		float cu = u * 4 - cycle;
+		int col = FightScripts.ATT_COLOR[cycle];
+		int hits = Math.max(1, 8 - (int) (cu * 8));
+		damageNumbers(g, fr.bossX, top, false);
+		fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 6);
+		int pulse = (int) (Math.sin(time * 6) * 2);
+		ellipseRing(g, fr.bossX, fr.bossY - scale, 24 + pulse, 40 + pulse, (col & 0x00FFFFFF) | 0xB0000000);
+		caption(g, FightScripts.ATT[cycle] + " · " + hits + (hits == 1 ? " Hit" : " Hits"), cx, y, col);
+		if (cycle > 0 && cu < 0.15f) Ui.drawCentered(g, font, Lang.t("Modus wechseln", "switch mode"), Ui.SMALL, fr.playerX, fr.playerY - 66, col, true);
+		// Immolate: jede Sekunde True Damage
+		if (time % 1f < 0.3f) Ui.drawCentered(g, font, "Immolate", Ui.SMALL, fr.playerX + 16, fr.playerY - 52, HP_RED, true);
+	}
+
+	/** Inferno: der Boss teilt sich, erst Quazii mit drehendem Strahl, dann Typhoeus mit Feuerspur, dann kommt der Boss zurück. */
+	private void demons(GuiGraphicsExtractor g, Seg seg, float u, Frame fr, int cx, int y, int rx, int ry, int top) {
+		boolean last = seg.hits() == 1;
+		fr.bossHidden = u < 0.9f;
+		if (u < 0.12f) {
+			burst(g, fr.bossX, fr.bossY - 20, u / 0.12f * 40, BOOM);
+			caption(g, last ? Lang.t("LETZTE TEILUNG · Sorrow Chestplate, Ragnarok", "LAST SPLIT · Sorrow Chestplate, Ragnarok")
+					: Lang.t("TEILT SICH · Ragnarok benutzen", "SPLITS · use Ragnarok"), cx, y, BOOM);
+			return;
+		}
+		int d = FightScripts.demonAt(u);
+		if (d < 0) {
+			burst(g, fr.bossX, fr.bossY - 20, (u - 0.9f) / 0.1f * 30, BOOM);
+			caption(g, Lang.t("Boss kommt zurück", "Boss comes back"), cx, y, GREEN);
+			return;
+		}
+		fr.demon = d;
+		fr.demonDeath = FightScripts.demonDeath(u, d);
+		fr.demonX = fr.bossX;
+		fr.demonY = fr.bossY;
+		boolean alive = fr.demonDeath < 0;
+		if (d == 0) {
+			if (alive) {
+				double base = time * 2.4;
+				for (int b = 0; b < 2; b++) beam(g, fr.demonX, fr.demonY - 14, base + b * Math.PI, rx, ry / (float) rx, BOOM);
+				double pa = Math.atan2((fr.playerY - fr.demonY) / (ry / (double) rx), fr.playerX - fr.demonX), diff = 10;
+				for (int b = 0; b < 2; b++) {
+					double a = base + b * Math.PI;
+					diff = Math.min(diff, Math.abs(Math.atan2(Math.sin(a - pa), Math.cos(a - pa))));
+				}
+				if (diff < 0.5) fr.playerLift = (float) ((0.5 - diff) / 0.5) * 18f;
+			}
+			caption(g, Lang.t("QUAZII · Strahl ausweichen, er heilt ihn", "QUAZII · dodge the beam, it heals him"), cx, y, BOOM);
+		} else {
+			float local = (u - 0.5f) / 0.4f;
+			fr.demonX = fr.bossX - (int) (Math.sin(local * Math.PI * 2) * rx * 0.45);
+			for (int k = 1; k <= 12; k++) {
+				float lt = Math.max(0f, local - k * 0.025f);
+				int tx = fr.bossX - (int) (Math.sin(lt * Math.PI * 2) * rx * 0.45);
+				int flick = (int) (Math.sin(time * 18 + k) * 2);
+				g.fill(tx - 3, fr.demonY - 2 + flick, tx + 3, fr.demonY + 3, k % 2 == 0 ? BOOM : 0xFFFFD166);
+			}
+			caption(g, Lang.t("TYPHOEUS · nicht durch die Feuerspur", "TYPHOEUS · don't walk through the fire trail"), cx, y, BOOM);
+		}
+		if (alive) {
+			damageNumbers(g, fr.demonX, top, false);
+			fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 6);
+			int att = FightScripts.DEMON_ATT[d];
+			Ui.drawCentered(g, font, FightScripts.DEMON_NAME[d] + " · " + FightScripts.ATT[att], Ui.SMALL, fr.demonX, top - 6, FightScripts.ATT_COLOR[att], true);
+		}
+	}
+
+	/** Inferno: Feuersäule mit Countdown, der Spieler läuft hin und zerschlägt sie mit 8 Treffern. */
+	private void pillar(GuiGraphicsExtractor g, float u, Frame fr, int cx, int floorY, int y, int rx, int ry, int top) {
+		int tx = cx - rx / 3, ty = floorY + ry / 2;
+		int homeX = fr.playerX, homeY = fr.playerY;
+		if (u < 0.15f) {
+			float k = u / 0.15f;
+			int bx = (int) (fr.bossX + (tx - fr.bossX) * k), by = (int) (top + (ty - top) * k - Math.sin(k * Math.PI) * 30);
+			burst(g, bx, by, 4, BOOM);
+			damageNumbers(g, fr.bossX, top, false);
+			caption(g, Lang.t("WIRFT FEUERSÄULE", "THROWS FIRE PILLAR"), cx, y, BOOM);
+			return;
+		}
+		if (u < 0.72f) {
+			int hgt = 46, flick = (int) (Math.sin(time * 20) * 2);
+			g.fill(tx - 5, ty - hgt, tx + 5, ty, 0xC0FF8A3D);
+			g.fill(tx - 3, ty - hgt - 4 + flick, tx + 3, ty, 0xFFFFD166);
+			int secs = (int) Math.ceil(7 * (1 - (u - 0.15f) / 0.85f));
+			float k = Math.min(1f, (u - 0.15f) / 0.12f);
+			fr.playerX = (int) (homeX + (tx - 18 - homeX) * k);
+			fr.playerY = (int) (homeY + (ty + 2 - homeY) * k);
+			int hits = 8;
+			if (u > 0.27f) {
+				hits = Math.max(1, 8 - (int) ((u - 0.27f) / 0.45f * 8));
+				fr.playerX += (int) (Math.abs(Math.sin(time * 9)) * 4);
+			}
+			Ui.drawCentered(g, font, secs + " s · " + hits + (hits == 1 ? " Hit" : " Hits"), Ui.SMALL, tx, ty - hgt - 14, BOOM, true);
+			caption(g, Lang.t("FEUERSÄULE · zerschlagen", "FIRE PILLAR · break it"), cx, y, BOOM);
+		} else {
+			if (u < 0.8f) burst(g, tx, ty - 20, (u - 0.72f) / 0.08f * 26, BOOM);
+			float back = Math.min(1f, (u - 0.72f) / 0.1f);
+			fr.playerX = (int) (tx - 18 + (homeX - (tx - 18)) * back);
+			fr.playerY = (int) (ty + 2 + (homeY - (ty + 2)) * back);
+			damageNumbers(g, fr.bossX, top, false);
+			caption(g, Lang.t("SÄULE WEG · voller Schaden", "PILLAR GONE · full damage"), cx, y, GREEN);
+		}
+	}
+
+	/** Inferno ab ⅓: Feuergruben rund um den Spieler, der auf einem Cheese Spot steht, Hyperion alle 5 s. */
+	private void pits(GuiGraphicsExtractor g, float u, Frame fr, int cx, int y, int top) {
+		int sx = fr.playerX, sy = fr.playerY;
+		g.fill(sx - 10, sy - 6, sx + 10, sy + 2, 0xFF5A4636);
+		g.fill(sx - 10, sy - 6, sx + 10, sy - 5, 0xFF8A7360);
+		fr.playerLift = 6;
+		if (u >= 0.85f) {
+			fr.deathTime = Math.min(20f, (u - 0.85f) / 0.1f * 20f);
+			caption(g, Lang.t("BOSS BESIEGT", "BOSS SLAIN"), cx, y, GREEN);
+			return;
+		}
+		damageNumbers(g, fr.bossX, top, false);
+		float cycle = 2.5f;
+		for (int i = 0; i < 3; i++) {
+			float t = time + i * 0.8f;
+			int round = (int) Math.floor(t / cycle);
+			float ph = t - round * cycle;
+			double a = i * 2.1 + round * 1.3;
+			int px = sx + (int) (Math.cos(a) * 36), py = sy + 8 + (int) (Math.sin(a) * 9);
+			if (ph < 1.5f) ellipseRing(g, px, py, 12, 4, 0xC0FF4D5E);
+			else {
+				ellipse(g, px, py, 12, 4, BOOM);
+				int flick = (int) (Math.sin(time * 20 + i) * 2);
+				g.fill(px - 2, py - 10 + flick, px + 2, py, 0xFFFFD166);
+			}
+		}
+		if (time % 5f < 0.7f) {
+			ellipseRing(g, sx, sy - 30, 18, 32, 0xC0FFD166);
+			Ui.drawCentered(g, font, "Wither Impact", Ui.SMALL, sx, sy - 72, 0xFFFFD166, true);
+		}
+		caption(g, Lang.t("FEUERGRUBEN · auf dem Cheese Spot bleiben", "FIRE PITS · stay on the cheese spot"), cx, y, BOOM);
+	}
+
+	private void drawDemon(GuiGraphicsExtractor g, Frame fr, int scale, float anim) {
+		drawModel(g, FightScripts.DEMON_MOB[fr.demon], GUI_ID - 40 - fr.demon, fr.demonX, fr.demonY, Math.max(14, (int) (scale * 0.85f)),
+				180f + 35f, -10f, anim, st -> {
+					if (st instanceof LivingEntityRenderState l) l.deathTime = Math.max(0, fr.demonDeath);
+				});
 	}
 
 	private void caption(GuiGraphicsExtractor g, String s, int cx, int y, int color) {

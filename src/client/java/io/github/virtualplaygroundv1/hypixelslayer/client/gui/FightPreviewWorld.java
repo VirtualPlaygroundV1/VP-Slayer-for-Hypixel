@@ -59,7 +59,7 @@ public final class FightPreviewWorld {
 	// IDs der Darsteller: alle in diesem Bereich (negativ, vergibt der Server nie)
 	public static final int BOSS_ID = -424_243;
 	private static final int ACTOR_ID = -424_244, BEACON_ID = -424_245, HEAD_ID = -424_246, TNT_ID = -424_249,
-			EGG_ID = -424_252, BAT_ID = -424_256, BROOD_ID = -424_259, CHIEF_ID = -424_260, LAST_ID = -424_263;
+			EGG_ID = -424_252, BAT_ID = -424_256, BROOD_ID = -424_259, CHIEF_ID = -424_260, DEMON_ID = -424_264, LAST_ID = -424_265;
 
 	private static boolean running;
 	private static Fight fight;
@@ -78,6 +78,10 @@ public final class FightPreviewWorld {
 	private static final Vec3[] chiefPos = new Vec3[4];
 	private static final float[] chiefDeathW = new float[4];
 	private static int possessed = -1, killTarget = -1, wrongChief = -1;
+	// Inferno: Quazii und Typhoeus
+	private static final Entity[] demons = new Entity[2];
+	private static final Vec3[] demonPos = new Vec3[2];
+	private static final float[] demonDeathW = new float[2];
 
 	// Sollwerte aus dem letzten Frame, angewendet im Tick
 	private static Vec3 bossPos, actorPos, beaconPos, broodPos;
@@ -164,6 +168,15 @@ public final class FightPreviewWorld {
 				mc.level.addEntity(brood);
 			}
 		}
+		if (f.entity().equals("blaze")) {
+			for (int i = 0; i < 2; i++) {
+				demons[i] = FightScripts.create(FightScripts.DEMON_MOB[i], mc.level, DEMON_ID - i);
+				if (demons[i] != null) {
+					snap(demons[i], hiddenPos(), 0);
+					mc.level.addEntity(demons[i]);
+				}
+			}
+		}
 		if (f.entity().equals("wolf")) {
 			for (int i = 0; i < 4; i++) {
 				chiefs[i] = FightScripts.create("wolf", mc.level, CHIEF_ID - i);
@@ -199,6 +212,7 @@ public final class FightPreviewWorld {
 		Arrays.fill(tnts, null);
 		Arrays.fill(eggs, null);
 		Arrays.fill(chiefs, null);
+		Arrays.fill(demons, null);
 		Arrays.fill(bats, null);
 		level = null;
 		if (message && mc.player != null) {
@@ -234,6 +248,7 @@ public final class FightPreviewWorld {
 		Arrays.fill(tntPos, null);
 		Arrays.fill(eggPos, null);
 		Arrays.fill(batPos, null);
+		Arrays.fill(demonPos, null);
 	}
 
 	private static float yawTo(Vec3 from, Vec3 to) {
@@ -326,6 +341,11 @@ public final class FightPreviewWorld {
 			if (chiefs[i] == null || chiefPos[i] == null) continue;
 			move(chiefs[i], chiefPos[i], yawTo(chiefPos[i], actorPos != null ? actorPos : home()));
 		}
+		for (int i = 0; i < 2; i++) {
+			if (demons[i] == null) continue;
+			Vec3 p = demonPos[i] != null ? demonPos[i] : hiddenPos();
+			move(demons[i], p, yawTo(p, actorPos != null ? actorPos : home()));
+		}
 		if (time >= total + 2f) stop(true);
 	}
 
@@ -358,6 +378,7 @@ public final class FightPreviewWorld {
 		possessed = -1;
 		killTarget = -1;
 		wrongChief = -1;
+		Arrays.fill(demonDeathW, -1f);
 		if (sven) {
 			for (int i = 0; i < 4; i++) {
 				chiefPos[i] = chiefHome(i, time);
@@ -697,6 +718,133 @@ public final class FightPreviewWorld {
 							}
 						}
 					}
+					case ATTUNE -> {
+						swing = true;
+						damageNumbers(c, false);
+						int cycle = Math.min(3, (int) (u * 4));
+						float cu = u * 4 - cycle;
+						int col = FightScripts.ATT_COLOR[cycle];
+						int hits = Math.max(1, 8 - (int) (cu * 8));
+						Gizmos.circle(c.add(0, 0.1, 0), 1.3f + (float) Math.sin(time * 6) * 0.1f, GizmoStyle.stroke(col, 4f));
+						text(FightScripts.ATT[cycle] + " · " + hits + (hits == 1 ? " Hit" : " Hits"), c.add(0, 4.0, 0), col, 1.6f);
+						if (cycle > 0 && cu < 0.15f) text(Lang.t("Modus wechseln", "switch mode"), player.add(0, 2.6, 0), col, 1.1f);
+						if (time % 1f < 0.3f) text("Immolate", player.add(0, 2.2, 0), RED, 0.9f);
+					}
+					case DEMONS -> {
+						boolean last = seg.hits() == 1;
+						hidden = u < 0.9f;
+						int d = FightScripts.demonAt(u);
+						if (u < 0.12f) {
+							burst(c.add(0, 1, 0), u / 0.12f * 3f, BOOM);
+							text(last ? Lang.t("LETZTE TEILUNG · Sorrow Chestplate, Ragnarok", "LAST SPLIT · Sorrow Chestplate, Ragnarok")
+									: Lang.t("TEILT SICH · Ragnarok benutzen", "SPLITS · use Ragnarok"), c.add(0, 4.4, 0), BOOM, 1.4f);
+						} else if (d < 0) {
+							burst(c.add(0, 1, 0), (u - 0.9f) / 0.1f * 2.5f, BOOM);
+							text(Lang.t("Boss kommt zurück", "Boss comes back"), c.add(0, 4.4, 0), GREEN, 1.4f);
+						} else {
+							demonDeathW[d] = FightScripts.demonDeath(u, d);
+							boolean alive = demonDeathW[d] < 0;
+							Vec3 dp = c;
+							if (d == 0) {
+								if (alive) {
+									double base = time * 2.4;
+									Vec3 from = c.add(0, 1.2, 0);
+									double ga = Math.atan2(player.z - c.z, player.x - c.x), diff = 10;
+									for (int b = 0; b < 2; b++) {
+										double a = base + b * Math.PI;
+										Gizmos.line(from, from.add(Math.cos(a) * 6, 0, Math.sin(a) * 6), BOOM, 7f);
+										diff = Math.min(diff, Math.abs(Math.atan2(Math.sin(a - ga), Math.cos(a - ga))));
+									}
+									if (diff < 0.5) lift = (float) ((0.5 - diff) / 0.5) * 1.1f;
+								}
+								text(Lang.t("QUAZII · Strahl ausweichen, er heilt ihn", "QUAZII · dodge the beam, it heals him"), c.add(0, 4.4, 0), BOOM, 1.4f);
+							} else {
+								float local = (u - 0.5f) / 0.4f;
+								dp = c.add(side.scale(Math.sin(local * Math.PI * 2) * 2.6));
+								for (int k = 1; k <= 12; k++) {
+									float lt = Math.max(0f, local - k * 0.025f);
+									Vec3 tp = c.add(side.scale(Math.sin(lt * Math.PI * 2) * 2.6)).add(0, 0.1, 0);
+									Gizmos.point(tp, k % 2 == 0 ? BOOM : 0xFFFFD166, 9f);
+									Gizmos.line(tp, tp.add(0, 0.5 + Math.sin(time * 18 + k) * 0.15, 0), BOOM, 4f);
+								}
+								text(Lang.t("TYPHOEUS · nicht durch die Feuerspur", "TYPHOEUS · don't walk through the fire trail"), c.add(0, 4.4, 0), BOOM, 1.4f);
+							}
+							demonPos[d] = dp;
+							if (alive) {
+								swing = true;
+								damageNumbers(dp, false);
+								int att = FightScripts.DEMON_ATT[d];
+								text(FightScripts.DEMON_NAME[d] + " · " + FightScripts.ATT[att], dp.add(0, 3.0, 0), FightScripts.ATT_COLOR[att], 1.2f);
+							}
+						}
+					}
+					case PILLAR -> {
+						Vec3 target = c.add(toViewer.scale(2.6)).add(side.scale(-1.8));
+						Vec3 stand = target.add(toViewer.scale(0.9));
+						if (u < 0.15f) {
+							float k = u / 0.15f;
+							Vec3 from = c.add(0, 2.2, 0);
+							burst(from.add(target.subtract(from).scale(k)).add(0, Math.sin(k * Math.PI) * 2, 0), 0.3f, BOOM);
+							swing = true;
+							damageNumbers(c, false);
+							text(Lang.t("WIRFT FEUERSÄULE", "THROWS FIRE PILLAR"), c.add(0, 4.4, 0), BOOM, 1.4f);
+						} else if (u < 0.72f) {
+							Gizmos.cuboid(new AABB(target.x - 0.4, target.y, target.z - 0.4, target.x + 0.4, target.y + 3.2, target.z + 0.4),
+									GizmoStyle.strokeAndFill(BOOM, 3f, 0x55FF8A3D));
+							for (int i = 0; i < 6; i++) {
+								double a = time * 4 + i;
+								Gizmos.point(target.add(Math.cos(a) * 0.3, 0.4 + (i * 0.5 + time * 2) % 3.2, Math.sin(a) * 0.3), 0xFFFFD166, 7f);
+							}
+							int secs = (int) Math.ceil(7 * (1 - (u - 0.15f) / 0.85f));
+							float k = Math.min(1f, (u - 0.15f) / 0.12f);
+							player = player.add(stand.subtract(player).scale(k));
+							int hits = 8;
+							if (u > 0.27f) {
+								hits = Math.max(1, 8 - (int) ((u - 0.27f) / 0.45f * 8));
+								swing = true;
+							}
+							text(secs + " s · " + hits + (hits == 1 ? " Hit" : " Hits"), target.add(0, 3.7, 0), BOOM, 1.3f);
+							text(Lang.t("FEUERSÄULE · zerschlagen", "FIRE PILLAR · break it"), c.add(0, 4.4, 0), BOOM, 1.4f);
+						} else {
+							if (u < 0.8f) burst(target.add(0, 1.2, 0), (u - 0.72f) / 0.08f * 2f, BOOM);
+							float back = Math.min(1f, (u - 0.72f) / 0.1f);
+							player = stand.add(home().subtract(stand).scale(back));
+							swing = true;
+							damageNumbers(c, false);
+							text(Lang.t("SÄULE WEG · voller Schaden", "PILLAR GONE · full damage"), c.add(0, 4.4, 0), GREEN, 1.4f);
+						}
+					}
+					case PITS -> {
+						Gizmos.cuboid(new AABB(player.x - 0.5, player.y, player.z - 0.5, player.x + 0.5, player.y + 0.5, player.z + 0.5),
+								GizmoStyle.strokeAndFill(0xFF8A7360, 2f, 0x995A4636));
+						Vec3 spot = player;
+						lift = 0.5f;
+						if (u >= 0.85f) {
+							deathTime = Math.min(20f, (u - 0.85f) / 0.1f * 20f);
+							text(Lang.t("BOSS BESIEGT", "BOSS SLAIN"), c.add(0, 3.2, 0), GREEN, 1.8f);
+						} else {
+							swing = true;
+							damageNumbers(c, false);
+							float cycle = 2.5f;
+							for (int i = 0; i < 3; i++) {
+								float t = time + i * 0.8f;
+								int round = (int) Math.floor(t / cycle);
+								float ph = t - round * cycle;
+								double a = i * 2.1 + round * 1.3;
+								Vec3 pit = spot.add(Math.cos(a) * 2.4, 0.06, Math.sin(a) * 2.4);
+								if (ph < 1.5f) Gizmos.circle(pit, 0.9f, GizmoStyle.stroke(RED, 3f));
+								else {
+									for (float r = 0.2f; r <= 0.9f; r += 0.23f) Gizmos.circle(pit, r, GizmoStyle.stroke(BOOM, 4f));
+									Gizmos.line(pit, pit.add(0, 0.8 + Math.sin(time * 20 + i) * 0.2, 0), 0xFFFFD166, 5f);
+								}
+							}
+							if (time % 5f < 0.7f) {
+								Gizmos.circle(spot.add(0, 1.0, 0), 1.0f, GizmoStyle.stroke(0xFFFFD166, 4f));
+								text("Wither Impact", spot.add(0, 2.7, 0), 0xFFFFD166, 1.1f);
+							}
+							text(Lang.t("FEUERGRUBEN · auf dem Cheese Spot bleiben", "FIRE PITS · stay on the cheese spot"), c.add(0, 4.4, 0), BOOM, 1.4f);
+						}
+					}
 				}
 				// Sven: Chief Namen und Markierungen (wie die echte Bosshilfe: grüner Rahmen und KILL)
 				if (sven) {
@@ -715,10 +863,10 @@ public final class FightPreviewWorld {
 				}
 				// Lebensanzeige über dem Boss
 				float hp = seg.hpFrom() + (seg.hpTo() - seg.hpFrom()) * u;
-				boolean prot = seg.kind() == Kind.SHIELD || seg.kind() == Kind.LASER || seg.kind() == Kind.THERMO || seg.kind() == Kind.EGGS;
+				boolean prot = seg.kind() == Kind.SHIELD || seg.kind() == Kind.LASER || seg.kind() == Kind.THERMO || seg.kind() == Kind.EGGS || seg.kind() == Kind.DEMONS;
 				if (!hidden && deathTime == 0) {
 					String v = hp <= 0 ? "0" : hp >= 10 ? String.format(Locale.ROOT, "%.0fM", hp) : String.format(Locale.ROOT, "%.1fM", hp);
-					text(name + " · " + v, bossPos.add(0, fight.entity().equals("spider") || fight.entity().equals("wolf") ? 1.7 : 3.25, 0), prot ? PINK : RED, 1f);
+					text(name + " · " + v, bossPos.add(0, fight.entity().equals("spider") || fight.entity().equals("wolf") ? 1.7 : fight.entity().equals("blaze") ? 2.6 : 3.25, 0), prot ? PINK : RED, 1f);
 				}
 			}
 		}
@@ -771,6 +919,10 @@ public final class FightPreviewWorld {
 				w.isAngry = true;
 			}
 			if (st instanceof LivingEntityRenderState l) l.deathTime = Math.max(0, chiefDeathW[i]);
+			return;
+		}
+		if (id <= DEMON_ID && id > DEMON_ID - 2) {
+			if (st instanceof LivingEntityRenderState l) l.deathTime = Math.max(0, demonDeathW[DEMON_ID - id]);
 			return;
 		}
 		if (id != BOSS_ID) return;
