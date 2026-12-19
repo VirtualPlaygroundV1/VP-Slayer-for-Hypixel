@@ -131,7 +131,7 @@ areas.
 
 ## Download
 
-- **[Modrinth](https://modrinth.com/mod/hypixel-slayer)** (recommended): the Modrinth app installs updates for you.
+- **[Modrinth](https://modrinth.com/mod/vp-slayer-for-hypixel)** (recommended): the Modrinth app installs updates for you.
 - **[GitHub Releases](https://github.com/VirtualPlaygroundV1/VP-Slayer-for-Hypixel/releases)**: the same jar file to download
   yourself. Put it in your `mods` folder together with Fabric API.
 
