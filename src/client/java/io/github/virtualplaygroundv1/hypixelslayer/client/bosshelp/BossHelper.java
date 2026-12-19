@@ -330,6 +330,7 @@ public final class BossHelper {
 			if (SlayerConfig.get(SlayerOptions.DEBUG) && now - b.lastDump > 2000) {
 				b.lastDump = now;
 				dump(mc, b, center);
+				looks(mc, center);
 			}
 		}
 		if (!anyEman) {
@@ -2030,6 +2031,51 @@ public final class BossHelper {
 
 	private static void debug(String message) {
 		if (SlayerConfig.get(SlayerOptions.DEBUG)) HypixelSlayer.LOGGER.info("[Boss] {}", message);
+	}
+
+	/** Debug: Mobs, deren Aussehen schon im Log steht (Entity ID). */
+	private static final Map<Integer, String> loggedLooks = new HashMap<>();
+
+	/**
+	 * Debug: Aussehen von Boss und Begleitern einmal pro Mob ins Log ("[Boss] Aussehen: ..."), für die Kampfvorschau:
+	 * Mob Typ, Name, Reiten, alle Ausrüstungsplätze mit Item, Name, Glanz, Lederfarbe und der vollen Kopf Textur.
+	 */
+	private static void looks(Minecraft mc, Entity center) {
+		if (loggedLooks.size() > 2000) loggedLooks.clear();
+		for (Entity e : mc.level.getEntities((Entity) null, center.getBoundingBox().inflate(10, 6, 10))) {
+			if (!(e instanceof LivingEntity le) || e instanceof ArmorStand || e instanceof Player) continue;
+
+			StringBuilder s = new StringBuilder("Aussehen: ").append(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath())
+					.append(" #").append(e.getId());
+			if (e.getCustomName() != null) s.append(" Name='").append(e.getCustomName().getString()).append("'");
+			if (e.isInvisible()) s.append(" unsichtbar");
+			if (le.isBaby()) s.append(" Baby");
+			if (e.getVehicle() != null) s.append(" reitet auf #").append(e.getVehicle().getId());
+			for (Entity p : e.getPassengers()) s.append(" trägt #").append(p.getId());
+			s.append(String.format(Locale.ROOT, " Größe %.2fx%.2f", e.getBbWidth(), e.getBbHeight()));
+			for (EquipmentSlot slot : EquipmentSlot.values()) {
+				ItemStack it;
+				try {
+					it = le.getItemBySlot(slot);
+				} catch (IllegalArgumentException noSlot) {
+					continue;
+				}
+				if (it.isEmpty()) continue;
+				s.append(" | ").append(slot.getName()).append("=").append(itemId(it));
+				String name = it.getHoverName().getString();
+				if (!name.isEmpty()) s.append(" '").append(name).append("'");
+				if (it.hasFoil()) s.append(" glänzt");
+				net.minecraft.world.item.component.DyedItemColor dye = it.get(net.minecraft.core.component.DataComponents.DYED_COLOR);
+				if (dye != null) s.append(String.format(Locale.ROOT, " Farbe=#%06X", dye.rgb() & 0xFFFFFF));
+				net.minecraft.world.item.component.ResolvableProfile profile = it.get(net.minecraft.core.component.DataComponents.PROFILE);
+				if (profile != null) {
+					for (com.mojang.authlib.properties.Property p : profile.partialProfile().properties().get("textures")) s.append(" Textur=").append(p.value());
+				}
+			}
+			// Ausrüstung kommt oft erst kurz nach dem Spawn: bei jeder Änderung neu ins Log
+			if (s.toString().equals(loggedLooks.put(e.getId(), s.toString()))) continue;
+			debug(s.toString());
+		}
 	}
 
 	/** Debug: alles rund um den Boss ins Log, damit die Phasen-Signale im Spiel nachgemessen werden können. */
