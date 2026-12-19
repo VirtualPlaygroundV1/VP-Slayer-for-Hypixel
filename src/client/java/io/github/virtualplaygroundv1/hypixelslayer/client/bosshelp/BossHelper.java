@@ -1115,10 +1115,10 @@ public final class BossHelper {
 			double d = e.distanceTo(center);
 			if (d < 2.5 || d > 10.5 || nearestBoss(mc, e, Type.TARANTULA) != b) continue;
 			// Ein Ei besteht aus 2 oder 3 Rüstungsständern dicht nebeneinander (gemessen T5: 4 Eier = 8, 9 oder 12 Ständer).
-			// Liegt ein Ständer bis 1 Block neben einem schon gefundenen, gehört er zum selben Ei und zählt nicht extra.
+			// Liegt ein Ständer unter 0,9 Blöcken neben einem schon gefundenen (Eier liegen mindestens 1 Block auseinander), gehört er zum selben Ei und zählt nicht extra.
 			boolean sameEgg = false;
 			for (Entity other : eggStands) {
-				if (horizontalDistSqr(e, other) < 1.0 && Math.abs(e.getY() - other.getY()) < 2) {
+				if (horizontalDistSqr(e, other) < 0.9 * 0.9 && Math.abs(e.getY() - other.getY()) < 2) {
 					sameEgg = true;
 					break;
 				}

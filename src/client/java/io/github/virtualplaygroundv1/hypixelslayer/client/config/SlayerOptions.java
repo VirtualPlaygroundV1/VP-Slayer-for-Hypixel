@@ -1019,14 +1019,6 @@ public final class SlayerOptions {
 	public static final Option VAMP_STONEWRATH_POPUP = popupToggle(VAMP_STONEWRATH, "vamp_stonewrath_popup");
 	public static final Option VAMP_STONEWRATH_COLOR = colorChoice(VAMP_STONEWRATH_POPUP, "vamp_stonewrath_color");
 
-	/** VORÜBERGEHEND (Test 2026-12-19, Eier werden nur noch einmal gezählt): gelber Rahmen bis zum Test. Danach entfernen. */
-	public static final java.util.Set<Option> TEST_MARKED = java.util.Set.of(TARA_EGGS);
-
-	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED. */
-	public static boolean testMarked(Option o) {
-		return TEST_MARKED.contains(o);
-	}
-
 	public static final List<Option> ALL = build();
 
 	private static List<Option> build() {
