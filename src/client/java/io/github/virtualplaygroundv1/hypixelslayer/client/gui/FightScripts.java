@@ -377,7 +377,8 @@ final class FightScripts {
 	/** Mob über die Registry erzeugen (gleich in 26.2 und 26.3), mit Aussehen und Größe wie bei Hypixel. */
 	static Entity create(String id, Level level, int entityId) {
 		if (level == null) return null;
-		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace(id));
+		// "tank_zombie": Voidgloom Hit Schild Helfer (Reaper Scythe), ein normaler Zombie ohne die Rev Ausrüstung
+		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace(id.equals("tank_zombie") ? "zombie" : id));
 		Entity e = type.create(level, EntitySpawnReason.LOAD);
 		if (e == null) return null;
 		e.setId(entityId);

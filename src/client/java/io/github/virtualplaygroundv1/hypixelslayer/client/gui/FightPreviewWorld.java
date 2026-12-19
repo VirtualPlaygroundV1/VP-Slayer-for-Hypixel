@@ -60,7 +60,7 @@ public final class FightPreviewWorld {
 	// IDs der Darsteller: alle in diesem Bereich (negativ, vergibt der Server nie)
 	public static final int BOSS_ID = -424_243;
 	private static final int ACTOR_ID = -424_244, BEACON_ID = -424_245, HEAD_ID = -424_246, TNT_ID = -424_249,
-			EGG_ID = -424_252, BAT_ID = -424_256, BROOD_ID = -424_259, CHIEF_ID = -424_260, DEMON_ID = -424_264, PILLAR_ID = -424_266, TOP_ID = -424_270, LAST_ID = -424_270;
+			EGG_ID = -424_252, BAT_ID = -424_256, BROOD_ID = -424_259, CHIEF_ID = -424_260, DEMON_ID = -424_264, PILLAR_ID = -424_266, TOP_ID = -424_270, ORB_ID = -424_271, TANK_ID = -424_272, LAST_ID = -424_273;
 
 	private static boolean running;
 	private static Fight fight;
@@ -86,6 +86,12 @@ public final class FightPreviewWorld {
 	// Inferno: Feuersäule aus 4 Block Displays, Sollposition (Fuß) oder null
 	private static final Display.ItemDisplay[] pillarBlocks = new Display.ItemDisplay[4];
 	private static Vec3 pillarPos;
+	// Waffe des Spielers (aus FightWeapons), Overflux Orb und Voidgloom Tank Zombies
+	private static FightWeapons.Weapon actorWeapon, appliedWeapon;
+	private static Display.ItemDisplay orb;
+	private static Vec3 orbPos;
+	private static final Entity[] tanks = new Entity[2];
+	private static final Vec3[] tankPos = new Vec3[2];
 
 	// Sollwerte aus dem letzten Frame, angewendet im Tick
 	private static Vec3 bossPos, actorPos, beaconPos, broodPos;
@@ -138,17 +144,7 @@ public final class FightPreviewWorld {
 		}
 
 		// Spieler Darsteller mit deinem Skin, deiner Rüstung und deinem Item in der Hand
-		actor = new Actor(mc.level, new GameProfile(UUID.randomUUID(), mc.player.getName().getString()));
-		actor.setId(ACTOR_ID);
-		actor.setNoGravity(true);
-		ItemStack hand = mc.player.getMainHandItem();
-		actor.setItemSlot(EquipmentSlot.MAINHAND, hand.isEmpty() ? new ItemStack(Items.DIAMOND_SWORD) : hand.copy());
-		EquipmentSlot[] armor = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-		boolean wearsArmor = false;
-		for (EquipmentSlot slot : armor) wearsArmor |= !mc.player.getItemBySlot(slot).isEmpty();
-		ItemStack[] fallback = {new ItemStack(Items.DIAMOND_HELMET), new ItemStack(Items.DIAMOND_CHESTPLATE),
-				new ItemStack(Items.DIAMOND_LEGGINGS), new ItemStack(Items.DIAMOND_BOOTS)};
-		for (int i = 0; i < armor.length; i++) actor.setItemSlot(armor[i], wearsArmor ? mc.player.getItemBySlot(armor[i]).copy() : fallback[i]);
+		actor = newActor(mc.level, ACTOR_ID);
 		actorPos = home();
 		snap(actor, actorPos, yawTo(actorPos, center));
 		mc.level.addEntity(actor);
@@ -159,6 +155,17 @@ public final class FightPreviewWorld {
 		for (int i = 0; i < 3; i++) tnts[i] = display(mc.level, TNT_ID - i, 0.7f, Display.BillboardConstraints.FIXED);
 		for (int i = 0; i < 4; i++) eggs[i] = display(mc.level, EGG_ID - i, 1.4f, Display.BillboardConstraints.FIXED);
 		if (f.entity().equals("blaze")) for (int i = 0; i < 4; i++) pillarBlocks[i] = display(mc.level, PILLAR_ID - i, 1.0f, Display.BillboardConstraints.FIXED);
+		orb = display(mc.level, ORB_ID, 0.8f, Display.BillboardConstraints.CENTER);
+		appliedWeapon = null;
+		if (f.type().startsWith("Voidgloom")) {
+			for (int i = 0; i < 2; i++) {
+				tanks[i] = FightScripts.create("tank_zombie", mc.level, TANK_ID - i);
+				if (tanks[i] != null) {
+					snap(tanks[i], hiddenPos(), 0);
+					mc.level.addEntity(tanks[i]);
+				}
+			}
+		}
 		if (f.type().startsWith("Tarantula")) {
 			for (int i = 0; i < 3; i++) {
 				bats[i] = FightScripts.create("bat", mc.level, BAT_ID - i);
@@ -225,6 +232,8 @@ public final class FightPreviewWorld {
 		Arrays.fill(chiefs, null);
 		Arrays.fill(demons, null);
 		Arrays.fill(pillarBlocks, null);
+		Arrays.fill(tanks, null);
+		orb = null;
 		Arrays.fill(bats, null);
 		level = null;
 		if (message && mc.player != null) {
@@ -262,6 +271,8 @@ public final class FightPreviewWorld {
 		Arrays.fill(batPos, null);
 		Arrays.fill(demonPos, null);
 		pillarPos = null;
+		orbPos = null;
+		Arrays.fill(tankPos, null);
 	}
 
 	private static float yawTo(Vec3 from, Vec3 to) {
@@ -368,6 +379,18 @@ public final class FightPreviewWorld {
 			if (demons[i] == null) continue;
 			Vec3 p = demonPos[i] != null ? demonPos[i] : hiddenPos();
 			move(demons[i], p, yawTo(p, actorPos != null ? actorPos : home()));
+		}
+		// Waffe des Spielers je Phase (nur bei einem Wechsel neu setzen)
+		if (actor != null && actorWeapon != null && actorWeapon != appliedWeapon) {
+			actor.setItemSlot(EquipmentSlot.MAINHAND, FightWeapons.stack(actorWeapon));
+			appliedWeapon = actorWeapon;
+		}
+		showItem(orb, orbPos, FightWeapons.stack(FightWeapons.Weapon.ORB), ticks * 3f);
+		for (int i = 0; i < 2; i++) {
+			if (tanks[i] == null) continue;
+			Vec3 p = tankPos[i] != null ? tankPos[i] : hiddenPos();
+			move(tanks[i], p, yawTo(p, bossPos != null ? bossPos : center));
+			if (tankPos[i] != null && ticks % 6 == i * 3 && tanks[i] instanceof net.minecraft.world.entity.LivingEntity le) le.swing(InteractionHand.MAIN_HAND);
 		}
 		if (time >= total + 2f) stop(true);
 	}
@@ -861,6 +884,53 @@ public final class FightPreviewWorld {
 						}
 					}
 				}
+				// Waffe des Spielers, Overflux Orb, Heilen, Voidgloom Tank Zombies und Pfeile, Dolch mit Modus
+				actorWeapon = FightWeapons.at(fight, seg, u, time);
+				if (idx > 0) {
+					orbPos = home().add(side.scale(-1.4)).add(0, 2.3 + Math.sin(time * 2) * 0.08, 0);
+					Gizmos.circle(home().add(side.scale(-1.4)).add(0, 0.05, 0), 1.6f, GizmoStyle.stroke(0x80FFD166, 2f));
+				} else if (u > 0.5f) {
+					text(Lang.t("Overflux Power Orb setzen", "place Overflux Power Orb"), player.add(0, 2.6, 0), 0xFFFFD166, 1.0f);
+				}
+				if (FightWeapons.healing(fight, seg, u)) {
+					text(Lang.t("+❤ Florid Zombie Sword · heilen", "+❤ Florid Zombie Sword · heal"), player.add(0, 2.6, 0), GREEN, 1.1f);
+					for (int i = 0; i < 6; i++) {
+						double a = time * 3 + i;
+						Gizmos.point(player.add(Math.cos(a) * 0.6, 0.5 + (i * 0.3 + time) % 1.8, Math.sin(a) * 0.6), GREEN, 7f);
+					}
+				}
+				if (seg.kind() == Kind.SHIELD && fight.type().startsWith("Voidgloom")) {
+					float tu = FightWeapons.tankUntil();
+					if (u > tu * 0.5f) {
+						tankPos[0] = c.add(side.scale(1.3)).add(toViewer.scale(0.9));
+						tankPos[1] = c.add(side.scale(-1.3)).add(toViewer.scale(0.9));
+					}
+					if (u < tu) {
+						text(Lang.t("Reaper Scythe · Tank Zombies rufen", "Reaper Scythe · summon Tank Zombies"), player.add(0, 2.6, 0), 0xFF7CFC9A, 1.1f);
+					} else {
+						Vec3 eye = player.add(0, 1.5, 0);
+						for (int k = 0; k < 3; k++) {
+							float q = (time * 3 + k / 3f) % 1f;
+							Vec3 tgt = c.add(side.scale((k - 1) * 0.35)).add(0, 1.6, 0);
+							Vec3 tip = eye.add(tgt.subtract(eye).scale(q));
+							Gizmos.line(tip, eye.add(tgt.subtract(eye).scale(Math.max(0, q - 0.12))), 0xFFE8E8E8, 3f);
+						}
+						text("Terminator", player.add(0, 2.6, 0), 0xFFFFD166, 1.0f);
+					}
+				}
+				if (actorWeapon == FightWeapons.Weapon.PYROCHAOS || actorWeapon == FightWeapons.Weapon.DEATHRIPPER) {
+					int mode = -1;
+					int ds = seg.kind() == Kind.DEMONS ? FightScripts.demonSlot(u) : -1;
+					if (ds >= 0) mode = FightScripts.DEMON_ATT[FightScripts.demonOf(seg, ds)];
+					else {
+						int[] ba = FightScripts.bossAttunement(fight, time);
+						if (ba != null) mode = ba[0];
+					}
+					if (mode >= 0) {
+						String dn = actorWeapon == FightWeapons.Weapon.PYROCHAOS ? "Pyrochaos" : "Deathripper";
+						text(dn + " · " + FightScripts.ATT[mode], player.add(0, 3.0, 0), FightScripts.ATT_COLOR[mode], 0.9f);
+					}
+				}
 				// Inferno: Attunement läuft den ganzen Kampf über weiter (Ashen, Spirit, Auric, Crystal, dann wieder von vorn)
 				int[] att = FightScripts.bossAttunement(fight, time);
 				if (att != null && !hidden) {
@@ -1012,7 +1082,23 @@ public final class FightPreviewWorld {
 	}
 
 	/** Der Spieler Darsteller: dein Skin, nicht anklickbar, nicht schiebbar. */
-	private static final class Actor extends RemotePlayer {
+	/** Spieler Darsteller mit deinem Skin und deiner Rüstung (ohne Rüstung: Diamant); die Waffe setzt die Vorschau je Phase. */
+	static Actor newActor(ClientLevel lvl, int id) {
+		Minecraft mc = Minecraft.getInstance();
+		Actor a = new Actor(lvl, new GameProfile(UUID.randomUUID(), mc.player.getName().getString()));
+		a.setId(id);
+		a.setNoGravity(true);
+		EquipmentSlot[] armor = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+		boolean wearsArmor = false;
+		for (EquipmentSlot slot : armor) wearsArmor |= !mc.player.getItemBySlot(slot).isEmpty();
+		ItemStack[] fallback = {new ItemStack(Items.DIAMOND_HELMET), new ItemStack(Items.DIAMOND_CHESTPLATE),
+				new ItemStack(Items.DIAMOND_LEGGINGS), new ItemStack(Items.DIAMOND_BOOTS)};
+		for (int i = 0; i < armor.length; i++) a.setItemSlot(armor[i], wearsArmor ? mc.player.getItemBySlot(armor[i]).copy() : fallback[i]);
+		a.setItemSlot(EquipmentSlot.MAINHAND, FightWeapons.stack(FightWeapons.Weapon.ORB));
+		return a;
+	}
+
+	static final class Actor extends RemotePlayer {
 		Actor(ClientLevel level, GameProfile profile) {
 			super(level, profile);
 		}
