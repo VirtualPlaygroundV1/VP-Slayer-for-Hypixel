@@ -158,6 +158,17 @@ Pick whichever way you like:
   (no key is set by default, so it never clashes with other mods)
 - with Mod Menu: *Mods → VP Slayer for Hypixel → Configure*
 
+## Translating the mod
+
+All texts are in language files: [`de_de.json`](src/client/resources/assets/hypixelslayer/lang/de_de.json) and
+[`en_us.json`](src/client/resources/assets/hypixelslayer/lang/en_us.json). To add a language, copy `en_us.json`,
+name it after the Minecraft language code (for example `fr_fr.json`) and translate the values, keeping the keys and
+placeholders like `{0}` or `%.1f`. You can test it with a resource pack that contains
+`assets/hypixelslayer/lang/fr_fr.json`. With *Mod Language* set to *Automatic*, the mod then uses it whenever Minecraft
+is set to that language. Missing texts fall back to English. The slayer guide has its own files in
+`assets/hypixelslayer/guide/` (`guide_en.json`, add e.g. `guide_fr_fr.json`). Pull requests with translations are
+welcome.
+
 ## Online services
 
 To show prices and item data, the mod downloads public data from these services:
