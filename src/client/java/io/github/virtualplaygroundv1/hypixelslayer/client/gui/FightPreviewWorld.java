@@ -157,7 +157,7 @@ public final class FightPreviewWorld {
 		beacon = display(mc.level, BEACON_ID, 0.9f, Display.BillboardConstraints.FIXED);
 		for (int i = 0; i < 3; i++) heads[i] = display(mc.level, HEAD_ID - i, 1.1f, Display.BillboardConstraints.CENTER);
 		for (int i = 0; i < 3; i++) tnts[i] = display(mc.level, TNT_ID - i, 0.7f, Display.BillboardConstraints.FIXED);
-		for (int i = 0; i < 4; i++) eggs[i] = display(mc.level, EGG_ID - i, 0.9f, Display.BillboardConstraints.FIXED);
+		for (int i = 0; i < 4; i++) eggs[i] = display(mc.level, EGG_ID - i, 1.4f, Display.BillboardConstraints.FIXED);
 		if (f.entity().equals("blaze")) for (int i = 0; i < 4; i++) pillarBlocks[i] = display(mc.level, PILLAR_ID - i, 1.0f, Display.BillboardConstraints.FIXED);
 		if (f.type().startsWith("Tarantula")) {
 			for (int i = 0; i < 3; i++) {
@@ -343,7 +343,7 @@ public final class FightPreviewWorld {
 		showItem(beacon, beaconPos, new ItemStack(Items.BEACON), ticks * 4f);
 		for (int i = 0; i < 3; i++) showItem(heads[i], headPos[i], nukekubiHead(), 0f);
 		for (int i = 0; i < 3; i++) showItem(tnts[i], tntPos[i], new ItemStack(Items.TNT), ticks * 9f);
-		for (int i = 0; i < 4; i++) showItem(eggs[i], eggPos[i], new ItemStack(Items.SNIFFER_EGG), ticks * 2f);
+		for (int i = 0; i < 4; i++) showItem(eggs[i], eggPos[i], FightScripts.eggSac(), ticks * 2f);
 		for (int i = 0; i < 4; i++) showItem(pillarBlocks[i], pillarPos != null ? pillarPos.add(0, 0.5 + i, 0) : null, new ItemStack(FightScripts.PILLAR_BLOCKS[i]), 0f);
 		if (pillarPos != null) {
 			// Flammen an den Kanten der Säule, wie im Spiel
