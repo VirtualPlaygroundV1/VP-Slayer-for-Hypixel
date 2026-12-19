@@ -25,110 +25,85 @@ public final class SlayerConfig {
 	private SlayerConfig() {}
 
 	/**
-	 * Eine Einstellung. Ohne Beschriftungen wird sie als Ein/Aus-Schalter angezeigt, mit offLabel/onLabel
-	 * als Auswahl zwischen zwei Möglichkeiten (false = offLabel, true = onLabel).
+	 * Eine Einstellung. Normal ein Ein/Aus-Schalter, mit pair eine Auswahl zwischen zwei benannten Möglichkeiten
+	 * (false = .off, true = .on). Texte: Sprachdateien, Schlüssel hypixelslayer.option.<key>.…
 	 * Mit parent ist sie eine Unter-Einstellung: eingerückt und ausgegraut, solange parent aus ist.
 	 */
-	public record Option(String key, String category, String section, String name, String description, boolean defaultValue,
-						 String offLabel, String onLabel, Option parent,
-						 String nameEn, String descriptionEn, String offLabelEn, String onLabelEn,
-						 int min, int max, int defaultNumber, List<String> choices, List<String> choicesEn) {
-		public Option(String key, String category, String section, String name, String description, boolean defaultValue,
-					  String offLabel, String onLabel, Option parent) {
-			this(key, category, section, name, description, defaultValue, offLabel, onLabel, parent, null, null, null, null, 0, 0, 0, null, null);
-		}
+	public record Option(String key, String category, String section, boolean defaultValue, boolean pair, Option parent,
+						 int min, int max, int defaultNumber, int choiceCount) {
+		// Alle Texte stehen in den Sprachdateien: hypixelslayer.option.<key>.name / .desc / .off / .on / .choice.<i>
 
-		public Option(String key, String category, String section, String name, String description, boolean defaultValue) {
-			this(key, category, section, name, description, defaultValue, null, null, null);
-		}
-
-		public Option(String key, String category, String section, String name, String description, boolean defaultValue,
-					  String offLabel, String onLabel) {
-			this(key, category, section, name, description, defaultValue, offLabel, onLabel, null);
+		/** Ein/Aus-Schalter. */
+		public Option(String key, String category, String section, boolean defaultValue) {
+			this(key, category, section, defaultValue, false, null, 0, 0, 0, 0);
 		}
 
 		/** Unter-Einstellung von parent (Ein/Aus-Schalter). */
-		public Option(Option parent, String key, String name, String description, boolean defaultValue) {
-			this(key, parent.category(), parent.section(), name, description, defaultValue, null, null, parent);
+		public Option(Option parent, String key, boolean defaultValue) {
+			this(key, parent.category(), parent.section(), defaultValue, false, parent, 0, 0, 0, 0);
+		}
+
+		/** Ein/Aus-Schalter mit eigenem Abschnitt unter einer übergeordneten Einstellung. */
+		public static Option toggle(String key, String category, String section, Option parent, boolean defaultValue) {
+			return new Option(key, category, section, defaultValue, false, parent, 0, 0, 0, 0);
+		}
+
+		/** Auswahl zwischen zwei benannten Möglichkeiten (false = .off, true = .on). parent darf null sein. */
+		public static Option pair(String key, String category, String section, Option parent, boolean defaultValue) {
+			return new Option(key, category, section, defaultValue, true, parent, 0, 0, 0, 0);
 		}
 
 		/** Zahl mit − / + (z. B. AFK-Timer). */
-		public static Option number(Option parent, String key, String name, String description, int defaultNumber, int min, int max) {
-			return new Option(key, parent.category(), parent.section(), name, description, false, null, null, parent,
-					null, null, null, null, min, max, defaultNumber, null, null);
+		public static Option number(Option parent, String key, int defaultNumber, int min, int max) {
+			return new Option(key, parent.category(), parent.section(), false, false, parent, min, max, defaultNumber, 0);
 		}
 
-		/** Auswahl aus mehreren Möglichkeiten (Wert = Index in choices, gespeichert wie eine Zahl). parent darf null sein. */
-		public static Option select(String key, String category, String section, Option parent, String name, String description,
-									int defaultIndex, String... choices) {
-			return new Option(key, category, section, name, description, false, null, null, parent,
-					null, null, null, null, 0, choices.length - 1, defaultIndex, List.of(choices), null);
+		/** Auswahl aus count Möglichkeiten (Wert = Index, gespeichert wie eine Zahl). parent darf null sein. */
+		public static Option select(String key, String category, String section, Option parent, int defaultIndex, int count) {
+			return new Option(key, category, section, false, false, parent, 0, count - 1, defaultIndex, count);
 		}
 
 		/** Auswahl als Unter-Einstellung von parent. */
-		public static Option select(Option parent, String key, String name, String description, int defaultIndex, String... choices) {
-			return select(key, parent.category(), parent.section(), parent, name, description, defaultIndex, choices);
+		public static Option select(Option parent, String key, int defaultIndex, int count) {
+			return select(key, parent.category(), parent.section(), parent, defaultIndex, count);
 		}
 
-		/** Englische Namen der Auswahl-Möglichkeiten. */
-		public Option choicesEn(String... en) {
-			return new Option(key, category, section, name, description, defaultValue, offLabel, onLabel, parent,
-					nameEn, descriptionEn, offLabelEn, onLabelEn, min, max, defaultNumber, choices, List.of(en));
-		}
-
-		/** Englischer Name und Beschreibung. */
-		public Option en(String nameEn, String descriptionEn) {
-			return new Option(key, category, section, name, description, defaultValue, offLabel, onLabel, parent,
-					nameEn, descriptionEn, offLabelEn, onLabelEn, min, max, defaultNumber, choices, choicesEn);
-		}
-
-		/** Englische Texte inklusive der beiden Auswahl-Beschriftungen. */
-		public Option en(String nameEn, String descriptionEn, String offEn, String onEn) {
-			return new Option(key, category, section, name, description, defaultValue, offLabel, onLabel, parent,
-					nameEn, descriptionEn, offEn, onEn, min, max, defaultNumber, choices, choicesEn);
-		}
-
-		// Texte aus den Sprachdateien (hypixelslayer.option.<key>.name/.desc/.off/.on/.choice.<i>);
-		// die Texte hier im Code sind nur noch die Rückfallebene, falls ein Schlüssel fehlt.
-
-		private String text(String part, String de, String en) {
-			String k = "hypixelslayer.option." + key + "." + part;
-			if (Lang.has(k)) return Lang.t(k);
-			return Lang.german() || en == null ? de : en;
+		/** Schlüssel eines Textes dieser Einstellung in den Sprachdateien. */
+		public String textKey(String part) {
+			return "hypixelslayer.option." + key + "." + part;
 		}
 
 		public String displayName() {
-			return text("name", name, nameEn);
+			return Lang.t(textKey("name"));
 		}
 
 		public String displayDescription() {
-			return text("desc", description, descriptionEn);
+			return Lang.t(textKey("desc"));
 		}
 
 		public String displayOff() {
-			return text("off", offLabel, offLabelEn);
+			return Lang.t(textKey("off"));
 		}
 
 		public String displayOn() {
-			return text("on", onLabel, onLabelEn);
+			return Lang.t(textKey("on"));
 		}
 
 		public boolean isNumber() {
-			return max > min && choices == null;
+			return max > min && choiceCount == 0;
 		}
 
 		public boolean isSelect() {
-			return choices != null;
+			return choiceCount > 0;
 		}
 
-		/** Beschriftung der Möglichkeit i in der Spielsprache. */
+		/** Beschriftung der Möglichkeit i in der Sprache der Mod. */
 		public String displayChoice(int i) {
-			int c = Math.max(0, Math.min(choices.size() - 1, i));
-			return text("choice." + c, choices.get(c), choicesEn != null ? choicesEn.get(c) : null);
+			return Lang.t(textKey("choice." + Math.max(0, Math.min(choiceCount - 1, i))));
 		}
 
 		public boolean isChoice() {
-			return offLabel != null && onLabel != null;
+			return pair;
 		}
 
 		/** false, wenn die übergeordnete Einstellung ausgeschaltet ist. */

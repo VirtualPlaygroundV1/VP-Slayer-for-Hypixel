@@ -60,6 +60,12 @@ public final class Lang {
 		return s;
 	}
 
+	/** Text in einer bestimmten Sprache ("" wenn er dort fehlt), z. B. für die Suche in beiden Sprachen. */
+	public static String in(String code, String key) {
+		String s = texts(code).get(key);
+		return s != null ? s : "";
+	}
+
 	public static boolean has(String key) {
 		return texts(code()).containsKey(key) || texts(FALLBACK).containsKey(key);
 	}
