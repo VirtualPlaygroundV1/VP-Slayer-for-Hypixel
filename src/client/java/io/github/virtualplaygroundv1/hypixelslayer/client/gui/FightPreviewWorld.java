@@ -9,6 +9,7 @@ import com.mojang.authlib.properties.Property;
 import com.mojang.authlib.properties.PropertyMap;
 import com.mojang.math.Transformation;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -59,7 +60,7 @@ public final class FightPreviewWorld {
 	// IDs der Darsteller: alle in diesem Bereich (negativ, vergibt der Server nie)
 	public static final int BOSS_ID = -424_243;
 	private static final int ACTOR_ID = -424_244, BEACON_ID = -424_245, HEAD_ID = -424_246, TNT_ID = -424_249,
-			EGG_ID = -424_252, BAT_ID = -424_256, BROOD_ID = -424_259, CHIEF_ID = -424_260, DEMON_ID = -424_264, LAST_ID = -424_265;
+			EGG_ID = -424_252, BAT_ID = -424_256, BROOD_ID = -424_259, CHIEF_ID = -424_260, DEMON_ID = -424_264, PILLAR_ID = -424_266, LAST_ID = -424_269;
 
 	private static boolean running;
 	private static Fight fight;
@@ -82,6 +83,9 @@ public final class FightPreviewWorld {
 	private static final Entity[] demons = new Entity[2];
 	private static final Vec3[] demonPos = new Vec3[2];
 	private static final float[] demonDeathW = new float[2];
+	// Inferno: Feuersäule aus 4 Block Displays, Sollposition (Fuß) oder null
+	private static final Display.ItemDisplay[] pillarBlocks = new Display.ItemDisplay[4];
+	private static Vec3 pillarPos;
 
 	// Sollwerte aus dem letzten Frame, angewendet im Tick
 	private static Vec3 bossPos, actorPos, beaconPos, broodPos;
@@ -154,6 +158,7 @@ public final class FightPreviewWorld {
 		for (int i = 0; i < 3; i++) heads[i] = display(mc.level, HEAD_ID - i, 1.1f, Display.BillboardConstraints.CENTER);
 		for (int i = 0; i < 3; i++) tnts[i] = display(mc.level, TNT_ID - i, 0.7f, Display.BillboardConstraints.FIXED);
 		for (int i = 0; i < 4; i++) eggs[i] = display(mc.level, EGG_ID - i, 0.9f, Display.BillboardConstraints.FIXED);
+		if (f.entity().equals("blaze")) for (int i = 0; i < 4; i++) pillarBlocks[i] = display(mc.level, PILLAR_ID - i, 1.0f, Display.BillboardConstraints.FIXED);
 		if (f.type().startsWith("Tarantula")) {
 			for (int i = 0; i < 3; i++) {
 				bats[i] = FightScripts.create("bat", mc.level, BAT_ID - i);
@@ -213,6 +218,7 @@ public final class FightPreviewWorld {
 		Arrays.fill(eggs, null);
 		Arrays.fill(chiefs, null);
 		Arrays.fill(demons, null);
+		Arrays.fill(pillarBlocks, null);
 		Arrays.fill(bats, null);
 		level = null;
 		if (message && mc.player != null) {
@@ -249,6 +255,7 @@ public final class FightPreviewWorld {
 		Arrays.fill(eggPos, null);
 		Arrays.fill(batPos, null);
 		Arrays.fill(demonPos, null);
+		pillarPos = null;
 	}
 
 	private static float yawTo(Vec3 from, Vec3 to) {
@@ -331,6 +338,14 @@ public final class FightPreviewWorld {
 		for (int i = 0; i < 3; i++) showItem(heads[i], headPos[i], nukekubiHead(), 0f);
 		for (int i = 0; i < 3; i++) showItem(tnts[i], tntPos[i], new ItemStack(Items.TNT), ticks * 9f);
 		for (int i = 0; i < 4; i++) showItem(eggs[i], eggPos[i], new ItemStack(Items.SNIFFER_EGG), ticks * 2f);
+		for (int i = 0; i < 4; i++) showItem(pillarBlocks[i], pillarPos != null ? pillarPos.add(0, 0.5 + i, 0) : null, new ItemStack(FightScripts.PILLAR_BLOCKS[i]), 0f);
+		if (pillarPos != null) {
+			// Flammen an den Kanten der Säule, wie im Spiel
+			for (int k = 0; k < 3; k++) {
+				double fx = pillarPos.x + (mc.level.getRandom().nextBoolean() ? 0.55 : -0.55), fz = pillarPos.z + (mc.level.getRandom().nextDouble() - 0.5) * 1.1;
+				mc.level.addParticle(ParticleTypes.FLAME, fx, pillarPos.y + mc.level.getRandom().nextDouble() * 3.8, fz, 0, 0.04, 0);
+			}
+		}
 		for (int i = 0; i < 3; i++) {
 			if (bats[i] == null) continue;
 			Vec3 p = batPos[i] != null ? batPos[i] : hiddenPos();
@@ -783,12 +798,7 @@ public final class FightPreviewWorld {
 							damageNumbers(c, false);
 							text(Lang.t("WIRFT FEUERSÄULE", "THROWS FIRE PILLAR"), c.add(0, 4.4, 0), BOOM, 1.4f);
 						} else if (u < 0.72f) {
-							Gizmos.cuboid(new AABB(target.x - 0.4, target.y, target.z - 0.4, target.x + 0.4, target.y + 3.2, target.z + 0.4),
-									GizmoStyle.strokeAndFill(BOOM, 3f, 0x55FF8A3D));
-							for (int i = 0; i < 6; i++) {
-								double a = time * 4 + i;
-								Gizmos.point(target.add(Math.cos(a) * 0.3, 0.4 + (i * 0.5 + time * 2) % 3.2, Math.sin(a) * 0.3), 0xFFFFD166, 7f);
-							}
+							pillarPos = target;
 							int secs = (int) Math.ceil(7 * (1 - (u - 0.15f) / 0.85f));
 							float k = Math.min(1f, (u - 0.15f) / 0.12f);
 							player = player.add(stand.subtract(player).scale(k));
@@ -797,7 +807,7 @@ public final class FightPreviewWorld {
 								hits = Math.max(1, 8 - (int) ((u - 0.27f) / 0.45f * 8));
 								swing = true;
 							}
-							text(secs + " s · " + hits + (hits == 1 ? " Hit" : " Hits"), target.add(0, 3.7, 0), BOOM, 1.3f);
+							text(secs + " s · " + hits + (hits == 1 ? " Hit" : " Hits"), target.add(0, 4.6, 0), BOOM, 1.3f);
 							text(Lang.t("FEUERSÄULE · zerschlagen", "FIRE PILLAR · break it"), c.add(0, 4.4, 0), BOOM, 1.4f);
 						} else {
 							if (u < 0.8f) burst(target.add(0, 1.2, 0), (u - 0.72f) / 0.08f * 2f, BOOM);
