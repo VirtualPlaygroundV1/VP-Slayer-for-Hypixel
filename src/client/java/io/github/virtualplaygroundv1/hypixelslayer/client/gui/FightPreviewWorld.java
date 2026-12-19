@@ -721,13 +721,7 @@ public final class FightPreviewWorld {
 					case ATTUNE -> {
 						swing = true;
 						damageNumbers(c, false);
-						int cycle = Math.min(3, (int) (u * 4));
-						float cu = u * 4 - cycle;
-						int col = FightScripts.ATT_COLOR[cycle];
-						int hits = Math.max(1, 8 - (int) (cu * 8));
-						Gizmos.circle(c.add(0, 0.1, 0), 1.3f + (float) Math.sin(time * 6) * 0.1f, GizmoStyle.stroke(col, 4f));
-						text(FightScripts.ATT[cycle] + " · " + hits + (hits == 1 ? " Hit" : " Hits"), c.add(0, 4.0, 0), col, 1.6f);
-						if (cycle > 0 && cu < 0.15f) text(Lang.t("Modus wechseln", "switch mode"), player.add(0, 2.6, 0), col, 1.1f);
+						text(Lang.t("DOLCHMODUS FOLGEN", "FOLLOW THE DAGGER MODE"), c.add(0, 4.4, 0), BOOM, 1.4f);
 						if (time % 1f < 0.3f) text("Immolate", player.add(0, 2.2, 0), RED, 0.9f);
 					}
 					case DEMONS -> {
@@ -845,6 +839,14 @@ public final class FightPreviewWorld {
 							text(Lang.t("FEUERGRUBEN · auf dem Cheese Spot bleiben", "FIRE PITS · stay on the cheese spot"), c.add(0, 4.4, 0), BOOM, 1.4f);
 						}
 					}
+				}
+				// Inferno: Attunement läuft den ganzen Kampf über weiter (Ashen, Spirit, Auric, Crystal, dann wieder von vorn)
+				int[] att = FightScripts.bossAttunement(fight, time);
+				if (att != null && !hidden) {
+					int col = FightScripts.ATT_COLOR[att[0]];
+					Gizmos.circle(bossPos.add(0, 0.1, 0), 1.3f + (float) Math.sin(time * 6) * 0.1f, GizmoStyle.stroke(col, 4f));
+					text(FightScripts.ATT[att[0]] + " · " + att[1] + (att[1] == 1 ? " Hit" : " Hits"), bossPos.add(0, 3.4, 0), col, 1.5f);
+					if (att[1] == 8 && time > 3f) text(Lang.t("Modus wechseln", "switch mode"), player.add(0, 2.6, 0), col, 1.1f);
 				}
 				// Sven: Chief Namen und Markierungen (wie die echte Bosshilfe: grüner Rahmen und KILL)
 				if (sven) {
