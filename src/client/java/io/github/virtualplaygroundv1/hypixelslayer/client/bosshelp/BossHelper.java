@@ -352,6 +352,7 @@ public final class BossHelper {
 
 	private static void clear() {
 		bosses.clear();
+		Sight.clear();
 		extraTargets.clear();
 		heads.clear();
 		tnt.clear();
@@ -1794,20 +1795,21 @@ public final class BossHelper {
 			if (on(SlayerOptions.BH_HITBOX)) {
 				for (Map.Entry<Integer, Integer> e : extraTargets.entrySet()) {
 					Entity t = mc.level.getEntity(e.getKey());
-					if (t != null) Gizmos.cuboid(lerpBox(t, partial), GizmoStyle.stroke(e.getValue(), 2f)).setAlwaysOnTop();
+					if (t != null) Gizmos.cuboid(lerpBox(t, partial), GizmoStyle.stroke(e.getValue(), 2f));
 				}
 			}
 			if (possessedTarget >= 0 && on(SlayerOptions.SVEN_POSSESSED)) {
 				Entity t = mc.level.getEntity(possessedTarget);
-				if (t != null) {
+				// Text und Linie nur bei freier Sicht (Sight). Alles mit Tiefenprüfung: nichts ist durch Blöcke zu sehen
+				if (t != null && Sight.entity(t)) {
 					AABB box = lerpBox(t, partial).inflate(0.1);
 					Gizmos.billboardText(Lang.t("TÖTEN", "KILL"), box.getCenter().add(0, 1.4, 0),
-							TextGizmo.Style.forColorAndCentered(C_GOOD).withScale(1.4f)).setAlwaysOnTop();
+							TextGizmo.Style.forColorAndCentered(C_GOOD).withScale(1.4f));
 					if (on(SlayerOptions.SVEN_TRACER)) {
 						// Linie von kurz vor deinen Augen (sonst sieht man nur einen Punkt) zur Mitte des richtigen Chiefs
 						Vec3 eye = mc.player.getEyePosition(partial);
 						Vec3 start = eye.add(mc.player.getViewVector(partial).scale(0.6));
-						Gizmos.line(start, box.getCenter(), C_GOOD, 3f).setAlwaysOnTop();
+						Gizmos.line(start, box.getCenter(), C_GOOD, 3f);
 					}
 				}
 			}
@@ -1818,13 +1820,14 @@ public final class BossHelper {
 					if (t == null) continue;
 					Vec3 pos = t.getPosition(partial);
 					AABB box = new AABB(pos.x - 0.4, pos.y + 1.3, pos.z - 0.4, pos.x + 0.4, pos.y + 2.1, pos.z + 0.4);
-					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_ICHOR, 3f, 0x44FF4D5E)).setAlwaysOnTop();
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_ICHOR, 3f, 0x44FF4D5E));
+					if (!Sight.box("ichor" + id, box)) continue;
 					Gizmos.billboardText("ICHOR", box.getCenter().add(0, 0.9, 0),
-							TextGizmo.Style.forColorAndCentered(C_ICHOR).withScale(1.2f)).setAlwaysOnTop();
+							TextGizmo.Style.forColorAndCentered(C_ICHOR).withScale(1.2f));
 					if (on(SlayerOptions.VAMP_ICHOR_LINE)) {
 						Vec3 eye = mc.player.getEyePosition(partial);
 						Vec3 start = eye.add(mc.player.getViewVector(partial).scale(0.6));
-						Gizmos.line(start, box.getCenter(), C_ICHOR, 3f).setAlwaysOnTop();
+						Gizmos.line(start, box.getCenter(), C_ICHOR, 3f);
 					}
 				}
 			}
@@ -1842,13 +1845,14 @@ public final class BossHelper {
 				for (Entity t : perColumn.values()) {
 					Vec3 pos = t.getPosition(partial);
 					AABB box = new AABB(pos.x - 0.4, pos.y + 1.3, pos.z - 0.4, pos.x + 0.4, pos.y + 2.1, pos.z + 0.4);
-					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_SPRING, 3f, 0x44FFB547)).setAlwaysOnTop();
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_SPRING, 3f, 0x44FFB547));
+					if (!Sight.box("spring" + t.getId(), box)) continue;
 					Gizmos.billboardText("SPRING", box.getCenter().add(0, 0.9, 0),
-							TextGizmo.Style.forColorAndCentered(C_SPRING).withScale(1.2f)).setAlwaysOnTop();
+							TextGizmo.Style.forColorAndCentered(C_SPRING).withScale(1.2f));
 					if (on(SlayerOptions.VAMP_SPRING_LINE)) {
 						Vec3 eye = mc.player.getEyePosition(partial);
 						Vec3 start = eye.add(mc.player.getViewVector(partial).scale(0.6));
-						Gizmos.line(start, box.getCenter(), C_SPRING, 3f).setAlwaysOnTop();
+						Gizmos.line(start, box.getCenter(), C_SPRING, 3f);
 					}
 				}
 			}
@@ -1861,19 +1865,21 @@ public final class BossHelper {
 				long now = System.currentTimeMillis();
 				for (Map.Entry<BlockPos, Long> e : beacons.entrySet()) {
 					AABB box = new AABB(e.getKey()).inflate(0.03);
-					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_BEACON, 4f, 0x66FF2E4D)).setAlwaysOnTop();
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_BEACON, 4f, 0x66FF2E4D));
+					// Strahl und Text ragen über Wände hinaus, deshalb nur bei freier Sicht auf den Beacon
+					if (!Sight.block(e.getKey())) continue;
 					Vec3 c = box.getCenter();
-					Gizmos.line(c, c.add(0, 40, 0), C_BEACON, 6f).setAlwaysOnTop();
+					Gizmos.line(c, c.add(0, 40, 0), C_BEACON, 6f);
 					double left = Math.max(0, (BEACON_MS - (now - e.getValue())) / 1000.0);
 					Gizmos.billboardText("BEACON " + String.format(Format.locale(), "%.1f", left), c.add(0, 1.2, 0),
-							TextGizmo.Style.forColorAndCentered(C_BEACON).withScale(1.2f)).setAlwaysOnTop();
+							TextGizmo.Style.forColorAndCentered(C_BEACON).withScale(1.2f));
 				}
 				for (int id : flyingBeacons) {
 					Entity t = mc.level.getEntity(id);
 					if (t == null) continue;
 					Vec3 pos = t.getPosition(partial);
 					AABB box = new AABB(pos.x - 0.5, pos.y + 1.2, pos.z - 0.5, pos.x + 0.5, pos.y + 2.2, pos.z + 0.5);
-					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_BEACON, 3f, 0x44FF2E4D)).setAlwaysOnTop();
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_BEACON, 3f, 0x44FF2E4D));
 				}
 			}
 			if (on(SlayerOptions.EMAN_HEADS)) {
@@ -1883,7 +1889,7 @@ public final class BossHelper {
 					Vec3 pos = t.getPosition(partial);
 					double top = pos.y + t.getBbHeight();
 					AABB box = new AABB(pos.x - 0.35, top - 0.6, pos.z - 0.35, pos.x + 0.35, top + 0.1, pos.z + 0.35);
-					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_HEAD, 2.5f, 0x44C77DFF)).setAlwaysOnTop();
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_HEAD, 2.5f, 0x44C77DFF));
 				}
 			}
 			if (on(SlayerOptions.REV_TNT)) {
@@ -1898,10 +1904,10 @@ public final class BossHelper {
 					} else {
 						box = lerpBox(t, partial).inflate(0.1);
 					}
-					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_TNT, 3f, 0x55FF4D5E)).setAlwaysOnTop();
-					if (e.getValue() >= 0) {
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_TNT, 3f, 0x55FF4D5E));
+					if (e.getValue() >= 0 && Sight.box("tnt" + e.getKey(), box)) {
 						Gizmos.billboardText(String.format(Format.locale(), "%.1f s", e.getValue() / 20.0), box.getCenter().add(0, 1, 0),
-								TextGizmo.Style.forColorAndCentered(C_TNT)).setAlwaysOnTop();
+								TextGizmo.Style.forColorAndCentered(C_TNT));
 					}
 				}
 			}
@@ -1912,13 +1918,13 @@ public final class BossHelper {
 					Vec3 pos = t.getPosition(partial);
 					double top = pos.y + t.getBbHeight();
 					AABB box = new AABB(pos.x - 0.4, top - 0.7, pos.z - 0.4, pos.x + 0.4, top + 0.1, pos.z + 0.4);
-					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_EGG, 3f, 0x55FF8A00)).setAlwaysOnTop();
-					Gizmos.billboardText(Lang.t("EI", "EGG"), box.getCenter().add(0, 0.8, 0), TextGizmo.Style.forColorAndCentered(C_EGG)).setAlwaysOnTop();
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_EGG, 3f, 0x55FF8A00));
+					if (Sight.box("egg" + id, box)) Gizmos.billboardText(Lang.t("EI", "EGG"), box.getCenter().add(0, 0.8, 0), TextGizmo.Style.forColorAndCentered(C_EGG));
 				}
 				for (BlockPos pos : eggBlocks) {
 					AABB box = new AABB(pos).inflate(0.03);
-					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_EGG, 3f, 0x55FF8A00)).setAlwaysOnTop();
-					Gizmos.billboardText(Lang.t("EI", "EGG"), box.getCenter().add(0, 0.9, 0), TextGizmo.Style.forColorAndCentered(C_EGG)).setAlwaysOnTop();
+					Gizmos.cuboid(box, GizmoStyle.strokeAndFill(C_EGG, 3f, 0x55FF8A00));
+					if (Sight.block(pos)) Gizmos.billboardText(Lang.t("EI", "EGG"), box.getCenter().add(0, 0.9, 0), TextGizmo.Style.forColorAndCentered(C_EGG));
 				}
 			}
 		}
@@ -1939,13 +1945,14 @@ public final class BossHelper {
 						? new AABB(p.x - 0.4, p.y - 1.9, p.z - 0.4, p.x + 0.4, p.y + 0.1, p.z + 0.4) // Namensschild über dem Körper
 						: new AABB(p.x - 0.4, p.y + 1.3, p.z - 0.4, p.x + 0.4, p.y + 2.1, p.z + 0.4); // Kopf auf dem Ständer (Kadaver)
 			}
-			Gizmos.cuboid(box, GizmoStyle.strokeAndFill(color, 3f, fill)).setAlwaysOnTop();
+			Gizmos.cuboid(box, GizmoStyle.strokeAndFill(color, 3f, fill));
+			if (!Sight.box("clot" + id, box)) continue;
 			Gizmos.billboardText(label, new Vec3(box.getCenter().x, box.maxY + 0.5, box.getCenter().z),
-					TextGizmo.Style.forColorAndCentered(color).withScale(1.1f)).setAlwaysOnTop();
+					TextGizmo.Style.forColorAndCentered(color).withScale(1.1f));
 			if (on(SlayerOptions.VAMP_STONEWRATH_LINE)) {
 				Vec3 eye = mc.player.getEyePosition(partial);
 				Vec3 start = eye.add(mc.player.getViewVector(partial).scale(0.6));
-				Gizmos.line(start, box.getCenter(), color, 2.5f).setAlwaysOnTop();
+				Gizmos.line(start, box.getCenter(), color, 2.5f);
 			}
 		}
 	}

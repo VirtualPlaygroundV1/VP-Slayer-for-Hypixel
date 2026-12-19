@@ -2,6 +2,7 @@ package io.github.virtualplaygroundv1.hypixelslayer.client.mixin;
 
 import io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.EntityMarker;
 import io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.MarkedState;
+import io.github.virtualplaygroundv1.hypixelslayer.client.bosshelp.Sight;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -23,7 +24,8 @@ public abstract class EntityRendererMixin {
 	private void hypixelslayer$mark(Entity entity, EntityRenderState state, float partialTick, CallbackInfo ci) {
 		int color = EntityMarker.color(entity);
 		((MarkedState) state).hypixelslayer$setFillColor(color != 0 && EntityMarker.fill() ? color : 0);
-		if (color != 0 && EntityMarker.outline()) state.outlineColor = color;
+		// Der Leucht-Umriss wäre durch Wände sichtbar, deshalb nur bei freier Sicht auf den Mob
+		if (color != 0 && EntityMarker.outline() && Sight.entity(entity)) state.outlineColor = color;
 		if (EntityMarker.hideMode(entity) == 1 && state instanceof LivingEntityRenderState living) {
 			living.isInvisible = true;
 			living.isInvisibleToPlayer = false;

@@ -292,9 +292,9 @@ public final class SlayerOptions {
 			.en("Boss Hitbox", "Draws a frame exactly around the hitbox of your slayer boss (and its demons and pups), "
 					+ "so you see exactly where to aim.");
 	public static final Option BH_HIGHLIGHT = new Option("bh_highlight", BH, "Alle Bosse", "Eigenen Boss markieren",
-			"Umrandet deinen Boss grün, auch durch Wände sichtbar. So verwechselst du ihn in vollen Lobbys nicht mit fremden Bossen. "
+			"Umrandet deinen Boss grün. So verwechselst du ihn in vollen Lobbys nicht mit fremden Bossen. "
 					+ "Aussehen unter \"Markierung\".", true)
-			.en("Highlight Own Boss", "Outlines your boss in green, visible through walls, so you don't mix it up with other bosses "
+			.en("Highlight Own Boss", "Outlines your boss in green so you don't mix it up with other bosses "
 					+ "in full lobbies. Look under \"Marking\".");
 	public static final Option BH_MINIBOSS = new Option("bh_miniboss", BH, "Alle Bosse", "Minibosse markieren",
 			"Umrandet Slayer Minibosse (z. B. Atoned Champion, Primordial Jockey) grün, damit du sie zwischen den normalen Mobs sofort siehst. "
@@ -303,11 +303,11 @@ public final class SlayerOptions {
 					+ "among normal mobs right away. Look under \"Marking\".");
 	public static final Option BH_MARK_STYLE = Option.select("bh_mark_style", BH, "Alle Bosse", null, "Markierung",
 					"Wie markierte Mobs aussehen (eigener Boss, Minibosse, besetzter Chief beim Sven T5). "
-					+ "Umrandung: farbiger Umriss, durch Wände sichtbar. Gefüllt: der Mob wird eingefärbt. Beides: beides zusammen. "
+					+ "Umrandung: farbiger Umriss, sobald kein Block zwischen dir und dem Mob ist. Gefüllt: der Mob wird eingefärbt. Beides: beides zusammen. "
 					+ "Die Einstellungen mit \"Hitbox\" im Namen zeichnen weiterhin die normale Hitbox.", 0,
 					"Umrandung", "Gefüllt", "Beides")
 			.en("Marking", "How marked mobs look (own boss, minibosses, possessed chief on Sven T5). "
-					+ "Outline: coloured outline, visible through walls. Filled: the mob is tinted. Both: both together. "
+					+ "Outline: coloured outline while no block is between you and the mob. Filled: the mob is tinted. Both: both together. "
 					+ "Settings with \"Hitbox\" in their name still draw the normal hitbox.")
 			.choicesEn("Outline", "Filled", "Both");
 	public static final Option BH_PHASE_HUD = new Option("bh_phase_hud", "HUD", "Bosshilfe", "Phasenanzeige",
@@ -324,10 +324,10 @@ public final class SlayerOptions {
 
 	// Boss-Hilfen – Voidgloom Seraph
 	public static final Option EMAN_BEACON = new Option("eman_beacon", BH, "Voidgloom Seraph", "Beacon (Yang Glyph)",
-			"Meldung \"BEACON!\", Countdown bis zur Explosion und ein roter Rahmen mit Lichtstrahl um den Beacon, auch durch Wände sichtbar. "
-					+ "So findest du ihn sofort.", true)
-			.en("Beacon (Yang Glyph)", "\"BEACON!\" alert, countdown until it explodes and a red frame with a light beam around the beacon, "
-					+ "visible through walls, so you find it instantly.");
+			"Meldung \"BEACON!\", Countdown bis zur Explosion und ein roter Rahmen um den Beacon. "
+					+ "Sobald du den Beacon sehen kannst, kommen ein Lichtstrahl und der Countdown direkt am Beacon dazu. So findest du ihn sofort.", true)
+			.en("Beacon (Yang Glyph)", "\"BEACON!\" alert, countdown until it explodes and a red frame around the beacon. "
+					+ "As soon as you can see the beacon, a light beam and the countdown right at the beacon are added, so you find it instantly.");
 	public static final Option EMAN_LASER = new Option("eman_laser", BH, "Voidgloom Seraph", "Laserphase",
 			"Meldung, wenn der Boss unverwundbar wird und Laser schießt, mit Restzeit (zählt von ca. 8 s runter). Und eine Meldung, sobald du wieder Schaden machen kannst. "
 					+ "Hinweis: Die Restzeit ist eine Schätzung. Bei Serverlags dauert die Laserphase länger, der Mod passt sich an "
@@ -393,9 +393,10 @@ public final class SlayerOptions {
 					+ "the others marked red (look under \"Marking\"). Alert on a correct kill (boss vulnerable) and on a wrong kill (Spectrerush).");
 	public static final Option SVEN_TRACER = new Option(SVEN_POSSESSED, "sven_tracer", "Linie zum richtigen Chief",
 			"Zieht eine grüne Linie von dir zum Alpha Chief, in dem der Boss gerade steckt. So siehst du sofort, wohin er wechselt, "
-					+ "auch ohne Hitbox oder Markierung.", true)
+					+ "auch ohne Hitbox oder Markierung. Die Linie erscheint, solange kein Block zwischen dir und dem Chief ist, auch wenn er hinter dir steht.", true)
 			.en("Line to the Right Chief", "Draws a green line from you to the Alpha Chief the boss is currently inside, "
-					+ "so you instantly see where it moves, even without hitbox or marking.");
+					+ "so you instantly see where it moves, even without hitbox or marking. The line shows while no block is between you "
+					+ "and the chief, even if it is behind you.");
 	public static final Option SVEN_HIDE_OTHERS = Option.select(SVEN_POSSESSED, "sven_hide_others", "Andere Chiefs ausblenden",
 					"Blendet während deines ganzen Packmaster Soul Kampfs alle Alpha Chiefs aus, außer dem, in dem der Boss gerade steckt. "
 					+ "Durchsichtig: halb zu sehen. Unsichtbar: gar nicht zu sehen. Die Chiefs sind trotzdem da und können getroffen werden.", 0,
@@ -409,8 +410,8 @@ public final class SlayerOptions {
 			"Rahmen um die kleinen Spinnen, die der Boss spawnt.", true)
 			.en("Highlight Small Spiders", "Frame around the small spiders the boss spawns.");
 	public static final Option TARA_EGGS = new Option("tara_eggs", BH, "Tarantula Broodfather", "Eier hervorheben",
-			"Auffälliger oranger Rahmen um die Eier, die der Boss legt, auch durch Wände sichtbar, und eine Meldung, wenn neue erscheinen.", true)
-			.en("Highlight Eggs", "Bright orange frame around the eggs the boss lays, visible through walls, and an alert when new ones appear.");
+			"Auffälliger oranger Rahmen um die Eier, die der Boss legt, und eine Meldung mit der Anzahl, wenn neue erscheinen.", true)
+			.en("Highlight Eggs", "Bright orange frame around the eggs the boss lays, and an alert with the count when new ones appear.");
 
 	// Boss-Hilfen – Riftstalker Bloodfiend
 	// Beta: im Spiel noch nicht getestet (Stand Dez. 2026), Rückmeldungen von Spielern erwünscht
@@ -427,20 +428,20 @@ public final class SlayerOptions {
 			"Meldung, wenn ein Blood Ichor erscheint (mit rotem Rahmen markiert) oder Mania aktiv wird." + BETA_DE, true)
 			.en("Ichor and Mania", "Alert when a Blood Ichor appears (marked with a red frame) or Mania becomes active." + BETA_EN);
 	public static final Option VAMP_ICHOR_LINE = new Option(VAMP_ICHOR, "vamp_ichor_line", "Linie zum Ichor",
-			"Zieht eine rote Linie von dir zum Blood Ichor deines Bosses, solange er steht (wie die Linie beim Sven T5).", true)
-			.en("Line to the Ichor", "Draws a red line from you to your boss's Blood Ichor while it is there (like the line for Sven T5).");
+			"Zieht eine rote Linie von dir zum Blood Ichor deines Bosses, solange er steht und kein Block dazwischen ist (wie die Linie beim Sven T5).", true)
+			.en("Line to the Ichor", "Draws a red line from you to your boss's Blood Ichor while it is there and no block is in between (like the line for Sven T5).");
 	public static final Option VAMP_SPRING = new Option("vamp_spring", BH, VAMP_GROUP, "Killer Spring",
 			"Meldung, wenn eine Killer Spring erscheint, und oranger Rahmen um sie." + BETA_DE, true)
 			.en("Killer Spring", "Alert when a Killer Spring appears, and an orange frame around it." + BETA_EN);
 	public static final Option VAMP_SPRING_LINE = new Option(VAMP_SPRING, "vamp_spring_line", "Linie zur Killer Spring",
-			"Zieht eine orange Linie von dir zur Killer Spring deines Bosses, solange sie steht.", true)
-			.en("Line to the Killer Spring", "Draws an orange line from you to your boss's Killer Spring while it is there.");
+			"Zieht eine orange Linie von dir zur Killer Spring deines Bosses, solange sie steht und kein Block dazwischen ist.", true)
+			.en("Line to the Killer Spring", "Draws an orange line from you to your boss's Killer Spring while it is there and no block is in between.");
 	public static final Option VAMP_STONEWRATH = new Option("vamp_stonewrath", BH, VAMP_GROUP, "Stonewrath",
 			"Lila Rahmen um die Clotgoyles, grauer um ihre Kadaver. Meldungen: \"CLOTGOYLES!\", \"STONEWRATH!\" (zu den Kadavern) und \"RAUS!\", sobald das Ziel feststeht." + BETA_DE, true)
 			.en("Stonewrath", "Purple frame around the Clotgoyles, grey frame around their cadavers. Alerts: \"CLOTGOYLES!\", \"STONEWRATH!\" (go to the cadavers) and \"MOVE!\" once the target is locked." + BETA_EN);
 	public static final Option VAMP_STONEWRATH_LINE = new Option(VAMP_STONEWRATH, "vamp_stonewrath_line", "Linien zu Clotgoyles und Kadavern",
-			"Zieht Linien von dir zu den Clotgoyles und Kadavern.", true)
-			.en("Lines to Clotgoyles and cadavers", "Draws lines from you to the Clotgoyles and cadavers.");
+			"Zieht Linien von dir zu den Clotgoyles und Kadavern, solange kein Block dazwischen ist.", true)
+			.en("Lines to Clotgoyles and cadavers", "Draws lines from you to the Clotgoyles and cadavers while no block is in between.");
 	public static final Option VAMP_HEAL = new Option("vamp_heal", BH, VAMP_GROUP, "Heilwarnung",
 			"Meldung \"HEILEN!\", wenn du in deinem Vampire Kampf nur noch wenige Herzen hast." + BETA_DE, true)
 			.en("Heal Warning", "\"HEAL!\" alert when you have only a few hearts left in your vampire fight." + BETA_EN);
@@ -1017,6 +1018,17 @@ public final class SlayerOptions {
 	public static final Option VAMP_SPRING_COLOR = colorChoice(VAMP_SPRING_POPUP, "vamp_spring_color");
 	public static final Option VAMP_STONEWRATH_POPUP = popupToggle(VAMP_STONEWRATH, "vamp_stonewrath_popup");
 	public static final Option VAMP_STONEWRATH_COLOR = colorChoice(VAMP_STONEWRATH_POPUP, "vamp_stonewrath_color");
+
+	/** VORÜBERGEHEND (Test Modrinth Umbau 2026-12-19, Markierungen nur bei freier Sicht): gelber Rahmen bis zum Test. Danach entfernen. */
+	public static final java.util.Set<Option> TEST_MARKED = java.util.Set.of(
+			BH_HITBOX, BH_HIGHLIGHT, BH_MINIBOSS, BH_MARK_STYLE,
+			EMAN_BEACON, EMAN_HEADS, REV_TNT, SVEN_PUPS, SVEN_POSSESSED, SVEN_TRACER, TARA_SPIDERS, TARA_EGGS,
+			VAMP_ICHOR, VAMP_ICHOR_LINE, VAMP_SPRING, VAMP_SPRING_LINE, VAMP_STONEWRATH, VAMP_STONEWRATH_LINE);
+
+	/** VORÜBERGEHEND: gelb umrandet = TEST_MARKED. */
+	public static boolean testMarked(Option o) {
+		return TEST_MARKED.contains(o);
+	}
 
 	public static final List<Option> ALL = build();
 

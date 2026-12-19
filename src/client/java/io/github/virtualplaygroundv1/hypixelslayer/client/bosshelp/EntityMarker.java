@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Markiert Mobs mit einer Farbe: Umrandung (Minecrafts Leucht-Umriss, durch Wände sichtbar) und/oder eingefärbtes Modell.
+ * Markiert Mobs mit einer Farbe: Umrandung (Minecrafts Leucht-Umriss, nur bei freier Sicht, siehe {@link Sight}) und/oder eingefärbtes Modell.
  * Eigener Boss und besetzter Chief kommen aus der {@link BossHelper}, Mini-Bosse werden hier über ihr Namensschild gesucht.
  * Gezeichnet wird über die Mixins EntityRendererMixin (Umriss) und LivingEntityRendererMixin (Einfärben).
  */
